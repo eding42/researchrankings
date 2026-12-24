@@ -276,19 +276,12 @@ phases across sessions, write `.tmp/refresh-handoff.md` with the active field,
 authorization level, verified decisions, staged paths/hashes, audit seeds, and
 next command.
 
-**Attach the author data.** After the release PR is merged, and with approval to
-publish, upload the promoted `author-info.csv` as a GitHub Release asset:
-
-```sh
-mkdir -p dist/data-release
-gzip -9 -n -c site/data/author-info.csv > dist/data-release/ece-author-info.csv.gz
-(cd dist/data-release && sha256sum *.gz > SHA256SUMS)
-gh release create data-YYYY-MM-DD dist/data-release/* --target main \
-  --title "Author data YYYY-MM-DD" --notes-file dist/data-release-notes.md
-```
-
-Name each field's file `<field>-author-info.csv.gz`, and carry forward the files
-of fields the release did not rebuild so the latest release is complete.
+**Author data publishes itself.** When a merge changes a field's
+`manifest.json`, `.github/workflows/author-data.yml` rebuilds that field's
+`author-info.csv`, checks it against the hash in the manifest, and publishes a
+dated GitHub Release with every field's file. It stops without publishing if a
+hash differs. To test it, run the workflow by hand; it is a dry run by default.
+To retry after a failure, run it from `main` with the dry run off.
 
 **Before opening a PR.** A conflict-free merge only proves the text combined. Rebuild
 the branch on current `origin/main` (fetch first; the local `main` may be stale),
