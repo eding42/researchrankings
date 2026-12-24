@@ -6,7 +6,8 @@ Supports:
 2. A university's separately recorded medical school counts toward the university; hospitals are not rolled up
 3. Comprehensive mode (all research institutions, crediting HHMI, Broad, NIH, Inserm, CAS)
 4. Front-matter / news / preview filtering (Nature d41586, Science news, Cell 1-page intros)
-5. Outputs inst-area-year.csv, inst-venue-year.csv, and summary rankings.
+5. Outputs inst-area-year.csv, inst-venue-year.csv, and summary rankings, plus
+   author-info.csv for the education-only tables the site ranks.
 
 Usage:
     python3 pipeline/aggregate_biosciences.py
@@ -202,6 +203,9 @@ def run_aggregation(cache_dir, areas_path, out_dir, include_non_education=False,
     inst_area_year = defaultdict(lambda: {"pub_count": 0, "adjusted_count": 0.0})
     # (inst_id, venue, year) -> {pub_count, adj_count}
     inst_venue_year = defaultdict(lambda: {"pub_count": 0, "adjusted_count": 0.0})
+    # (author_id, area, year, inst_id) -> credit, for the tables the site ranks
+    author_credit = defaultdict(float)
+    author_names = {}
     inst_meta = {}
 
     total_works = 0
@@ -272,6 +276,10 @@ def run_aggregation(cache_dir, areas_path, out_dir, include_non_education=False,
                             for area in assigned_areas:
                                 inst_area_year[(target_id, area, year)]["pub_count"] += 1
                                 inst_area_year[(target_id, area, year)]["adjusted_count"] += split_share
+                                if not include_non_education:
+                                    author_id = a.get("author_id") or ""
+                                    author_credit[(author_id, area, year, target_id)] += split_share
+                                    author_names[author_id] = a.get("author_name") or ""
 
                             inst_venue_year[(target_id, v, year)]["pub_count"] += 1
                             inst_venue_year[(target_id, v, year)]["adjusted_count"] += split_share
@@ -311,6 +319,16 @@ def run_aggregation(cache_dir, areas_path, out_dir, include_non_education=False,
                 vals["pub_count"],
                 round(vals["adjusted_count"], 5)
             ])
+
+    if not include_non_education:
+        with open(os.path.join(out_dir, "author-info.csv"), "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["author_id", "author_name", "institution_id", "institution_name", "area", "year", "adjusted_count"])
+            for (author_id, area, year, iid), credit in sorted(
+                    author_credit.items(), key=lambda x: (x[0][1], x[0][2], -x[1], x[0][3], x[0][0])):
+                # Rows without an author ID combine many people, so no one name fits.
+                writer.writerow([author_id, author_names[author_id] if author_id else "", iid,
+                                 inst_meta[iid]["name"], area, year, round(credit, 5)])
 
     # Summary table across all years (using elite_bio or total adjusted count)
     summary = defaultdict(lambda: {"pub_count": 0, "adjusted_count": 0.0})
