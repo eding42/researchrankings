@@ -18,6 +18,11 @@
         "SJTU"
       ],
       "source": "https://plan.sjtu.edu.cn/info/1008/2535.htm"
+    },
+    "zh-Hant": {
+      "name": "上海交通大學",
+      "aliases": [],
+      "source": "https://gk.sjtu.edu.cn/Data/List/bxdd"
     }
   },
   "https://openalex.org/I20231570": {
@@ -38,6 +43,11 @@
         "NTHU"
       ],
       "source": "https://www.nthu.edu.tw/about/nthuIntro/en"
+    },
+    "zh-Hant": {
+      "name": "國立清華大學",
+      "aliases": [],
+      "source": "https://www.nthu.edu.tw/about/nthuIntro"
     }
   },
   "https://openalex.org/I47720641": {
@@ -69,6 +79,11 @@
         "THU"
       ],
       "source": "https://www.tsinghua.edu.cn/info/1173/18322.htm"
+    },
+    "zh-Hant": {
+      "name": "清華大學",
+      "aliases": [],
+      "source": "https://www.tsinghua.edu.cn/"
     }
   },
   "https://openalex.org/I162827531": {
@@ -110,6 +125,293 @@
         "आईआईटी दिल्ली"
       ],
       "source": "https://home.iitd.ac.in/index-hindi.php"
+    }
+  },
+  "https://openalex.org/I65181880": {
+    "te": {
+      "name": "భారతీయ సాంకేతిక విజ్ఞాన సంస్థ హైదరాబాద్",
+      "aliases": [
+        "ఐఐటీ హైదరాబాద్",
+        "IIT Hyderabad"
+      ],
+      "source": "https://iith.ac.in/assets/files/tenders/Tender_SWM_12.10.2026.pdf#page=1"
+    }
+  },
+  "https://openalex.org/I36893310": {
+    "te": {
+      "name": "హైదరాబాదు విశ్వవిద్యాలయం",
+      "aliases": [
+        "హైదరాబాద్ విశ్వవిద్యాలయం"
+      ],
+      "source": "https://uohyd.ac.in/"
+    }
+  },
+  "https://openalex.org/I8975392": {
+    "te": {
+      "name": "ఉస్మానియా విశ్వవిద్యాలయం",
+      "aliases": [],
+      "source": "https://www.osmania.ac.in/telugu/contact.php"
+    }
+  },
+  "https://openalex.org/I100887729": {
+    "te": {
+      "name": "ఆంధ్ర విశ్వకళాపరిషత్",
+      "aliases": [],
+      "source": "https://andhrauniversity.edu.in/img/95th%20AR%20Final%20Copy.pdf#page=3"
+    }
+  },
+  "https://openalex.org/I121750182": {
+    "te": {
+      "name": "జాతీయ సాంకేతిక విజ్ఞాన సంస్థ వరంగల్",
+      "aliases": [
+        "NIT Warangal"
+      ],
+      "source": "https://www.nitw.ac.in/"
+    }
+  },
+  "https://openalex.org/I121748325": {
+    "es": {
+      "name": "Universidad Complutense de Madrid",
+      "aliases": [
+        "UCM"
+      ],
+      "source": "https://informatica.ucm.es/la-ucm"
+    }
+  },
+  "https://openalex.org/I24354313": {
+    "es": {
+      "name": "Universidad de Buenos Aires",
+      "aliases": [
+        "UBA"
+      ],
+      "source": "https://www.uba.ar/datosuba"
+    }
+  },
+  "https://openalex.org/I8961855": {
+    "es": {
+      "name": "Universidad Nacional Autónoma de México",
+      "aliases": [
+        "UNAM"
+      ],
+      "source": "https://consejo.unam.mx/contacto.php"
+    }
+  },
+  "https://openalex.org/I277688954": {
+    "fr": {
+      "name": "Université Paris-Saclay",
+      "aliases": [
+        "UPSaclay"
+      ],
+      "source": "https://fablabdigiscope.universite-paris-saclay.fr/"
+    }
+  },
+  "https://openalex.org/I4210145102": {
+    "fr": {
+      "name": "Institut Polytechnique de Paris",
+      "aliases": [
+        "IP Paris"
+      ],
+      "source": "https://www.ip-paris.fr/campus/acces-et-mobilite"
+    }
+  },
+  "https://openalex.org/I70931966": {
+    "fr": {
+      "name": "Université de Montréal",
+      "aliases": [
+        "UdeM"
+      ],
+      "source": "https://www.umontreal.ca/nos-campus/montreal/"
+    }
+  },
+  "https://openalex.org/I95674353": {
+    "fr": {
+      "name": "Université catholique de Louvain",
+      "aliases": [
+        "UCLouvain"
+      ],
+      "source": "https://uclouvain.be/fr/universite/faits-chiffres"
+    }
+  },
+  "https://openalex.org/I132053463": {
+    "fr": {
+      "name": "Université libre de Bruxelles",
+      "aliases": [
+        "ULB"
+      ],
+      "source": "https://www.ulb.be/fr/l-ulb-en-bref/origines-et-evolution-de-l-ulb"
+    }
+  },
+  "https://openalex.org/I114457229": {
+    "fr": {
+      "name": "Université de Genève",
+      "aliases": [
+        "UNIGE"
+      ],
+      "source": "https://www.unige.ch/universite/presentation"
+    }
+  },
+  "https://openalex.org/I5124864": {
+    "fr": {
+      "name": "École polytechnique fédérale de Lausanne",
+      "aliases": [
+        "EPFL"
+      ],
+      "source": "https://www.epfl.ch/education/bachelor/fr/"
+    }
+  },
+  "https://openalex.org/I123900574": {
+    "ko": {
+      "name": "포항공과대학교",
+      "aliases": [
+        "POSTECH",
+        "포스텍"
+      ],
+      "source": "https://dining.postech.ac.kr/dining/abo/contact-info.do"
+    }
+  },
+  "https://openalex.org/I139264467": {
+    "ko": {
+      "name": "서울대학교",
+      "aliases": [
+        "SNU",
+        "서울대"
+      ],
+      "source": "https://www.snu.ac.kr/about/symbol/ui"
+    }
+  },
+  "https://openalex.org/I157485424": {
+    "ko": {
+      "name": "한국과학기술원",
+      "aliases": [
+        "KAIST",
+        "카이스트"
+      ],
+      "source": "https://kaist.ac.kr/kr/html/footer/080611.html?file_id=66709&mode=D&no=89ab4c800a5b69705ac40f8a2611cce2#page=17"
+    }
+  },
+  "https://openalex.org/I193352282": {
+    "ko": {
+      "name": "대구경북과학기술원",
+      "aliases": [
+        "DGIST"
+      ],
+      "source": "https://certi.dgist.ac.kr/icerti/jsp/main/user/supportcenter.jsp"
+    }
+  },
+  "https://openalex.org/I39534123": {
+    "ko": {
+      "name": "광주과학기술원",
+      "aliases": [
+        "GIST"
+      ],
+      "source": "https://www.gist.ac.kr/kr/intro.html"
+    }
+  },
+  "https://openalex.org/I48566637": {
+    "ko": {
+      "name": "울산과학기술원",
+      "aliases": [
+        "UNIST",
+        "유니스트"
+      ],
+      "source": "https://www.unist.ac.kr/unist/introduction/location.do"
+    }
+  },
+  "https://openalex.org/I14243506": {
+    "zh-Hant": {
+      "name": "香港理工大學",
+      "aliases": [],
+      "source": "https://www.polyu.edu.hk/cpeo/ccst/visitor-info/?sc_lang=tc"
+    }
+  },
+  "https://openalex.org/I142974352": {
+    "zh-Hant": {
+      "name": "國立中山大學",
+      "aliases": [],
+      "source": "https://oga.nsysu.edu.tw/p/404-1005-330051.php?Lang=zh-tw"
+    }
+  },
+  "https://openalex.org/I148366613": {
+    "zh-Hant": {
+      "name": "國立陽明交通大學",
+      "aliases": [
+        "陽明交大",
+        "NYCU"
+      ],
+      "source": "https://www.nycu.edu.tw/nycu/ch/app/artwebsite/view?id=3981&module=artwebsite&serno=c7e74691-8e3b-4ce5-bc4c-bf801f78b1fe"
+    }
+  },
+  "https://openalex.org/I154864474": {
+    "zh-Hant": {
+      "name": "國立臺灣科技大學",
+      "aliases": [
+        "國立台灣科技大學"
+      ],
+      "source": "https://www.ntust.edu.tw/p/412-1000-95.php?Lang=zh-tw"
+    }
+  },
+  "https://openalex.org/I16733864": {
+    "zh-Hant": {
+      "name": "國立臺灣大學",
+      "aliases": [
+        "國立台灣大學"
+      ],
+      "source": "https://www.ntu.edu.tw/contact.html"
+    }
+  },
+  "https://openalex.org/I168719708": {
+    "zh-Hant": {
+      "name": "香港城市大學",
+      "aliases": [],
+      "source": "https://www.cityu.edu.hk/zh-hk/about/campus"
+    }
+  },
+  "https://openalex.org/I177725633": {
+    "zh-Hant": {
+      "name": "香港中文大學",
+      "aliases": [],
+      "source": "https://www.cuhk.edu.hk/tc/campus/"
+    }
+  },
+  "https://openalex.org/I200769079": {
+    "zh-Hant": {
+      "name": "香港科技大學",
+      "aliases": [],
+      "source": "https://hkust.edu.hk/zh-hant/contact-us"
+    }
+  },
+  "https://openalex.org/I22265921": {
+    "zh-Hant": {
+      "name": "國立中央大學",
+      "aliases": [],
+      "source": "https://www.ncu.edu.tw/p/412-1000-321.php"
+    }
+  },
+  "https://openalex.org/I889458895": {
+    "zh-Hant": {
+      "name": "香港大學",
+      "aliases": [
+        "HKU"
+      ],
+      "source": "https://www.hku.hk/tc/contact-us"
+    }
+  },
+  "https://openalex.org/I91807558": {
+    "zh-Hant": {
+      "name": "國立成功大學",
+      "aliases": [
+        "NCKU"
+      ],
+      "source": "https://web.ncku.edu.tw/"
+    }
+  },
+  "https://openalex.org/I4210109292": {
+    "te": {
+      "name": "భారతీయ సాంకేతిక విజ్ఞాన సంస్థ తిరుపతి",
+      "aliases": [
+        "IIT Tirupati"
+      ],
+      "source": "https://www.iittp.ac.in/"
     }
   }
 }

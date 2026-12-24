@@ -35,7 +35,7 @@ The three region buttons repeated the country or region menu and were removed. A
 - [x] The sitemap lists the edition, and alternate links are reciprocal across every published language
 - [x] The CI commands and browser suite pass on that build
 - [x] The PR is open; merging it deploys the edition: #86
-- [ ] After the merge, the live edition, its language menu, and its 404 page work
+- [x] After the merge, the live edition, its language menu, and its 404 page work: checked 2026-12-24
 
 ## 2026-12-24 · Cross-family review
 
@@ -44,3 +44,7 @@ The three region buttons repeated the country or region menu and were removed. A
 - **Meaning errors fixed:** "courtesy" appointments used a word that suggests an honored guest, and now read **礼节性聘任（courtesy）**. The Biology area "Elite Multidisciplinary & Cell" treated the journal *Cell* as cell biology, and now names the journal.
 - **Wording fixed:** "partial year" now reads **数据不完整**.
 - **Result:** Neon approved all six changes and the region offer, and found nothing else that changes the meaning. The credit rules and score formula match the English.
+
+## 2026-12-24 · Courtesy wording
+
+Courtesy appointments now read **跨系兼聘（courtesy）** (“concurrent appointment across departments”). The earlier **礼节性聘任** suggested a ceremonial title. Claude Opus 5.6 proposed the change after checking terms on university sites, and Gemini Neon approved all three sentences.

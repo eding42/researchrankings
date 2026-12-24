@@ -615,6 +615,9 @@ table.breakdown tr.zero { color: var(--faint); }
 }
 .institution-original-name { margin: 0 0 8px; color: var(--muted); }
 
+/* Korean breaks between words, not syllables. */
+body:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+
 .paper-count {
   border: 0;
   padding: 2px 0;
