@@ -125,8 +125,12 @@ def container_matches_scope(candidate, registered):
     return bool(re.search(vol_re,c) and re.sub(vol_re,'',c).strip()==re.sub(vol_re,'',r).strip())
 
 
-def enrich_crossref(works, call_state, key):
-    """Batch DOI lookups, paging duplicate records and tolerating auxiliary failures."""
+def enrich_crossref(works, call_state, key, byline_matcher=None):
+    """Batch DOI lookups, preserving publisher bylines and affiliation text.
+
+    Default alignment remains exact. A caller may supply an identity predicate;
+    it must validate the complete ordered byline.
+    """
     by_doi={norm_doi(w.get('doi')):w for w in works if norm_doi(w.get('doi'))}
     dois=list(by_doi)
     call_state.setdefault('enrichment_partial_batches',[])
@@ -154,7 +158,7 @@ def enrich_crossref(works, call_state, key):
                     ta=target.get('authorships') or []; aa=oa.get('authorships') or []
                     target_names=[normalize_name(a.get('author_name')) for a in ta]
                     oa_names=[normalize_name(a.get('author_name')) for a in aa]
-                    aligned=bool(ta) and target_names == oa_names
+                    aligned=bool(ta) and (byline_matcher(ta,aa) if byline_matcher else target_names == oa_names)
                     quality=(int(aligned),coverage(oa)[0],len(aa),int(bool(oa.get('id'))))
                     candidates[d]+=1
                     if d not in best or quality>best[d][0]: best[d]=(quality,oa,aligned)
@@ -172,7 +176,7 @@ def enrich_crossref(works, call_state, key):
             ta=target.get('authorships') or []; aa=oa.get('authorships') or []
             target_names=[normalize_name(a.get('author_name')) for a in ta]
             oa_names=[normalize_name(a.get('author_name')) for a in aa]
-            if target_names != oa_names: continue
+            if not (byline_matcher(ta,aa) if byline_matcher else target_names == oa_names): continue
             before=coverage(target); after=coverage(oa)
             if after[0] < before[0] or (before[1] and after[1] != before[1]): continue
             target['openalex_id']=oa.get('id')

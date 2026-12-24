@@ -133,8 +133,8 @@ class CacheStoreTests(unittest.TestCase):
         cache_store.ensure_current(self.cache)
 
     def test_every_script_that_reads_raw_files_checks_them(self):
-        # refresh_openalex.py only writes works files, into a staged directory.
-        exempt = {'refresh_openalex.py', 'cache_store.py'}
+        # These two only write works files, into a staged directory.
+        exempt = {'refresh_openalex.py', 'harvest_hci.py', 'cache_store.py'}
         missing = [path.name for path in sorted((ROOT / 'pipeline').glob('*.py'))
                    if path.name not in exempt and 'works.jsonl' in path.read_text() and '__main__' in path.read_text()
                    and not any(name in path.read_text() for name in ('require_current(', 'ensure_current('))]
