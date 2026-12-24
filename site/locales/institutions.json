@@ -1,0 +1,115 @@
+{
+  "https://openalex.org/I126520041": {
+    "zh-Hans": {
+      "name": "中国科学技术大学",
+      "aliases": [
+        "中国科大",
+        "中科大",
+        "USTC"
+      ],
+      "source": "https://zgkdb.ustc.edu.cn/download/415#page=1"
+    }
+  },
+  "https://openalex.org/I183067930": {
+    "zh-Hans": {
+      "name": "上海交通大学",
+      "aliases": [
+        "上海交大",
+        "SJTU"
+      ],
+      "source": "https://plan.sjtu.edu.cn/info/1008/2535.htm"
+    }
+  },
+  "https://openalex.org/I20231570": {
+    "zh-Hans": {
+      "name": "北京大学",
+      "aliases": [
+        "北大",
+        "PKU"
+      ],
+      "source": "https://news.pku.edu.cn/info/5111/779361.htm"
+    }
+  },
+  "https://openalex.org/I25846049": {
+    "zh-Hans": {
+      "name": "國立清華大學",
+      "aliases": [
+        "国立清华大学",
+        "NTHU"
+      ],
+      "source": "https://www.nthu.edu.tw/about/nthuIntro/en"
+    }
+  },
+  "https://openalex.org/I47720641": {
+    "zh-Hans": {
+      "name": "华中科技大学",
+      "aliases": [
+        "华中大",
+        "华科大",
+        "HUST"
+      ],
+      "source": "https://www.hust.edu.cn/xxgk/xxzc.htm"
+    }
+  },
+  "https://openalex.org/I76130692": {
+    "zh-Hans": {
+      "name": "浙江大学",
+      "aliases": [
+        "浙大",
+        "ZJU"
+      ],
+      "source": "https://www.zju.edu.cn/_upload/article/files/61/d0/004235af4bc4a6871686da300c7b/72e78896-c70d-4c9c-a622-dd5d73059244.pdf#page=2"
+    }
+  },
+  "https://openalex.org/I99065089": {
+    "zh-Hans": {
+      "name": "清华大学",
+      "aliases": [
+        "清华",
+        "THU"
+      ],
+      "source": "https://www.tsinghua.edu.cn/info/1173/18322.htm"
+    }
+  },
+  "https://openalex.org/I162827531": {
+    "hi": {
+      "name": "भारतीय प्रौद्योगिकी संस्थान मुंबई",
+      "aliases": [
+        "IIT Bombay",
+        "आईआईटी मुंबई",
+        "आईआईटी बॉम्बे"
+      ],
+      "source": "https://iitb.ac.in/hi/hamaarae-baarae-maen"
+    }
+  },
+  "https://openalex.org/I24676775": {
+    "hi": {
+      "name": "भारतीय प्रौद्योगिकी संस्थान मद्रास",
+      "aliases": [
+        "IIT Madras",
+        "आईआईटी मद्रास"
+      ],
+      "source": "https://civil.iitm.ac.in/pcoe/tlc/img/WHY%20IIT%20MADRAS_Summary_.pdf#page=1"
+    }
+  },
+  "https://openalex.org/I59270414": {
+    "hi": {
+      "name": "भारतीय विज्ञान संस्थान",
+      "aliases": [
+        "IISc",
+        "आईआईएससी"
+      ],
+      "source": "https://www.iisc.ac.in/wp-content/uploads/2025/07/Special-Drive-Advertisement-2025-Hindi.pdf#page=1"
+    }
+  },
+  "https://openalex.org/I68891433": {
+    "hi": {
+      "name": "भारतीय प्रौद्योगिकी संस्थान दिल्ली",
+      "aliases": [
+        "IIT Delhi",
+        "आईआईटी दिल्ली"
+      ],
+      "source": "https://home.iitd.ac.in/index-hindi.php"
+    }
+  }
+}

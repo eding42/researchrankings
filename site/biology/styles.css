@@ -1,0 +1,38 @@
+@import "../core/styles.css";
+
+/* Biology botanical emerald palette overrides */
+:root {
+  --field: light-dark(#ffffff, #141f1a);
+  --bg: light-dark(#ffffff, #0f1713);
+  --text: light-dark(#1d2621, #e1e9e4);
+  --text-2: light-dark(#3a4740, #c0ccc4);
+  --muted: light-dark(#56675e, #93a59a);
+  --faint: light-dark(#899990, #75867c);
+  --link: light-dark(#0e704a, #4ecb90);
+  --link-visited: light-dark(#2a5a40, #8de3b9);
+  --rule: light-dark(#d5ded9, #223228);
+  --rule-soft: light-dark(#edf3f0, #1a271f);
+  --rule-strong: light-dark(#899990, #41574a);
+  --stripe: light-dark(#f5f8f6, #131d17);
+  --hover: light-dark(#eaf4ef, #192a20);
+  --button: light-dark(#f5f8f6, #16221b);
+  --button-hover: light-dark(#e6ede9, #1f3027);
+  --up: light-dark(#0e704a, #4ecb90);
+  --series-1: light-dark(#0e704a, #4ecb90);
+  --series-2: light-dark(#2458a6, #528de0);
+  --series-3: light-dark(#9b5a1f, #c97e3a);
+  --series-4: light-dark(#8e3579, #bb54a4);
+}
+
+[data-units] details {
+  margin: 12px 0 0 1em;
+  max-width: 64ch;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-units] summary { cursor: pointer; color: var(--link); font-weight: 600; }
+[data-units] ul { list-style: none; margin: 6px 0 0; padding-left: 1.1em; }
+[data-units] li { padding: 3px 0; }
+[data-units] a { color: var(--text-2); }
+[data-units] a:hover { color: var(--link); }

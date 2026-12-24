@@ -1,0 +1,16 @@
+cache/** filter=lfs diff=lfs merge=lfs -text
+cache_biosciences/** filter=lfs diff=lfs merge=lfs -text
+
+
+# Enforce consistent LF line endings across Windows, macOS, and Linux
+* text=auto eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.sh text eol=lf
+
+# Release CSVs are stored byte-for-byte so they keep matching their manifest hashes.
+site/**/data/*.csv -text

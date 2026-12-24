@@ -1,0 +1,52 @@
+# Secrets
+.env
+
+# Scratch scripts — not part of the project
+.tmp/
+
+# Local verification drafts and generated site packages
+ai_temp/
+dist/
+ecerankings-package-*/
+node_modules/
+.wrangler/
+cache_staged/
+data/biosciences_aggregates/
+
+# Harvest checkpoints and local source backups
+cache/**/.checkpoint
+cache/**/*.bak
+cache/**/*.pdf
+cache_biosciences/**/.checkpoint*
+cache_biosciences/**/.done
+cache_biosciences/**/*.bak
+cache_biosciences/**/*.pdf
+data/refresh/*.lock
+
+# Local backups
+data/*backup*.csv
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# Git LFS holds the compressed works files; pipeline/cache_store.py unpacks them
+cache/**/works.jsonl
+cache/**/works.jsonl*.tmp
+cache/.sync.json*
+cache_biosciences/**/works.jsonl
+cache_biosciences/**/works.jsonl*.tmp
+cache_biosciences/.sync.json*
+
+# Rebuilt by pipeline/aggregate.py; too large to version and not published
+site/data/author-info.csv
+site/*/data/author-info.csv
+
+# Local overrides
+.claude/settings.local.json
+s2-datasets/
+
+data/reports

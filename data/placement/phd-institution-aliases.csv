@@ -1,0 +1,259 @@
+raw_name,institution_id,institution_name,country_code,status,note
+University of Southern California,https://openalex.org/I1174212,University of Southern California,US,verified,Quarantined multi-ID in affiliation-map (I1174212 n=758 vs stray I150972724 n=1)
+USC,https://openalex.org/I1174212,University of Southern California,US,verified,4/4 quotes verified at USC Los Angeles
+"University of California, San Diego",https://openalex.org/I36258959,"University of California, San Diego",US,verified,Quarantined multi-ID in affiliation-map (I36258959 n=854 vs stray I86818340 n=1); fold matches hyphen/space variants
+Northeastern University,https://openalex.org/I12912129,Northeastern University,US,verified,12/12 non-truncated quotes verified Boston MA USA (vs CN Northeastern)
+University of Minnesota,https://openalex.org/I130238516,University of Minnesota,US,verified,Flagship Twin Cities (I130238516 n=409 vs stray I135232074 n=2)
+University of Minnesota at Twin Cities,https://openalex.org/I130238516,University of Minnesota,US,verified,Explicit Twin Cities campus
+University of Minnnesota,https://openalex.org/I130238516,University of Minnesota,US,verified,Typo variant
+Virginia Polytechnic Institute and State University,https://openalex.org/I859038795,Virginia Tech,US,verified,Official full name of Virginia Tech
+Virginia Polytechnic Institute and State University (Virginia Tech),https://openalex.org/I859038795,Virginia Tech,US,verified,Parenthetical short name
+Virginia Polytechnic Institute & State University (Virginia Tech),https://openalex.org/I859038795,Virginia Tech,US,verified,Ampersand + parenthetical
+Virginia Polytechnic Institute and State University (VT),https://openalex.org/I859038795,Virginia Tech,US,verified,Parenthetical acronym
+Washington University,https://openalex.org/I204465549,Washington University in St. Louis,US,verified,6/6 verified D.Sc./Ph.D. in EE / Systems Science & Math
+Washington University at St. Louis,https://openalex.org/I204465549,Washington University in St. Louis,US,verified,Preposition variant
+UT San Antonio,https://openalex.org/I45438204,The University of Texas at San Antonio,US,verified,4/4 verified at UTSA
+CMU,https://openalex.org/I74973139,Carnegie Mellon University,US,verified,Verified acronym
+Concordia University,https://openalex.org/I60158472,Concordia University,CA,verified,3/3 verified Montreal Canada / EE
+University of Michigan at Ann Arbor,https://openalex.org/I27837315,University of Michigan,US,verified,Explicit Ann Arbor campus
+University of Wisconsin at Madison,https://openalex.org/I135310074,University of Wisconsin–Madison,US,verified,Explicit Madison campus
+University of California at Los Angeles,https://openalex.org/I161318765,"University of California, Los Angeles",US,verified,Explicit UCLA campus
+University of California Los Angeles (UCLA),https://openalex.org/I161318765,"University of California, Los Angeles",US,verified,Parenthetical acronym
+University of California at Irvine,https://openalex.org/I204250578,"University of California, Irvine",US,verified,Explicit UCI campus
+University of California at Santa Barbara (UCSB),https://openalex.org/I154570441,"University of California, Santa Barbara",US,verified,Explicit UCSB campus
+Univ. of California at Berkeley,https://openalex.org/I95457486,"University of California, Berkeley",US,verified,Abbreviated UC Berkeley
+University of California in Berkeley,https://openalex.org/I95457486,"University of California, Berkeley",US,verified,Preposition variant UC Berkeley
+University of Illinois at Urbana-Champaign (UIUC),https://openalex.org/I157725225,University of Illinois Urbana-Champaign,US,verified,Parenthetical UIUC
+University of Illinois Urbana-Champaign (UIUC),https://openalex.org/I157725225,University of Illinois Urbana-Champaign,US,verified,Parenthetical UIUC
+Texas A&M University at College Station,https://openalex.org/I91045830,Texas A&M University,US,verified,Explicit College Station campus
+Texas A&M University—College Station (TAMU),https://openalex.org/I91045830,Texas A&M University,US,verified,Em-dash + parenthetical
+University of Western Ontario,https://openalex.org/I125749732,Western University,CA,verified,Former official name
+"University of Missouri, Rolla",https://openalex.org/I20382870,Missouri University of Science and Technology,US,verified,Former official name; fold matches hyphen
+University of Missouri at Rolla,https://openalex.org/I20382870,Missouri University of Science and Technology,US,verified,Former official name
+Missouri University of Science and Technology (Missouri S&T),https://openalex.org/I20382870,Missouri University of Science and Technology,US,verified,Parenthetical short name
+Vienna University of Technology,https://openalex.org/I145847075,TU Wien,AT,verified,English name of TU Wien
+Technical University Vienna,https://openalex.org/I145847075,TU Wien,AT,verified,English name variant
+Swiss Federal Institute of Technology (ETH),https://openalex.org/I35440088,ETH Zurich,CH,verified,English name of ETH Zurich
+Swiss Federal Institute of Technology in Zurich,https://openalex.org/I35440088,ETH Zurich,CH,verified,English name of ETH Zurich
+"Swiss Federal Institute of Technology, Lausanne",https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,CH,verified,English name of EPFL
+University of Paderborn,https://openalex.org/I206945453,Paderborn University,DE,verified,English name variant
+University College London,https://openalex.org/I45129253,University College London,GB,verified,Quarantined multi-ID in affiliation-map (I45129253 n=553 vs stray I7148132 n=1)
+Imperial College,https://openalex.org/I47508984,Imperial College London,GB,verified,Short name
+"Imperial College of Science and Technology, University of London",https://openalex.org/I47508984,Imperial College London,GB,verified,Historical full name
+Technical University Dresden,https://openalex.org/I78650965,Technische Universität Dresden,DE,verified,English name
+University of Vigo,https://openalex.org/I6289922,Universidade de Vigo,ES,verified,English name
+University of Erlangen-Nuremberg,https://openalex.org/I181369854,Friedrich-Alexander-Universität Erlangen-Nürnberg,DE,verified,English short name
+Darmstadt University of Technology,https://openalex.org/I31512782,Technische Universität Darmstadt,DE,verified,English name
+University of Goettingen,https://openalex.org/I74656192,University of Göttingen,DE,verified,ASCII umlaut variant
+University of Oldenburg,https://openalex.org/I129877168,Carl von Ossietzky Universität Oldenburg,DE,verified,English short name
+University of Leipzig,https://openalex.org/I926574661,Leipzig University,DE,verified,Word order variant
+University of Dortmund,https://openalex.org/I200332995,TU Dortmund University,DE,verified,Historical name
+University of Essen,https://openalex.org/I62318514,University of Duisburg-Essen,DE,verified,Pre-merger predecessor
+Technical University Aachen,https://openalex.org/I887968799,RWTH Aachen University,DE,verified,English name
+Technical University of Catalonia,https://openalex.org/I9617848,Universitat Politècnica de Catalunya,ES,verified,English name
+Technical University of Lisbon,https://openalex.org/I141596103,University of Lisbon,PT,verified,Pre-merger predecessor
+National Technical University of Athens (NTUA),https://openalex.org/I174458059,National Technical University of Athens,GR,verified,Parenthetical acronym
+Delft University of Technology (TU Delft),https://openalex.org/I98358874,Delft University of Technology,NL,verified,Parenthetical short name
+National University Singapore (NUS),https://openalex.org/I165932596,National University of Singapore,SG,verified,Missing 'of' + acronym
+The Hong Kong University of Science and Technology (HKUST),https://openalex.org/I200769079,Hong Kong University of Science and Technology,HK,verified,Leading 'The' + acronym
+Japan Advanced Institute of Science and Technology (JAIST),https://openalex.org/I177738480,Japan Advanced Institute of Science and Technology,JP,verified,Parenthetical acronym
+New Jersey Institute of Technology (NJIT),https://openalex.org/I118118575,New Jersey Institute of Technology,US,verified,Parenthetical acronym
+Illinois Institute of Technology (IIT),https://openalex.org/I180949307,Illinois Institute of Technology,US,verified,Parenthetical acronym
+Michigan State University (MSU),https://openalex.org/I87216513,Michigan State University,US,verified,Parenthetical acronym
+University of Virginia (UVA),https://openalex.org/I51556381,University of Virginia,US,verified,Parenthetical acronym
+North Carolina State Univ,https://openalex.org/I137902535,North Carolina State University,US,verified,Abbreviated University
+State University of New York at Stony Brook,https://openalex.org/I59553526,Stony Brook University,US,verified,Official SUNY name
+"SUNY, Stony Brook",https://openalex.org/I59553526,Stony Brook University,US,verified,Short SUNY name
+"State Univ. of New York, Stony Brook",https://openalex.org/I59553526,Stony Brook University,US,verified,Abbreviated SUNY name
+"State University of New York, Buffalo",https://openalex.org/I63190737,"University at Buffalo, State University of New York",US,verified,Official SUNY Buffalo variant
+Columbia University in the City of New York,https://openalex.org/I78577930,Columbia University,US,verified,Legal full name
+University of Leuven - KU Leuven,https://openalex.org/I99464096,KU Leuven,BE,verified,Combined name
+The Katholieke Universiteit Leuven,https://openalex.org/I99464096,KU Leuven,BE,verified,Historical Dutch full name
+Charles III University of Madrid,https://openalex.org/I50357001,Universidad Carlos III de Madrid,ES,verified,English name
+University of Montpellier,https://openalex.org/I19894307,Université de Montpellier,FR,verified,English name
+University of the Balearic Islands,https://openalex.org/I50441567,Universitat de les Illes Balears,ES,verified,English name
+Royal Melbourne Institute of Technology,https://openalex.org/I82951845,RMIT University,AU,verified,Full name of RMIT
+University of Ontario Institute of Technology,https://openalex.org/I39470171,Ontario Tech University,CA,verified,Former official name
+Federal University of Campina Grande,https://openalex.org/I41455075,Universidade Federal de Campina Grande,BR,verified,English name
+Ioffe Institute of Physics and Technology,https://openalex.org/I95568926,Ioffe Institute,RU,verified,Full name
+Ioffe Physico-Technical Institute,https://openalex.org/I95568926,Ioffe Institute,RU,verified,Variant name
+Chinese Academy of Science,https://openalex.org/I19820366,Chinese Academy of Sciences,CN,verified,Singular typo variant
+University of Manchester Institute of Science and Technology (UMIST),https://openalex.org/I28407311,University of Manchester,GB,verified,Merged into University of Manchester in 2004
+University of Manchester (formerly UMIST),https://openalex.org/I28407311,University of Manchester,GB,verified,Merged predecessor note
+Massachusetts Institute of Technology (M.I.T),https://openalex.org/I63966007,Massachusetts Institute of Technology,US,verified,Parenthetical acronym
+Rensselaer Polytechnic Institute (RPI),https://openalex.org/I165799507,Rensselaer Polytechnic Institute,US,verified,Parenthetical acronym
+Rensselaer Polytechic Institute,https://openalex.org/I165799507,Rensselaer Polytechnic Institute,US,verified,Typo variant
+Princeton Univerity,https://openalex.org/I20089843,Princeton University,US,verified,Typo variant
+Northwestern Univeristy,https://openalex.org/I111979921,Northwestern University,US,verified,Typo variant
+Johns Hopkins Unversity,https://openalex.org/I145311948,Johns Hopkins University,US,verified,Typo variant
+Georgia Institute of Technology (Georgia Tech),https://openalex.org/I130701444,Georgia Institute of Technology,US,verified,Parenthetical short name
+"UConn, Storrs",https://openalex.org/I140172145,University of Connecticut,US,verified,Explicit flagship Storrs campus
+Arizona State University (ASU),https://openalex.org/I55732556,Arizona State University,US,verified,Parenthetical acronym
+Tecnion--Israel Institute of Technology in Haifa,https://openalex.org/I174306211,Technion – Israel Institute of Technology,IL,verified,Location suffix
+University of Yaounde I,https://openalex.org/I1331070479,Université de Yaoundé I,CM,verified,English name
+University Paris Dauphine,https://openalex.org/I56435720,Université Paris Dauphine-PSL,FR,verified,English name
+Telecom-ParisTech,https://openalex.org/I12356871,Télécom Paris,FR,verified,Former name
+Ecole Nationale Superieure des Telecommunications (ENST),https://openalex.org/I12356871,Télécom Paris,FR,verified,Historical name
+The Graduate School & University Center of the City University of New York,https://openalex.org/I121847817,"The Graduate Center, CUNY",US,verified,Full legal name
+National Tsing Hua University in Taiwan,https://openalex.org/I25846049,National Tsing Hua University,TW,verified,Country disambiguation suffix
+University of Szeged,https://openalex.org/I227486990,University of Szeged,HU,verified,Quarantined multi-ID in affiliation-map (I227486990 n=32 vs stray I74322897 n=1)
+University of Franche Comte,https://openalex.org/I90843659,Université de Franche-Comté,FR,verified,English name
+Universite de Franch-Comte,https://openalex.org/I90843659,Université de Franche-Comté,FR,verified,Typo variant
+National Polytechnic Institute of Toulouse,https://openalex.org/I205747304,Institut National Polytechnique de Toulouse,FR,verified,English name
+Amir Kabir University of Technology,https://openalex.org/I158248296,Amirkabir University of Technology,IR,verified,Spacing variant
+Wyant College of Optical Sciences at the University of Arizona,https://openalex.org/I138006243,University of Arizona,US,verified,College name prefix
+B.Eng. McGill University,https://openalex.org/I5023651,McGill University,CA,verified,Leading degree prefix noise
+University of Saskatchewan,https://openalex.org/I32625721,University of Saskatchewan,CA,verified,name+country verified vs affiliation-map.csv
+Massachusetts Institute of Technology (MIT Media Lab),https://openalex.org/I63966007,Massachusetts Institute of Technology,US,verified,name+country verified vs affiliation-map.csv
+Massachusetts Institute of Technology (MIT Media Laboratory),https://openalex.org/I63966007,Massachusetts Institute of Technology,US,verified,name+country verified vs affiliation-map.csv
+1/1992 Stanford University,https://openalex.org/I97018004,Stanford University,US,verified,name+country verified vs affiliation-map.csv
+Stanford University Stanford,https://openalex.org/I97018004,Stanford University,US,verified,name+country verified vs affiliation-map.csv
+Stanford University is supervised by Prof. Subhasish Mitra,https://openalex.org/I97018004,Stanford University,US,verified,name+country verified vs affiliation-map.csv
+Biomedical Simulation Resource(USC),https://openalex.org/I1174212,University of Southern California,US,verified,name+country verified vs affiliation-map.csv
+"Case School of Engineering, Case Western Reserve University",https://openalex.org/I58956616,Case Western Reserve University,US,verified,name+country verified vs affiliation-map.csv
+Case Western Reserve University Case School of Engineering,https://openalex.org/I58956616,Case Western Reserve University,US,verified,name+country verified vs affiliation-map.csv
+Catholic University of Leuven (KU Leuven),https://openalex.org/I99464096,KU Leuven,BE,verified,name+country verified vs affiliation-map.csv
+Katholieke Universiteit Leuven,https://openalex.org/I99464096,KU Leuven,BE,verified,name+country verified vs affiliation-map.csv
+Katholieke Universiteit Leuven (K.U. Leuven),https://openalex.org/I99464096,KU Leuven,BE,verified,name+country verified vs affiliation-map.csv
+Katholieke Universiteit Leuven (KU Leuven),https://openalex.org/I99464096,KU Leuven,BE,verified,name+country verified vs affiliation-map.csv
+Columbia,https://openalex.org/I78577930,Columbia University,US,verified,name+country verified vs affiliation-map.csv
+Cornell University Graduate School,https://openalex.org/I205783295,Cornell University,US,verified,name+country verified vs affiliation-map.csv
+"Czech Technical University in Prague, FEE",https://openalex.org/I44504214,Czech Technical University in Prague,CZ,verified,name+country verified vs affiliation-map.csv
+Dartmouth College Geisel School of Medicine,https://openalex.org/I107672454,Dartmouth College,US,verified,name+country verified vs affiliation-map.csv
+Duke University Pratt School of Engineering,https://openalex.org/I170897317,Duke University,US,verified,name+country verified vs affiliation-map.csv
+ETH Zürich (Swiss Federal Institute of Technology),https://openalex.org/I35440088,ETH Zurich,CH,verified,name+country verified vs affiliation-map.csv
+"Eidgenösische Technische Hochschule (ETH Zürich), Switzerland",https://openalex.org/I35440088,ETH Zurich,CH,verified,name+country verified vs affiliation-map.csv
+"Swiss Federal Institute of Technology (EPFL), Lausanne",https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,CH,verified,name+country verified vs affiliation-map.csv
+Ecole polytechnique federale de Lausanne,https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,CH,verified,name+country verified vs affiliation-map.csv
+École Polytechnique Fédérale de Lausanne,https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,CH,verified,name+country verified vs affiliation-map.csv
+École des Mines de Saint-Étienne,https://openalex.org/I3019848993,Mines Saint-Étienne,FR,verified,name+country verified vs affiliation-map.csv
+"École de technologie supérieure (School of Advanced Technology), Montreal",https://openalex.org/I9736820,École de Technologie Supérieure,CA,verified,name+country verified vs affiliation-map.csv
+"Imperial College, University of London",https://openalex.org/I47508984,Imperial College London,GB,verified,name+country verified vs affiliation-map.csv
+"Indian Institute of Technology (IIT), Chennai",https://openalex.org/I24676775,Indian Institute of Technology Madras,IN,verified,name+country verified vs affiliation-map.csv
+Institute for Problems in Information Transmission (IPPI) of the Russian Academy of Sciences,https://openalex.org/I4210107660,Institute for Information Transmission Problems,RU,verified,name+country verified vs affiliation-map.csv
+"Institute of Applied Mathematics, Russian Academy of Sciences (Moscow)",https://openalex.org/I86427540,Keldysh Institute of Applied Mathematics,RU,verified,name+country verified vs affiliation-map.csv
+"Institute of Control Sciences, USSR Academy of Sciences, Moscow",https://openalex.org/I4210157430,V. A. Trapeznikov Institute of Control Sciences,RU,verified,name+country verified vs affiliation-map.csv
+Interdisciplinary Center for Neural Computation in Jerusalem (Hebrew University of Jerusalem),https://openalex.org/I197251160,Hebrew University of Jerusalem,IL,verified,name+country verified vs affiliation-map.csv
+KAIST (Korea Advanced Institute of Science and Technology),https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,KR,verified,name+country verified vs affiliation-map.csv
+KTH Royal Institute of Technology (Kungliga Tekniska Högskolan),https://openalex.org/I86987016,KTH Royal Institute of Technology,SE,verified,name+country verified vs affiliation-map.csv
+Karlsruhe Institute of Technology,https://openalex.org/I102335020,Karlsruhe Institute of Technology,DE,verified,name+country verified vs affiliation-map.csv
+Khalifa University of Science Technology and Research,https://openalex.org/I176601375,Khalifa University of Science and Technology,AE,verified,name+country verified vs affiliation-map.csv
+Kiev Polytechnic Institute (Ukraine),https://openalex.org/I202483615,National Technical University of Ukraine “Igor Sikorsky Kyiv Polytechnic Institute”,UA,verified,name+country verified vs affiliation-map.csv
+Krasnoyarsk University,https://openalex.org/I4853710,Siberian Federal University,RU,verified,name+country verified vs affiliation-map.csv
+"Lebedev Physical Institute, Moscow",https://openalex.org/I118517470,P.N. Lebedev Physical Institute of the Russian Academy of Sciences,RU,verified,name+country verified vs affiliation-map.csv
+Ludwig-Maximilians University of Munich,https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,DE,verified,name+country verified vs affiliation-map.csv
+Max-Planck Institute of Quantum Optics and the Ludwig Maximilian University of Munich,https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,DE,verified,name+country verified vs affiliation-map.csv
+Manchester University,https://openalex.org/I28407311,University of Manchester,GB,verified,name+country verified vs affiliation-map.csv
+Mayo Graduate School,https://openalex.org/I1330342723,Mayo Clinic,US,verified,name+country verified vs affiliation-map.csv
+Michigan Technological University and worked as an R&D engineer at Pratt & Whitney Canada Inc,https://openalex.org/I11957088,Michigan Technological University,US,verified,name+country verified vs affiliation-map.csv
+Moscow Physical-Technical Institute,https://openalex.org/I153845743,Moscow Institute of Physics and Technology,RU,verified,name+country verified vs affiliation-map.csv
+Pennsylvania State University University Park,https://openalex.org/I130769515,Pennsylvania State University,US,verified,name+country verified vs affiliation-map.csv
+Polytechnic Institute of Brooklyn,https://openalex.org/I57206974,New York University,US,verified,name+country verified vs affiliation-map.csv
+"Polytechnic University (now Tandon School of Engineering, NYU)",https://openalex.org/I57206974,New York University,US,verified,name+country verified vs affiliation-map.csv
+Polytechnic University of New York,https://openalex.org/I57206974,New York University,US,verified,name+country verified vs affiliation-map.csv
+"Queen's University, Kingston, Ontario",https://openalex.org/I204722609,Queen's University,CA,verified,name+country verified vs affiliation-map.csv
+Saints Cyril and Methodius University,https://openalex.org/I76245029,Ss. Cyril and Methodius University in Skopje,MK,verified,name+country verified vs affiliation-map.csv
+Slovak University of Technology,https://openalex.org/I110757952,Slovak University of Technology in Bratislava,SK,verified,name+country verified vs affiliation-map.csv
+Southeast University,https://openalex.org/I76569877,Southeast University,CN,verified,name+country verified vs affiliation-map.csv
+Southern Illinois University,https://openalex.org/I110378019,Southern Illinois University Carbondale,US,verified,name+country verified vs affiliation-map.csv
+"Sup'Aero (Ecole Nationale Superieure de l'Aeronautique et de l'Espace), Toulouse, France",https://openalex.org/I193033237,Institut Supérieur de l'Aéronautique et de l'Espace (ISAE-SUPAERO),FR,verified,name+country verified vs affiliation-map.csv
+Technische Universitaet Muenchen,https://openalex.org/I62916508,Technical University of Munich,DE,verified,name+country verified vs affiliation-map.csv
+Thames Polytechnic,https://openalex.org/I55060895,University of Greenwich,GB,verified,name+country verified vs affiliation-map.csv
+Tomsk Polytechnic,https://openalex.org/I30849647,Tomsk Polytechnic University,RU,verified,name+country verified vs affiliation-map.csv
+"Tuebingen University (Universität Tübingen, Germany)",https://openalex.org/I8087733,University of Tübingen,DE,verified,name+country verified vs affiliation-map.csv
+"USSR Academy of Sciences, Gorky University",https://openalex.org/I79563041,N. I. Lobachevsky State University of Nizhny Novgorod,RU,verified,name+country verified vs affiliation-map.csv
+"Universidad Politécnica de Cartagena (Technical University of Cartagena, UPCT), Spain",https://openalex.org/I3123212020,Universidad Politécnica de Cartagena,ES,verified,name+country verified vs affiliation-map.csv
+"Universite J. Fourier, Grenoble",https://openalex.org/I899635006,Université Grenoble Alpes,FR,verified,name+country verified vs affiliation-map.csv
+"University at Albany, SUNY",https://openalex.org/I392282,"University at Albany, State University of New York",US,verified,name+country verified vs affiliation-map.csv
+University of A Coruña,https://openalex.org/I11019714,Universidade da Coruña,ES,verified,name+country verified vs affiliation-map.csv
+University of Copenhagen,https://openalex.org/I124055696,University of Copenhagen,DK,verified,name+country verified vs affiliation-map.csv
+University of Delaware College of Engineering,https://openalex.org/I86501945,University of Delaware,US,verified,name+country verified vs affiliation-map.csv
+University of Delhi (India),https://openalex.org/I110166357,University of Delhi,IN,verified,name+country verified vs affiliation-map.csv
+University of Denmark,https://openalex.org/I96673099,Technical University of Denmark,DK,verified,name+country verified vs affiliation-map.csv
+University of Dublin Trinity College,https://openalex.org/I205274468,Trinity College Dublin,IE,verified,name+country verified vs affiliation-map.csv
+University of Hull,https://openalex.org/I191240316,University of Hull,GB,verified,name+country verified vs affiliation-map.csv
+University of Illinois at Medical Center,https://openalex.org/I39422238,University of Illinois Chicago,US,verified,name+country verified vs affiliation-map.csv
+University of Illinois-Champaign,https://openalex.org/I157725225,University of Illinois Urbana-Champaign,US,verified,name+country verified vs affiliation-map.csv
+University of Kassel,https://openalex.org/I106157433,University of Kassel,DE,verified,name+country verified vs affiliation-map.csv
+University of Michigan and moved to Cornell University to complete her postdoctoral research,https://openalex.org/I27837315,University of Michigan,US,verified,name+country verified vs affiliation-map.csv
+University of Michigan with Professor Nick Kotov,https://openalex.org/I27837315,University of Michigan,US,verified,name+country verified vs affiliation-map.csv
+University of Minnesota System,https://openalex.org/I130238516,University of Minnesota,US,verified,name+country verified vs affiliation-map.csv
+"University of Montreal, Polytechnique Engineering School",https://openalex.org/I45683168,Polytechnique Montréal,CA,verified,name+country verified vs affiliation-map.csv
+University of Natal,https://openalex.org/I95023434,University of KwaZulu-Natal,ZA,verified,name+country verified vs affiliation-map.csv
+University of Newcastle,https://openalex.org/I84884186,Newcastle University,GB,verified,name+country verified vs affiliation-map.csv
+University of Nice,https://openalex.org/I201841394,Université Côte d'Azur,FR,verified,name+country verified vs affiliation-map.csv
+University of Paris VII,https://openalex.org/I204730241,Université Paris Cité,FR,verified,name+country verified vs affiliation-map.csv
+"University of Quebec, INRS",https://openalex.org/I39481719,Institut National de la Recherche Scientifique,CA,verified,name+country verified vs affiliation-map.csv
+"University of Texas Medical Branch (UTMB), Galveston",https://openalex.org/I55302922,The University of Texas Medical Branch at Galveston,US,verified,name+country verified vs affiliation-map.csv
+University of Texas Southwestern Medical Center,https://openalex.org/I867280407,The University of Texas Southwestern Medical Center,US,verified,name+country verified vs affiliation-map.csv
+University of Tokushima,https://openalex.org/I922474255,Tokushima University,JP,verified,name+country verified vs affiliation-map.csv
+University of Toronto (Department of Computer Science),https://openalex.org/I185261750,University of Toronto,CA,verified,name+country verified vs affiliation-map.csv
+"University of Utah, Salt Lake City",https://openalex.org/I223532165,University of Utah,US,verified,name+country verified vs affiliation-map.csv
+University of Waterloo Faculty of Engineering,https://openalex.org/I151746483,University of Waterloo,CA,verified,name+country verified vs affiliation-map.csv
+University of Wisconsin School of Medicine and Public Health,https://openalex.org/I135310074,University of Wisconsin–Madison,US,verified,name+country verified vs affiliation-map.csv
+Università degli Studi di Padova,https://openalex.org/I138689650,University of Padua,IT,verified,name+country verified vs affiliation-map.csv
+Universität Leipzig,https://openalex.org/I926574661,Leipzig University,DE,verified,name+country verified vs affiliation-map.csv
+"Université Côte d'Azur (with Inria), France",https://openalex.org/I201841394,Université Côte d'Azur,FR,verified,name+country verified vs affiliation-map.csv
+Université Libre de Bruxelles (Free University of Brussels),https://openalex.org/I132053463,Université Libre de Bruxelles,BE,verified,name+country verified vs affiliation-map.csv
+Université de Lausanne,https://openalex.org/I97565354,University of Lausanne,CH,verified,name+country verified vs affiliation-map.csv
+Urbana-Champaign (UIUC),https://openalex.org/I157725225,University of Illinois Urbana-Champaign,US,verified,name+country verified vs affiliation-map.csv
+VBSP University,https://openalex.org/I875728190,Veer Bahadur Singh Purvanchal University,IN,verified,name+country verified vs affiliation-map.csv
+VU University Amsterdam and Centrum Wiskunde & Informatica (CWI),https://openalex.org/I865915315,Vrije Universiteit Amsterdam,NL,verified,name+country verified vs affiliation-map.csv
+Wayne State,https://openalex.org/I185443292,Wayne State University,US,verified,name+country verified vs affiliation-map.csv
+University of Madras,https://openalex.org/I215927,University of Madras,IN,verified,name+country verified vs affiliation-map.csv
+"The Graduate Center, City University of New York",https://openalex.org/I121847817,"The Graduate Center, CUNY",US,verified,name+country verified vs index
+Tecnun - Universidad de Navarra,https://openalex.org/I88155538,Universidad de Navarra,ES,verified,engineering school of Universidad de Navarra
+"University Louis Pasteur, Strasbourg",https://openalex.org/I68947357,Université de Strasbourg,FR,verified,historical predecessor merged into Université de Strasbourg 2009
+Institute for Control Sciences,https://openalex.org/I4210157430,V. A. Trapeznikov Institute of Control Sciences,RU,verified,name+country verified vs index
+"University of Alberta, Edmonton",https://openalex.org/I154425047,University of Alberta,CA,verified,name+country verified vs index
+University of Luebeck,https://openalex.org/I9341345,University of Lübeck,DE,verified,"ASCII transliteration, name+country verified"
+Leningrad University,https://openalex.org/I172901346,St Petersburg University,RU,verified,historical Soviet name of St Petersburg University
+The Queens University of Belfast,https://openalex.org/I126231945,Queen's University Belfast,GB,verified,name+country verified vs index
+École Centrale Paris,https://openalex.org/I4210107720,CentraleSupélec,FR,verified,historical predecessor merged into CentraleSupélec 2015
+"Queen Mary College, University of London",https://openalex.org/I166337079,Queen Mary University of London,GB,verified,"historical name, name+country verified"
+University of Hamburg,https://openalex.org/I159176309,Universität Hamburg,DE,verified,"English name, name+country verified"
+"National Institute of Applied Sciences (INSA), Toulouse",https://openalex.org/I196454796,Institut National des Sciences Appliquées de Toulouse,FR,verified,"English name, name+country verified"
+Technical University of Chemnitz,https://openalex.org/I2610724,Chemnitz University of Technology,DE,verified,name+country verified vs index
+Louisiana State University and Agricultural and Mechanical College,https://openalex.org/I121820613,Louisiana State University,US,verified,"formal full name, name+country verified"
+University of Roorkee,https://openalex.org/I154851008,Indian Institute of Technology Roorkee,IN,verified,"historical name, converted to IIT Roorkee 2001"
+"Texas A&M University, College Station",https://openalex.org/I91045830,Texas A&M University,US,verified,"flagship College Station campus, name+country verified"
+Rand Afrikaans University (RAU),https://openalex.org/I24027795,University of Johannesburg,ZA,verified,"historical name, merged into UJ 2005"
+University of Paris-Sud XI,https://openalex.org/I102197404,Université Paris-Sud,FR,verified,name+country verified vs index
+University of Rome La Sapienza,https://openalex.org/I861853513,Sapienza University of Rome,IT,verified,name+country verified vs index
+University of Niš,https://openalex.org/I152518017,University of Nis,RS,verified,"ASCII transliteration, name+country verified vs index"
+Universidad de Tijuana,https://openalex.org/I4210134596,Universidad de Tijuana,MX,verified,name+country verified vs index
+New Mexico Institute of Mining and Technology,https://openalex.org/I207123951,New Mexico Institute of Mining and Technology,US,verified,name+country verified vs index
+Universidad Nacional de San Martín,https://openalex.org/I228664971,National University of General San Martín,AR,verified,"Spanish name, name+country verified vs index"
+University of Texas Medical Branch in Galveston,https://openalex.org/I55302922,The University of Texas Medical Branch at Galveston,US,verified,"preposition variant, name+country verified vs index"
+"Institute of Physics, Chinese Academy of Sciences",https://openalex.org/I4210159876,Institute of Physics,CN,verified,"CAS parent lineage I19820366, name+country verified"
+"Institute of Physics, CAS",https://openalex.org/I4210159876,Institute of Physics,CN,verified,"CAS parent lineage I19820366, name+country verified"
+"Institute of Applied Mathematics after M. Keldysh, Russian Academy of Sciences",https://openalex.org/I86427540,Keldysh Institute of Applied Mathematics,RU,verified,"RAS lineage I1313323035, name+country verified"
+Medical College of Wisconsin,https://openalex.org/I204308271,Medical College of Wisconsin,US,verified,name+country verified vs index
+University of Kiel,https://openalex.org/I32021983,Christian-Albrechts-Universität zu Kiel,DE,verified,"English name, name+country verified vs index"
+Odessa I. I. Mechnikov National University,https://openalex.org/I181840440,Odesa I. I. Mechnikov National University,UA,verified,"transliteration variant Odessa/Odesa, name+country verified"
+Kharkov State Polytechnical University,https://openalex.org/I67256668,"National Technical University ""Kharkiv Polytechnic Institute""",UA,verified,"historical Soviet name of NTU KhPI, name+country verified"
+Ioffe Physical Technical Institute,https://openalex.org/I95568926,Ioffe Institute,RU,verified,"matches existing Ioffe Institute aliases, RU"
+A.F. Ioffe Physical-Technical Institute,https://openalex.org/I95568926,Ioffe Institute,RU,verified,"matches existing Ioffe Institute aliases, RU"
+Tashkent State University,https://openalex.org/I47151758,National University of Uzbekistan,UZ,verified,"historical name 1960-2000 of NUUz, name+country verified"
+"The Pennsylvania State University, University Park",https://openalex.org/I130769515,Pennsylvania State University,US,verified,"flagship University Park campus, name+country verified"
+COMUE Université Côte d'Azur,https://openalex.org/I201841394,Université Côte d'Azur,FR,verified,"matches existing Université Côte d'Azur alias, FR"
+Nice University,https://openalex.org/I201841394,Université Côte d'Azur,FR,verified,"matches existing University of Nice alias, FR"
+"Instituto Superior Tecnico, Technical University of Lisbon",https://openalex.org/I141596103,University of Lisbon,PT,verified,"matches existing Technical University of Lisbon alias, PT"
+Nebraska (Lincoln),https://openalex.org/I114395901,University of Nebraska–Lincoln,US,verified,"UNL graduate bulletin shorthand, name+country verified"
+"Universite’ J. Fourier, Grenoble-France",https://openalex.org/I177483745,Université Joseph Fourier,FR,verified,"CV shorthand with curly apostrophe, name+country verified"
+Tampere University of Technology,https://openalex.org/I166825849,Tampere University,FI,verified,"merged into Tampere University in 2019, name+country verified"
+University of London,https://openalex.org/I124357947,University of London,GB,verified,"federal University of London degree, name+country verified"
+London University,https://openalex.org/I124357947,University of London,GB,verified,"federal University of London degree, name+country verified"
+"Siberian Division of the USSR Academy of Sciences, Novosibirsk",https://openalex.org/I4210127387,Siberian Branch of the Russian Academy of Sciences,RU,verified,"historical Soviet name, RAS lineage I1313323035"
+Indian Association for the Cultivation of Science,https://openalex.org/I165998391,Indian Association for the Cultivation of Science,IN,verified,name+country verified vs index
+"General Physics Institute, Russian Academy of Sciences",https://openalex.org/I4210153510,Prokhorov General Physics Institute,RU,verified,"RAS parent lineage, name+country verified"
+Bogazici University,https://openalex.org/I4405392,Boğaziçi University,TR,verified,"ASCII transliteration, name+country verified"
+Boğaziçi University,https://openalex.org/I4405392,Boğaziçi University,TR,verified,exact name+country verified vs index
+Woods Hole Oceanographic Institution,https://openalex.org/I66958751,Woods Hole Oceanographic Institution,US,verified,"joint-program: MIT-WHOI co-awarder, US"
+"Polytechnic University, Brooklyn, NY",https://openalex.org/I57206974,New York University,US,verified,matches existing Polytechnic Institute of Brooklyn -> NYU alias
+University of Illinois Urbana-Champaign,https://openalex.org/I157725225,University of Illinois Urbana-Champaign,US,verified,"campus: exact UIUC match, US"
+"University of Maryland, College Park",https://openalex.org/I66946132,"University of Maryland, College Park",US,verified,"campus: exact UMCP match, US"
+University of Colorado Boulder,https://openalex.org/I188538660,University of Colorado Boulder,US,verified,"campus: exact CU Boulder match, US"
+"University of California, Irvine",https://openalex.org/I204250578,"University of California, Irvine",US,verified,"campus: exact UCI match, US"
+"University of California, San Francisco",https://openalex.org/I180670191,"University of California, San Francisco",US,verified,"campus: exact UCSF match, US"
+"Eidgenössische Technische Hochschule (ETH Zürich), Switzerland",https://openalex.org/I35440088,ETH Zurich,CH,verified,Fixed umlaut spelling of ETH Zurich (name+country verified vs index)

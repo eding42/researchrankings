@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-23T14:29:43Z",
+  "inputs": {
+    "people_sha256": "51040f8fcf5cee9afc3b2ab71c69e88f4347d65c568bc1db6acef1b7dee0b7b6",
+    "accepted_sha256": "9c427adefff9ec6804adb797baaac55c5f6e4bb04da2004dfcdc4dd449e314d2"
+  },
+  "output": {
+    "file": "leads.jsonl",
+    "sha256": "d03577eb9e7b6cde965ea8fcb52ac24d92c3cdf4b699efa225ff23709c9b2035",
+    "rows": 4869
+  },
+  "schools": 94,
+  "browser_dom_schools": [
+    "davis",
+    "jhu",
+    "michigan",
+    "princeton",
+    "virginia"
+  ],
+  "first_steps": {
+    "profile": 4145,
+    "api": 184,
+    "search": 540
+  },
+  "url_origins": {
+    "directory_entry_id": 1170,
+    "api_backed": 139,
+    "unique_profile_url": 3066,
+    "directory_entry_id_repaired:insert_people_segment": 23,
+    "missing_url": 380,
+    "directory_entry_id_repaired:insert_directory_segment": 30,
+    "directory_entry_id_repaired:php_to_html_primary": 20,
+    "princeton_entry_id": 41
+  },
+  "ranks_observed": {
+    "full_or_unspecified_prof": 2599,
+    "associate": 990,
+    "assistant": 905,
+    "unknown": 375
+  },
+  "appointment_categories": {
+    "regular": 3588,
+    "joint_secondary": 356,
+    "courtesy": 233,
+    "affiliate_professor": 690,
+    "in_residence": 2
+  },
+  "current_states": {
+    "current": 4862,
+    "incoming": 7
+  },
+  "with_orcid": 6,
+  "with_openalex": 6,
+  "with_scholar_url": 2,
+  "url_fixes_count": 73,
+  "within_school_name_collisions": [
+    {
+      "school": "washington",
+      "search_name": "ang li",
+      "person_ids": [
+        "person_ae5882af65955cbb98b6",
+        "person_b13631b3d01a50bf9692"
+      ]
+    }
+  ]
+}
