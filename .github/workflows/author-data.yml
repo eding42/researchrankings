@@ -52,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/previous"
-          gh release download --dir "$RUNNER_TEMP/previous"
+          gh release download --pattern '*' --dir "$RUNNER_TEMP/previous"
           changed="$(python3 pipeline/author_release.py plan --previous "$RUNNER_TEMP/previous")"
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
           fields="$changed"
