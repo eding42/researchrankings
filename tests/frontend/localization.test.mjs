@@ -245,7 +245,8 @@ test('Hindi offer, browser preferences, and India institution search', {
     assert.equal(await menu.getAttribute('open'), null);
   }
   await menu.locator('summary').click();
-  await page.locator('h1').click();
+  // The open menu covers the middle of the heading on narrow screens.
+  await page.locator('h1').click({ position: { x: 4, y: 4 } });
   assert.equal(await menu.getAttribute('open'), null);
 
   await page.setViewportSize({ width: 390, height: 844 });

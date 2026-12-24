@@ -44,7 +44,7 @@ The three region buttons repeated the country or region menu and were removed. A
 - [x] The sitemap lists the edition, and alternate links are reciprocal across every published language
 - [x] The CI commands and browser suite pass on that build
 - [x] The PR is open; merging it deploys the edition: #86
-- [ ] After the merge, the live edition, its language menu, and its 404 page work
+- [x] After the merge, the live edition, its language menu, and its 404 page work: checked 2026-12-24
 
 ## 2026-12-24 · Cross-family review
 
