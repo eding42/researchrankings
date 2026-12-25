@@ -11,7 +11,7 @@ default-on venues in which every author lacks both an institution and a raw
 affiliation, fetches them from OpenAlex by ID, and reports how many now have
 affiliations, by venue and by year, so a refetch can be aimed where it pays.
 
-    python3 pipeline/check_stale_affiliations.py [--seed 2026] [--size 150]
+    python3 pipeline/check_stale_affiliations.py [--field biology] [--seed 2026] [--size 150]
 
 Network, opt-in. Reads OPENALEX_API_KEY from .env and sends only the key and
 work IDs (no contact email). Stdlib only.
@@ -29,12 +29,12 @@ import urllib.parse
 import urllib.request
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fields import add_field_argument, get_field  # noqa: E402
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_DIR = os.path.join(REPO_ROOT, "cache")
-AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
 USER_AGENT = "ece-rankings-stale-affiliation-check/1.0"
 NONRESEARCH = {"editorial", "erratum", "letter", "book-review", "peer-review", "retraction", "other"}
-CREDIT_TYPES = {"education"}
 
 
 def api_key():
@@ -84,16 +84,20 @@ def get(url, tries=5):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    add_field_argument(parser, default="ece")
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--size", type=int, default=150)
-    parser.add_argument("--cache-dir", default=CACHE_DIR)
+    parser.add_argument("--cache-dir", help="default: the field's cache")
     parser.add_argument("--out", help="New directory for replayable sample and fetched evidence")
     args = parser.parse_args()
     from cache_store import require_current
-    require_current(args.cache_dir)
-    with open(AREAS_JSON) as handle:
+    field = get_field(args.field)
+    cache_dir = args.cache_dir or str(field.cache_path)
+    credit_types = set(field.default_credit_types)
+    require_current(cache_dir)
+    with open(field.areas_path) as handle:
         registry = json.load(handle)
-    pool = stale_candidates(os.path.realpath(args.cache_dir), registry)
+    pool = stale_candidates(os.path.realpath(cache_dir), registry)
     sample = random.Random(args.seed).sample(pool, min(args.size, len(pool)))
     key, fetched = api_key(), {}
     out = Path(args.out) if args.out else None
@@ -121,7 +125,7 @@ def main():
             continue
         authors = fetched[wid]
         has = any(a.get("institutions") or a.get("raw_affiliation_strings") for a in authors)
-        credit = sum(1 for a in authors if any(i.get("type") in CREDIT_TYPES for i in a.get("institutions") or []))
+        credit = sum(1 for a in authors if any(i.get("type") in credit_types for i in a.get("institutions") or []))
         n += 1
         anyaff += has
         resolved += credit / max(len(authors), 1)
