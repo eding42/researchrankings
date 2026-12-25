@@ -21,12 +21,12 @@ def llms_text(field, site):
     areas = json.loads((site / 'data/areas.json').read_text(encoding='utf-8'))['areas']
     view = json.loads((site / 'bootstrap.json').read_text(encoding='utf-8'))
     manifest = json.loads((site / 'data/manifest.json').read_text(encoding='utf-8'))
-    methodology = f'{origin if field == "earth-space" else ORIGINS["ece"]}methodology'
-    pages = [('', 'Rankings', 'Interactive table with filters for region, years and research areas')]
-    if field == 'ece':
-        pages.append(('institution/', 'Top US institutions', 'One page per school, with its rank in each area and year'))
-    if field != 'biology':
-        pages.append(('coverage', 'Data coverage', 'Journals and conferences counted, by year'))
+    pages = [
+        ('', 'Rankings', 'Interactive table with filters for region, years and research areas'),
+        ('institution/', 'Top US institutions', 'One page per institution, with its rank in each area and year'),
+        ('coverage', 'Data coverage', 'Journals and conferences counted, by year'),
+        ('methodology', 'Methodology', 'How papers are credited and scored'),
+    ]
     lines = [
         f'# {name}', '',
         f'> Institutions worldwide ranked by research papers in {subject}. '
@@ -41,7 +41,7 @@ def llms_text(field, site):
         f'- Cite as: {name}, {origin}', '',
         '## Pages', '',
         *(f'- [{title}]({origin}{path}): {note}' for path, title, note in pages),
-        f'- [Methodology]({methodology}): How papers are credited and scored', '',
+        '',
         '## Data by research area', '',
         'Each JSON file lists institution ID (`i`), name (`n`), year (`y`), papers (`p`) and adjusted count (`a`).', '',
         *(f'- [{area["name"]}]({origin}data/{key}.json)' for key, area in areas.items()), '',

@@ -466,6 +466,8 @@ table.breakdown tr.zero { color: var(--faint); }
 
 .inst-page .crumb { margin: 16px 0 -8px; font-size: 14px; }
 .inst-page .stamp { margin: 28px 0 0; }
+.inst-page .stamp + .stamp { margin-top: 6px; }
+.inst-page cite { overflow-wrap: anywhere; }
 .inst-stats { display: flex; flex-wrap: wrap; gap: 14px 48px; margin: 20px 0 34px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .inst-stats dt { font-size: 12px; color: var(--muted); }
 .inst-stats dt a { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
@@ -506,7 +508,7 @@ table.breakdown tr.zero { color: var(--faint); }
 .inst-chart .tip { fill: var(--text); font-size: 11px; font-weight: 600; opacity: 0; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; pointer-events: none; }
 .inst-chart .pt:hover .tip, .inst-chart .pt:focus .tip { opacity: 1; }
 .inst-chart .pt:hover ~ .v, .inst-chart:has(.pt:hover) .v, .inst-chart:has(.pt:focus) .v { opacity: .25; }
-.inst-nears { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.inst-nears { display: grid; margin-top: 16px; grid-template-columns: 1fr 1fr; gap: 12px; }
 .inst-near { display: block; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 6px; font-size: 14px; }
 .inst-near:hover { border-color: var(--link); background: var(--hover); text-decoration: none; }
 .inst-near.next { text-align: end; }

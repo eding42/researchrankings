@@ -225,7 +225,7 @@ test('packaged Simplified Chinese edition through the ranking UI', {
   await page.goto('https://earthspacerankings.eding.dev/zh-hans/methodology');
   assert.equal(await page.locator('h1').textContent(), '排名方法');
   await page.locator('.site-header a[href="/zh-hans/coverage"]').click();
-  await page.locator('#venues li').first().waitFor();
+  await page.locator('#venues .cov').first().waitFor();
   assert.match(await page.locator('#venues h2').first().textContent(), /天文学/);
   const missing = await page.goto('http://ece.test/zh-hans/nonexistent/page');
   assert.equal(missing.status(), 404);
@@ -398,7 +398,11 @@ test('candidate locale renders and retains ranking filters', {
     ['/', '#ranking-table', 'https://biologyrankings.eding.dev'],
     ['/', '#ranking-table', 'https://earthspacerankings.eding.dev'],
     ['/methodology', '.formula', 'https://earthspacerankings.eding.dev'],
-    ['/coverage', '#venues li', 'https://earthspacerankings.eding.dev'],
+    ['/institution/stanford-university/', '.inst-areas', 'https://earthspacerankings.eding.dev'],
+    ['/methodology', '.formula', 'https://biologyrankings.eding.dev'],
+    ['/coverage', '#venues .cov', 'https://biologyrankings.eding.dev'],
+    ['/institution/stanford-university/', '.inst-areas', 'https://biologyrankings.eding.dev'],
+    ['/coverage', '#venues .cov', 'https://earthspacerankings.eding.dev'],
   ];
   for (const [route, content, origin = 'http://ece.test'] of pageTemplates) {
     const response = await page.goto(origin + '/' + reviewedLocale.toLowerCase() + route);

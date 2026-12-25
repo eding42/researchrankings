@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Write the default ranking into site/index.html, so the institution names
+// Write each field's default ranking into its index.html, so the institution names
 // are in the page before any script runs, plus one page per ranked institution
-// under site/institution/ and the sitemap that lists them. Uses site/core/rank.js,
-// so the numbers are the ones the browser computes for the default selection.
+// under institution/, its coverage data, and the sitemap. Every field goes through
+// the same code. Uses site/core/rank.js, so the numbers are the ones the browser
+// computes for the default selection.
 //
 //   node pipeline/prerender_site.mjs           rewrite the generated files
 //   node pipeline/prerender_site.mjs --check   exit 1 if any is out of date
@@ -13,10 +14,26 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'https://ecerankings.eding.dev/';
 const PAGE_SIZE = 100; // matches site/main.js
 const DEFAULT_REGION = 'US';
-const SISTER_FIELDS = ['biology', 'earth-space'];
+// What differs between fields. Names, titles and addresses come from each index.html.
+// `subject` and `short` are message keys: every locale translates them once.
+export const FIELDS = [
+  { id: 'ece', dir: '', subject: 'electrical and computer engineering', short: 'ECE',
+    keywords: ['electrical and computer engineering', 'ECE rankings', 'graduate program rankings'],
+    sources: ['https://openalex.org/', 'https://www.crossref.org/'] },
+  { id: 'biology', dir: 'biology/', subject: 'biology', short: 'biology',
+    keywords: ['biology', 'biosciences', 'biomedical research', 'biology rankings'],
+    sources: ['https://openalex.org/'] },
+  { id: 'earth-space', dir: 'earth-space/', subject: 'Earth and space science', short: 'Earth and space science',
+    keywords: ['astronomy', 'planetary science', 'geosciences', 'climate science'],
+    sources: ['https://openalex.org/'] },
+];
+const TYPE_BADGES = {
+  facility: ['Facility', 'Research facility / observatory'],
+  government: ['Gov', 'Government agency / survey'],
+  nonprofit: ['Non-profit', 'Non-profit research institute'],
+};
 const OPENALEX_PREFIX = 'https://openalex.org/';
 
 const fmt1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -39,6 +56,7 @@ function rowHtml(r) {
     `<td class="name"><div class="inst-name-line"><span class="inst-name-main"><button type="button" class="inst" data-id="${esc(r.id)}" aria-expanded="false" aria-controls="${did}">` +
     `<span class="tri" aria-hidden="true">▸</span>${esc(r.name)}</button>` +
     (r.country ? ` <abbr class="cc" title="${esc(countryNames.of(r.country) || r.country)}">${esc(r.country)}</abbr>` : '') +
+    (TYPE_BADGES[r.type] ? ` <abbr class="inst-type" title="${TYPE_BADGES[r.type][1]}">${TYPE_BADGES[r.type][0]}</abbr>` : '') +
     '</span></div></td>' +
     `<td class="num score">${fmt2.format(r.score)}</td>` +
     `<td class="num opt">${fmt1.format(r.adjTotal)}</td>` +
@@ -49,10 +67,11 @@ function rowHtml(r) {
 export const slugOf = (name) => name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Site-relative links in a fragment of index.html, made root-relative.
-const rooted = (html) => html
+// Relative links in a fragment of a field's index.html, made root-relative.
+const rooted = (html, dir) => html
   .replace(/ aria-current="page"/g, '')
-  .replace(/href="(?!https?:|\/|#)([^"]*)"/g, (m, href) => `href="/${href === './' ? '' : href.replace(/\.html$/, '')}"`);
+  .replace(/href="(?!https?:|\/|#)([^"]*)"/g, (m, href) =>
+    `href="${new URL(href, `https://site/${dir}`).pathname.replace(/\.html$/, '')}"`);
 
 // The generated institution pages are static snapshots. Point visitors back to
 // the interactive rankings, where the filters, comparison, and breakdowns live.
@@ -64,7 +83,7 @@ const rankingsCta = (href) => `    <div class="rank-cta">
       <a class="cta-button" href="${href}">Open the interactive rankings <span aria-hidden="true">→</span></a>
     </div>`;
 
-function page({ title, description, url, ld, header, footer, version, body, mainClass = 'wrap prose' }) {
+function page({ title, description, url, ld, header, footer, stylesheet, icons, site, body, mainClass = 'wrap prose' }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,16 +94,15 @@ function page({ title, description, url, ld, header, footer, version, body, main
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  ${icons}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ECERankings">
+  <meta property="og:site_name" content="${esc(site)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
   <link rel="canonical" href="${url}">
   <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
-  <link rel="stylesheet" href="/styles.css?v=${version}">
+  <link rel="stylesheet" href="${stylesheet}">
 </head>
 <body>
   ${header}
@@ -155,9 +173,10 @@ export function coverageSummary(registry, rowsFor, last) {
       venues: (area.venues || []).map((v) => {
         const years = [...new Set(rowsFor(id, v.key).filter((r) => r.a > 0).map((r) => r.y))]
           .filter(inRange).sort((a, b) => a - b);
+        const unborn = (y) => v.kind === 'journal' && y < years[0];
         const none = Object.fromEntries(Object.entries(v.years || {})
           .filter(([y, entry]) => entry.source === 'none' && inRange(+y) && !years.includes(+y))
-          .map(([y, entry]) => [y, entry.note || 'No edition']));
+          .map(([y, entry]) => [y, unborn(+y) ? 'The journal had not started.' : entry.note || 'No edition']));
         return { name: v.display || v.key, kind: v.kind, years, none };
       }),
     })),
@@ -275,7 +294,40 @@ export function buildBootstrap(fieldDir) {
 }
 
 export async function build(siteDir = path.join(ROOT, 'site')) {
-  const read = (rel) => readFileSync(path.join(siteDir, rel));
+  const files = new Map();
+  const locs = [];
+  for (const field of FIELDS) {
+    for (const [rel, text] of await buildField(siteDir, field)) files.set(field.dir + rel, text);
+    const pages = [...files.keys()].filter((rel) => rel.startsWith(`${field.dir}institution/`))
+      .map((rel) => rel.replace(/index\.html$/, ''));
+    locs.push(...['', 'methodology', 'coverage'].map((rel) => field.dir + rel),
+      ...pages.filter((rel) => rel.endsWith('/institution/') || rel === 'institution/'),
+      ...pages.filter((rel) => !rel.endsWith('/institution/') && rel !== 'institution/'));
+  }
+  // One sitemap for the combined source tree; split_sites.py divides it by address.
+  const origin = pageMeta(files.get('index.html')).url;
+  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${locs.map((l) => `  <url><loc>${origin}${l}</loc></url>`).join('\n')}
+</urlset>
+`);
+  return files;
+}
+
+// The name, title, description and address a field's index.html gives itself.
+function pageMeta(html) {
+  const text = (pattern) => pattern.exec(html)[1].replace(/&amp;/g, '&');
+  return {
+    site: text(/<meta property="og:site_name" content="([^"]+)">/),
+    title: text(/<title>([^<]+)<\/title>/),
+    description: text(/<meta name="description" content="([^"]+)">/),
+    url: text(/<link rel="canonical" href="([^"]+)">/),
+  };
+}
+
+async function buildField(siteDir, field) {
+  const fieldDir = path.join(siteDir, field.dir);
+  const read = (rel) => readFileSync(path.join(fieldDir, rel));
   const json = (rel) => JSON.parse(read(rel).toString('utf8'));
   const load = (rel) => import(pathToFileURL(path.resolve(siteDir, rel)).href);
   const R = await load('core/rank.js');
@@ -293,6 +345,9 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
   if (!Number.isInteger(to)) throw new Error('manifest.json: latest_complete_year is missing');
   const generated = String(manifest.generated_at || '');
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(generated)) throw new Error('manifest.json: generated_at is missing');
+  let html = read('index.html').toString('utf8');
+  const meta = pageMeta(html);
+  const ORIGIN = meta.url;
 
   const registry = json('data/areas.json');
   const allAreas = R.listAreas(registry);
@@ -307,18 +362,17 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
 
   const updated = new Date(generated)
     .toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric', timeZoneName: 'short', timeZone: 'America/Los_Angeles' });
-  const description = 'Institutions ranked by papers in selective electrical and computer engineering journals and conferences, ' +
-    'by research area and year. Each paper is worth 1, split evenly among its authors and credited to the institutions they listed.';
+  const years = `${sel.from}–${sel.to}`;
+  const topList = `Top ${rows.length} US institutions in ${field.subject} research, ${years}`;
   const graph = [
     // Google's site name for search results. The lowercase host goes last, as its fallback.
-    { '@type': 'WebSite', '@id': `${ORIGIN}#website`, name: 'ECERankings', alternateName: ['ECE Rankings', new URL(ORIGIN).host], url: ORIGIN },
+    { '@type': 'WebSite', '@id': `${ORIGIN}#website`, name: meta.site, alternateName: [meta.site.replace(/Rankings$/, ' Rankings'), new URL(ORIGIN).host], url: ORIGIN },
     {
       '@type': 'Dataset', '@id': `${ORIGIN}#dataset`,
-      name: 'ECERankings: research output of electrical and computer engineering institutions',
-      description, url: ORIGIN,
-      keywords: ['electrical and computer engineering', 'ECE rankings', 'graduate program rankings', 'research output', 'university rankings'],
+      name: meta.title, description: meta.description, url: ORIGIN,
+      keywords: [...field.keywords, 'research output', 'university rankings'],
       creator: { '@type': 'Person', name: 'Edward Ding', url: 'https://eding.dev/' },
-      isBasedOn: ['https://openalex.org/', 'https://www.crossref.org/'],
+      isBasedOn: field.sources,
       isAccessibleForFree: true,
       temporalCoverage: `${extent.min}/${extent.max}`,
       dateModified: generated,
@@ -326,7 +380,7 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
     },
     {
       '@type': 'ItemList', '@id': `${ORIGIN}#ranking`,
-      name: `Top ${rows.length} US institutions in electrical and computer engineering research, ${sel.from}–${sel.to}`,
+      name: topList,
       itemListOrder: 'https://schema.org/ItemListOrderAscending',
       numberOfItems: rows.length,
       itemListElement: rows.map((r) => ({ '@type': 'ListItem', position: r.rank, name: r.name })),
@@ -334,7 +388,6 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
   ];
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 
-  let html = read('index.html').toString('utf8');
   html = replaceOnce(html, /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json">${ld}</script>`, 'structured-data script');
   html = replaceOnce(html, /<p class="stamp" id="data-stamp">[^<]*<\/p>/,
@@ -342,40 +395,41 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
   html = replaceOnce(html, /<tbody id="ranking-body"[^>]*>[\s\S]*?<\/tbody>/,
     `<tbody id="ranking-body" data-prerender="${manifestHash}">\n${rows.map(rowHtml).join('\n')}\n</tbody>`, 'ranking body');
   const files = new Map([['index.html', html]]);
-  const venueRows = (area, venue) => (existsSync(path.join(siteDir, 'data', area, `${venue}.json`))
+  const venueRows = (area, venue) => (existsSync(path.join(fieldDir, 'data', area, `${venue}.json`))
     ? json(`data/${area}/${venue}.json`) : []);
   files.set('coverage-data.json', `${JSON.stringify(coverageSummary(registry, venueRows, to))}\n`);
-  files.set('bootstrap.json', buildBootstrap(siteDir));
-  for (const field of SISTER_FIELDS) {
-    const fieldDir = path.join(siteDir, field);
-    if (existsSync(path.join(fieldDir, 'data', 'manifest.json'))) {
-      files.set(`${field}/bootstrap.json`, buildBootstrap(fieldDir));
-    }
-  }
+  files.set('bootstrap.json', buildBootstrap(fieldDir));
 
   // ---- One page per ranked institution ----
-  const header = rooted(/<header class="site-header">[\s\S]*?<\/header>/.exec(html)[0]);
-  const footer = rooted(/<footer class="site-footer">[\s\S]*?<\/footer>/.exec(html)[0]).replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '');
-  const version = /styles\.css\?v=([\w-]+)/.exec(html)[1];
+  const root = `/${field.dir}`;
+  const shell = {
+    site: meta.site,
+    header: rooted(/<header class="site-header">[\s\S]*?<\/header>/.exec(html)[0], field.dir),
+    footer: rooted(/<footer class="site-footer">[\s\S]*?<\/footer>/.exec(html)[0], field.dir).replace(/\s*<noscript>[\s\S]*?<\/noscript>/, ''),
+    icons: rooted(html.match(/<link rel="(?:apple-touch-)?icon"[^>]*>/g).join('\n  '), field.dir),
+    stylesheet: `${root}${/href="(styles\.css\?v=[\w-]+)"/.exec(html)[1]}`,
+  };
   const areaRank = R.areaRanks(ranked);
   const annual = H.computeAnnualRanks({
     startYear: sel.from, endYear: sel.to, rankForResult: (row) => row.rank,
     rankingsForYear: (year) => R.computeRankings({ ...sel, from: year, to: year }, data, institutions),
   });
   const areaName = new Map(allAreas.map((a) => [a.id, a.name]));
-  const scope = `US institutions in electrical and computer engineering research, ${sel.from}–${sel.to}`;
-  const scopeLine = `Electrical and computer engineering research, ${sel.from}–${sel.to}.`;
+  const updatedLine = `Updated ${updated}`;
+  // The same Pacific date as the "Updated" line.
+  const citeDate = new Date(generated).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const cite = (url) => `    <p class="stamp">Cite as: <cite dir="ltr">${meta.site}, ${citeDate}, ${url}</cite></p>`;
   const slugs = rows.map((r) => slugOf(r.name));
   if (new Set(slugs).size !== slugs.length || slugs.some((s) => !s)) throw new Error('Institution slugs are not unique');
   const urlOf = (i) => `${ORIGIN}institution/${slugs[i]}/`;
-  const link = (i) => `<a href="/institution/${slugs[i]}/">${esc(rows[i].name)}</a>`;
+  const link = (i) => `<a href="${root}institution/${slugs[i]}/">${esc(rows[i].name)}</a>`;
   const crumbs = (items) => ({
     '@type': 'BreadcrumbList',
     itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
   });
 
   const card = (i, dir) => i < 0 || i >= rows.length ? '<span></span>'
-    : `<a class="inst-near ${dir}" href="/institution/${slugs[i]}/"><span class="k">${dir === 'prev' ? '← ' : ''}#${rows[i].rank}${dir === 'next' ? ' →' : ''}</span>${esc(rows[i].name)}</a>`;
+    : `<a class="inst-near ${dir}" href="${root}institution/${slugs[i]}/"><span class="k">${dir === 'prev' ? '← ' : ''}#${rows[i].rank}${dir === 'next' ? ' →' : ''}</span>${esc(rows[i].name)}</a>`;
 
   rows.forEach((r, i) => {
     const byRank = r.perArea.map((a) => ({ ...a, name: areaName.get(a.area), rank: a.adj > 0 ? areaRank.get(a.area)?.get(r.id) ?? null : null }))
@@ -385,7 +439,7 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
       const count = fmtInt.format(a.pubs);
       const params = new URLSearchParams({ open: r.id.replace('https://openalex.org/', ''), papers: a.area });
       const papers = a.pubs && paperAreas.has(a.area)
-        ? `<a href="/#${esc(params.toString())}" aria-label="View ${count} ${esc(a.name)} ${a.pubs === 1 ? 'paper' : 'papers'}">${count}</a>`
+        ? `<a href="${root}#${esc(params.toString())}" aria-label="View ${count} ${esc(a.name)} ${a.pubs === 1 ? 'paper' : 'papers'}">${count}</a>`
         : count;
       return `        <tr${a.rank ? '' : ' class="zero"'}><th scope="row">${esc(a.name)}</th>` +
         `<td class="num${a.rank && a.rank <= 10 ? ' top' : ''}">${a.rank ? `#${a.rank}` : '–'}</td>` +
@@ -393,27 +447,28 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
         `<td class="num">${fmt1.format(a.adj)}</td><td class="num">${papers}</td></tr>`;
     }).join('\n');
     const history = H.institutionHistory(annual, r.id);
-    const description = `${r.name} ranks #${r.rank} of ${fmtInt.format(ranked.length)} ${scope}, with its rank in each research area and year.`;
+    const description = `${r.name} ranks #${r.rank} of ${fmtInt.format(ranked.length)} US institutions in ${field.subject} research, ${years}.`;
+    const name = `${r.name} ${field.short} research ranking`;
     files.set(`institution/${slugs[i]}/index.html`, page({
-      title: `${r.name} ECE research ranking · ECERankings`,
-      description, url: urlOf(i), header, footer, version, mainClass: 'wrap inst-page',
+      title: `${name} · ${meta.site}`,
+      description, url: urlOf(i), ...shell, mainClass: 'wrap inst-page',
       ld: { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'WebPage', '@id': urlOf(i), url: urlOf(i), name: `${r.name} ECE research ranking`, description, dateModified: generated,
-          isPartOf: { '@id': `${ORIGIN}#website` }, about: { '@type': 'CollegeOrUniversity', name: r.name, sameAs: r.id } },
+        { '@type': 'WebPage', '@id': urlOf(i), url: urlOf(i), name, description, dateModified: generated,
+          isPartOf: { '@id': `${ORIGIN}#website` }, about: { '@type': r.type === 'education' ? 'CollegeOrUniversity' : 'Organization', name: r.name, sameAs: r.id } },
         crumbs([['Rankings', ORIGIN], ['Institutions', `${ORIGIN}institution/`], [r.name, urlOf(i)]]),
       ] },
-      body: `    <p class="crumb"><a href="/institution/">Institutions</a></p>
+      body: `    <p class="crumb"><a href="${root}institution/">Institutions</a></p>
     <h1>${esc(r.name)}</h1>
-    <p class="lede">${scopeLine}</p>
+    <p class="lede">${esc(description)}</p>
 
     <dl class="inst-stats">
       <div class="lead"><dt>US rank</dt><dd>#${r.rank}<small> of ${fmtInt.format(ranked.length)}</small></dd></div>
-      <div><dt><a href="/methodology">Score</a></dt><dd>${fmt2.format(r.score)}</dd></div>
+      <div><dt><a href="${root}methodology">Score</a></dt><dd>${fmt2.format(r.score)}</dd></div>
       <div><dt><abbr data-metric="adj-count" tabindex="0" title="Each paper is worth 1, split evenly among its authors and their institutions.">Adjusted count</abbr></dt><dd>${fmt1.format(r.adjTotal)}</dd></div>
       <div><dt><abbr data-metric="papers" tabindex="0" title="Distinct papers with at least one author at this institution.">Papers</abbr></dt><dd>${fmtInt.format(r.pubTotal)}</dd></div>
     </dl>
 
-${rankingsCta(`/#open=${esc(r.id.replace('https://openalex.org/', ''))}`)}
+${rankingsCta(`${root}#open=${esc(r.id.replace('https://openalex.org/', ''))}`)}
 
     <div class="inst-grid">
       <section>
@@ -431,45 +486,43 @@ ${areaRows}
         <nav class="inst-nears" aria-label="Ranked next to it">${card(i - 1, 'prev')}${card(i + 1, 'next')}</nav>
       </section>
     </div>
-    <p class="stamp">Updated ${updated} · <a href="${esc(R.reportUrl({ name: r.name, id: r.id, page: urlOf(i) }))}">Report a problem</a></p>`,
+    <p class="stamp">${updatedLine} · <a href="${esc(R.reportUrl({ name: r.name, id: r.id, page: urlOf(i) }))}">Report a problem</a></p>
+${cite(urlOf(i))}`,
     }));
   });
 
   const listUrl = `${ORIGIN}institution/`;
-  const listDescription = `The top ${rows.length} ${scope}, each with its rank by research area and by year.`;
   files.set('institution/index.html', page({
-    title: `Top ${rows.length} US institutions in ECE research · ECERankings`,
-    description: listDescription, url: listUrl, header, footer, version,
+    title: `${topList} · ${meta.site}`,
+    description: topList, url: listUrl, ...shell,
     ld: { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'CollectionPage', '@id': listUrl, url: listUrl, name: `Top ${rows.length} US institutions in ECE research`, description: listDescription,
+      { '@type': 'CollectionPage', '@id': listUrl, url: listUrl, name: topList,
         dateModified: generated, isPartOf: { '@id': `${ORIGIN}#website` } },
       crumbs([['Rankings', ORIGIN], ['Institutions', listUrl]]),
     ] },
     body: `    <h1>Institutions</h1>
-    <p class="lede">The top ${rows.length} ${scope}.</p>
-    <p class="stamp">Updated ${updated}</p>
-${rankingsCta('/')}
+    <p class="lede">${topList}</p>
+    <p class="stamp">${updatedLine}</p>
+${rankingsCta(root)}
     <ol class="inst-index">
 ${rows.map((r, i) => `      <li><span class="n">${r.rank}</span>${link(i)}<span class="s">${fmt2.format(r.score)}</span></li>`).join('\n')}
-    </ol>`,
+    </ol>
+${cite(listUrl)}`,
     mainClass: 'wrap inst-page',
   }));
 
-  const locs = ['', 'methodology', 'coverage', 'biology/', 'earth-space/', 'earth-space/methodology', 'earth-space/coverage', 'institution/', ...slugs.map((s) => `institution/${s}/`)];
-  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${locs.map((l) => `  <url><loc>${ORIGIN}${l}</loc></url>`).join('\n')}
-</urlset>
-`);
   return files;
 }
 
 // Generated institution folders on disk that the current data no longer produces.
 export function staleFolders(siteDir, files) {
-  const dir = path.join(siteDir, 'institution');
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && !files.has(`institution/${e.name}/index.html`)).map((e) => e.name);
+  return FIELDS.flatMap(({ dir }) => {
+    const folder = path.join(siteDir, dir, 'institution');
+    if (!existsSync(folder)) return [];
+    return readdirSync(folder, { withFileTypes: true })
+      .map((e) => `${dir}institution/${e.name}`)
+      .filter((rel) => !rel.endsWith('.html') && !files.has(`${rel}/index.html`));
+  });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -491,7 +544,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       mkdirSync(path.dirname(path.join(siteDir, rel)), { recursive: true });
       writeFileSync(path.join(siteDir, rel), text);
     }
-    for (const name of stale) rmSync(path.join(siteDir, 'institution', name), { recursive: true });
+    for (const rel of stale) rmSync(path.join(siteDir, rel), { recursive: true });
     console.log(`Wrote ${changed.length} of ${files.size} generated files; removed ${stale.length} stale.`);
   }
 }
