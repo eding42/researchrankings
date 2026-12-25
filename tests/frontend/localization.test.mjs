@@ -37,6 +37,18 @@ test('localized search aliases preserve the separate Beijing and Hsinchu institu
   assert.deepEqual(find('National Tsing Hua'), [rows[1]]);
 });
 
+test('Turkish aliases keep dotted and dotless i distinct alongside canonical names', () => {
+  const rows = [{ name: 'Istanbul Technical University', aliases: ['İstanbul Teknik Üniversitesi', 'İTÜ'] }];
+  const find = query => searchRows(rows, query, row => row.name, row => row.aliases, 'tr');
+  for (const query of ['İSTANBUL TEKNİK', 'istanbul teknik', 'itü', 'ISTANBUL TECHNICAL']) {
+    assert.deepEqual(find(query), rows, query);
+  }
+  assert.deepEqual(find('ıstanbul teknik'), []);
+  assert.deepEqual(find('ıtü'), []);
+  assert.equal(preferredLocale(['tr-TR'], ['en', 'tr', 'ru']), 'tr');
+  assert.equal(preferredLocale(['ru-RU'], ['en', 'tr', 'ru']), 'ru');
+});
+
 const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')); }

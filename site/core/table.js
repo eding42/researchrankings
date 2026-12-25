@@ -7,7 +7,7 @@ import { facultyDefinition, renderFacultyCount } from './faculty.js';
 import { detailRow, showUnits } from './details.js';
 import { ensureTrendComparison, scheduleTrends, trendCell, trendMovement, trendWindowLabel } from './trends.js';
 import { $, app, COMPARE_MAX, countryName, esc, fmt1, fmt2, fmtInt, PAGE_SIZE } from './state.js';
-import { institutionAliases, institutionLabel, th, tr } from './localization.js';
+import { institutionAliases, institutionLabel, th, tr, uiLocale } from './localization.js';
 
 const TYPE_LABELS = {
   facility: { label: tr('Facility'), title: tr('Research facility / observatory') },
@@ -32,7 +32,7 @@ export function clearTable() {
 }
 
 export function findInstitutions(rows, query) {
-  return searchRows(rows, query, row => row.name, row => institutionAliases(row.id));
+  return searchRows(rows, query, row => row.name, row => institutionAliases(row.id), uiLocale);
 }
 
 export function filteredRows() {

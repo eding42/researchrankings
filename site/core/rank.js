@@ -253,13 +253,17 @@ const ALIASES = {
   kaist: 'korea advanced institute of science and technology',
 };
 
+function foldSearchCase(text, locale) {
+  return locale === 'tr' ? text.toLocaleLowerCase('tr') : text.toLowerCase();
+}
+
 // How well a name matches a typed query, best first: 0 known abbreviation,
 // 1 exact initials, 2 a word starts with it, 3 initials start with it,
 // 4 substring, -1 no match.
-export function matchScore(name, query) {
-  const q = query.trim().toLowerCase();
+export function matchScore(name, query, locale) {
+  const q = foldSearchCase(query.trim(), locale);
   if (!q) return 0;
-  const lower = name.toLowerCase();
+  const lower = foldSearchCase(name, locale);
   const alias = ALIASES[q];
   if (alias && lower.includes(alias)) return 0;
   const initials = (name.match(/\b[A-Z]/g) || []).join('').toLowerCase();
@@ -272,13 +276,13 @@ export function matchScore(name, query) {
 // Rows matching a query, in their original order. A known abbreviation shows
 // only that institution; otherwise close matches hide loose substring hits,
 // so "mit" finds MIT and "stan" finds Stanford without every "Pakistan".
-export function searchRows(rows, query, nameOf = (r) => r.name, aliasesOf = () => []) {
+export function searchRows(rows, query, nameOf = (r) => r.name, aliasesOf = () => [], aliasLocale) {
   if (!query.trim()) return rows;
-  const key = query.normalize('NFKC').trim().toLowerCase();
+  const key = foldSearchCase(query.normalize('NFKC').trim(), aliasLocale);
   const scored = rows.map(row => {
     const scores = [matchScore(nameOf(row), query), ...aliasesOf(row).map(alias => {
       const normalized = alias.normalize('NFKC');
-      return normalized.toLowerCase() === key ? 0 : matchScore(normalized, key);
+      return foldSearchCase(normalized, aliasLocale) === key ? 0 : matchScore(normalized, key, aliasLocale);
     })].filter(score => score >= 0);
     return [row, scores.length ? Math.min(...scores) : -1];
   }).filter(([, score]) => score >= 0);
