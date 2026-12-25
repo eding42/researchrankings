@@ -411,6 +411,7 @@ table.breakdown tr.zero { color: var(--faint); }
   .ranking .opt { display: none; }
   .ranking .rank { width: 34px; }
   .ranking thead th:nth-child(3) { width: 76px; }
+  .ranking thead th:nth-child(3):is(:lang(de), :lang(pt-BR)) { width: 92px; }
   .ranking thead th, .ranking td { padding: 8px 6px; }
   .ranking td { vertical-align: top; }
   .ranking .name { overflow-wrap: anywhere; }
@@ -515,6 +516,13 @@ table.breakdown tr.zero { color: var(--faint); }
   .inst-stats { gap: 14px 32px; }
   .inst-chart .a, .inst-chart .tip { font-size: 13px; }
   .inst-chart .v { font-size: 14px; }
+  .inst-areas th:not(:last-child):is(:lang(de), :lang(ja), :lang(pt-BR)) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(de), :lang(pt-BR)),
+  .breakdown thead abbr[data-metric="papers"]:lang(de) { white-space: normal; }
+  .breakdown :is(th, td:first-child):lang(de) { hyphens: auto; }
 }
 @media (max-width: 400px) {
   .inst-areas thead th, .inst-areas thead th abbr { white-space: normal; }
@@ -541,9 +549,13 @@ table.breakdown tr.zero { color: var(--faint); }
 .site-switch-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--text); font-size: 14px; }
 .site-switch-menu a:hover { background: var(--hover); text-decoration: none; }
 @media (max-width: 600px) {
+  h1:lang(de) { overflow-wrap: anywhere; }
   .site-branding { align-items: center; }
   .site-brand-tab { display: none; }
   .site-switch { display: block; }
+  .site-branding:lang(de) { flex-wrap: wrap; position: relative; }
+  .site-switch:lang(de) { position: static; }
+  .site-switch-menu:lang(de) { left: auto; right: 0; }
 }
 
 /* ---- Data coverage grid ---- */

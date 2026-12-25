@@ -17,6 +17,11 @@ test('browser language matching keeps Chinese scripts distinct and respects pref
   assert.equal(preferredLocale(['es-MX'], supported), 'es');
   assert.equal(preferredLocale(['invalid!', 'zh-Hant'], supported), null);
   assert.equal(preferredLocale(['hi-IN', 'en-IN'], ['en', 'hi']), 'hi');
+  const pilots = ['en', 'ja', 'de', 'pt-BR'];
+  assert.equal(preferredLocale(['ja-JP'], pilots), 'ja');
+  assert.equal(preferredLocale(['de-AT'], pilots), 'de');
+  assert.equal(preferredLocale(['pt-PT'], pilots), 'pt-BR');
+  assert.equal(preferredLocale(['pt-BR'], pilots), 'pt-BR');
 });
 
 test('localized search aliases preserve the separate Beijing and Hsinchu institutions', () => {
