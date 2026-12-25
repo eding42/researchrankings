@@ -7,6 +7,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'pipeline'))
+import aggregate  # noqa: E402
 import aggregate_biosciences as bio  # noqa: E402
 from institution_umbrellas import Umbrellas  # noqa: E402
 
@@ -143,6 +144,39 @@ class BiologyCreditTests(unittest.TestCase):
             with open(root / 'out/inst-area-year_edu_only.csv', newline='') as handle:
                 rows = [(r['institution_name'], r['country']) for r in csv.DictReader(handle)]
         self.assertEqual(rows, [('Fudan University', 'CN')])
+
+    def test_paper_counts_once_per_institution_as_in_the_other_fields(self):
+        school, other = institution('I133868755', country='CN'), institution('I136199984')
+        university = institution('I24943067', country='CN')
+        works = [
+            # Three authors at one university, one of them through its medical school.
+            {'id': 'w1', 'title': 'One', 'type': 'article', 'publication_year': 2024, 'authorships': [
+                {'author_id': 'a1', 'author_name': 'A', 'institutions': [university]},
+                {'author_id': 'a2', 'author_name': 'B', 'institutions': [school]},
+                {'author_id': 'a3', 'author_name': 'C', 'institutions': [university, other]},
+                {'author_id': 'a4', 'author_name': 'D', 'institutions': [other]}]},
+            {'id': 'w2', 'title': 'Two', 'type': 'article', 'publication_year': 2024, 'authorships': [
+                {'author_id': 'a1', 'author_name': 'A', 'institutions': [university]}]},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'data').mkdir()
+            (root / 'data/institutions.json').write_text('{"by_id": {}}')
+            (root / 'cache/venue/2024').mkdir(parents=True)
+            (root / 'cache/venue/2024/works.jsonl').write_text(''.join(json.dumps(w) + '\n' for w in works))
+            (root / 'areas.json').write_text(json.dumps({'areas': {'area': {'venues': [{'key': 'venue'}]}}}))
+            with mock.patch.object(bio, 'REPO_ROOT', tmp), mock.patch('builtins.print'):
+                bio.run_aggregation(str(root / 'cache'), str(root / 'areas.json'), str(root / 'out'))
+            for table in ('area', 'venue'):
+                with open(root / f'out/inst-{table}-year_edu_only.csv', newline='') as handle:
+                    rows = {r['institution_id']: (int(r['pub_count']), float(r['adjusted_count']))
+                            for r in csv.DictReader(handle)}
+                self.assertEqual(rows, {url('I24943067'): (2, 1.625), url('I136199984'): (1, 0.375)})
+            shared = aggregate.process_venues(
+                ['venue'], {'venue': ('area', 'Area')}, None, {}, cache_dir=str(root / 'cache'),
+                aliases={'I133868755': ('I24943067', 'Fudan University')})[0]
+        self.assertEqual({key[0]: row['pub_count'] for key, row in shared.items()},
+                         {iid: count for iid, (count, _) in rows.items()})
 
 
 if __name__ == '__main__':
