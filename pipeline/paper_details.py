@@ -1,9 +1,11 @@
 """Export and reconcile the paper evidence collected by the ranking kernel."""
 import collections
+import concurrent.futures
 import csv
 import html
 import json
 import math
+import multiprocessing
 from pathlib import Path
 import re
 import tempfile
@@ -37,35 +39,81 @@ def _write(path, data):
                     encoding='utf-8')
 
 
-def with_paper_export(results, output, venue_areas):
-    """Spool each venue's evidence during the regular aggregate reduction."""
-    chunks = collections.defaultdict(list)
-    output = Path(output)
-    with tempfile.TemporaryDirectory(prefix='ecerankings-papers-') as tmp:
+def spool_papers(spool, venue, years):
+    """Write one venue's evidence where the export can read it; return its years."""
+    for year, records in years.items():
+        _write(Path(spool) / venue / f'{year}.json', records)
+    return list(years)
+
+
+def _export_file(path, sources):
+    papers = []
+    institutions = collections.defaultdict(list)
+    for venue, chunk in sources:
+        for identity, title, names, credits, source in json.loads(chunk.read_text(encoding='utf-8')):
+            index = len(papers)
+            papers.append([identity, title, venue, names, source])
+            for iid, (share, positions) in credits.items():
+                institutions[iid].append([index, round(share, 10), positions])
+    for entries in institutions.values():
+        entries.sort(key=lambda entry: (-entry[1], entry[0]))
+    _write(path, {'p': papers, 'i': dict(sorted(institutions.items()))})
+    if path.stat().st_size > MAX_ASSET_BYTES:
+        raise ValueError(f'Paper evidence exceeds the public asset limit: {path}')
+
+
+def _run(workers, function, tasks):
+    """Submit independent file tasks to spawned processes; None when run here instead."""
+    if workers < 2 or len(tasks) < 2:
+        for task in tasks:
+            function(*task)
+        return None, []
+    pool = concurrent.futures.ProcessPoolExecutor(max_workers=min(workers, len(tasks)),
+                                                  mp_context=multiprocessing.get_context('spawn'))
+    return pool, [pool.submit(function, *task) for task in tasks]
+
+
+def _wait(pool, futures):
+    if pool is None:
+        return
+    try:
+        for future in futures:
+            future.result()
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
+
+
+class PaperExport:
+    """Write the evidence files in the background while the caller writes its tables.
+
+    Workers spool each venue's evidence to disk, so the reducing process never
+    holds it. Call finish() before using the release.
+    """
+    def __init__(self, output, venue_areas, workers=1):
+        self.output = Path(output)
+        self.venue_areas = venue_areas
+        self.workers = workers
+        self._temporary = tempfile.TemporaryDirectory(prefix='ecerankings-papers-')
+        self.spool = self._temporary.name
+        self._pool, self._futures = None, []
+
+    def collect(self, results):
+        """Yield the credit tables, then start the export once every venue is in."""
+        chunks = collections.defaultdict(list)
         for result in results:
             venue, years = result[-2:]
-            area = venue_areas[venue][0]
-            for year, records in years.items():
-                chunk = Path(tmp) / venue / f'{year}.json'
-                _write(chunk, records)
-                chunks[area, year].append((venue, chunk))
+            for year in years:
+                chunks[self.venue_areas[venue][0], year].append((venue, Path(self.spool) / venue / f'{year}.json'))
             yield result[:-2]
+        self._pool, self._futures = _run(self.workers, _export_file, [
+            (self.output / 'papers' / area / f'{year}.json', sources)
+            for (area, year), sources in sorted(chunks.items())])
 
-        for (area, year), sources in sorted(chunks.items()):
-            papers = []
-            institutions = collections.defaultdict(list)
-            for venue, chunk in sources:
-                for identity, title, names, credits, source in json.loads(chunk.read_text(encoding='utf-8')):
-                    index = len(papers)
-                    papers.append([identity, title, venue, names, source])
-                    for iid, (share, positions) in credits.items():
-                        institutions[iid].append([index, round(share, 10), positions])
-            for entries in institutions.values():
-                entries.sort(key=lambda entry: (-entry[1], entry[0]))
-            path = output / 'papers' / area / f'{year}.json'
-            _write(path, {'p': papers, 'i': dict(sorted(institutions.items()))})
-            if path.stat().st_size > MAX_ASSET_BYTES:
-                raise ValueError(f'Paper evidence exceeds the public asset limit: {path}')
+    def finish(self):
+        try:
+            _wait(self._pool, self._futures)
+        finally:
+            self._temporary.cleanup()
 
 
 def _expected(path, by_venue):
@@ -87,7 +135,39 @@ def _reconcile(actual, expected, label):
             raise ValueError(f'Paper counts or credit disagree with aggregate: {label}, {key}')
 
 
-def validate_papers(output, registry):
+def _validate_file(path, venues, expected_area, expected_venue):
+    payload = json.loads(path.read_text(encoding='utf-8'))
+    papers = payload['p']
+    identities = set()
+    for identity, title, venue, names, source in papers:
+        key = (venue, identity)
+        if (venue not in venues or key in identities or not identity or not isinstance(title, str)
+                or not isinstance(names, list) or not all(isinstance(name, str) for name in names)
+                or (source is not None and (not isinstance(source, str) or not source.startswith('https://')))):
+            raise ValueError(f'Invalid or duplicate paper in {path}')
+        identities.add(key)
+    area_shares = collections.defaultdict(list)
+    venue_shares = collections.defaultdict(list)
+    paper_totals = collections.Counter()
+    for iid, entries in payload['i'].items():
+        seen = set()
+        for index, share, positions in entries:
+            if (type(index) is not int or not 0 <= index < len(papers) or index in seen
+                    or type(share) not in (float, int) or not 0 < share <= 1
+                    or not positions or positions != sorted(set(positions))
+                    or any(type(pos) is not int or not 0 <= pos < len(papers[index][3]) for pos in positions)):
+                raise ValueError(f'Invalid institutional paper credit in {path}: {iid}')
+            seen.add(index)
+            area_shares[iid].append(share)
+            venue_shares[iid, papers[index][2]].append(share)
+            paper_totals[index] += share
+    if len(paper_totals) != len(papers) or any(total > 1 + 1e-7 for total in paper_totals.values()):
+        raise ValueError(f'Invalid total paper credit in {path}')
+    _reconcile(area_shares, expected_area, path)
+    _reconcile(venue_shares, expected_venue, path)
+
+
+def validate_papers(output, registry, workers=1):
     """Require complete evidence with the same counts and credit by area and venue."""
     expected_area = _expected(output / 'inst-area-year.csv', False)
     expected_venue = _expected(output / 'inst-venue-year.csv', True)
@@ -99,35 +179,8 @@ def validate_papers(output, registry):
         files[match[1], int(match[2])] = path
     if not files or files.keys() != expected_area.keys() or files.keys() != expected_venue.keys():
         raise ValueError('Paper evidence does not cover the aggregate area-years')
-    for (area, year), path in sorted(files.items()):
-        venues = {venue['key'] for venue in registry['areas'][area]['venues']}
-        payload = json.loads(path.read_text(encoding='utf-8'))
-        papers = payload['p']
-        identities = set()
-        for identity, title, venue, names, source in papers:
-            key = (venue, identity)
-            if (venue not in venues or key in identities or not identity or not isinstance(title, str)
-                    or not isinstance(names, list) or not all(isinstance(name, str) for name in names)
-                    or (source is not None and (not isinstance(source, str) or not source.startswith('https://')))):
-                raise ValueError(f'Invalid or duplicate paper in {path}')
-            identities.add(key)
-        area_shares = collections.defaultdict(list)
-        venue_shares = collections.defaultdict(list)
-        paper_totals = collections.Counter()
-        for iid, entries in payload['i'].items():
-            seen = set()
-            for index, share, positions in entries:
-                if (type(index) is not int or not 0 <= index < len(papers) or index in seen
-                        or type(share) not in (float, int) or not 0 < share <= 1
-                        or not positions or positions != sorted(set(positions))
-                        or any(type(pos) is not int or not 0 <= pos < len(papers[index][3]) for pos in positions)):
-                    raise ValueError(f'Invalid institutional paper credit in {path}: {iid}')
-                seen.add(index)
-                area_shares[iid].append(share)
-                venue_shares[iid, papers[index][2]].append(share)
-                paper_totals[index] += share
-        if len(paper_totals) != len(papers) or any(total > 1 + 1e-7 for total in paper_totals.values()):
-            raise ValueError(f'Invalid total paper credit in {path}')
-        _reconcile(area_shares, expected_area[area, year], path)
-        _reconcile(venue_shares, expected_venue[area, year], path)
+    _wait(*_run(workers, _validate_file, [
+        (path, {venue['key'] for venue in registry['areas'][area]['venues']},
+         expected_area[area, year], expected_venue[area, year])
+        for (area, year), path in sorted(files.items())]))
     return len(files)

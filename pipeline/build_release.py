@@ -370,7 +370,7 @@ def main():
                                     umbrellas=Umbrellas(umbrella_path) if umbrella_path else None)
     (output / 'institutions.json').write_text(json.dumps(metadata, ensure_ascii=False, separators=(',', ':')) + '\n')
     result = validate(output, registry, workers=workers)
-    result['paper_files'] = validate_papers(output, registry)
+    result['paper_files'] = validate_papers(output, registry, workers=workers)
     if any(digest(ROOT / path) != value for path, value in initial_hashes.items()):
         raise ValueError('Curated inputs changed during release build; rebuild from a stable input set')
     if umbrella_hash and (digest(umbrella_path) != umbrella_hash or digest(umbrella_copy) != umbrella_hash):

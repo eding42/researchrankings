@@ -233,18 +233,20 @@ class RuntimeTests(unittest.TestCase):
             {'venue': p.parts[-3], 'year': int(p.parts[-2]), 'sha256': runtime.digest(p)}
             for p in self.raw.glob('*/*/works.jsonl')]}))
         releases = []
-        for name, field in [('cold', 'ece'), ('warm', 'ece'), ('bio', 'biology'), ('geo', 'earth-space')]:
+        for name, field, options in [('cold', 'ece', ()), ('warm', 'ece', ()), ('bio', 'biology', ()), ('geo', 'earth-space', ()),
+                                     ('sequential', 'ece', ('--sequential', '--no-aggregation-cache'))]:
             output = self.path / name
             execution = subprocess.run([sys.executable, str(fixture / 'pipeline/build_release.py'),
                             '--field', field, '--cache-dir', str(self.raw), '--out', str(output),
                             '--refresh-manifest', str(manifest), '--workers', '2',
-                            '--executor', 'processes'], capture_output=True, text=True,
+                            '--executor', 'processes', *options], capture_output=True, text=True,
                            timeout=30)
             self.assertEqual(execution.returncode, 0, execution.stderr + execution.stdout)
             releases.append(json.loads((output / 'manifest.json').read_text()))
         self.assertEqual(releases[0]['aggregation']['cache_misses'], 2)
         self.assertEqual(releases[1]['aggregation']['cache_hits'], 2)
         self.assertEqual(releases[0]['artifacts'], releases[1]['artifacts'])
+        self.assertEqual(releases[0]['artifacts'], releases[-1]['artifacts'])
         for release in releases:
             papers = [name for name in release['artifacts'] if name.startswith('papers/')]
             self.assertGreater(len(papers), 0, release['field'])
