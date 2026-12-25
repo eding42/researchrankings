@@ -109,8 +109,8 @@ button.inst-compare:disabled { color:var(--faint); }
  .compare-school-edit summary, .compare-remove { display:inline-flex; align-items:center; min-height:44px; }
  .compare-time output { order:-1; flex:1 1 100%; text-align:start; }
  .compare-reset { margin-inline-start:auto; }
- .compare-areas { --value-w:46px; }
- .compare-head, .compare-area { grid-template-columns:minmax(0,1fr) var(--values); column-gap:8px; }
+ .compare-areas { --value-w:60px; }
+ .compare-head, .compare-area { grid-template-columns:minmax(0,1fr) var(--values); column-gap:6px; }
  .compare-head>span:nth-child(2) { display:none; }
  .compare-head, .compare-history h3 { padding-inline-start:0; padding-inline-end:0; }
  .compare-area { row-gap:4px; padding:8px 0; }

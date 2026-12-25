@@ -4,8 +4,9 @@ const data = typeof document === 'undefined' ? null
 
 const messages = data?.messages || {};
 export const uiLocale = data?.locale || 'en';
-// Keep table values, years and copyable dates in the same digit style in Persian.
-export const formatLocale = uiLocale === 'fa' ? 'fa-u-ca-gregory-nu-latn' : uiLocale;
+// Keep years, dates and table values in the same digit style as the static pages.
+const formatLocales = { ar: 'ar-u-nu-latn', bn: 'bn-u-nu-latn', fa: 'fa-u-ca-gregory-nu-latn' };
+export const formatLocale = formatLocales[uiLocale] ?? uiLocale;
 export const rtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
 export const nextTriangle = rtl ? '◂' : '▸';
 export const localRegion = data?.localRegion;
