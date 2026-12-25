@@ -24,8 +24,9 @@ Static, OpenAlex/Crossref-based research rankings with a Python data pipeline.
 
 ## Disciplines and shared code
 
-- [data/fields.json](data/fields.json) and [pipeline/fields.py](pipeline/fields.py) define field paths, capabilities, and credit types. Always pass `--field <ece|biology|earth-space>` to `aggregate.py`, `split.py`, `verify.py`, and `package_site.py`.
+- [data/fields.json](data/fields.json) and [pipeline/fields.py](pipeline/fields.py) define field paths, default years, and credit types. Always pass `--field <ece|biology|earth-space>` to `aggregate.py`, `split.py`, `verify.py`, and `package_site.py`.
 - Shared frontend logic belongs in `site/core/`. Keep `site/`, `site/biology/`, and `site/earth-space/` as thin entrypoints and palette overrides with no duplicate core files. Visually inspect rendered screenshots for UI, layout, or chart changes (`tests/frontend/responsive.test.mjs` supports `ECE_SCREENSHOTS`).
+- Keep the three fields level: `tests/test_field_parity.py` fails on any difference in settings, release inputs, pages or controls that [data/field-differences.json](data/field-differences.json) doesn't give a reason for. Bring the other fields along rather than listing an exception, unless the maintainer approved the difference.
 - Keep registries and outputs field-specific. ECE and Earth & Space use `cache/`; Biology uses `cache_biosciences/`.
 - Check shared changes against all affected fields, including their configurations; report results, untested cases, and intentional exceptions.
 - Keep collection scoped. Refresh/release reports must identify every field as refreshed, retained, or unassessed. For assessed fields, report source/build dates, verified complete year, missing/partial venue-years, and verification status. A new build is not a data refresh.

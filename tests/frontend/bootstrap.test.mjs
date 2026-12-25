@@ -14,7 +14,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const siteDir = path.join(root, 'site');
 
 const FIELDS = [
-  { id: 'ece', dir: siteDir, hasSectorFilter: true },
+  { id: 'ece', dir: siteDir, hasSectorFilter: false },
   { id: 'biology', dir: path.join(siteDir, 'biology'), hasSectorFilter: false },
   { id: 'earth-space', dir: path.join(siteDir, 'earth-space'), hasSectorFilter: true },
 ];

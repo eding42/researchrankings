@@ -412,7 +412,6 @@ def main():
                 'aggregation': json.loads(stats_path.read_text()) if stats_path.exists() else None,
                 'latest_complete_year': datetime.date.today().year - 1,
                 'latest_complete_year_meaning': 'Last completed calendar year; publisher coverage may still be incomplete.',
-                'earliest_year': field.earliest_year,
                 'default_start_year': field.default_start_year,
                 'default_end_year': field.default_end_year,
                 'methodology': f'Equal 1/N author credit, split between the unique credited institutions ({credited}) each author lists; geometric mean of 1+area counts minus 1.',

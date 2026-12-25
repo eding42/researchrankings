@@ -1,0 +1,26 @@
+{
+  "description": "Every way the three fields are allowed to differ, with the reason. tests/test_field_parity.py fails on any difference that is not listed here, and on any entry that no longer applies.",
+  "settings": {
+    "cache_dir": "Biology keeps its journals in a separate cache. ECE and Earth & Space share one.",
+    "default_credit_types": "National labs, observatories and research institutes do much of the research in Earth & Space, so they are ranked there. ECE and Biology rank universities.",
+    "institution_umbrellas": "ECE and Biology credit university-owned units to the university. Earth & Space gives major labs their own rows, so it uses no unit list."
+  },
+  "release_inputs": {
+    "registry": "Each field has its own list of areas and journals.",
+    "institution_umbrellas": "Earth & Space uses no unit list."
+  },
+  "site_files": {
+    "data/institution-umbrellas.json": "Earth & Space uses no unit list.",
+    "unit-names.json": "Earth & Space uses no unit list, so there are no unit names to show.",
+    "faculty": "Faculty counts are being collected for ECE only.",
+    "site-wide": "The ECE folder also holds the files that all three sites share."
+  },
+  "page_options": {
+    "unitNamesPath": "Earth & Space uses no unit list.",
+    "facultyDataPath": "Faculty counts are being collected for ECE only.",
+    "hasSectorFilter": "The institution type menu is useful only where more than one type is ranked."
+  },
+  "page_elements": {
+    "inst-type": "The institution type menu is useful only where more than one type is ranked."
+  }
+}

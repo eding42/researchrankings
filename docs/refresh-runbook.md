@@ -205,6 +205,13 @@ artifacts, and records code, input and artifact hashes in `manifest.json`.
 All fields use one credit engine, `aggregate.py`; `data/fields.json` sets what
 differs. Direct aggregation must always be followed by splitting.
 
+**Release all three fields together when a shared file changes** (the affiliation
+map, aliases, exclusions, institution corrections or unit list, or any build
+code). `tests/test_field_parity.py` compares the published fields and fails when
+one was built from different files, or when one gains a setting, page, control or
+paper list that the others lack. An intended difference needs a reason in
+`data/field-differences.json`.
+
 A field with `institution_umbrellas` in `data/fields.json` credits the reviewed
 units in that file to their universities. The builder copies the rules into the candidate and records their
 hash. Promotion checks that copy against the rules in the checkout.
