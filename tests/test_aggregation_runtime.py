@@ -218,7 +218,8 @@ class RuntimeTests(unittest.TestCase):
         data.mkdir(exist_ok=True)
         registry = {'areas': {'circuits': {'name': 'Circuits', 'default_on': True,
                                          'venues': [{'key': 'isscc'}, {'key': 'jssc'}]}}}
-        (data / 'areas.json').write_text(json.dumps(registry))
+        for name in ('areas.json', 'areas_biosciences.json', 'areas_earth_space.json'):
+            (data / name).write_text(json.dumps(registry))
         (data / 'affiliation-map.csv').write_text('raw_affiliation,institution_id,status\n')
         (data / 'institution-aliases.csv').write_text('duplicate_id,canonical_id,canonical_name\n')
         (data / 'excluded-works.csv').write_text('work_key\n')
@@ -232,10 +233,10 @@ class RuntimeTests(unittest.TestCase):
             {'venue': p.parts[-3], 'year': int(p.parts[-2]), 'sha256': runtime.digest(p)}
             for p in self.raw.glob('*/*/works.jsonl')]}))
         releases = []
-        for name in ['cold', 'warm']:
+        for name, field in [('cold', 'ece'), ('warm', 'ece'), ('bio', 'biology'), ('geo', 'earth-space')]:
             output = self.path / name
             execution = subprocess.run([sys.executable, str(fixture / 'pipeline/build_release.py'),
-                            '--cache-dir', str(self.raw), '--out', str(output),
+                            '--field', field, '--cache-dir', str(self.raw), '--out', str(output),
                             '--refresh-manifest', str(manifest), '--workers', '2',
                             '--executor', 'processes'], capture_output=True, text=True,
                            timeout=30)
@@ -244,6 +245,10 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(releases[0]['aggregation']['cache_misses'], 2)
         self.assertEqual(releases[1]['aggregation']['cache_hits'], 2)
         self.assertEqual(releases[0]['artifacts'], releases[1]['artifacts'])
+        for release in releases:
+            papers = [name for name in release['artifacts'] if name.startswith('papers/')]
+            self.assertGreater(len(papers), 0, release['field'])
+            self.assertEqual(release['validation']['paper_files'], len(papers), release['field'])
         import promote_release
         with patch.object(promote_release, 'ROOT', fixture):
             promote_release.validate_candidate(self.raw, self.path / 'warm')

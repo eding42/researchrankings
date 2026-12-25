@@ -346,9 +346,7 @@ def main():
                '--cache-dir', str(args.cache_dir.resolve()), '--areas-json', str(ROOT / field.areas_file),
                '--out', str(output),
                '--executor', args.executor, '--aggregation-cache-dir', str(args.aggregation_cache_dir.resolve()),
-               '--stats', str(output / 'aggregation-stats.log')]
-    if field.id in ('ece', 'earth-space'):
-        command.append('--paper-details')
+               '--stats', str(output / 'aggregation-stats.log'), '--paper-details']
     if args.workers is not None:
         command += ['--workers', str(args.workers)]
     if args.sequential:
@@ -372,8 +370,7 @@ def main():
                                     umbrellas=Umbrellas(umbrella_path) if umbrella_path else None)
     (output / 'institutions.json').write_text(json.dumps(metadata, ensure_ascii=False, separators=(',', ':')) + '\n')
     result = validate(output, registry, workers=workers)
-    if field.id in ('ece', 'earth-space'):
-        result['paper_files'] = validate_papers(output, registry)
+    result['paper_files'] = validate_papers(output, registry)
     if any(digest(ROOT / path) != value for path, value in initial_hashes.items()):
         raise ValueError('Curated inputs changed during release build; rebuild from a stable input set')
     if umbrella_hash and (digest(umbrella_path) != umbrella_hash or digest(umbrella_copy) != umbrella_hash):
