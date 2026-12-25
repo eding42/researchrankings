@@ -16,6 +16,12 @@ SITE = Path(__file__).resolve().parents[1] / 'site'
 ATTR = re.compile(r'([\w:-]+)="([^"]*)"')
 PLACEHOLDER = re.compile(r'\{(\w+)\}')
 LOCALE = re.compile(r'[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*')
+# Balance speaker reach and cultural prominence with U.S. university enrollment
+# by place of origin (IIE Open Doors 2025/26). Keep Chinese scripts together.
+LANGUAGE_MENU_ORDER = (
+    'en', 'zh-Hans', 'zh-Hant', 'hi', 'es', 'ar', 'fr', 'ko', 'bn', 'pt-BR', 'vi',
+    'ja', 'id', 'de', 'te', 'ta', 'fa', 'tr', 'ru', 'th', 'it', 'pl', 'uk', 'nl',
+)
 RUNTIME = re.compile(r"\b(?:tr|th)\(\s*('(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\")")
 RUNTIME_FILES = ('engine.js', 'state.js', 'controls.js', 'table.js', 'trends.js', 'details.js', 'tooltips.js',
                  'compare-view.js', 'comparison.js', 'rank-history.js', 'year-strip.js', 'faculty.js',
@@ -398,8 +404,11 @@ def load_locales(site):
 def language_menu(locales, current, route, *, static=False):
     label = 'Language' if current == 'en' else locales[current]['messages']['Language']
     entries = {'en': 'English', **{code: locale['name'] for code, locale in locales.items()}}
+    order = [code for code in LANGUAGE_MENU_ORDER if code in entries]
+    order.extend(sorted(entries.keys() - set(LANGUAGE_MENU_ORDER)))
     links = []
-    for code, name in entries.items():
+    for code in order:
+        name = entries[code]
         path = localized_route(route, code)
         active = ' aria-current="page"' if code == current else ''
         offer = locales[code]['messages']['View in {language}'].replace('{language}', name) if code != 'en' else ''
