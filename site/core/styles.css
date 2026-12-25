@@ -411,6 +411,7 @@ table.breakdown tr.zero { color: var(--faint); }
   .ranking .opt { display: none; }
   .ranking .rank { width: 34px; }
   .ranking thead th:nth-child(3) { width: 76px; }
+  .ranking thead th:nth-child(3):is(:lang(de), :lang(pt-BR)) { width: 92px; }
   .ranking thead th, .ranking td { padding: 8px 6px; }
   .ranking td { vertical-align: top; }
   .ranking .name { overflow-wrap: anywhere; }
@@ -435,7 +436,10 @@ table.breakdown tr.zero { color: var(--faint); }
   table.breakdown th:nth-child(2) { width: 15%; }
   table.breakdown .num { padding-left: 4px; }
   table.breakdown thead th { white-space: normal; }
-  .breakdown thead abbr[data-metric="adj-count"]:lang(hi) { white-space: normal; }
+  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru)) { white-space: normal; }
+  table.breakdown th:first-child:lang(ru) { width: 35%; }
+  .breakdown td:first-child:lang(ru) { hyphens: auto; }
+  table.breakdown th:nth-child(2):lang(ru) { width: 18%; }
 
   .site-footer { margin-top: 32px; }
   .site-footer .wrap { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
@@ -512,8 +516,17 @@ table.breakdown tr.zero { color: var(--faint); }
   .inst-stats { gap: 14px 32px; }
   .inst-chart .a, .inst-chart .tip { font-size: 13px; }
   .inst-chart .v { font-size: 14px; }
+  .inst-areas th:not(:last-child):is(:lang(de), :lang(ja), :lang(pt-BR)) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(de), :lang(pt-BR)),
+  .breakdown thead abbr[data-metric="papers"]:lang(de) { white-space: normal; }
+  .breakdown :is(th, td:first-child):lang(de) { hyphens: auto; }
 }
 @media (max-width: 400px) {
+  .inst-areas thead th, .inst-areas thead th abbr { white-space: normal; }
+  .inst-areas tbody th { overflow-wrap: anywhere; hyphens: auto; }
   .inst-areas td.bar { width: 16%; padding-left: 6px; }
   .inst-areas th, .inst-areas td { padding-right: 5px; }
 }
@@ -536,9 +549,13 @@ table.breakdown tr.zero { color: var(--faint); }
 .site-switch-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--text); font-size: 14px; }
 .site-switch-menu a:hover { background: var(--hover); text-decoration: none; }
 @media (max-width: 600px) {
+  h1:lang(de) { overflow-wrap: anywhere; }
   .site-branding { align-items: center; }
   .site-brand-tab { display: none; }
   .site-switch { display: block; }
+  .site-branding:lang(de) { flex-wrap: wrap; position: relative; }
+  .site-switch:lang(de) { position: static; }
+  .site-switch-menu:lang(de) { left: auto; right: 0; }
 }
 
 /* ---- Data coverage grid ---- */
@@ -664,3 +681,10 @@ body:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 }
 .paper-dialog button { cursor: pointer; }
 body:has(.paper-dialog[open]) { overflow: hidden; }
+
+/* Give the year controls room for four digits on narrow localized pages. */
+@media (max-width: 390px) {
+  :is(:lang(ru), :lang(tr)) .site-branding { flex-wrap: wrap; }
+  :is(:lang(ru), :lang(tr)) .filters :is(.field-region, .field-type) { grid-column: 1 / -1; }
+  :is(:lang(ru), :lang(tr)) .filters .field:has(#year-from, #year-to) { grid-column: span 2; }
+}

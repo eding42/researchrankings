@@ -17,6 +17,11 @@ test('browser language matching keeps Chinese scripts distinct and respects pref
   assert.equal(preferredLocale(['es-MX'], supported), 'es');
   assert.equal(preferredLocale(['invalid!', 'zh-Hant'], supported), null);
   assert.equal(preferredLocale(['hi-IN', 'en-IN'], ['en', 'hi']), 'hi');
+  const pilots = ['en', 'ja', 'de', 'pt-BR'];
+  assert.equal(preferredLocale(['ja-JP'], pilots), 'ja');
+  assert.equal(preferredLocale(['de-AT'], pilots), 'de');
+  assert.equal(preferredLocale(['pt-PT'], pilots), 'pt-BR');
+  assert.equal(preferredLocale(['pt-BR'], pilots), 'pt-BR');
 });
 
 test('localized search aliases preserve the separate Beijing and Hsinchu institutions', () => {
@@ -30,6 +35,18 @@ test('localized search aliases preserve the separate Beijing and Hsinchu institu
   assert.deepEqual(find('國立清華大學'), [rows[1]]);
   assert.deepEqual(find('国立清华大学'), [rows[1]]);
   assert.deepEqual(find('National Tsing Hua'), [rows[1]]);
+});
+
+test('Turkish aliases keep dotted and dotless i distinct alongside canonical names', () => {
+  const rows = [{ name: 'Istanbul Technical University', aliases: ['İstanbul Teknik Üniversitesi', 'İTÜ'] }];
+  const find = query => searchRows(rows, query, row => row.name, row => row.aliases, 'tr');
+  for (const query of ['İSTANBUL TEKNİK', 'istanbul teknik', 'itü', 'ISTANBUL TECHNICAL']) {
+    assert.deepEqual(find(query), rows, query);
+  }
+  assert.deepEqual(find('ıstanbul teknik'), []);
+  assert.deepEqual(find('ıtü'), []);
+  assert.equal(preferredLocale(['tr-TR'], ['en', 'tr', 'ru']), 'tr');
+  assert.equal(preferredLocale(['ru-RU'], ['en', 'tr', 'ru']), 'ru');
 });
 
 const require = createRequire(import.meta.url);

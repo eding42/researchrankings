@@ -413,5 +413,328 @@
       ],
       "source": "https://www.iittp.ac.in/"
     }
+  },
+  "https://openalex.org/I19880235": {
+    "ru": {
+      "name": "Московский государственный университет имени М.В. Ломоносова",
+      "aliases": [
+        "МГУ",
+        "Lomonosov MSU"
+      ],
+      "source": "https://msu.ru/upload/pdf/2023/samoobsl2023.pdf#page=2"
+    }
+  },
+  "https://openalex.org/I212220629": {
+    "ru": {
+      "name": "Санкт-Петербургский политехнический университет Петра Великого",
+      "aliases": [
+        "СПбПУ"
+      ],
+      "source": "https://www.spbstu.ru/"
+    }
+  },
+  "https://openalex.org/I173089394": {
+    "ru": {
+      "name": "Университет ИТМО",
+      "aliases": [
+        "ИТМО",
+        "ITMO"
+      ],
+      "source": "https://itmo.ru/ru/"
+    }
+  },
+  "https://openalex.org/I48912391": {
+    "tr": {
+      "name": "İstanbul Teknik Üniversitesi",
+      "aliases": [
+        "İTÜ"
+      ],
+      "source": "https://www.itu.edu.tr/"
+    }
+  },
+  "https://openalex.org/I201799495": {
+    "tr": {
+      "name": "Orta Doğu Teknik Üniversitesi",
+      "aliases": [
+        "ODTÜ"
+      ],
+      "source": "https://www.metu.edu.tr/tr"
+    }
+  },
+  "https://openalex.org/I149218525": {
+    "tr": {
+      "name": "Ankara Üniversitesi",
+      "aliases": [],
+      "source": "https://www.ankara.edu.tr/"
+    }
+  },
+  "https://openalex.org/I66514158": {
+    "tr": {
+      "name": "Hacettepe Üniversitesi",
+      "aliases": [],
+      "source": "https://www.hacettepe.edu.tr/"
+    }
+  },
+  "https://openalex.org/I4405392": {
+    "tr": {
+      "name": "Boğaziçi Üniversitesi",
+      "aliases": [],
+      "source": "https://bogazici.edu.tr/"
+    }
+  },
+  "https://openalex.org/I125989756": {
+    "ru": {
+      "name": "Сколковский институт науки и технологий",
+      "aliases": [
+        "Сколтех",
+        "Skoltech"
+      ],
+      "source": "https://www.skoltech.ru/"
+    }
+  },
+  "https://openalex.org/I118501908": {
+    "ru": {
+      "name": "Национальный исследовательский университет «Высшая школа экономики»",
+      "aliases": [
+        "ВШЭ",
+        "НИУ ВШЭ",
+        "HSE"
+      ],
+      "source": "https://www.hse.ru/info"
+    }
+  },
+  "https://openalex.org/I172901346": {
+    "ru": {
+      "name": "Санкт-Петербургский государственный университет",
+      "aliases": [
+        "СПбГУ"
+      ],
+      "source": "https://spbu.ru/"
+    }
+  },
+  "https://openalex.org/I188973947": {
+    "ru": {
+      "name": "Новосибирский государственный университет",
+      "aliases": [
+        "НГУ"
+      ],
+      "source": "https://www.nsu.ru/n/"
+    }
+  },
+  "https://openalex.org/I168864056": {
+    "tr": {
+      "name": "Bilkent Üniversitesi",
+      "aliases": [],
+      "source": "https://w3.bilkent.edu.tr/tr/"
+    }
+  },
+  "https://openalex.org/I134235054": {
+    "tr": {
+      "name": "Sabancı Üniversitesi",
+      "aliases": [],
+      "source": "https://www.sabanciuniv.edu/tr"
+    }
+  },
+  "https://openalex.org/I44925452": {
+    "tr": {
+      "name": "Özyeğin Üniversitesi",
+      "aliases": [],
+      "source": "https://www.ozyegin.edu.tr/tr"
+    }
+  },
+  "https://openalex.org/I4101805": {
+    "tr": {
+      "name": "Yıldız Teknik Üniversitesi",
+      "aliases": [
+        "YTÜ"
+      ],
+      "source": "https://www.yildiz.edu.tr/"
+    }
+  },
+  "https://openalex.org/I74801974": {
+    "ja": {
+      "name": "東京大学",
+      "aliases": [
+        "東大",
+        "UTokyo"
+      ],
+      "source": "https://www.u-tokyo.ac.jp/recruit/info/profile.html"
+    }
+  },
+  "https://openalex.org/I62916508": {
+    "de": {
+      "name": "Technische Universität München",
+      "aliases": [
+        "TUM",
+        "TU München"
+      ],
+      "source": "https://www.tum.de/ueber-die-tum"
+    }
+  },
+  "https://openalex.org/I17974374": {
+    "pt-BR": {
+      "name": "Universidade de São Paulo",
+      "aliases": [
+        "USP"
+      ],
+      "source": "https://www5.usp.br/institucional/a-usp/"
+    }
+  },
+  "https://openalex.org/I98285908": {
+    "ja": {
+      "name": "大阪大学",
+      "aliases": [
+        "阪大"
+      ],
+      "source": "https://www.osaka-u.ac.jp/ja"
+    }
+  },
+  "https://openalex.org/I22299242": {
+    "ja": {
+      "name": "京都大学",
+      "aliases": [
+        "京大"
+      ],
+      "source": "https://www.kyoto-u.ac.jp/ja"
+    }
+  },
+  "https://openalex.org/I201537933": {
+    "ja": {
+      "name": "東北大学",
+      "aliases": [],
+      "source": "https://www.tohoku.ac.jp/japanese/"
+    }
+  },
+  "https://openalex.org/I60134161": {
+    "ja": {
+      "name": "名古屋大学",
+      "aliases": [
+        "名大"
+      ],
+      "source": "https://www.nagoya-u.ac.jp/"
+    }
+  },
+  "https://openalex.org/I135598925": {
+    "ja": {
+      "name": "九州大学",
+      "aliases": [
+        "九大"
+      ],
+      "source": "https://www.kyushu-u.ac.jp/ja/"
+    }
+  },
+  "https://openalex.org/I203951103": {
+    "ja": {
+      "name": "慶應義塾大学",
+      "aliases": [
+        "慶応義塾大学",
+        "慶應",
+        "慶応"
+      ],
+      "source": "https://www.keio.ac.jp/ja/"
+    }
+  },
+  "https://openalex.org/I150744194": {
+    "ja": {
+      "name": "早稲田大学",
+      "aliases": [
+        "早稲田",
+        "早大"
+      ],
+      "source": "https://www.waseda.jp/top/"
+    }
+  },
+  "https://openalex.org/I102335020": {
+    "de": {
+      "name": "Karlsruher Institut für Technologie",
+      "aliases": [
+        "KIT"
+      ],
+      "source": "https://www.kit.edu/index.php"
+    }
+  },
+  "https://openalex.org/I100066346": {
+    "de": {
+      "name": "Universität Stuttgart",
+      "aliases": [],
+      "source": "https://www.uni-stuttgart.de/"
+    }
+  },
+  "https://openalex.org/I114112103": {
+    "de": {
+      "name": "Leibniz Universität Hannover",
+      "aliases": [
+        "LUH"
+      ],
+      "source": "https://www.uni-hannover.de/"
+    }
+  },
+  "https://openalex.org/I887968799": {
+    "de": {
+      "name": "RWTH Aachen",
+      "aliases": [],
+      "source": "https://www.rwth-aachen.de/"
+    }
+  },
+  "https://openalex.org/I31512782": {
+    "de": {
+      "name": "Technische Universität Darmstadt",
+      "aliases": [
+        "TU Darmstadt"
+      ],
+      "source": "https://www.tu-darmstadt.de/"
+    }
+  },
+  "https://openalex.org/I161046081": {
+    "de": {
+      "name": "Universität Freiburg",
+      "aliases": [],
+      "source": "https://uni-freiburg.de/"
+    }
+  },
+  "https://openalex.org/I181391015": {
+    "pt-BR": {
+      "name": "Universidade Estadual de Campinas",
+      "aliases": [
+        "Unicamp"
+      ],
+      "source": "https://www.unicamp.br/"
+    }
+  },
+  "https://openalex.org/I4104125": {
+    "pt-BR": {
+      "name": "Universidade Federal de Santa Catarina",
+      "aliases": [
+        "UFSC"
+      ],
+      "source": "https://ufsc.br/"
+    }
+  },
+  "https://openalex.org/I110200422": {
+    "pt-BR": {
+      "name": "Universidade Federal de Minas Gerais",
+      "aliases": [
+        "UFMG"
+      ],
+      "source": "https://www.ufmg.br/"
+    }
+  },
+  "https://openalex.org/I122140584": {
+    "pt-BR": {
+      "name": "Universidade Federal do Rio de Janeiro",
+      "aliases": [
+        "UFRJ"
+      ],
+      "source": "https://ufrj.br/"
+    }
+  },
+  "https://openalex.org/I2699952": {
+    "pt-BR": {
+      "name": "Pontifícia Universidade Católica do Rio de Janeiro",
+      "aliases": [
+        "PUC-Rio"
+      ],
+      "source": "https://www.puc-rio.br/"
+    }
   }
 }
