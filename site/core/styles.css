@@ -518,7 +518,7 @@ table.breakdown tr.zero { color: var(--faint); }
   }
   .breakdown thead abbr[data-metric="adj-count"]:is(:lang(de), :lang(pt-BR)),
   .breakdown thead abbr[data-metric="papers"]:lang(de) { white-space: normal; }
-  .breakdown th:lang(de) { hyphens: auto; }
+  .breakdown :is(th, td:first-child):lang(de) { hyphens: auto; }
 }
 @media (max-width: 400px) {
   .inst-areas td.bar { width: 16%; padding-left: 6px; }
