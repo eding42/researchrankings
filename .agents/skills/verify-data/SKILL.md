@@ -32,10 +32,10 @@ Read [phases and severity](references/phases-and-severity.md) for per-phase chec
 |---|---|
 | Is a staged refresh sound? | `python3.12 pipeline/verify.py --field <id> --all --cache-dir <cache> --data-dir <candidate> --report` |
 | What reader-visible errors move most credit? | `python3.12 pipeline/verify.py --field <id> --phase 4` |
-| Are bylines right? | `python3.12 pipeline/verify.py --field <id> --phase 5` then `python3.12 pipeline/audit_bylines.py` |
+| Are bylines right? | `python3.12 pipeline/verify.py --field <id> --phase 5` then `python3.12 pipeline/audit_bylines.py --field <id>` |
 | Where does dropped credit go? | `python3.12 pipeline/dropped_credit.py` |
 | Is the affiliation map trustworthy? | `python3.12 pipeline/adjudication.py check` and `audit_map_sample.py` |
-| Are cached OpenAlex affiliations stale? | `python3.12 pipeline/check_stale_affiliations.py` (repair via `refresh_openalex_affiliations.py`) |
+| Are cached OpenAlex affiliations stale? | `python3.12 pipeline/check_stale_affiliations.py --field <id>` (repair via `refresh_openalex_affiliations.py`) |
 | Did an ML edition meet its gates? | `python3.12 pipeline/harvest_ml.py --venue <v> --year <y> --stage gates` |
 | Would rankings change, and why? | `python3.12 pipeline/compare_aggregates.py --reference <ref> --candidate <cand>` |
 
@@ -55,7 +55,7 @@ Run on the candidate in order:
 1. `verify.py --field <id> --all --cache-dir <cache> --data-dir <candidate> --report`: no critical findings and no unexplained high findings absent from unchanged `main`.
 2. `adjudication.py check`: every trap passes.
 3. `audit_map_sample.py` with a fresh seed: credit-weighted error rate <= 3%.
-4. `audit_bylines.py`: mismatched bylines <= 5%.
+4. `audit_bylines.py --field <id>`: mismatched bylines <= 5%.
 5. `compare_aggregates.py` against live data: every credit change explained; coverage has not dropped > 5 points; no `known-strong` at zero; default-on top-20 membership change <= 10% without documented cause.
 
 ## After fixing
