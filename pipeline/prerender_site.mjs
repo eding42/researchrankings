@@ -70,8 +70,10 @@ export const slugOf = (name) => name.normalize('NFKD').replace(/[\u0300-\u036f]/
 // Relative links in a fragment of a field's index.html, made root-relative.
 const rooted = (html, dir) => html
   .replace(/ aria-current="page"/g, '')
-  .replace(/href="(?!https?:|\/|#)([^"]*)"/g, (m, href) =>
-    `href="${new URL(href, `https://site/${dir}`).pathname.replace(/\.html$/, '')}"`);
+  .replace(/href="(?!https?:|\/|#)([^"]*)"/g, (m, href) => {
+    const { pathname, search } = new URL(href, `https://site/${dir}`);
+    return `href="${pathname.replace(/\.html$/, '')}${search}"`;
+  });
 
 // The generated institution pages are static snapshots. Point visitors back to
 // the interactive rankings, where the filters, comparison, and breakdowns live.
