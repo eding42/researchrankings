@@ -73,7 +73,10 @@ class ReleaseTests(unittest.TestCase):
     def test_packager_refuses_a_ranking_prerendered_from_other_data(self):
         site, out = self.path / 'site', self.path / 'public'
         (site / 'data').mkdir(parents=True)
-        files = {'areas.json': json.dumps(self.registry), 'institutions.json': '{}', 'a.json': '[]', 'a/journal.json': '[]'}
+        institutions = {'us': {'country': 'US', 'name': 'US University'}, 'ca': {'country': 'CA'}}
+        rows = [{'i': 'ca', 'y': 2012, 'a': 1, 'p': 1}, {'i': 'us', 'y': 2025, 'a': 0.5, 'p': 1}]
+        files = {'areas.json': json.dumps(self.registry), 'institutions.json': json.dumps(institutions),
+                 'a.json': json.dumps(rows), 'a/journal.json': '[]'}
         (site / 'data/a').mkdir()
         for name, text in files.items():
             (site / 'data' / name).write_text(text)
@@ -91,6 +94,11 @@ class ReleaseTests(unittest.TestCase):
         (site / 'index.html').write_text(f'<tbody id="ranking-body" data-prerender="{digest}">')
         package(site, out)
         self.assertTrue((out / 'index.html').is_file())
+        default = f'default-us-{digest}.json'
+        self.assertIn(f'data-default-us="{default}"', (out / 'index.html').read_text())
+        self.assertEqual(json.loads((out / 'data' / default).read_text()), {
+            'areas': {'a': [['us', '', 2025, 1, 0.5]]}, 'extent': {'min': 2012, 'max': 2025},
+        })
         self.assertTrue((out / 'biology/index.html').is_file())
         self.assertTrue((out / 'institution/example/index.html').is_file())
         self.assertTrue((out / 'earth-space/data/manifest.json').is_file())

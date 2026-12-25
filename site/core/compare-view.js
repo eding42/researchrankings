@@ -16,12 +16,14 @@ export function readComparisonHash() {
   app.compare.area = app.sel.areas.includes(params.get('compare-area')) ? params.get('compare-area') : null;
 }
 
-function setComparisonMode(mode) {
+function setComparisonMode(mode, onModeChange) {
+  if (!app.sel) return;
   if (mode !== 'compare') stopComparisonPlayback();
   app.compare.mode = mode;
   updateComparison();
   if (mode === 'rankings') renderTable();
   writeHash(app.sel);
+  onModeChange();
 }
 
 // Redraw after the chosen schools changed. A year and area need two schools.
@@ -111,13 +113,13 @@ function schoolSearchKey(e, isInput) {
   e.preventDefault();
 }
 
-export function bindComparisonEvents() {
-  $('view-rankings').addEventListener('click', () => setComparisonMode('rankings'));
-  $('view-compare').addEventListener('click', () => setComparisonMode('compare'));
+export function bindComparisonEvents(onModeChange = () => {}) {
+  $('view-rankings').addEventListener('click', () => setComparisonMode('rankings', onModeChange));
+  $('view-compare').addEventListener('click', () => setComparisonMode('compare', onModeChange));
   $('comparison-tray').addEventListener('click', e => {
     const remove = e.target.closest('[data-remove-school]');
     if (remove) toggleComparisonSchool(remove.dataset.removeSchool);
-    if (e.target.closest('[data-open-comparison]')) setComparisonMode('compare');
+    if (e.target.closest('[data-open-comparison]')) setComparisonMode('compare', onModeChange);
     if (e.target.closest('[data-clear-comparison]')) clearComparison();
   });
   const panel = $('comparison-view');
@@ -257,7 +259,7 @@ export function updateComparison(preserveControls = false) {
   $('comparison-tray').innerHTML = names.map((name, i) => `<span class="compare-chip">${esc(name)}<button type="button" data-remove-school="${esc(app.compare.ids[i])}" aria-label="${th('Remove {name} from comparison', { name })}">×</button></span>`).join('')
     + (names.length ? (names.length >= 2 ? `<button type="button" class="link" data-open-comparison>${th('Compare →')}</button> ` : '') + `<button type="button" class="link" data-clear-comparison>${th('Clear')}</button>` : '');
   const panel = $('comparison-view');
-  if (!app.result) {
+  if (!app.result || app.result.regional) {
     panel.innerHTML = '';
     return;
   }
