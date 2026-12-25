@@ -436,7 +436,9 @@ table.breakdown tr.zero { color: var(--faint); }
   table.breakdown .num { padding-inline-start: 4px; }
   table.breakdown thead th { white-space: normal; }
   .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru), :lang(fa)) { white-space: normal; }
-  .inst-areas:is(:lang(ru), :lang(fa)) thead th, .inst-areas:is(:lang(ru), :lang(fa)) thead th abbr { white-space: normal; }
+  .inst-areas:lang(fa) thead th, .inst-areas:lang(fa) thead th abbr { white-space: normal; }
+  .breakdown tbody th:lang(ru) { hyphens: auto; }
+  table.breakdown th:nth-child(2):lang(ru) { width: 18%; }
 
   .site-footer { margin-top: 32px; }
   .site-footer .wrap { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
@@ -515,6 +517,8 @@ table.breakdown tr.zero { color: var(--faint); }
   .inst-chart .v { font-size: 14px; }
 }
 @media (max-width: 400px) {
+  .inst-areas thead th, .inst-areas thead th abbr { white-space: normal; }
+  .inst-areas tbody th { overflow-wrap: anywhere; hyphens: auto; }
   .inst-areas td.bar { width: 16%; padding-inline-start: 6px; }
   .inst-areas th, .inst-areas td { padding-inline-end: 5px; }
 }
