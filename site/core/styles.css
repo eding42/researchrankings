@@ -411,6 +411,7 @@ table.breakdown tr.zero { color: var(--faint); }
   .ranking .opt { display: none; }
   .ranking .rank { width: 34px; }
   .ranking thead th:nth-child(3) { width: 76px; }
+  .ranking thead th:nth-child(3):is(:lang(de), :lang(pt-BR)) { width: 92px; }
   .ranking thead th, .ranking td { padding: 8px 6px; }
   .ranking td { vertical-align: top; }
   .ranking .name { overflow-wrap: anywhere; }
