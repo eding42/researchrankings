@@ -413,5 +413,33 @@
       ],
       "source": "https://www.iittp.ac.in/"
     }
+  },
+  "https://openalex.org/I74801974": {
+    "ja": {
+      "name": "東京大学",
+      "aliases": [
+        "東大",
+        "UTokyo"
+      ],
+      "source": "https://www.u-tokyo.ac.jp/recruit/info/profile.html"
+    }
+  },
+  "https://openalex.org/I62916508": {
+    "de": {
+      "name": "Technische Universität München",
+      "aliases": [
+        "TUM"
+      ],
+      "source": "https://www.tum.de/ueber-die-tum"
+    }
+  },
+  "https://openalex.org/I17974374": {
+    "pt-BR": {
+      "name": "Universidade de São Paulo",
+      "aliases": [
+        "USP"
+      ],
+      "source": "https://www5.usp.br/institucional/a-usp/"
+    }
   }
 }

@@ -512,6 +512,10 @@ table.breakdown tr.zero { color: var(--faint); }
   .inst-stats { gap: 14px 32px; }
   .inst-chart .a, .inst-chart .tip { font-size: 13px; }
   .inst-chart .v { font-size: 14px; }
+  .inst-areas th:not(:last-child):is(:lang(de), :lang(ja), :lang(pt-BR)) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 @media (max-width: 400px) {
   .inst-areas td.bar { width: 16%; padding-left: 6px; }
@@ -536,9 +540,13 @@ table.breakdown tr.zero { color: var(--faint); }
 .site-switch-menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--text); font-size: 14px; }
 .site-switch-menu a:hover { background: var(--hover); text-decoration: none; }
 @media (max-width: 600px) {
+  h1:lang(de) { overflow-wrap: anywhere; }
   .site-branding { align-items: center; }
   .site-brand-tab { display: none; }
   .site-switch { display: block; }
+  .site-branding:lang(de) { flex-wrap: wrap; position: relative; }
+  .site-switch:lang(de) { position: static; }
+  .site-switch-menu:lang(de) { left: auto; right: 0; }
 }
 
 /* ---- Data coverage grid ---- */
