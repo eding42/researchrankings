@@ -435,7 +435,10 @@ table.breakdown tr.zero { color: var(--faint); }
   table.breakdown th:nth-child(2) { width: 15%; }
   table.breakdown .num { padding-left: 4px; }
   table.breakdown thead th { white-space: normal; }
-  .breakdown thead abbr[data-metric="adj-count"]:lang(hi) { white-space: normal; }
+  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru)) { white-space: normal; }
+  table.breakdown th:first-child:lang(ru) { width: 35%; }
+  .breakdown td:first-child:lang(ru) { hyphens: auto; }
+  table.breakdown th:nth-child(2):lang(ru) { width: 18%; }
 
   .site-footer { margin-top: 32px; }
   .site-footer .wrap { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
@@ -514,6 +517,8 @@ table.breakdown tr.zero { color: var(--faint); }
   .inst-chart .v { font-size: 14px; }
 }
 @media (max-width: 400px) {
+  .inst-areas thead th, .inst-areas thead th abbr { white-space: normal; }
+  .inst-areas tbody th { overflow-wrap: anywhere; hyphens: auto; }
   .inst-areas td.bar { width: 16%; padding-left: 6px; }
   .inst-areas th, .inst-areas td { padding-right: 5px; }
 }
@@ -664,3 +669,10 @@ body:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 }
 .paper-dialog button { cursor: pointer; }
 body:has(.paper-dialog[open]) { overflow: hidden; }
+
+/* Give the year controls room for four digits on narrow localized pages. */
+@media (max-width: 390px) {
+  :is(:lang(ru), :lang(tr)) .site-branding { flex-wrap: wrap; }
+  :is(:lang(ru), :lang(tr)) .filters :is(.field-region, .field-type) { grid-column: 1 / -1; }
+  :is(:lang(ru), :lang(tr)) .filters .field:has(#year-from, #year-to) { grid-column: span 2; }
+}
