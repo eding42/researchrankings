@@ -315,8 +315,10 @@ the maintainer's chosen deploy tool, so do not substitute the `cf` CLI.
 ```sh
 git switch main && git pull --ff-only && git status --short   # must be empty
 node pipeline/prerender_site.mjs
-python3 pipeline/package_site.py --out dist
-npx wrangler pages deploy dist --project-name ecerankings --branch main
+python3 pipeline/package_site.py --all-fields --out dist
+npx wrangler pages deploy dist/biology --project-name biologyrankings --branch main
+npx wrangler pages deploy dist/earth-space --project-name earthspacerankings --branch main
+npx wrangler pages deploy dist/ece --project-name ecerankings --branch main   # last: it redirects to the other two
 ```
 
 `prerender_site.mjs` writes the default ranking into `site/index.html`, one page per
@@ -324,12 +326,14 @@ ranked institution under `site/institution/`, and `site/sitemap.xml`. It also wr
 a compact copy of each field's default US view (`bootstrap.json` in `site/`,
 `site/biology/` and `site/earth-space/`), so run it after a release in any field and
 commit the result with the data. The packager refuses an `index.html` or
-`bootstrap.json` built from other data. Only ECE has prerendered pages. The ECE package includes the `biology/` and
-`earth-space/` sites. For every field the packager requires a passing release
+`bootstrap.json` built from other data. Only ECE has prerendered pages. In the source tree and in a local
+preview of `site/`, the other fields live at `biology/` and `earth-space/`;
+`split_sites.py` gives each its own site at packaging time, rewrites the links
+between them, and redirects the old addresses. For every field the packager requires a passing release
 manifest whose hashes match each published data file, publishes the same data
 layout (registry, institutions, manifest, per-area and per-venue JSON), excludes
 CSVs, raw cache data and LFS pointers, and enforces the 25 MiB asset limit.
-`package_site.py --field biology|earth-space` packages one sister site alone. Code-only publications still need a valid existing dataset. A Git-connected
+`package_site.py --field <id>` writes one field's site alone. Code-only publications still need a valid existing dataset. A Git-connected
 Pages project may deploy on a `main` push; confirm that configuration before pushing.
 Rollback with the previous Pages deployment or a reviewed Git revert. Do not
 publish a partially promoted tree or rewrite provenance hashes to make it pass.

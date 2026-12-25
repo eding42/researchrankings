@@ -48,4 +48,4 @@ jobs:
           }
 
       - name: Package (checks every data file against its release manifest)
-        run: python3 pipeline/package_site.py --out "$RUNNER_TEMP/dist"
+        run: python3 pipeline/package_site.py --all-fields --out "$RUNNER_TEMP/dist"
