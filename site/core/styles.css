@@ -664,3 +664,10 @@ body:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 }
 .paper-dialog button { cursor: pointer; }
 body:has(.paper-dialog[open]) { overflow: hidden; }
+
+/* Give the year controls room for four digits on narrow localized pages. */
+@media (max-width: 390px) {
+  :is(:lang(ru), :lang(tr)) .site-branding { flex-wrap: wrap; }
+  :is(:lang(ru), :lang(tr)) .filters :is(.field-region, .field-type) { grid-column: 1 / -1; }
+  :is(:lang(ru), :lang(tr)) .filters .field:has(#year-from, #year-to) { grid-column: span 2; }
+}

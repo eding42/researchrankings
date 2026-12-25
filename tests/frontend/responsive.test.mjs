@@ -111,10 +111,10 @@ for (const name of (process.env.ECE_BROWSERS || 'chromium').split(',')) {
       await page.setViewportSize({ width: 320, height: 667 });
       await assertFits(page);
       await page.setViewportSize({ width: 900, height: 667 });
-      assert.equal(await page.locator('.detail > td').getAttribute('colspan'), '7');
+      await page.waitForFunction(() => document.querySelector('.detail > td')?.colSpan === 7);
       await assertFits(page);
       await page.setViewportSize({ width: 320, height: 667 });
-      assert.equal(await page.locator('.detail > td').getAttribute('colspan'), '3');
+      await page.waitForFunction(() => document.querySelector('.detail > td')?.colSpan === 3);
       await assertFits(page);
       await page.locator('.inst').first().tap();
       assert.equal(await page.locator('.detail').count(), 0);

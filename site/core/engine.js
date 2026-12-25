@@ -235,7 +235,7 @@ function bindStaticEvents() {
   });
 
   $('search').addEventListener('input', (e) => {
-    app.query = e.target.value.trim().toLowerCase();
+    app.query = e.target.value.trim();
     app.shown = PAGE_SIZE;
     renderTable();
   });
