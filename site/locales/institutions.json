@@ -428,7 +428,8 @@
     "de": {
       "name": "Technische Universität München",
       "aliases": [
-        "TUM"
+        "TUM",
+        "TU München"
       ],
       "source": "https://www.tum.de/ueber-die-tum"
     }
@@ -440,6 +441,163 @@
         "USP"
       ],
       "source": "https://www5.usp.br/institucional/a-usp/"
+    }
+  },
+  "https://openalex.org/I98285908": {
+    "ja": {
+      "name": "大阪大学",
+      "aliases": [
+        "阪大"
+      ],
+      "source": "https://www.osaka-u.ac.jp/ja"
+    }
+  },
+  "https://openalex.org/I22299242": {
+    "ja": {
+      "name": "京都大学",
+      "aliases": [
+        "京大"
+      ],
+      "source": "https://www.kyoto-u.ac.jp/ja"
+    }
+  },
+  "https://openalex.org/I201537933": {
+    "ja": {
+      "name": "東北大学",
+      "aliases": [],
+      "source": "https://www.tohoku.ac.jp/japanese/"
+    }
+  },
+  "https://openalex.org/I60134161": {
+    "ja": {
+      "name": "名古屋大学",
+      "aliases": [
+        "名大"
+      ],
+      "source": "https://www.nagoya-u.ac.jp/"
+    }
+  },
+  "https://openalex.org/I135598925": {
+    "ja": {
+      "name": "九州大学",
+      "aliases": [
+        "九大"
+      ],
+      "source": "https://www.kyushu-u.ac.jp/ja/"
+    }
+  },
+  "https://openalex.org/I203951103": {
+    "ja": {
+      "name": "慶應義塾大学",
+      "aliases": [
+        "慶応義塾大学",
+        "慶應",
+        "慶応"
+      ],
+      "source": "https://www.keio.ac.jp/ja/"
+    }
+  },
+  "https://openalex.org/I150744194": {
+    "ja": {
+      "name": "早稲田大学",
+      "aliases": [
+        "早稲田",
+        "早大"
+      ],
+      "source": "https://www.waseda.jp/top/"
+    }
+  },
+  "https://openalex.org/I102335020": {
+    "de": {
+      "name": "Karlsruher Institut für Technologie",
+      "aliases": [
+        "KIT"
+      ],
+      "source": "https://www.kit.edu/index.php"
+    }
+  },
+  "https://openalex.org/I100066346": {
+    "de": {
+      "name": "Universität Stuttgart",
+      "aliases": [],
+      "source": "https://www.uni-stuttgart.de/"
+    }
+  },
+  "https://openalex.org/I114112103": {
+    "de": {
+      "name": "Leibniz Universität Hannover",
+      "aliases": [
+        "LUH"
+      ],
+      "source": "https://www.uni-hannover.de/"
+    }
+  },
+  "https://openalex.org/I887968799": {
+    "de": {
+      "name": "RWTH Aachen",
+      "aliases": [],
+      "source": "https://www.rwth-aachen.de/"
+    }
+  },
+  "https://openalex.org/I31512782": {
+    "de": {
+      "name": "Technische Universität Darmstadt",
+      "aliases": [
+        "TU Darmstadt"
+      ],
+      "source": "https://www.tu-darmstadt.de/"
+    }
+  },
+  "https://openalex.org/I161046081": {
+    "de": {
+      "name": "Universität Freiburg",
+      "aliases": [],
+      "source": "https://uni-freiburg.de/"
+    }
+  },
+  "https://openalex.org/I181391015": {
+    "pt-BR": {
+      "name": "Universidade Estadual de Campinas",
+      "aliases": [
+        "Unicamp"
+      ],
+      "source": "https://www.unicamp.br/"
+    }
+  },
+  "https://openalex.org/I4104125": {
+    "pt-BR": {
+      "name": "Universidade Federal de Santa Catarina",
+      "aliases": [
+        "UFSC"
+      ],
+      "source": "https://ufsc.br/"
+    }
+  },
+  "https://openalex.org/I110200422": {
+    "pt-BR": {
+      "name": "Universidade Federal de Minas Gerais",
+      "aliases": [
+        "UFMG"
+      ],
+      "source": "https://www.ufmg.br/"
+    }
+  },
+  "https://openalex.org/I122140584": {
+    "pt-BR": {
+      "name": "Universidade Federal do Rio de Janeiro",
+      "aliases": [
+        "UFRJ"
+      ],
+      "source": "https://ufrj.br/"
+    }
+  },
+  "https://openalex.org/I2699952": {
+    "pt-BR": {
+      "name": "Pontifícia Universidade Católica do Rio de Janeiro",
+      "aliases": [
+        "PUC-Rio"
+      ],
+      "source": "https://www.puc-rio.br/"
     }
   }
 }

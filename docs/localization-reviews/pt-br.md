@@ -10,8 +10,14 @@ The Chromium preview checked 10 page templates at 320, 390, and 1280 px. It exer
 
 The catalog retains the English publication-credit rules, the geometric mean formula, and each field’s inclusion rules. Official publication names use their source spelling. The verified localized institution name is [Universidade de São Paulo (I17974374)](https://www5.usp.br/institucional/a-usp/). Its ID and country match all three field registries. Institution names without a verified entry use their registry names.
 
+## 2026-12-24 review
+
+The user chose Claude Sonnet 5.6 (high effort) to review the GPT-6.2 draft. It read the catalog against the English source and inspected Chromium pages at 320, 390 and 1280 px. This is an AI review; no fluent speaker has read the wording. The corrected text comes from Claude, so a model from another family still has to check it.
+
+Fixed: "change" and "source" used the wrong word, the regional ranking label was ungrammatical for many countries, and two table headings were cut off on phones. Added five university names, each found on the cited official page.
+
 - [x] Every public page type is translated and catalog validation passes
-- [ ] The user chose the review models for this run
+- [x] The user chose the review models for this run
 - [ ] A reviewer from a different model family checked the rendered pages and later changes, and each finding is resolved or recorded
 - [x] Methodology matches the English credit, score, and inclusion rules
 - [x] Each local university name has an official source; the rest use English
