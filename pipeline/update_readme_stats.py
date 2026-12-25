@@ -12,9 +12,9 @@ START = '<!-- BEGIN DATASET STATS -->'
 END = '<!-- END DATASET STATS -->'
 SITES = {
     'ece': ('[ECERankings](https://ecerankings.eding.dev/)', 'ECE journals & conferences'),
-    'biology': ('[BiologyRankings](https://ecerankings.eding.dev/biology/)',
+    'biology': ('[BiologyRankings](https://biologyrankings.eding.dev/)',
                 'Biosciences & biomedical journals'),
-    'earth-space': ('[EarthSpaceRankings](https://ecerankings.eding.dev/earth-space/)',
+    'earth-space': ('[EarthSpaceRankings](https://earthspacerankings.eding.dev/)',
                     'Astronomy, planetary, geo & climate'),
 }
 # The archived Biology release predates aggregation metrics in its manifest.

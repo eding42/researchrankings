@@ -72,20 +72,23 @@ async function packagedPage(t, locale, browserLocale) {
   const packaged = path.join(directory, 'public');
   const root = fileURLToPath(new URL('../../', import.meta.url));
   execFileSync(process.env.ECE_PYTHON || 'python3', [
-    'pipeline/package_site.py', '--field', 'ece', '--preview-locale', locale, '--out', packaged,
+    'pipeline/package_site.py', '--all-fields', '--preview-locale', locale, '--out', packaged,
   ], { cwd: root });
 
   browser = await chromium.launch();
   const context = await browser.newContext({ locale: browserLocale, viewport: { width: 1280, height: 900 } });
-  await context.route('http://ece.test/**', async route => {
-    const { pathname } = new URL(route.request().url());
+  const hosts = { 'ece.test': 'ece', 'ecerankings.eding.dev': 'ece',
+    'biologyrankings.eding.dev': 'biology', 'earthspacerankings.eding.dev': 'earth-space' };
+  await context.route(url => url.hostname in hosts, async route => {
+    const { hostname, pathname } = new URL(route.request().url());
+    const site = path.join(packaged, hosts[hostname]);
     const relative = pathname.endsWith('/') ? pathname + 'index.html'
       : path.extname(pathname) ? pathname : pathname + '.html';
-    const file = path.join(packaged, relative);
+    const file = path.join(site, relative);
     try { await access(file); }
     catch {
-      const localized = path.join(packaged, locale.toLowerCase(), '404.html');
-      const fallback = pathname.startsWith('/' + locale.toLowerCase() + '/') ? localized : path.join(packaged, '404.html');
+      const localized = path.join(site, locale.toLowerCase(), '404.html');
+      const fallback = pathname.startsWith('/' + locale.toLowerCase() + '/') ? localized : path.join(site, '404.html');
       await route.fulfill({ path: fallback, status: 404 });
       return;
     }
@@ -174,8 +177,8 @@ test('packaged Simplified Chinese edition through the ranking UI', {
   assert.equal(await page.locator('.offer').count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await capture('zh-hans-mobile');
-  for (const field of ['biology', 'earth-space']) {
-    await page.goto(`http://ece.test/${field}/`);
+  for (const host of ['biologyrankings.eding.dev', 'earthspacerankings.eding.dev']) {
+    await page.goto(`https://${host}/`);
     await ready();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
     assert.equal(await page.locator('.language-menu [hreflang="zh-Hans"]').count(), 1);
@@ -183,8 +186,11 @@ test('packaged Simplified Chinese edition through the ranking UI', {
     await switchLanguage(page, 'zh-Hans');
     await ready();
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
+    assert.equal(page.url(), `https://${host}/zh-hans/`);
     assert.deepEqual(await results(), english);
     assert.equal(await page.locator('#region').inputValue(), 'US');
+    const others = await page.locator('.site-switch-menu a').evaluateAll(links => links.map(link => link.href));
+    assert.ok(others.length === 2 && others.every(href => /^https:\/\/\w+\.eding\.dev\/zh-hans\/$/.test(href) && !href.includes(host)));
   }
 
   await page.goto('http://ece.test/zh-hans/methodology');
@@ -215,9 +221,9 @@ test('packaged Simplified Chinese edition through the ranking UI', {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await capture('zh-hans-profile-mobile');
 
-  await page.goto('http://ece.test/zh-hans/earth-space/methodology');
+  await page.goto('https://earthspacerankings.eding.dev/zh-hans/methodology');
   assert.equal(await page.locator('h1').textContent(), '排名方法');
-  await page.locator('.site-header a[href="/zh-hans/earth-space/coverage"]').click();
+  await page.locator('.site-header a[href="/zh-hans/coverage"]').click();
   await page.locator('#venues li').first().waitFor();
   assert.match(await page.locator('#venues h2').first().textContent(), /天文学/);
   const missing = await page.goto('http://ece.test/zh-hans/nonexistent/page');
@@ -360,18 +366,18 @@ test('candidate locale renders and retains ranking filters', {
   assert.equal(await page.locator('#year-from').inputValue(), '2020');
   assert.deepEqual(await page.locator('.inst-row .inst').evaluateAll(items => items.map(item => item.dataset.id)), rows);
   const prefix = `http://ece.test/${reviewedLocale.toLowerCase()}`;
-  const pageTemplates = new Map([
+  const pageTemplates = [
     ['/methodology', '.formula'],
     ['/coverage', '#venues .cov'],
     ['/institution/', '.inst-index a'],
     ['/institution/georgia-institute-of-technology/', '.inst-areas'],
-    ['/biology/', '#ranking-table'],
-    ['/earth-space/', '#ranking-table'],
-    ['/earth-space/methodology', '.formula'],
-    ['/earth-space/coverage', '#venues li'],
-  ]);
-  for (const [route, content] of pageTemplates) {
-    const response = await page.goto(prefix + route);
+    ['/', '#ranking-table', 'https://biologyrankings.eding.dev'],
+    ['/', '#ranking-table', 'https://earthspacerankings.eding.dev'],
+    ['/methodology', '.formula', 'https://earthspacerankings.eding.dev'],
+    ['/coverage', '#venues li', 'https://earthspacerankings.eding.dev'],
+  ];
+  for (const [route, content, origin = 'http://ece.test'] of pageTemplates) {
+    const response = await page.goto(origin + '/' + reviewedLocale.toLowerCase() + route);
     assert.equal(response.status(), 200);
     assert.equal(await page.locator('html').getAttribute('lang'), reviewedLocale);
     if (content === '#ranking-table') await waitForRows();

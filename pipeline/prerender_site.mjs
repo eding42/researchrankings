@@ -455,7 +455,7 @@ ${rows.map((r, i) => `      <li><span class="n">${r.rank}</span>${link(i)}<span 
     mainClass: 'wrap inst-page',
   }));
 
-  const locs = ['', 'methodology', 'coverage', 'biology/', 'earth-space/', 'institution/', ...slugs.map((s) => `institution/${s}/`)];
+  const locs = ['', 'methodology', 'coverage', 'biology/', 'earth-space/', 'earth-space/methodology', 'earth-space/coverage', 'institution/', ...slugs.map((s) => `institution/${s}/`)];
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${locs.map((l) => `  <url><loc>${ORIGIN}${l}</loc></url>`).join('\n')}
