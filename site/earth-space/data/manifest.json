@@ -2,8 +2,8 @@
   "schema_version": 1,
   "field": "earth-space",
   "description": "Institutions ranked by peer-reviewed research papers in Astronomy & Astrophysics, Planetary Science, Geosciences, and Cryosphere & Climate Dynamics.",
-  "generated_at": "2026-12-25T08:25:09.165546+00:00",
-  "source_revision": "cb19799a8db173a0e8c8c53821c7e45746792457",
+  "generated_at": "2026-12-25T08:37:01.237784+00:00",
+  "source_revision": "cfcb33162f9615b88da20eb8fcf1472a88d2ef06",
   "source_tree_dirty": true,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
@@ -23,144 +23,144 @@
   },
   "aggregation": {
     "executor": "processes",
-    "workers": 4,
-    "cache_hits": 0,
-    "cache_misses": 27,
+    "workers": 16,
+    "cache_hits": 27,
+    "cache_misses": 0,
     "venues": [
       {
         "venue": "aa",
         "fingerprint": "933daf4d6d3b9f259bd8caad214181eb819f3f78189b12c9b0ec1b27f1dbf13b",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "aj",
         "fingerprint": "8e134379a89946059d12489a8bfe42ccb055e99993abb1c5b5d6aa95e8717058",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "apj",
         "fingerprint": "0194ca8de3d375164e5dc1e672612391e371e463694946089797e4c469afa8c6",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "apjl",
         "fingerprint": "684da462439fb450f6903845ea476119e555713b0b789a5a9e4bb5d031d0c5e7",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "apjs",
         "fingerprint": "0c31413dfb25ce19b55aee165a7f3c244e4159d8cc5a751b8f8602fd35e2d6c0",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "cryosphere",
         "fingerprint": "d131829d0f99c27933cc3b5db5d74d8e900d0531de392b0b97ae921b86743ae0",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "epsl",
         "fingerprint": "5cae7214a127440bd4b7bdc458672fabcbe54d125d12d7a87e6082c238cd7618",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "ess",
         "fingerprint": "b277cebc013e480380ec4a5f32ee0df47658aef026c3ecfbd992ab00f89743e5",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "geology",
         "fingerprint": "ac3882d3b900ad4ee905c35d680be17949b96f9a1be68e5e002e4e757cb783a8",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "geoscience-frontiers",
         "fingerprint": "ab584aa76cfbf99b14505e3b34363b43cf02d6621c103fa5958a87d8e2e0092a",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "gsa-bulletin",
         "fingerprint": "795f8bd991f424a93dfa543378123da4d346edf49d55f9d2a6e248ddd6fdfd60",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "icarus",
         "fingerprint": "64b5837de43674384fe4c78f16d4bd6b62bf55dfc24a35962bde16a752ad52b1",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "jglac",
         "fingerprint": "b9b6748b17156e59fc0e0ff546b3d5a8d9536d7328378446893cbd702baac60c",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "jgr-atmospheres",
         "fingerprint": "f4c4090bdd266a54c204b55779c535b55648f515b126f57e0a5bede812b0da22",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "jgr-oceans",
         "fingerprint": "2641d10c55462188103b7d2b61ad31fc76b0929426b060e3803b77200412b6bf",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "jgr-planets",
         "fingerprint": "d31c1f8eb50afddfb790d53afe4008883b82b44918e381a38d217bb032e408d3",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "jgr-solid-earth",
         "fingerprint": "614b625230170d75e473aeac3946bd1df8bbd967328f92fd21200337c9b9a271",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "maps",
         "fingerprint": "f2e7bd6e39ce3a688bb2ff09a34ff842e000b0494252d183bf616d1fb3d84e83",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "mnras",
         "fingerprint": "5c59d07eb0906838c784fb87fa83804fb11682a252448bb861d803eb92d24a79",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "nat-astro",
         "fingerprint": "33af3c947b44b06eb5b50c5e9e4ffda932714a487e5f719c801f672cce728444",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "nat-geo",
         "fingerprint": "463394f4794a05143faec1a1f301ab37ee6fe882e5d03b995bf3f49207383476",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "precambrian-res",
         "fingerprint": "011d02a613f743338801c7ddc10713a95af68477be14f4fd68380d671f4f14b3",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "psj",
         "fingerprint": "aec8289770d7e6a50e7572c1de6d96d1d1e9606848467b4d496bc15e67590331",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "qsr",
         "fingerprint": "0592128d057dea4114dafd06bc73aa9b449ce6ae2674badd4a400bd01cc4759b",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "science-astro",
         "fingerprint": "6eb5e46030291c733ce60a798b609406026fbcf4328a26aa3c6b5f5070e331a7",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "solid-earth",
         "fingerprint": "3dad1a9e8762f3f8d52ed8d15c692e3474bb98495cc2fef6773a28a950fa3f8d",
-        "cache_hit": false
+        "cache_hit": true
       },
       {
         "venue": "ssr",
         "fingerprint": "380557ddef2f4c514d08d64973bf78e600d5e4d1d5379902e405f8b2a6d67514",
-        "cache_hit": false
+        "cache_hit": true
       }
     ],
     "runtime": {
@@ -169,7 +169,7 @@
     },
     "fingerprint": "00d6a2a509845538e14ec5698c8840138567080232c649e80b2dbc5ef123b9a7",
     "table_cache_hit": false,
-    "aggregation_seconds": 27.360132886999054,
+    "aggregation_seconds": 24.094825509000657,
     "metrics": {
       "works": 298217,
       "authorships": 2478959,

@@ -44840,8 +44840,8 @@
       "to_year": 2025,
       "targets": [
         {
-          "id": "https://openalex.org/I4210120522",
-          "name": "Shantou University Medical College",
+          "id": "https://openalex.org/I32574673",
+          "name": "Shantou University",
           "country": "CN"
         }
       ],
@@ -45875,8 +45875,8 @@
       "to_year": 2025,
       "targets": [
         {
-          "id": "https://openalex.org/I4210120522",
-          "name": "Shantou University Medical College",
+          "id": "https://openalex.org/I32574673",
+          "name": "Shantou University",
           "country": "CN"
         }
       ],
@@ -48035,8 +48035,8 @@
       "to_year": 2025,
       "targets": [
         {
-          "id": "https://openalex.org/I4210120522",
-          "name": "Shantou University Medical College",
+          "id": "https://openalex.org/I32574673",
+          "name": "Shantou University",
           "country": "CN"
         }
       ],
@@ -50780,11 +50780,6 @@
       "to_year": 2025,
       "targets": [
         {
-          "id": "https://openalex.org/I4387154752",
-          "name": "ESIEE Paris",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4210154111",
           "name": "Université Gustave Eiffel",
           "country": "FR"
@@ -50792,7 +50787,7 @@
       ],
       "evidence_url": "https://rnsr.adc.education.fr/structure/201722406K",
       "basis": "official registry",
-      "note": "Official registry supervisors, read 2026-12-24."
+      "note": "Official registry supervisors, read 2026-12-24. ESIEE Paris, the other supervisor, is part of Gustave Eiffel."
     },
     {
       "unit_id": "https://openalex.org/I4388446414",
