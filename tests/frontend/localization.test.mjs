@@ -17,6 +17,7 @@ test('browser language matching keeps Chinese scripts distinct and respects pref
   assert.equal(preferredLocale(['es-MX'], supported), 'es');
   assert.equal(preferredLocale(['invalid!', 'zh-Hant'], supported), null);
   assert.equal(preferredLocale(['hi-IN', 'en-IN'], ['en', 'hi']), 'hi');
+  assert.equal(preferredLocale(['fa-IR'], ['en', 'fa']), 'fa');
 });
 
 test('localized search aliases preserve the separate Beijing and Hsinchu institutions', () => {
@@ -330,6 +331,11 @@ test('candidate locale renders and retains ranking filters', {
   await page.goto(`http://ece.test/${reviewedLocale.toLowerCase()}/#from=2020&region=world&areas=circuits`);
   await waitForRows();
   assert.equal(await page.locator('html').getAttribute('lang'), reviewedLocale);
+  if (reviewedLocale === 'fa') {
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+    assert.match(await page.locator('.inst-row .score').first().textContent(), /^\d/);
+    assert.equal(await page.locator('.ys-plot').first().evaluate(el => getComputedStyle(el).direction), 'ltr');
+  }
   assert.equal(await page.locator('#region').inputValue(), 'world');
   assert.equal(await page.locator('#year-from').inputValue(), '2020');
   const heading = await page.locator('h1').textContent();
@@ -374,4 +380,13 @@ test('candidate locale renders and retains ranking filters', {
   await switchLanguage(page, 'en');
   assert.equal(new URL(page.url()).pathname, '/methodology');
   assert.deepEqual(errors, []);
+});
+
+test('Persian search accepts Arabic keyboard letters', () => {
+  const rows = [{ name: 'Amirkabir University of Technology', aliases: ['دانشگاه صنعتی امیرکبیر'] }, { name: 'Shiraz University', aliases: ['دانشگاه شیراز'] }];
+  const find = query => searchRows(rows, query, row => row.name, row => row.aliases, 'fa').map(row => row.name);
+  assert.deepEqual(find('اميركبير'), ['Amirkabir University of Technology']);
+  assert.deepEqual(find('امیرکبیر'), ['Amirkabir University of Technology']);
+  assert.deepEqual(find('شيراز'), ['Shiraz University']);
+  assert.deepEqual(find('shiraz'), ['Shiraz University']);
 });

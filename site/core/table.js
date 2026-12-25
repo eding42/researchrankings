@@ -7,7 +7,7 @@ import { facultyDefinition, renderFacultyCount } from './faculty.js';
 import { detailRow, showUnits } from './details.js';
 import { ensureTrendComparison, scheduleTrends, trendCell, trendMovement, trendWindowLabel } from './trends.js';
 import { $, app, COMPARE_MAX, countryName, esc, fmt1, fmt2, fmtInt, PAGE_SIZE } from './state.js';
-import { institutionAliases, institutionLabel, th, tr, uiLocale } from './localization.js';
+import { institutionAliases, institutionLabel, th, tr, uiLocale, nextTriangle } from './localization.js';
 
 const TYPE_LABELS = {
   facility: { label: tr('Facility'), title: tr('Research facility / observatory') },
@@ -79,7 +79,7 @@ export function renderTable() {
     html += `<tr class="inst-row${open ? ' open' : ''}">` +
       `<td class="num rank">${r.tied ? `<span title="${th('Tied')}">${r.rank}</span>` : r.rank}</td>` +
       `<td class="name"><div class="inst-name-line"><span class="inst-name-main"><button type="button" class="inst" data-id="${esc(r.id)}" aria-expanded="${open}" aria-controls="${did}">` +
-      `<span class="tri" aria-hidden="true">${open ? '▾' : '▸'}</span>${esc(institutionLabel(r.id, r.name))}</button>` +
+      `<span class="tri" aria-hidden="true">${open ? '▾' : nextTriangle}</span><bdi>${esc(institutionLabel(r.id, r.name))}</bdi></button>` +
       (r.country ? ` <abbr class="cc" title="${esc(countryName(r.country))}">${esc(r.country)}</abbr>` : '') +
       (app.config.hasSectorFilter ? instTypeBadge(r.type) : '') +
       `</span>${open ? comparisonAction(r) : ''}</div></td>` +

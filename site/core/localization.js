@@ -4,6 +4,10 @@ const data = typeof document === 'undefined' ? null
 
 const messages = data?.messages || {};
 export const uiLocale = data?.locale || 'en';
+// Keep table values, years and copyable dates in the same digit style in Persian.
+export const formatLocale = uiLocale === 'fa' ? 'fa-u-ca-gregory-nu-latn' : uiLocale;
+export const rtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+export const nextTriangle = rtl ? '◂' : '▸';
 export const localRegion = data?.localRegion;
 export const uiAreas = data?.areas || {};
 export const uiClusters = data?.clusters || {};
@@ -21,7 +25,10 @@ export function localizedPage(path) {
 
 export function tr(message, values = {}) {
   const translated = Object.hasOwn(messages, message) ? messages[message] : message;
-  return translated.replace(/\{(\w+)\}/g, (token, name) => values[name] ?? token);
+  return translated.replace(/\{(\w+)\}/g, (token, name) => {
+    const value = values[name] ?? token;
+    return rtl && value !== '' ? `\u2068${value}\u2069` : value;
+  });
 }
 
 export function th(message, values) {
@@ -100,7 +107,11 @@ export function setupLanguageMenu({ suggest = true } = {}) {
   menu.addEventListener('toggle', () => {
     const list = menu.querySelector('.language-menu-list');
     list.classList.remove('align-start');
-    if (menu.open && list.getBoundingClientRect().left < 0) list.classList.add('align-start');
+    if (!menu.open) return;
+    const bounds = list.getBoundingClientRect();
+    if (rtl ? bounds.right > document.documentElement.clientWidth : bounds.left < 0) {
+      list.classList.add('align-start');
+    }
   });
   document.addEventListener('click', event => {
     if (!menu.contains(event.target)) menu.open = false;

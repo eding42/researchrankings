@@ -87,8 +87,15 @@ def english_area_ids(site, registries):
     return names
 
 
-def substitutions(template, values):
-    return PLACEHOLDER.sub(lambda match: values[match[1]], template)
+def substitutions(template, values, *, rtl=False):
+    def value(match):
+        text = values[match[1]]
+        return f'\u2068{text}\u2069' if rtl and text else text
+
+    return PLACEHOLDER.sub(value, template)
+
+
+ARROW_MIRROR = str.maketrans('→←', '←→')
 
 
 class SitePage(HTMLParser):
@@ -102,6 +109,7 @@ class SitePage(HTMLParser):
         self.locale = locale or {}
         self.messages = self.locale.get('messages', {})
         self.code = code
+        self.rtl = self.locale.get('direction') == 'rtl'
         self.origin = origin
         self.route = public_route(filename)
         self.url = urljoin(origin, self.route)
@@ -121,6 +129,12 @@ class SitePage(HTMLParser):
         return self.starts[line - 1] + column
 
     def translate(self, text):
+        if self.rtl:
+            if text in {'→', '←'}:
+                return text.translate(ARROW_MIRROR)
+            if re.fullmatch(r'(?:← )?#\d+(?: →)?', text):
+                return re.sub(r'#\d+', lambda rank: f'\u2066{rank[0]}\u2069',
+                              text.translate(ARROW_MIRROR))
         if (text not in {'.', ','} and not any(char.isalpha() for char in text)) or text in {'i', 'n'}:
             return text
         if text in self.people:
@@ -155,7 +169,7 @@ class SitePage(HTMLParser):
     def message(self, key, **values):
         self.keys.add(key)
         text = self.messages.get(key, key)
-        return substitutions(text, values) if values else text
+        return substitutions(text, values, rtl=self.rtl) if values else text
 
     def local_url(self, value, *, absolute=False):
         if not value or value.startswith(('#', '?')):
@@ -195,6 +209,8 @@ class SitePage(HTMLParser):
             return match.group() if value == html.unescape(raw) else f'{key}="{html.escape(value)}"'
 
         updated = ATTR.sub(attribute, original)
+        if self.rtl and tag == 'html':
+            updated = updated[:-1] + ' dir="rtl">'
         if self.code != 'en' and tag == 'script' and (attrs.get('src') or '').endswith('core/theme.js'):
             for kind in ('light', 'dark'):
                 if f'data-{kind}-label' not in attrs:
@@ -334,6 +350,8 @@ def load_locales(site):
             raise ValueError(f'Invalid locale or file name: {path}')
         if entry['status'] not in {'pilot', 'published'} or not entry['name'].strip():
             raise ValueError(f'Invalid locale status or name: {path}')
+        if entry.get('direction', 'ltr') not in {'ltr', 'rtl'}:
+            raise ValueError(f'Invalid writing direction: {path}')
         validate_translations(entry['messages'], expected, code)
         validate_translations(entry['areas'], areas, f'{code} areas')
         validate_translations(entry['clusters'], clusters, f'{code} clusters')
@@ -360,7 +378,8 @@ def language_menu(locales, current, route, *, static=False):
         path = localized_route(route, code)
         active = ' aria-current="page"' if code == current else ''
         offer = locales[code]['messages']['View in {language}'].replace('{language}', name) if code != 'en' else ''
-        links.append(f'<a href="{path}" lang="{code}" hreflang="{code}" data-offer="{html.escape(offer)}"{active}>{html.escape(name)}</a>')
+        direction = ' dir="rtl"' if locales.get(code, {}).get('direction') == 'rtl' else ''
+        links.append(f'<a{direction} href="{path}" lang="{code}" hreflang="{code}" data-offer="{html.escape(offer)}"{active}>{html.escape(name)}</a>')
     marker = ' data-static-languages' if static else ''
     return (f'<details class="language-menu"{marker}><summary>'
             f'<span class="visually-hidden">{html.escape(label)}: </span>{html.escape(entries[current])}</summary>'
