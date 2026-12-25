@@ -329,7 +329,8 @@ commit the result with the data. The packager refuses an `index.html` or
 `bootstrap.json` built from other data. Only ECE has prerendered pages. In the source tree and in a local
 preview of `site/`, the other fields live at `biology/` and `earth-space/`;
 `split_sites.py` gives each its own site at packaging time, rewrites the links
-between them, and redirects the old addresses. For every field the packager requires a passing release
+between them, and redirects the old addresses. The packager also writes each
+site's `llms.txt` from its data. For every field the packager requires a passing release
 manifest whose hashes match each published data file, publishes the same data
 layout (registry, institutions, manifest, per-area and per-venue JSON), excludes
 CSVs, raw cache data and LFS pointers, and enforces the 25 MiB asset limit.
