@@ -58,4 +58,4 @@ Institution names without verified Korean entries use their registry names. Expa
 - [x] The sitemap lists the edition, and alternate links are reciprocal across every published language
 - [x] The CI commands and browser suite pass on that build
 - [x] The PR is open; merging it deploys the edition
-- [ ] After the merge, the live edition, its language menu, and its 404 page work
+- [x] After the merge, the live edition, its language menu, and its 404 page work (2026-12-24, Chromium at 390 px).
