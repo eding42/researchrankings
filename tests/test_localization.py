@@ -95,6 +95,31 @@ class LocalizationTests(unittest.TestCase):
             self.assertIn('hreflang="zh-Hans" href="https://ecerankings.eding.dev/zh-hans/methodology"', method)
             self.assertIn('hreflang="en" href="https://ecerankings.eding.dev/methodology"', method)
 
+    def test_japanese_german_and_portuguese_publication_metadata(self):
+        codes = ('ja', 'de', 'pt-BR')
+        for code in codes:
+            path = self.site / f'locales/{code.lower()}.json'
+            catalog = json.loads(path.read_text(encoding='utf-8'))
+            catalog['status'] = 'published'
+            path.write_text(json.dumps(catalog), encoding='utf-8')
+        self.install()
+        sitemap = (self.stage / 'sitemap.xml').read_text(encoding='utf-8')
+        page_count = len(STATIC_PAGES) + len(list((self.site / 'institution').rglob('index.html')))
+        for code in codes:
+            prefix = code.lower()
+            with self.subTest(code=code):
+                pages = list((self.stage / prefix).rglob('*.html'))
+                self.assertEqual(len(pages), page_count)
+                self.assertEqual(sitemap.count(f'<loc>https://ecerankings.eding.dev/{prefix}/'), page_count - 1)
+                for relative in ('index.html', 'biology/index.html', 'earth-space/index.html'):
+                    page = (self.stage / prefix / relative).read_text(encoding='utf-8')
+                    self.assertIn(f'<html lang="{code}">', page)
+                    self.assertNotIn('content="noindex"', page)
+                    for alternate in ('en', *codes):
+                        self.assertIn(f'rel="alternate" hreflang="{alternate}"', page)
+                not_found = (self.stage / prefix / '404.html').read_text(encoding='utf-8')
+                self.assertIn('content="noindex"', not_found)
+
     def test_english_source_formula_shared_assets_and_static_links(self):
         self.install('zh-Hans')
         method = (self.stage / 'zh-hans/methodology.html').read_text(encoding='utf-8')
