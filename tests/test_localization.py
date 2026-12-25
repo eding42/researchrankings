@@ -1,6 +1,7 @@
 """Exercise locale generation, the preview boundary, and catalog validation."""
 import json
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -62,8 +63,9 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('<a href="#rankings">', page.replace('class="skip" ', ''))
         self.assertNotIn('/zh-hans/', (self.stage / 'sitemap.xml').read_text())
 
-    def test_language_menu_lists_every_edition_and_marks_the_current_one(self):
-        self.install('hi', 'zh-Hans')
+    def test_language_menu_orders_editions_and_marks_the_current_one(self):
+        self.update_catalog(lambda entry: entry.update(status='published'))
+        self.install('vi', 'id', 'bn', 'ar', 'es', 'hi', 'zh-Hant', 'ko')
         for path, current in (('index.html', 'English'), ('hi/methodology.html', 'हिंदी'),
                               ('zh-hans/biology/index.html', '简体中文')):
             page = (self.stage / path).read_text(encoding='utf-8')
@@ -71,8 +73,8 @@ class LocalizationTests(unittest.TestCase):
             self.assertEqual(header.count('class="language-menu"'), 1)
             menu = header[header.index('class="language-menu"'):]
             self.assertIn(f'{current}</summary>', menu)
-            for code in ('en', 'hi', 'zh-Hans'):
-                self.assertIn(f'hreflang="{code}"', menu)
+            self.assertEqual(re.findall(r'hreflang="([^"]+)"', menu),
+                             ['en', 'zh-Hans', 'zh-Hant', 'hi', 'es', 'ar', 'ko', 'bn', 'vi', 'id'])
             self.assertRegex(menu, f'aria-current="page">{current}</a>')
 
     def test_published_alternates_are_reciprocal_and_share_data(self):
