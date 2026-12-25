@@ -244,7 +244,7 @@
     "{heading}, sort by largest gain": "{heading}, ర్యాంకు ఎక్కువగా పెరిగినవి ముందు",
     "{name} annual ranking, {years}": "{name} వార్షిక ర్యాంకు, {years}",
     "{name} ranks #{rank} of {count} US institutions in {subject} research, {first}–{last}.": "{subject} పరిశోధనలో అమెరికాలోని {count} సంస్థల్లో {name} స్థానం #{rank} ({first}–{last}).",
-    "{name} {subject} research ranking{brand}": "{name} {subject} పరిశోధనా ర్యాంకు{brand}",
+    "{name} {subject} research ranking{brand}": "{name}: {subject} పరిశోధనా ర్యాంకు{brand}",
     "{name}: US rank by year. {ranks}": "{name}: సంవత్సరం వారీగా అమెరికాలో ర్యాంకు. {ranks}",
     "{name}: annual rank, {years}": "{name}: వార్షిక ర్యాంకు, {years}",
     "{selected} of {total}": "మొత్తం {total}లో {selected}",
