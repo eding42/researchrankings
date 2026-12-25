@@ -143,8 +143,10 @@ the local index can be added to `institution-metadata-overrides.json`, which is
 hashed by the release builder and also supplements adjudication's local index.
 
 Affiliation credit policy (user rulings, 2026-11-23):
-- A university's own hospital or medical centre credits the university; an
-  independent medical centre with no university named credits nobody.
+- A university's own hospital or medical centre credits the university, and so
+  does a hospital named after it even when it is legally separate (ruling
+  2026-12-24); an independent medical centre with no university named credits
+  nobody.
 - A string naming one university credits that university; companies, hospitals
   and non-university bodies named beside it are ignored.
 - A string naming two or more universities (a joint institute) is a `joint`
@@ -202,6 +204,13 @@ institution was credited under), reconciles credit across the CSV and JSON
 artifacts, and records code, input and artifact hashes in `manifest.json`.
 All fields use one credit engine, `aggregate.py`; `data/fields.json` sets what
 differs. Direct aggregation must always be followed by splitting.
+
+**Release all three fields together when a shared file changes** (the affiliation
+map, aliases, exclusions, institution corrections or unit list, or any build
+code). `tests/test_field_parity.py` compares the published fields and fails when
+one was built from different files, or when one gains a setting, page, control or
+paper list that the others lack. An intended difference needs a reason in
+`data/field-differences.json`.
 
 A field with `institution_umbrellas` in `data/fields.json` credits the reviewed
 units in that file to their universities. The builder copies the rules into the candidate and records their

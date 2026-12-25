@@ -11,14 +11,8 @@
       "cache_dir": "cache",
       "default_credit_types": ["education"],
       "institution_umbrellas": "data/institution-umbrellas.json",
-      "earliest_year": 2016,
       "default_start_year": 2016,
       "default_end_year": 2025,
-      "capabilities": {
-        "has_sector_filter": true,
-        "strict_manifest_checksums": true,
-        "prerender_institutions": true
-      },
       "aliases": ["ece", "engineering"]
     },
     "biology": {
@@ -32,14 +26,8 @@
       "cache_dir": "cache_biosciences",
       "default_credit_types": ["education"],
       "institution_umbrellas": "data/institution-umbrellas.json",
-      "earliest_year": 2016,
       "default_start_year": 2016,
       "default_end_year": 2025,
-      "capabilities": {
-        "has_sector_filter": false,
-        "strict_manifest_checksums": true,
-        "prerender_institutions": true
-      },
       "aliases": ["bio", "biology", "biosciences"]
     },
     "earth-space": {
@@ -52,14 +40,8 @@
       "areas_file": "data/areas_earth_space.json",
       "cache_dir": "cache",
       "default_credit_types": ["education", "facility", "government", "nonprofit"],
-      "earliest_year": 2005,
       "default_start_year": 2016,
       "default_end_year": 2025,
-      "capabilities": {
-        "has_sector_filter": true,
-        "strict_manifest_checksums": true,
-        "prerender_institutions": true
-      },
       "aliases": ["earth-space", "earth_space", "geo", "space"]
     }
   }
