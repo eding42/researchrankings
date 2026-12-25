@@ -125,7 +125,7 @@ function applyMetadata(latestYear, stamp) {
   if (label && displayedDate && !label.hasAttribute('data-deployed')) {
     const date = new Date(displayedDate).toLocaleString(formatLocale, {
       month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric',
-      timeZoneName: 'short', timeZone: 'America/Los_Angeles',
+      timeZoneName: 'short', timeZone: 'America/Los_Angeles', calendar: 'gregory',
     });
     label.textContent = tr('Updated {date}', { date });
   }

@@ -353,6 +353,22 @@ test('candidate locale renders and retains ranking filters', {
   const heading = await page.locator('h1').textContent();
   const rows = await page.locator('.inst-row .inst').evaluateAll(items => items.map(item => item.dataset.id));
 
+  await page.locator('.inst-row .inst').first().click();
+  const breakdown = page.locator('table.breakdown');
+  await breakdown.waitFor();
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const labels = await breakdown.locator('thead th').evaluateAll(headers => headers.flatMap(header => {
+      const bounds = header.getBoundingClientRect();
+      const text = document.createRange();
+      text.selectNodeContents(header);
+      return [...text.getClientRects()].some(rect => rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
+        ? [header.textContent.trim()] : [];
+    }));
+    assert.deepEqual(labels, [], `${reviewedLocale} breakdown headers at ${width}px`);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+
   if (process.env.ECE_SCREENSHOTS) {
     await mkdir(process.env.ECE_SCREENSHOTS, { recursive: true });
     for (const width of [1280, 390]) {
@@ -366,6 +382,13 @@ test('candidate locale renders and retains ranking filters', {
   assert.notEqual(await page.locator('h1').textContent(), heading);
   assert.equal(await page.locator('#year-from').inputValue(), '2020');
   assert.deepEqual(await page.locator('.inst-row .inst').evaluateAll(items => items.map(item => item.dataset.id)), rows);
+  if (reviewedLocale === 'ar') {
+    await page.goto('http://ece.test/#region=world');
+    await waitForRows();
+    await page.locator('#search').fill('KSU');
+    await page.locator('.inst-row .inst', { hasText: 'Kansas State University' }).waitFor();
+    assert.equal(await page.locator('.inst-row .inst', { hasText: 'King Saud University' }).count(), 1);
+  }
   const prefix = `http://ece.test/${reviewedLocale.toLowerCase()}`;
   const pageTemplates = [
     ['/methodology', '.formula'],
