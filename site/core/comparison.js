@@ -44,7 +44,7 @@ export function searchOptions(rows, slot, currentId, institutions) {
   return rows.map(({ id, name }) => {
     const country = institutions[id]?.country || '';
     const selected = id === currentId;
-    return `<button type="button" class="compare-search-item${selected ? ' selected' : ''}" data-school-side="${slot}" data-select-school="${esc(id)}" role="option" aria-selected="${selected}"><span class="compare-search-name">${esc(institutionLabel(id, name))}</span>${country ? `<span class="compare-search-country">${esc(country)}</span>` : ''}</button>`;
+    return `<button type="button" class="compare-search-item${selected ? ' selected' : ''}" data-school-side="${slot}" data-select-school="${esc(id)}" role="option" aria-selected="${selected}"><span class="compare-search-name"><bdi>${esc(institutionLabel(id, name))}</bdi></span>${country ? `<span class="compare-search-country">${esc(country)}</span>` : ''}</button>`;
   }).join('');
 }
 
