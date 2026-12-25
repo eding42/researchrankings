@@ -6,16 +6,19 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
+import aggregate  # noqa: E402
 import build_release  # noqa: E402
 import dropped_credit  # noqa: E402
 import promote_release  # noqa: E402
 import verify  # noqa: E402
 import verify_authors  # noqa: E402
 import verify_global  # noqa: E402
+from credit_rules import CreditRules  # noqa: E402
 
 
 class ParallelReleaseAndVerifyTests(unittest.TestCase):
@@ -114,6 +117,7 @@ class ParallelReleaseAndVerifyTests(unittest.TestCase):
             cache = Path(tmp) / "cache"
             affil_map = {"Uni A": {"status": "auto", "institution_id": "https://openalex.org/I1",
                                    "institution_name": "Uni A", "institution_type": "education", "country_code": "US"}}
+            rules = CreditRules(aggregate.prepare_affiliation_map(affil_map))
             venues = []
             for idx, v in enumerate(["v1", "v2", "v3", "v4"]):
                 venues.append({"key": v, "expected_per_year": [1, 10], "years": {"2024": {"source": "openalex", "count": 2}}})
@@ -148,8 +152,8 @@ class ParallelReleaseAndVerifyTests(unittest.TestCase):
                 verify.CACHE_DIR = str(cache)
                 seq_args = SimpleNamespace(area=None, workers=1, sequential=True)
                 par_args = SimpleNamespace(area=None, workers=4, sequential=False)
-                vy_seq, gl_seq, ni_seq = verify.compute_quality_scan(areas, seq_args, affil_map)
-                vy_par, gl_par, ni_par = verify.compute_quality_scan(areas, par_args, affil_map)
+                vy_seq, gl_seq, ni_seq = verify.compute_quality_scan(areas, seq_args, rules)
+                vy_par, gl_par, ni_par = verify.compute_quality_scan(areas, par_args, rules)
                 self.assertEqual(vy_par, vy_seq)
                 self.assertEqual(gl_par, gl_seq)
                 self.assertEqual(ni_par, ni_seq)
@@ -157,13 +161,13 @@ class ParallelReleaseAndVerifyTests(unittest.TestCase):
                 verify.CACHE_DIR = orig_cache
 
             vnames = [v["key"] for v in venues]
-            st_seq, us_seq = verify_global.scan_cache(str(cache), vnames, affil_map, set(), workers=1)
-            st_par, us_par = verify_global.scan_cache(str(cache), vnames, affil_map, set(), workers=4)
+            st_seq, us_seq = verify_global.scan_cache(str(cache), vnames, rules, set(), workers=1)
+            st_par, us_par = verify_global.scan_cache(str(cache), vnames, rules, set(), workers=4)
             self.assertEqual(st_par, st_seq)
             self.assertEqual(us_par, us_seq)
 
-            dc_seq = dropped_credit.scan(str(cache), areas, affil_map, {}, workers=1)
-            dc_par = dropped_credit.scan(str(cache), areas, affil_map, {}, workers=4)
+            dc_seq = dropped_credit.scan(str(cache), areas, rules, {}, workers=1)
+            dc_par = dropped_credit.scan(str(cache), areas, rules, {}, workers=4)
             self.assertEqual(dc_par["total"], dc_seq["total"])
             self.assertEqual(dc_par["reasons"], dc_seq["reasons"])
             self.assertEqual(dc_par["by_venue"], dc_seq["by_venue"])
@@ -209,6 +213,26 @@ class ParallelReleaseAndVerifyTests(unittest.TestCase):
                 m, found = promote_release.validate_candidate(cache, release, workers=4)
                 self.assertEqual(len(found), 4)
                 self.assertEqual(m["field"], "ece")
+
+
+class BaselineTests(unittest.TestCase):
+    def test_a_candidate_is_compared_with_the_published_baseline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate, published = Path(tmp, 'candidate'), Path(tmp, 'published')
+            candidate.mkdir(), published.mkdir()
+            (published / '.ranking-snapshot.json').write_text('{"I1": {"rank": 1}}')
+            with mock.patch.object(verify, 'SITE_DATA', str(candidate)), \
+                    mock.patch.object(verify, 'PUBLISHED_DATA', str(published)):
+                self.assertEqual(verify.load_baseline('.ranking-snapshot.json'), {'I1': {'rank': 1}})
+                self.assertIsNone(verify.load_baseline('.coverage-snapshot.json'))
+
+    def test_a_baseline_never_covers_a_critical_or_unreviewed_finding(self):
+        def flags(critical=(), high=()):
+            return {'phase': {'critical': list(critical), 'high': list(high), 'medium': [], 'low': []}}
+        self.assertTrue(verify.may_accept(flags()))
+        self.assertFalse(verify.may_accept(flags(high=['known gap'])))
+        self.assertTrue(verify.may_accept(flags(high=['known gap']), accept_high=True))
+        self.assertFalse(verify.may_accept(flags(critical=['empty venue']), accept_high=True))
 
 
 if __name__ == "__main__":

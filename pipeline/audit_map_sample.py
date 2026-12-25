@@ -49,6 +49,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import adjudication  # noqa: E402
 from affiliation_evidence import institutional_name_evidence, build_name_index  # noqa: E402
+from fields import add_field_argument, get_field  # noqa: E402
 from workkey import short_id  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -269,7 +270,7 @@ def cmd_draw(args):
     index = adjudication.load_index()
     with open(MAP_CSV, newline="", encoding="utf8") as handle:
         rows = list(csv.DictReader(handle))
-    _, share = adjudication.string_weights(args.cache_dir or [os.path.join(REPO_ROOT, "cache")])
+    _, share = adjudication.string_weights(args.cache_dir, args.venues)
     sample, pool_sizes = draw_sample(rows, share, index, args.size, args.seed)
     out = args.out or os.path.join(DEFAULT_OUT, f"seed-{args.seed}")
     with open(MAP_CSV, "rb") as handle:
@@ -278,13 +279,13 @@ def cmd_draw(args):
                                          "map_rows": len(rows), "drawn": date.today().isoformat(),
                                          "map_sha256": map_hash,
                                          "sampling_version": 2,
-                                         "cache_dirs": args.cache_dir or [os.path.join(REPO_ROOT, "cache")],
+                                         "field": args.field, "cache_dirs": args.cache_dir,
                                          "opportunity_share": sum(share.get(r["raw_affiliation"], 0.0) for r in rows if accepted_education(r))})
     counts = Counter(s for item in sample.values() for s in item["strata"])
     print(f"sampled {len(sample)} distinct strings ({dict(counts)}) -> {out}")
     print(f"{batches} blind batches of <= {BATCH}; the judge sees only raw_affiliation")
     print(f"next: judge each batch, save decisions-*.json in {out}, then: "
-          f"python3 pipeline/audit_map_sample.py score --seed {args.seed} '{out}/decisions-*.json'")
+          f"python3 pipeline/audit_map_sample.py score --field {args.field} --seed {args.seed} '{out}/decisions-*.json'")
 
 
 def cmd_score(args):
@@ -299,7 +300,7 @@ def cmd_score(args):
     missing = len(sample["items"]) - len(outcomes)
     with open(MAP_CSV, newline="", encoding="utf8") as handle:
         rows = list(csv.DictReader(handle))
-    _, share = adjudication.string_weights(args.cache_dir or [os.path.join(REPO_ROOT, "cache")])
+    _, share = adjudication.string_weights(args.cache_dir, args.venues)
     credited_total = sample.get("meta", {}).get("opportunity_share", sum(share.get(r["raw_affiliation"], 0.0) for r in rows if accepted_education(r)))
     report, failing = render_report(sample, per_stratum, outcomes, args.seed, credited_total, args.max_error)
     os.makedirs(REPORT_DIR, exist_ok=True)
@@ -338,7 +339,7 @@ def main():
     d.add_argument("--size", type=int, default=300)
     d.add_argument("--out")
     d.add_argument("--cache-dir", action="append",
-                   help="weight strings by the credit in this cache (repeatable; default: cache/). "
+                   help="weight strings by the credit in this cache (repeatable; default: the field's cache). "
                         "A staged cache audits the strings a candidate adds.")
     s = sub.add_parser("score")
     s.add_argument("--seed", type=int, required=True)
@@ -346,9 +347,15 @@ def main():
     s.add_argument("--cache-dir", action="append", help="same cache(s) the sample was drawn from")
     s.add_argument("--max-error", type=float, default=MAX_ERROR_DEFAULT)
     s.add_argument("decisions", nargs="*", help="decision JSON files or globs (default: <out>/decisions-*.json)")
+    for command in (d, s):
+        add_field_argument(command, default="ece")
     args = parser.parse_args()
+    field = get_field(args.field)
+    args.cache_dir = args.cache_dir or [field.cache_path]
+    with open(field.areas_path) as handle:
+        args.venues = {v["key"] for a in json.load(handle)["areas"].values() for v in a["venues"]}
     from cache_store import require_current
-    require_current(*(args.cache_dir or [os.path.join(REPO_ROOT, "cache")]))
+    require_current(*args.cache_dir)
     return cmd_draw(args) if args.command == "draw" else cmd_score(args)
 
 

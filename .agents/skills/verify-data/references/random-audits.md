@@ -5,7 +5,7 @@ Sampling is seeded (replayable) and judged blind (the judge cannot agree with th
 ## Affiliation map: how often is it wrong?
 
 ```bash
-python3.12 pipeline/audit_map_sample.py draw --seed <new seed> --size 300
+python3.12 pipeline/audit_map_sample.py draw --field <id> --seed <new seed> --size 300
 # judge every .tmp/map-audit/seed-<seed>/blind-batch-*.json, save decisions-NN.json beside them
 python3.12 pipeline/audit_map_sample.py score --seed <seed>
 ```

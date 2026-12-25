@@ -25,12 +25,15 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aggregation_runtime import available_cpus  # noqa: E402
 from workkey import work_key  # noqa: E402  (shared work-identity helper)
+from aggregate import raw_affiliations  # noqa: E402
+from credit_rules import load_rules  # noqa: E402
 from fields import add_field_argument, get_field  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
 CACHE_DIR = os.path.join(REPO_ROOT, "cache")
 SITE_DATA = os.path.join(REPO_ROOT, "site", "data")
+PUBLISHED_DATA = SITE_DATA
 MAP_CSV = os.path.join(REPO_ROOT, "data", "affiliation-map.csv")
 KNOWN_JSON = os.path.join(REPO_ROOT, "data", "known-strong.json")
 INST_JSON = os.path.join(REPO_ROOT, "data", "institutions.json")
@@ -98,30 +101,19 @@ def load_affiliation_map_dict():
     return mapping
 
 
-def raw_affiliations_resolve_to_education(raw_affils, affil_map, valid_types=None):
-    """True if ANY raw affiliation string resolves to a mapped institution with valid credit type."""
-    if valid_types is None:
-        valid_types = CREDIT_TYPES
-    for raw in raw_affils:
-        row = affil_map.get(raw)
-        if row and row.get("status") in ("auto", "manual", "joint") and row.get("institution_type") in valid_types:
-            return True
-    return False
-
-
-_QUALITY_AFFIL_MAP = {}
+_QUALITY_RULES = None
 _HARVEST_EXCLUDED = frozenset()
 _HARVEST_CREDIT_TYPES = frozenset()
 
 
-def _init_quality_worker(affil_map):
-    global _QUALITY_AFFIL_MAP
-    _QUALITY_AFFIL_MAP = affil_map
+def _init_quality_worker(rules):
+    global _QUALITY_RULES
+    _QUALITY_RULES = rules
 
 
 def _scan_quality_venue(args):
     vkey, cache_dir = args
-    affil_map = _QUALITY_AFFIL_MAP
+    rules = _QUALITY_RULES
     vy_stats = {}
     nested = {}
     vdir = os.path.join(cache_dir, vkey)
@@ -142,7 +134,7 @@ def _scan_quality_venue(args):
                 for a in w.get("authorships", []):
                     s["total"] += 1
                     insts = a.get("institutions") or []
-                    raw = a.get("raw_affiliations") or []
+                    raw = raw_affiliations(a)
                     if insts:
                         clean = True
                         for inst in insts:
@@ -162,7 +154,7 @@ def _scan_quality_venue(args):
                         else:
                             s["native_flawed"] += 1
                     elif raw:
-                        if raw_affiliations_resolve_to_education(raw, affil_map):
+                        if rules.credited(a, year):
                             s["raw_resolved"] += 1
                         else:
                             s["raw_unresolved"] += 1
@@ -172,14 +164,14 @@ def _scan_quality_venue(args):
     return vy_stats, nested
 
 
-def compute_quality_scan(areas, args, affil_map):
+def compute_quality_scan(areas, args, rules):
     """One pass over every cached work, classifying each authorship into:
       - native_clean:  institutions[] resolved AND unambiguous lineage (len 1)
                         AND has country_code AND has type  ("perfect")
       - native_flawed: institutions[] resolved but lineage is ambiguous
                         (len > 1) or missing country_code/type
       - raw_resolved:  no native institutions, but raw_affiliations resolves
-                        to a mapped education institution
+                        to an institution the field credits
       - raw_unresolved: raw_affiliations present but none resolve
       - empty:         neither institutions[] nor raw_affiliations present
 
@@ -204,7 +196,7 @@ def compute_quality_scan(areas, args, affil_map):
     sorted_venues = sorted(v2a)
     worker_count = 1 if getattr(args, "sequential", False) else max(1, getattr(args, "workers", None) or available_cpus())
     if worker_count <= 1 or len(sorted_venues) <= 2:
-        _init_quality_worker(affil_map)
+        _init_quality_worker(rules)
         results = [_scan_quality_venue((vk, CACHE_DIR)) for vk in sorted_venues]
     else:
         ctx = multiprocessing.get_context("spawn")
@@ -212,7 +204,7 @@ def compute_quality_scan(areas, args, affil_map):
             max_workers=min(worker_count, len(sorted_venues)),
             mp_context=ctx,
             initializer=_init_quality_worker,
-            initargs=(affil_map,),
+            initargs=(rules,),
         ) as pool:
             results = list(pool.map(_scan_quality_venue, [(vk, CACHE_DIR) for vk in sorted_venues]))
 
@@ -264,11 +256,23 @@ def is_native_capable(s):
     return (s["native_clean"] + s["native_flawed"]) > 0
 
 
-def load_snapshot():
-    if os.path.exists(COVERAGE_SNAPSHOT):
-        with open(COVERAGE_SNAPSHOT) as f:
-            return json.load(f)
+def load_baseline(name):
+    """The accepted snapshot: beside the data checked, else beside the field's published data."""
+    for folder in (SITE_DATA, PUBLISHED_DATA):
+        path = os.path.join(folder, name)
+        if os.path.exists(path):
+            with open(path) as f:
+                return json.load(f)
     return None
+
+
+def may_accept(all_flags, accept_high=False):
+    """A baseline is never written over a critical finding, nor over a high one nobody reviewed."""
+    return not any(flags["critical"] or (flags["high"] and not accept_high) for flags in all_flags.values())
+
+
+def load_snapshot():
+    return load_baseline(".coverage-snapshot.json")
 
 
 def save_snapshot(vy_stats, global_stats, nested_institutions, affil_map):
@@ -1083,7 +1087,7 @@ def phase3_aggregate(areas, args):
                 )
 
     # 3f. Ranking regression check
-    ranking_snapshot_path = os.path.join(SITE_DATA, ".ranking-snapshot.json")
+    prev_top50 = load_baseline(".ranking-snapshot.json")
     current_ranking = []
     inst_total = defaultdict(float)
     with open(inst_csv) as f:
@@ -1093,9 +1097,7 @@ def phase3_aggregate(areas, args):
         current_ranking.append((iid, total, inst_names.get(iid, iid.split("/")[-1])))
     current_top50 = {iid: (rank, name) for rank, (iid, _, name) in enumerate(current_ranking[:50], 1)}
 
-    if os.path.exists(ranking_snapshot_path):
-        with open(ranking_snapshot_path) as f:
-            prev_top50 = json.load(f)
+    if prev_top50:
         big_movers = []
         new_entries = []
         disappeared = []
@@ -1149,7 +1151,7 @@ def write_report(all_flags, args, global_stats=None):
             f.write(f"- Purity (native-resolved, unambiguous, complete — \"perfect\"): **{purity_pct(global_stats):.1f}%**\n")
             res = resolution_pct(global_stats)
             if res is not None:
-                f.write(f"- Resolution (raw-affiliation strings mapped to education institutions): **{res:.1f}%**\n")
+                f.write(f"- Resolution (raw-affiliation strings mapped to credited institutions): **{res:.1f}%**\n")
             f.write("\n")
 
         total_flags = 0
@@ -1174,7 +1176,7 @@ def write_report(all_flags, args, global_stats=None):
 
 
 def main():
-    global CACHE_DIR, SITE_DATA, COVERAGE_SNAPSHOT, AREAS_JSON, CREDIT_TYPES
+    global CACHE_DIR, SITE_DATA, PUBLISHED_DATA, COVERAGE_SNAPSHOT, AREAS_JSON, CREDIT_TYPES
     parser = argparse.ArgumentParser(description="Verify pipeline data quality for a field.")
     add_field_argument(parser, default="ece")
     parser.add_argument("--phase", type=int, choices=[1, 2, 3, 4, 5], default=None,
@@ -1190,6 +1192,8 @@ def main():
     parser.add_argument("--areas-json", default=None, help="Path to areas registry (default: field-specific areas.json)")
     parser.add_argument("--update-snapshots", action="store_true",
                         help="Write this run's snapshots as the new baseline")
+    parser.add_argument("--accept-high", action="store_true",
+                        help="With --update-snapshots: the high findings were reviewed and are known")
     parser.add_argument("--workers", type=int, default=None,
                         help="Number of worker processes (default: all available CPUs)")
     parser.add_argument("--sequential", action="store_true",
@@ -1199,6 +1203,7 @@ def main():
     field_cfg = get_field(args.field) if args.field else get_field("ece")
     CACHE_DIR = os.path.realpath(args.cache_dir or field_cfg.cache_path)
     SITE_DATA = os.path.realpath(args.data_dir or field_cfg.site_data_path)
+    PUBLISHED_DATA = os.path.realpath(field_cfg.site_data_path)
     AREAS_JSON = os.path.realpath(args.areas_json or field_cfg.areas_path)
     COVERAGE_SNAPSHOT = os.path.join(SITE_DATA, '.coverage-snapshot.json')
     CREDIT_TYPES = set(field_cfg.default_credit_types)
@@ -1227,8 +1232,7 @@ def main():
     vy_stats = global_stats = nested_institutions = prev_snapshot = None
     if need_scan:
         print("Scanning cache/ for authorship quality (coverage/purity/lineage)...")
-        affil_map = load_affiliation_map_dict()
-        vy_stats, global_stats, nested_institutions = compute_quality_scan(areas, args, affil_map)
+        vy_stats, global_stats, nested_institutions = compute_quality_scan(areas, args, load_rules(field_cfg))
         prev_snapshot = load_snapshot()
 
     if args.all or args.phase == 1:
@@ -1244,7 +1248,7 @@ def main():
         import verify_global
         workers = 1 if args.sequential else (args.workers or available_cpus())
         all_flags["Phase 4: Global Audit"] = verify_global.run(
-            areas, CACHE_DIR, SITE_DATA, args.area, workers=workers)
+            areas, field_cfg, CACHE_DIR, SITE_DATA, args.area, workers=workers)
     if args.all or args.phase == 5:
         # Author lists: missing, truncated, repeated, group-named, garbled; see verify_authors.py.
         import verify_authors
@@ -1254,12 +1258,13 @@ def main():
     # Persist the new snapshot AFTER both phases have diffed against the
     # previous one, so this run's regression checks compare against the
     # prior run, not against themselves.
-    if need_scan and args.update_snapshots and not any(
-            flags["critical"] or flags["high"] for flags in all_flags.values()):
+    accepted = args.update_snapshots and may_accept(all_flags, args.accept_high)
+    if args.update_snapshots and not accepted:
+        print("\nSnapshots not updated: critical findings, or high ones not passed with --accept-high.")
+    if need_scan and accepted:
         affil_map = load_affiliation_map_dict()
         save_snapshot(vy_stats, global_stats, nested_institutions, affil_map)
-    if args.update_snapshots and hasattr(args, "_ranking_snapshot") and not any(
-            flags["critical"] or flags["high"] for flags in all_flags.values()):
+    if accepted and hasattr(args, "_ranking_snapshot"):
         with open(os.path.join(SITE_DATA, ".ranking-snapshot.json"), "w") as f:
             json.dump(args._ranking_snapshot, f, indent=2)
 

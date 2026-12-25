@@ -23,6 +23,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aggregate import raw_affiliations  # noqa: E402
+from front_matter import is_research  # noqa: E402
 from source_api import utc_now  # noqa: E402
 from workkey import short_id  # noqa: E402
 
@@ -191,15 +193,19 @@ def append_ledger(entries, path=None):
 # --------------------------------------------------------------------------
 # queue
 
-def string_weights(cache_dirs):
+def string_weights(cache_dirs, venues=None):
     """raw string -> (occurrences, credited-share) over authorships the map serves.
 
     aggregate.py consults the map only when an authorship has no institutions,
-    so only those authorships count toward a string's impact.
+    so only those authorships count toward a string's impact. `venues` limits
+    the count to one field's venues in a cache that fields share.
     """
     occ, share = Counter(), Counter()
     for cache_dir in cache_dirs:
         for path in sorted(glob.glob(os.path.join(cache_dir, "*", "*", "works.jsonl"))):
+            venue = os.path.basename(os.path.dirname(os.path.dirname(path)))
+            if venues is not None and venue not in venues:
+                continue
             with open(path, "rb") as handle:
                 if handle.read(40).startswith(b"version https://git-lfs"):
                     continue
@@ -208,11 +214,13 @@ def string_weights(cache_dirs):
                     if not line.strip():
                         continue
                     work = json.loads(line)
+                    if not is_research(work, venue):
+                        continue
                     authors = work.get("authorships") or []
                     for author in authors:
                         if author.get("institutions"):
                             continue
-                        raws = author.get("raw_affiliations") or []
+                        raws = raw_affiliations(author)
                         for raw in raws:
                             occ[raw] += 1
                             share[raw] += 1.0 / (len(authors) * len(raws))

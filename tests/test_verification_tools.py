@@ -13,8 +13,7 @@ import audit_bylines as B
 import audit_map_sample as S
 import dropped_credit as D
 import verify_authors as V
-
-CREDIT = {'education', 'facility', 'government', 'nonprofit'}
+from credit_rules import CreditRules
 
 
 def map_row(raw, iid='I1', name='Uni', kind='education', status='auto', cc='US', via=''):
@@ -126,10 +125,10 @@ class DroppedCreditTests(unittest.TestCase):
     types = {'I1': 'education', 'I2': 'company'}
 
     def reason(self, author, doi='10.1/x', native=True, amap=None, negative=frozenset()):
-        return D.classify_author(author, doi, native, amap or {}, self.types, negative, CREDIT)[0]
+        return D.classify_author(author, 2020, doi, native, CreditRules(amap or {}), self.types, negative)[0]
 
     def test_reasons(self):
-        credited = {'institutions': [{'id': 'https://openalex.org/I1', 'type': 'education'}]}
+        credited = {'institutions': [{'id': 'https://openalex.org/I1', 'display_name': 'Uni', 'type': 'education'}]}
         self.assertIsNone(self.reason(credited))
         self.assertEqual(self.reason({'institutions': [{'id': 'https://openalex.org/I2', 'type': 'company'}]}), 'openalex_noncredit')
         self.assertEqual(self.reason({'institutions': [{'id': 'https://openalex.org/I1', 'type': None, 'display_name': 'Tampere'}]}),
@@ -148,7 +147,6 @@ class BylineAuditTests(unittest.TestCase):
         for cached, reference in (
             ('Tang Pin', 'Pin Tang'),
             ('Itoh Jun-ichi', 'Jun-Ichi Itoh'),
-            ('Claus J. Løland', 'Claus J. Loland'),
             ('Stefan Hoeche', 'Stefan Höche'),
             ('Grégoire Abessolo Ondoa', 'Gregoire Ondoa Abessolo'),
         ):
@@ -174,6 +172,20 @@ class BylineAuditTests(unittest.TestCase):
             B.compare_bylines(doi, ['Tang Pin', 'Ye Tang'], ['Ye Tang', 'Pin Tang']),
             'reordered',
         )
+
+    def test_letters_that_do_not_decompose_still_match(self):
+        for cached, reference in (('Claus J. Løland', 'Claus J. Loland'), ('Szymon M. Kiełbasa', 'S. M. Kielbasa'),
+                                  ('Ertuğrul Kılıç', 'Ertugrul Kilic')):
+            with self.subTest(cached=cached):
+                self.assertEqual(B.compare_bylines('10.1/example', [cached], [reference]), 'exact')
+
+    def test_a_consortium_beside_its_people_is_not_a_missing_author(self):
+        people = [{'given': 'Ada', 'family': 'Lovelace'}, {'given': 'Jan', 'family': 'Kowalski'}]
+        group = {'name': 'Example Working Group'}
+        names = ['Ada Lovelace', 'Jan Kowalski']
+        self.assertEqual(B.compare_with_message('10.1/x', names, {'author': [*people, group]}), 'exact')
+        self.assertEqual(B.compare_with_message('10.1/x', names[:1], {'author': [*people, group]}), 'cache_short')
+        self.assertEqual(B.compare_with_message('10.1/x', ['Example Working Group'], {'author': [group]}), 'exact')
 
     def test_comparison_outcomes(self):
         self.assertEqual(B.compare(['a', 'b'], ['a', 'b']), 'exact')

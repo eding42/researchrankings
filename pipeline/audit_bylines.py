@@ -51,7 +51,7 @@ REPORT_DIR = os.path.join(REPO_ROOT, "data", "reports")
 USER_AGENT = "ece-rankings-byline-audit/1.0"
 BAD = ("reordered", "names_differ", "cache_short", "cache_long", "different")
 MIN_OVERLAP = 0.6
-TRANSLITERATIONS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "æ": "ae", "œ": "oe"})
+TRANSLITERATIONS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "æ": "ae", "œ": "oe", "ı": "i", "ß": "ss"})
 GERMAN_DIGRAPHS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})
 
 # Reviewed short publication names are pinned to a DOI and one-based author
@@ -68,8 +68,8 @@ REVIEWED_VARIANTS = {
 
 def family_key(name):
     """Last token of a name, ASCII-folded. 'Hector J. Sussmann' -> 'sussmann'."""
-    name = re.sub("[\u2010-\u2015\u2212]", "-", name or "")
-    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    name = re.sub("[\u2010-\u2015\u2212]", "-", name or "").casefold().translate(TRANSLITERATIONS)
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
     name = re.sub(r"\b(jr|sr|ii|iii|phd|sj)\b\.?", "", name)
     parts = re.findall(r"[a-z]+", name)
     return parts[-1] if parts else ""
@@ -82,9 +82,19 @@ def name_tokens(name):
     return sorted(re.findall(r"[a-z]+", name))
 
 
-def crossref_names(message):
+def crossref_names(message, people_only=False):
+    """Crossref files a consortium as an author with a `name` and no family name."""
     return [" ".join(filter(None, [a.get("given"), a.get("family") or a.get("name")]))
-            for a in message.get("author") or []]
+            for a in message.get("author") or [] if a.get("family") or not people_only]
+
+
+def compare_with_message(doi, cached, message):
+    """Compare a byline with Crossref's, which may list the consortium beside its people."""
+    outcome = compare_bylines(doi, cached, crossref_names(message))
+    people = crossref_names(message, people_only=True)
+    if outcome in BAD and len(cached) == len(people):
+        return compare_bylines(doi, cached, people)
+    return outcome
 
 
 def compare(cached, reference):
@@ -203,7 +213,7 @@ def main():
     for venue, year, doi, cached in sample:
         message = fetch(doi)
         reference = crossref_names(message) if message else []
-        outcome = compare_bylines(doi, cached, reference)
+        outcome = compare_with_message(doi, cached, message or {})
         results[outcome] += 1
         by_venue[venue][outcome] += 1
         if (outcome in BAD or outcome == "name_variant") and len(examples[outcome]) < 6:
