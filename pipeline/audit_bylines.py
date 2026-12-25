@@ -88,13 +88,10 @@ def crossref_names(message, people_only=False):
             for a in message.get("author") or [] if a.get("family") or not people_only]
 
 
-def compare_with_message(doi, cached, message):
-    """Compare a byline with Crossref's, which may list the consortium beside its people."""
-    outcome = compare_bylines(doi, cached, crossref_names(message))
-    people = crossref_names(message, people_only=True)
-    if outcome in BAD and len(cached) == len(people):
-        return compare_bylines(doi, cached, people)
-    return outcome
+def reference_names(message, cached):
+    """Crossref's byline, without the consortium when only the people match in number."""
+    names, people = crossref_names(message), crossref_names(message, people_only=True)
+    return people if len(names) != len(cached) == len(people) else names
 
 
 def compare(cached, reference):
@@ -141,18 +138,32 @@ def compare_bylines(doi, cached, reference):
     if outcome in ("exact", "reordered"):
         return outcome
 
-    for i, (old, new) in enumerate(zip(cached, reference)):
-        if cached_keys[i] == reference_keys[i]:
-            continue
-        if cached_names[i] and cached_names[i] == reference_names[i]:
-            continue
-        old_digraphs = variant_tokens(old, digraphs=True)
-        if old_digraphs and old_digraphs == variant_tokens(new, digraphs=True):
-            continue
-        if REVIEWED_VARIANTS.get((doi.lower(), i + 1)) == (old, new):
-            continue
-        return outcome
-    return "name_variant"
+    return outcome if wrong_authors(doi, cached, reference) else "name_variant"
+
+
+def same_author(doi, position, old, new):
+    """Whether two names at one position are the same name, spelling aside."""
+    if family_key(old) == family_key(new):
+        return True
+    names = variant_tokens(old)
+    if names and names == variant_tokens(new):
+        return True
+    digraphs = variant_tokens(old, digraphs=True)
+    if digraphs and digraphs == variant_tokens(new, digraphs=True):
+        return True
+    return REVIEWED_VARIANTS.get((doi.lower(), position)) == (old, new)
+
+
+def wrong_authors(doi, cached, reference):
+    """How many authors differ. One missing author does not count against everyone after them.
+
+    A paper-level rate grows with the length of the byline, so fields with
+    long bylines need this to be compared with the others.
+    """
+    if len(cached) == len(reference):
+        return sum(not same_author(doi, i + 1, old, new) for i, (old, new) in enumerate(zip(cached, reference)))
+    ours, theirs = (Counter(map(family_key, names)) for names in (cached, reference))
+    return max(sum((ours - theirs).values()), sum((theirs - ours).values()))
 
 
 def collect(cache_dir, registry, seed, size, all_areas=False):
@@ -210,10 +221,14 @@ def main():
         registry = json.load(handle)
     sample, pool_size = collect(os.path.realpath(cache_dir), registry, args.seed, args.size, args.all_areas)
     results, by_venue, examples = Counter(), defaultdict(Counter), defaultdict(list)
+    authors = wrong = 0
     for venue, year, doi, cached in sample:
         message = fetch(doi)
-        reference = crossref_names(message) if message else []
-        outcome = compare_with_message(doi, cached, message or {})
+        reference = reference_names(message, cached) if message else []
+        outcome = compare_bylines(doi, cached, reference)
+        if reference:
+            authors += len(reference)
+            wrong += wrong_authors(doi, cached, reference)
         results[outcome] += 1
         by_venue[venue][outcome] += 1
         if (outcome in BAD or outcome == "name_variant") and len(examples[outcome]) < 6:
@@ -227,7 +242,8 @@ def main():
              f"{len(sample)} works sampled from {pool_size:,}; {judged} had a Crossref author list.", "",
              "Recognized name variants count as matches. Author positions and byline length still matter.", "",
              "| outcome | works |", "|---|---|"] + [f"| {k} | {v} |" for k, v in results.most_common()]
-    lines += ["", f"**Mismatched bylines: {p:.1%} (95% interval {low:.1%} to {high:.1%}).**", ""]
+    lines += ["", f"**Mismatched bylines: {p:.1%} (95% interval {low:.1%} to {high:.1%}).**", "",
+              f"Authors that differ: {wrong} of {authors:,} ({wrong / max(authors, 1):.2%}).", ""]
     for outcome, rows in examples.items():
         lines += [f"## {outcome}"] + [f"- {r}" for r in rows] + [""]
     worst = sorted(((sum(c[k] for k in BAD) / max(sum(v for kk, v in c.items() if kk != 'no_reference'), 1), v, sum(c.values()))

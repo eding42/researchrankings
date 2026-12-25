@@ -183,9 +183,16 @@ class BylineAuditTests(unittest.TestCase):
         people = [{'given': 'Ada', 'family': 'Lovelace'}, {'given': 'Jan', 'family': 'Kowalski'}]
         group = {'name': 'Example Working Group'}
         names = ['Ada Lovelace', 'Jan Kowalski']
-        self.assertEqual(B.compare_with_message('10.1/x', names, {'author': [*people, group]}), 'exact')
-        self.assertEqual(B.compare_with_message('10.1/x', names[:1], {'author': [*people, group]}), 'cache_short')
-        self.assertEqual(B.compare_with_message('10.1/x', ['Example Working Group'], {'author': [group]}), 'exact')
+        def compare(cached, authors):
+            return B.compare_bylines('10.1/x', cached, B.reference_names({'author': authors}, cached))
+        self.assertEqual(compare(names, [*people, group]), 'exact')
+        self.assertEqual(compare(names[:1], [*people, group]), 'cache_short')
+        self.assertEqual(compare(['Example Working Group'], [group]), 'exact')
+
+    def test_wrong_authors_counts_people_not_papers(self):
+        reference = ['Ada Lovelace', 'Jan Kowalski', 'Ye Tang']
+        self.assertEqual(B.wrong_authors('10.1/x', ['Ada Lovelace', 'Jan Kowalsky', 'Tang Ye'], reference), 1)
+        self.assertEqual(B.wrong_authors('10.1/x', ['Jan Kowalski', 'Ye Tang'], reference), 1)
 
     def test_comparison_outcomes(self):
         self.assertEqual(B.compare(['a', 'b'], ['a', 'b']), 'exact')
