@@ -381,3 +381,12 @@ test('candidate locale renders and retains ranking filters', {
   assert.equal(new URL(page.url()).pathname, '/methodology');
   assert.deepEqual(errors, []);
 });
+
+test('Persian search accepts Arabic keyboard letters', () => {
+  const rows = [{ name: 'Amirkabir University of Technology', aliases: ['دانشگاه صنعتی امیرکبیر'] }, { name: 'Shiraz University', aliases: ['دانشگاه شیراز'] }];
+  const find = query => searchRows(rows, query, row => row.name, row => row.aliases, 'fa').map(row => row.name);
+  assert.deepEqual(find('اميركبير'), ['Amirkabir University of Technology']);
+  assert.deepEqual(find('امیرکبیر'), ['Amirkabir University of Technology']);
+  assert.deepEqual(find('شيراز'), ['Shiraz University']);
+  assert.deepEqual(find('shiraz'), ['Shiraz University']);
+});

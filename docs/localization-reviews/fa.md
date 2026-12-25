@@ -20,8 +20,14 @@ official sources for the University of Tehran, Amirkabir University of
 Technology and Isfahan University of Technology. Institutions without a verified
 local name display their English name.
 
+## 2026-12-24 review
+
+The user chose Claude Sonnet 5.6 (high effort) to review the GPT-6.2 draft. It read the catalog against the English source and inspected Chromium pages at 320, 390 and 1280 px. This is an AI review; no fluent speaker has read the wording. The corrected text comes from Claude, so a model from another family still has to check it.
+
+Fixed: search now accepts the yeh and kaf typed on Arabic keyboards, two notes no longer blur how areas and hidden institutions count, two table headings no longer overlap or scroll sideways on phones, and the coverage page keeps its earlier height in every language. Added four university names, each found on the cited official page. The University of Tehran page showed a bot check; its [press site](https://press.ut.ac.ir/) confirms the spelling. The coverage table follows the page and runs right to left, unlike the interactive timelines.
+
 - [x] Every public page type is translated and catalog validation passes (109 preview pages)
-- [ ] The user chose the review models for this run
+- [x] The user chose the review models for this run
 - [ ] A reviewer from a different model family checked the rendered pages and later changes, and each finding is resolved or recorded
 - [x] Methodology matches the English credit, score, and inclusion rules (draft author's check)
 - [x] Each local university name has an official source; the rest use English

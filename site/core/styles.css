@@ -435,8 +435,8 @@ table.breakdown tr.zero { color: var(--faint); }
   table.breakdown th:nth-child(2) { width: 15%; }
   table.breakdown .num { padding-inline-start: 4px; }
   table.breakdown thead th { white-space: normal; }
-  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru)) { white-space: normal; }
-  .inst-areas:lang(ru) thead th, .inst-areas:lang(ru) thead th abbr { white-space: normal; }
+  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru), :lang(fa)) { white-space: normal; }
+  .inst-areas:is(:lang(ru), :lang(fa)) thead th, .inst-areas:is(:lang(ru), :lang(fa)) thead th abbr { white-space: normal; }
 
   .site-footer { margin-top: 32px; }
   .site-footer .wrap { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
@@ -544,7 +544,7 @@ table.breakdown tr.zero { color: var(--faint); }
 
 /* ---- Data coverage grid ---- */
 .cov { border-collapse: separate; border-spacing: 2px; margin-block: 0 10px; margin-inline-start: -2px; font-size: 13px; }
-.cov th[scope="row"] { width: 280px; min-width: 280px; max-width: 280px; padding-inline-end: 10px; text-align: start; font-weight: normal; line-height: 1.3; }
+.cov th[scope="row"] { width: 280px; min-width: 280px; max-width: 280px; padding: 0; padding-inline-end: 10px; text-align: start; font-weight: normal; line-height: 1.3; }
 .cov-group th { padding: 6px 0 0; text-align: start; font-size: 12px; font-weight: normal; color: var(--muted); }
 .cov td { position: relative; padding: 0; line-height: 0; }
 .cov-year { position: relative; width: 14px; height: 16px; padding: 0; font-size: 11px; font-weight: normal; color: var(--muted); }

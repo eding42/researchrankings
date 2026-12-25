@@ -571,5 +571,35 @@
       ],
       "source": "https://www.yildiz.edu.tr/"
     }
+  },
+  "https://openalex.org/I133529467": {
+    "fa": {
+      "name": "دانشگاه صنعتی شریف",
+      "aliases": [
+        "شریف"
+      ],
+      "source": "https://ac.sharif.ir/"
+    }
+  },
+  "https://openalex.org/I80543232": {
+    "fa": {
+      "name": "دانشگاه صنعتی خواجه نصیرالدین طوسی",
+      "aliases": [],
+      "source": "https://kntu.ac.ir/"
+    }
+  },
+  "https://openalex.org/I166459259": {
+    "fa": {
+      "name": "دانشگاه شیراز",
+      "aliases": [],
+      "source": "https://journals.shirazu.ac.ir/"
+    }
+  },
+  "https://openalex.org/I48379061": {
+    "fa": {
+      "name": "دانشگاه شهید بهشتی",
+      "aliases": [],
+      "source": "https://journals.sbu.ac.ir/"
+    }
   }
 }
