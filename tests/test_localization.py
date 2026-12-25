@@ -136,6 +136,21 @@ class LocalizationTests(unittest.TestCase):
         error = (self.stage / 'zh-hans/404.html').read_text(encoding='utf-8')
         self.assertIn('href="/zh-hans/"', error)
 
+    def test_persian_writing_direction_and_ascii_digits(self):
+        paths = self.install('fa')
+        self.assertIn('fa/404.html', paths)
+        self.assertIn('fa/earth-space/coverage.html', paths)
+        for name in paths:
+            page = (self.stage / name).read_text(encoding='utf-8')
+            self.assertIn('<html lang="fa" dir="rtl">', page)
+            self.assertNotRegex(page, r'[يك٠-٩۰-۹]')
+        english = (self.stage / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('<html lang="en">', english)
+        self.assertIn('<a dir="rtl" href="/fa/" lang="fa" hreflang="fa"', english)
+        methodology = (self.stage / 'fa/methodology.html').read_text(encoding='utf-8')
+        self.assertIn('score = (∏ (1 + count<sub>i</sub>))', methodology)
+        self.assertNotIn('/fa/', (self.stage / 'sitemap.xml').read_text(encoding='utf-8'))
+
     def test_missing_dynamic_message_fails_validation(self):
         self.update_catalog(lambda entry: entry['messages'].pop('Updated {date}'))
         with self.assertRaisesRegex(ValueError, 'missing.*Updated'):
