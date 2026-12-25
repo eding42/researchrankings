@@ -48,7 +48,6 @@ class ReleaseTests(unittest.TestCase):
     def add_sister_sites(self, site):
         for name in ('biology', 'earth-space'):
             (site / name / 'data').mkdir(parents=True)
-            (site / name / 'index.html').write_text('fixture')
             files = {'areas.json': json.dumps(self.registry), 'institutions.json': '{}', 'a.json': '[]'}
             for file, text in files.items():
                 (site / name / 'data' / file).write_text(text)
@@ -59,13 +58,16 @@ class ReleaseTests(unittest.TestCase):
                 'artifacts': {file: {'sha256': hashlib.sha256(text.encode()).hexdigest()}
                               for file, text in files.items()}}))
             self.write_bootstrap(site / name, manifest)
+            digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
+            (site / name / 'index.html').write_text(f'<tbody id="ranking-body" data-prerender="{digest}">')
         for name in CORE_FILES:
             target = site / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text('fixture')
-        (site / 'institution/example').mkdir(parents=True)
-        (site / 'institution/index.html').write_text('fixture')
-        (site / 'institution/example/index.html').write_text('fixture')
+        for root in (site, site / 'biology', site / 'earth-space'):
+            (root / 'institution/example').mkdir(parents=True)
+            (root / 'institution/index.html').write_text('fixture')
+            (root / 'institution/example/index.html').write_text('fixture')
 
     def test_packager_preserves_unrelated_existing_directory(self):
         out = self.path / 'unrelated'
@@ -134,6 +136,12 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'bootstrap.json is out of date'):
             package(site, out)
         self.write_bootstrap(site / 'biology', site / 'biology/data/manifest.json')
+        # Every field's ranking must match its own data.
+        page = (site / 'biology/index.html').read_text()
+        (site / 'biology/index.html').write_text(f'<tbody id="ranking-body" data-prerender="{"0" * 64}">')
+        with self.assertRaisesRegex(ValueError, 'biology/index.html ranking is out of date'):
+            package(site, out)
+        (site / 'biology/index.html').write_text(page)
         # Release CSVs sit beside the data but are never published.
         (site / 'biology/data/inst-area-year.csv').write_text('x')
         package(site, out)

@@ -1,7 +1,6 @@
 import { sharedPageAsset, tr, th, uiAreaLabels } from './localization.js';
 
-// Which years of each ECE venue are in the rankings (from coverage-data.json),
-// or the registered venue list (from data/areas.json) on sister coverage pages.
+// Which years of each venue are in the rankings, from coverage-data.json.
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 export const shortName = (name) => /\(([^()]+)\)\s*$/.exec(name)?.[1] || name;
@@ -39,22 +38,11 @@ export function renderCoverage({ first, last, areas }) {
 async function init() {
   const out = document.getElementById('venues');
   if (!out) return;
-  const legendAbsent = document.getElementById('legend-absent');
   try {
-    if (legendAbsent) {
-      const res = await fetch(sharedPageAsset('coverage-data.json'));
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      out.innerHTML = renderCoverage(data);
-      legendAbsent.hidden = !out.querySelector('.cov-absent');
-    } else {
-      const res = await fetch(sharedPageAsset('data/areas.json'));
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const { areas } = await res.json();
-      out.innerHTML = Object.values(areas).map((area) =>
-        `<section><h2>${esc(uiAreaLabels[area.name] || area.name)}${area.default_on ? '' : ` <span class="muted">${th('off by default')}</span>`}</h2>` +
-        `<ul>${(area.venues || []).map((v) => `<li>${esc(v.display || v.key)}</li>`).join('')}</ul></section>`).join('');
-    }
+    const res = await fetch(sharedPageAsset('coverage-data.json'));
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    out.innerHTML = renderCoverage(await res.json());
+    document.getElementById('legend-absent').hidden = !out.querySelector('.cov-absent');
   } catch {
     out.innerHTML = `<p class="error">${th('Could not load the venue list.')}</p>`;
   }

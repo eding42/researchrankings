@@ -38,7 +38,7 @@
       "capabilities": {
         "has_sector_filter": false,
         "strict_manifest_checksums": true,
-        "prerender_institutions": false
+        "prerender_institutions": true
       },
       "aliases": ["bio", "biology", "biosciences"]
     },
@@ -58,7 +58,7 @@
       "capabilities": {
         "has_sector_filter": true,
         "strict_manifest_checksums": true,
-        "prerender_institutions": false
+        "prerender_institutions": true
       },
       "aliases": ["earth-space", "earth_space", "geo", "space"]
     }

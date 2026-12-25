@@ -145,8 +145,24 @@ def site_files(root, label):
         public.append(relative)
     for relative in public:
         check_asset(root / relative, f'{label}/{relative}')
+    institution_pages(root)
+    check_prerendered(root)
     check_data(root, registry, public)
     return public
+
+
+def institution_pages(root):
+    """The pages prerender_site.mjs writes, together with the ranking in index.html."""
+    pages = sorted(p.relative_to(root).as_posix() for p in (root / 'institution').rglob('*') if p.is_file())
+    if 'institution/index.html' not in pages or any(not p.endswith('/index.html') for p in pages):
+        raise ValueError(f'{root.name}/institution/ is missing or holds unexpected files; run: node pipeline/prerender_site.mjs')
+    return pages
+
+
+def check_prerendered(root):
+    prerendered = re.search(r'<tbody id="ranking-body" data-prerender="([0-9a-f]{64})">', (root / 'index.html').read_text())
+    if not prerendered or prerendered.group(1) != hashlib.sha256((root / 'data/manifest.json').read_bytes()).hexdigest():
+        raise ValueError(f'{root.name}/index.html ranking is out of date; run: node pipeline/prerender_site.mjs')
 
 
 def sister_files(site):
@@ -229,18 +245,12 @@ def package(site, output, preview_locales=(), field=None):
     public += data
     public += faculty_files(site)
     public += sister_files(site)
-    # Institution pages come from prerender_site.mjs, together with the ranking in index.html.
-    pages = sorted(p.relative_to(site).as_posix() for p in (site / 'institution').rglob('*') if p.is_file())
-    if 'institution/index.html' not in pages or any(not p.endswith('/index.html') for p in pages):
-        raise ValueError('institution/ is missing or holds unexpected files; run: node pipeline/prerender_site.mjs')
-    public += pages
+    public += institution_pages(site)
     for relative in public:
         if relative.split('/')[0] not in SISTER_SITES:
             check_asset(site / relative, relative)
     check_data(site, registry, data)
-    prerendered = re.search(r'<tbody id="ranking-body" data-prerender="([0-9a-f]{64})">', (site / 'index.html').read_text())
-    if not prerendered or prerendered.group(1) != hashlib.sha256((site / 'data/manifest.json').read_bytes()).hexdigest():
-        raise ValueError('index.html ranking is out of date; run: node pipeline/prerender_site.mjs')
+    check_prerendered(site)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='ecerankings-package-', dir=output.parent) as tmp:
         stage, sites = pathlib.Path(tmp) / 'public', pathlib.Path(tmp) / 'sites'

@@ -27,7 +27,7 @@ class TestPackageAndVerifyFieldCLI(unittest.TestCase):
             self.assertTrue((out_path / "core/rank.js").is_file())
             self.assertTrue((out_path / "index.html").is_file())
             self.assertFalse((out_path / "earth-space").exists())
-            self.assertFalse((out_path / "institution").exists())
+            self.assertTrue((out_path / "institution/index.html").is_file())
 
     def test_verify_field_unknown_area_validation(self):
         # ECE does not have 'astronomy'
