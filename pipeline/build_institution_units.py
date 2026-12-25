@@ -108,7 +108,7 @@ def nearest_parents(unit, records):
 
 
 def build(rows, fields, records, existing):
-    corrections = type_corrections('biology')
+    corrections = type_corrections()
     table = []
     for unit in sorted(rows, key=lambda i: (-rows[i], i)):
         parents = nearest_parents(unit, records)

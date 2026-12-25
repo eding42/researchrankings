@@ -8,7 +8,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'pipeline')
 import aggregate  # noqa: E402
 from build_release import institution_metadata  # noqa: E402
 from fields import get_field  # noqa: E402
-from institution_umbrellas import Umbrellas  # noqa: E402
+from institution_umbrellas import OPEN, Umbrellas  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -80,7 +80,7 @@ MEDICAL_SCHOOLS = {unit: rules for unit, rules in UNITS.rules.items() if unit.rs
 def resolve(*institutions, umbrellas=UNITS, year=2024):
     return aggregate.resolve_authorship(
         {'institutions': list(institutions)}, {}, {}, {'education'}, umbrellas=umbrellas, year=year,
-        corrections=aggregate.type_corrections('biology'))[0]
+        corrections=aggregate.type_corrections())[0]
 
 
 def credited(*institutions):
@@ -92,7 +92,7 @@ class BiologyInstitutionIdTests(unittest.TestCase):
         self.assertEqual(len(MEDICAL_SCHOOLS), 19)
         for unit, rules in MEDICAL_SCHOOLS.items():
             with self.subTest(unit):
-                self.assertEqual([(r.start, r.end, len(r.targets)) for r in rules], [(2005, 2026, 1)])
+                self.assertEqual([(r.start, r.end, len(r.targets)) for r in rules], [(2005, OPEN, 1)])
                 self.assertEqual(rules[0].targets[0].name, OPENALEX_NAMES.get(rules[0].targets[0].id.rsplit('/', 1)[-1]))
         corrections = json.loads((ROOT / 'data/institution-metadata-corrections.json').read_text())
         for row in corrections:
@@ -135,8 +135,10 @@ class BiologyCreditTests(unittest.TestCase):
                     {'id': url('I136199984'), 'name': 'Harvard University', 'country': 'US'},
                     {'id': url('I63966007'), 'name': 'Massachusetts Institute of Technology', 'country': 'US'},
                 ]}
+        ongoing = institution('I4210155419', kind='facility')
+        still = {**rule, 'unit_id': url('I4210155419'), 'to_year': 2025, 'targets': rule['targets'][:1]}
         scenario = {'schema_version': 2, 'from_year': 2016,
-                    'to_year': 2025, 'decisions': [rule]}
+                    'to_year': 2025, 'decisions': [rule, still]}
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / 'scenario.json'
             path.write_text(json.dumps(scenario))
@@ -146,9 +148,17 @@ class BiologyCreditTests(unittest.TestCase):
             return set(resolve(*institutions, umbrellas=umbrellas, year=year))
 
         self.assertEqual(owners(unit, year=2017), set())
+        # A decision that reaches the last reviewed year continues; one that ended does not.
         self.assertEqual(owners(unit, year=2023), set())
+        self.assertEqual(owners(ongoing, year=2026), {url('I136199984')})
         self.assertEqual(owners(unit, year=2018), {url('I136199984'), url('I63966007')})
         self.assertEqual(owners(unit, harvard, unrelated, year=2022), {url('I136199984'), url('I32971472')})
+
+    def test_a_university_listed_under_its_former_name_keeps_the_credit(self):
+        # Institut Jacques Monod belongs to Paris Cité, formed from Paris Diderot and Paris Descartes in 2019.
+        monod, diderot = institution('I4210113761', kind='facility'), institution('I4387154366', country='FR')
+        self.assertEqual(set(resolve(monod, year=2018)), {url('I204730241')})
+        self.assertEqual(set(resolve(monod, diderot, year=2018)), {url('I4387154366')})
 
     def aggregate(self, works):
         """Biology's credit tables for these works, through the engine every field uses."""
@@ -158,14 +168,14 @@ class BiologyCreditTests(unittest.TestCase):
             path.write_text(''.join(json.dumps(w) + '\n' for w in works))
             return aggregate.process_venues(
                 ['venue'], {'venue': ('area', 'Area')}, None, {'Shanghai Medical College': FUDAN_SCHOOL}, cache_dir=tmp,
-                prepared=True, umbrellas=UNITS, corrections=aggregate.type_corrections('biology'),
+                prepared=True, umbrellas=UNITS, corrections=aggregate.type_corrections(),
                 research_filter=aggregate.field_research_filter(BIOLOGY))
 
     def test_merged_university_outside_the_us_keeps_its_country_and_type(self):
         with tempfile.TemporaryDirectory() as tmp:
             metadata = institution_metadata(
                 [{'institution_id': url('I24943067'), 'institution_name': 'Fudan University'}],
-                pathlib.Path(tmp), {'areas': {}}, workers=1, field_id='biology', umbrellas=UNITS)
+                pathlib.Path(tmp), {'areas': {}}, workers=1, umbrellas=UNITS)
         self.assertEqual(metadata, {url('I24943067'): {'name': 'Fudan University', 'country': 'CN', 'type': 'education'}})
 
     def test_affiliation_text_under_openalex_s_own_field_name_is_mapped(self):
