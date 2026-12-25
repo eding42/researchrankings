@@ -170,7 +170,7 @@ class ScanTests(unittest.TestCase):
             self.assertEqual(clean[('icra', 2020)]['repeats'], 0)
 
     def test_biology_global_audit_uses_biology_research_filter(self):
-        from aggregate_biosciences import is_research_article
+        from front_matter import is_research_article
 
         with tempfile.TemporaryDirectory() as tmp:
             year = Path(tmp) / 'science' / '2020'

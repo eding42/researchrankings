@@ -200,12 +200,11 @@ The builder checks source hashes, rejects writes into the field's site data,
 aggregates, splits, writes `institutions.json` (name, country, and the type each
 institution was credited under), reconciles credit across the CSV and JSON
 artifacts, and records code, input and artifact hashes in `manifest.json`.
-Biology's aggregator also produces all-institution tables; the release keeps the
-education-only tables the site ranks. Direct aggregation must always be
-followed by splitting.
+All fields use one credit engine, `aggregate.py`; `data/fields.json` sets what
+differs. Direct aggregation must always be followed by splitting.
 
-When present, `data/institution-umbrellas-biology.json` supplies the reviewed
-Biology rules. The builder copies the rules into the candidate and records their
+A field with `institution_umbrellas` in `data/fields.json` credits the reviewed
+units in that file to their universities. The builder copies the rules into the candidate and records their
 hash. Promotion checks that copy against the rules in the checkout.
 Passing `--institution-umbrellas` to the builder creates a comparison preview
 that cannot be promoted.
@@ -321,9 +320,11 @@ npx wrangler pages deploy dist --project-name ecerankings --branch main
 ```
 
 `prerender_site.mjs` writes the default ranking into `site/index.html`, one page per
-ranked institution under `site/institution/`, and `site/sitemap.xml`; commit the
-result with the data. The packager refuses an `index.html` built from other data.
-Only ECE is prerendered. The ECE package includes the `biology/` and
+ranked institution under `site/institution/`, and `site/sitemap.xml`. It also writes
+a compact copy of each field's default US view (`bootstrap.json` in `site/`,
+`site/biology/` and `site/earth-space/`), so run it after a release in any field and
+commit the result with the data. The packager refuses an `index.html` or
+`bootstrap.json` built from other data. Only ECE has prerendered pages. The ECE package includes the `biology/` and
 `earth-space/` sites. For every field the packager requires a passing release
 manifest whose hashes match each published data file, publishes the same data
 layout (registry, institutions, manifest, per-area and per-venue JSON), excludes

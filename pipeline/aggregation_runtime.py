@@ -16,11 +16,12 @@ import tempfile
 import threading
 import time
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 TABLE_FILES = ('inst-area-year.csv', 'inst-venue-year.csv', 'author-info.csv')
 ROOT = Path(__file__).resolve().parents[1]
 DEPENDENCIES = ('pipeline/aggregate.py', 'pipeline/aggregation_runtime.py', 'pipeline/workkey.py',
-                'pipeline/paper_details.py',
+                'pipeline/paper_details.py', 'pipeline/institution_umbrellas.py', 'pipeline/front_matter.py',
+                'data/institution-metadata-corrections.json',
                 'data/areas.json', 'data/affiliation-map.csv', 'data/institution-aliases.csv',
                 'data/excluded-works.csv')
 _state = threading.local()
@@ -59,10 +60,12 @@ def _fingerprint(value):
                                      allow_nan=False).encode()).hexdigest()
 
 
-def _initialize(v2a, year, affiliation_map, excluded, aliases, cache_dir, venue_exclusions, credit_types=None):
+def _initialize(v2a, year, affiliation_map, excluded, aliases, cache_dir, venue_exclusions, credit_types=None,
+                rules=None):
     from aggregate import process_venues
     _state.kernel = process_venues
     _state.arguments = (v2a, year, affiliation_map, excluded, aliases, cache_dir, venue_exclusions, credit_types)
+    _state.rules = rules or {}
 
 
 def _encode(result):
@@ -156,7 +159,7 @@ def _process(task):
     if paper_details:
         from paper_details import PaperCollector
         papers = PaperCollector()
-    result = _state.kernel([venue], *_state.arguments, prepared=True, record_paper=papers)
+    result = _state.kernel([venue], *_state.arguments, prepared=True, record_paper=papers, **_state.rules)
     evidence = papers.years if papers is not None else None
     if any(digest(source) != expected for source, expected in sources):
         raise ValueError(f'Source changed during aggregation: {venue}')
@@ -239,7 +242,8 @@ def store_tables(cache, fingerprint, output, metrics):
 
 def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cache_dir,
                      venue_exclusions, credit_types=None, *, workers=None, executor='auto', sequential=False,
-                     aggregation_cache_dir=None, report=None, output=None, paper_details=False):
+                     aggregation_cache_dir=None, report=None, output=None, paper_details=False,
+                     umbrellas=None, corrections=None, research_filter=None):
     """Yield one verified venue result at a time, in canonical reduction order."""
     start = time.perf_counter()
     report = report if report is not None else {}
@@ -269,10 +273,14 @@ def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cach
                            'affiliation_map': affiliation_map, 'aliases': aliases,
                            'excluded': sorted(excluded),
                            'credit_types': sorted(credit_types or []),
+                           'umbrellas': umbrellas.sha256 if umbrellas is not None else None,
+                           'corrections': corrections,
+                           'research_filter': research_filter.__name__ if research_filter else None,
                            'venue_exclusions': {v: sorted(keys) for v, keys in venue_exclusions.items()}})
     report.update(executor=backend, workers=n_workers, cache_hits=0, cache_misses=0, venues=[],
                   runtime={'version': sys.version, 'gil_disabled': gil_disabled()})
     arguments = (v2a, year, affiliation_map, excluded, aliases, str(cache_dir), venue_exclusions, credit_types)
+    arguments += ({'umbrellas': umbrellas, 'corrections': corrections, 'research_filter': research_filter},)
     _initialize(*arguments)
     with tempfile.TemporaryDirectory(prefix='ecerankings-aggregation-') as temporary:
         destination = Path(aggregation_cache_dir) if aggregation_cache_dir else Path(temporary)

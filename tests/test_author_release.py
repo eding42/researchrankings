@@ -2,6 +2,7 @@ import csv
 import gzip
 import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -10,7 +11,6 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
-import aggregate_biosciences as bio  # noqa: E402
 import author_release  # noqa: E402
 
 
@@ -83,7 +83,7 @@ class AuthorReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'damaged'):
             author_release.build(self.first, self.root / 'second')
 
-    def test_biology_author_credit_adds_up_and_unidentified_rows_have_no_name(self):
+    def test_biology_author_rows_without_an_id_have_no_name(self):
         school = [{'id': 'https://openalex.org/I136199984', 'display_name': 'Harvard University',
                    'type': 'education', 'country_code': 'US'}]
         work = {'id': 'W1', 'doi': '10.1/a', 'title': 'A study of cells', 'publication_year': 2024, 'type': 'article',
@@ -93,15 +93,13 @@ class AuthorReleaseTests(unittest.TestCase):
         path.parent.mkdir(parents=True)
         path.write_text(json.dumps(work) + '\n')
         areas = self.root / 'areas.json'
-        areas.write_text(json.dumps({'areas': {k: {'name': k, 'venues': [{'key': 'venue'}]} for k in ('x', 'y')}}))
-        out = self.root / 'bio'
-        for everything in (False, True):
-            bio.run_aggregation(str(self.root / 'cache'), str(areas), str(out), include_non_education=everything)
-        with (out / 'author-info.csv').open(newline='') as handle:
-            rows = list(csv.DictReader(handle))
-        self.assertEqual({(r['author_id'], r['author_name'], r['area'], r['adjusted_count']) for r in rows},
-                         {('A1', 'Ada', 'x', '0.5'), ('', '', 'x', '0.5'), ('A1', 'Ada', 'y', '0.5'), ('', '', 'y', '0.5')})
-        self.assertEqual(len(rows), 4)
+        areas.write_text(json.dumps({'areas': {'x': {'name': 'x', 'venues': [{'key': 'venue'}]}}}))
+        subprocess.run([sys.executable, str(ROOT / 'pipeline/aggregate.py'), '--field', 'biology', '--all-cached',
+                        '--cache-dir', str(self.root / 'cache'), '--areas-json', str(areas), '--sequential',
+                        '--no-aggregation-cache', '--out', str(self.root / 'bio')], check=True, stdout=subprocess.DEVNULL)
+        with (self.root / 'bio/author-info.csv').open(newline='') as handle:
+            rows = [(r['author_id'], r['author_name'], r['area'], r['adjusted_count']) for r in csv.DictReader(handle)]
+        self.assertEqual(sorted(rows), [('', '', 'x', '0.5'), ('A1', 'Ada', 'x', '0.5')])
 
 
 if __name__ == '__main__':

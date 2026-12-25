@@ -22,7 +22,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
 from aggregation_runtime import digest  # noqa: E402
 from fields import get_field  # noqa: E402
-from institution_umbrellas import BIOLOGY_RULES  # noqa: E402
 
 FIELDS = ('ece', 'biology', 'earth-space')
 NAME = 'author-info.csv'
@@ -53,8 +52,6 @@ def outdated(index):
 def rebuild(field, out):
     command = [sys.executable, str(ROOT / 'pipeline/aggregate.py'), '--field', field, '--all-cached',
                '--out', str(out), '--no-aggregation-cache']
-    if field == 'biology' and (ROOT / BIOLOGY_RULES).is_file():
-        command += ['--institution-umbrellas', str(ROOT / BIOLOGY_RULES)]
     subprocess.run(command, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     return out / NAME
 

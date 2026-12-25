@@ -1,7 +1,9 @@
 import json
 import sys
 import tempfile
+import pathlib
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -184,6 +186,23 @@ class BylineAuditTests(unittest.TestCase):
     def test_names_compare_across_scripts_and_hyphens(self):
         self.assertEqual(B.family_key('José‐Luis Olvera‐Cervantes'), B.family_key('Jose-Luis Olvera-Cervantes'))
         self.assertEqual(B.family_key('Eric H. Neilsen, Jr.'), 'neilsen')
+
+
+class FieldAuditTests(unittest.TestCase):
+    def test_byline_audit_reads_the_chosen_fields_venues(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for venue, doi in (('cell', '10.1/bio'), ('apj', '10.1/earth'), ('tcad', '10.1/ece')):
+                folder = pathlib.Path(tmp, venue, '2024')
+                folder.mkdir(parents=True)
+                (folder / 'works.jsonl').write_text(json.dumps(
+                    {'doi': doi, 'type': 'article', 'authorships': [{'author_name': 'Ada Lovelace'}]}) + '\n')
+            for field, doi in (('biology', '10.1/bio'), ('earth-space', '10.1/earth'), ('ece', '10.1/ece')):
+                fetch = mock.Mock(return_value={'author': [{'given': 'Ada', 'family': 'Lovelace'}]})
+                with mock.patch.object(B, 'fetch', fetch), mock.patch.object(B, 'REPORT_DIR', tmp), \
+                        mock.patch.object(B.time, 'sleep'), mock.patch('builtins.print'), \
+                        mock.patch.object(sys, 'argv', ['audit', '--field', field, '--cache-dir', tmp]):
+                    self.assertEqual(B.main(), 0)
+                self.assertEqual([call.args[0] for call in fetch.call_args_list], [doi])
 
 
 if __name__ == '__main__':

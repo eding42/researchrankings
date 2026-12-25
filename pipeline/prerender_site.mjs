@@ -16,6 +16,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://ecerankings.eding.dev/';
 const PAGE_SIZE = 100; // matches site/main.js
 const DEFAULT_REGION = 'US';
+const SISTER_FIELDS = ['biology', 'earth-space'];
+const OPENALEX_PREFIX = 'https://openalex.org/';
 
 const fmt1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const fmt2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -162,6 +164,116 @@ export function coverageSummary(registry, rowsFor, last) {
   };
 }
 
+export function buildBootstrap(fieldDir) {
+  const read = (rel) => readFileSync(path.join(fieldDir, rel));
+  const json = (rel) => JSON.parse(read(rel).toString('utf8'));
+  const manifestBytes = read('data/manifest.json');
+  const manifest = JSON.parse(manifestBytes.toString('utf8'));
+  const manifestSha = createHash('sha256').update(manifestBytes).digest('hex');
+  const to = Number(manifest.latest_complete_year);
+  if (!Number.isInteger(to)) throw new Error(`${fieldDir}/data/manifest.json: latest_complete_year is missing`);
+  const generated = String(manifest.generated_at || '');
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(generated)) {
+    throw new Error(`${fieldDir}/data/manifest.json: generated_at is missing`);
+  }
+  const from = to - 9;
+  const region = DEFAULT_REGION;
+  const registry = json('data/areas.json');
+  const institutions = json('data/institutions.json');
+
+  const countries = [...new Set(Object.values(institutions).map((m) => m.country).filter(Boolean))].sort();
+  const paperYears = {};
+  if (manifest.validation?.paper_files > 0) {
+    for (const key of Object.keys(manifest.artifacts || {})) {
+      const m = /^papers\/([^/]+)\/(\d{4})\.json$/.exec(key);
+      if (m) (paperYears[m[1]] ??= []).push(Number(m[2]));
+    }
+    for (const arr of Object.values(paperYears)) arr.sort((a, b) => a - b);
+  }
+
+  const areas = {};
+  const ys = {};
+  const keptByArea = new Map();
+  const usedInstIds = new Set();
+
+  for (const [id, area] of Object.entries(registry.areas)) {
+    const rows = json(`data/${id}.json`);
+    let minY = Infinity;
+    let maxY = -Infinity;
+    const isDefault = area.default_on === true;
+    const totals = isDefault ? new Map() : null;
+    const kept = isDefault ? [] : null;
+    for (const r of rows) {
+      if (r.y < minY) minY = r.y;
+      if (r.y > maxY) maxY = r.y;
+      if (isDefault && institutions[r.i]?.country === region) {
+        totals.set(r.y, (totals.get(r.y) || 0) + r.a);
+        if (r.y >= from && r.y <= to) {
+          usedInstIds.add(r.i);
+          kept.push(r);
+        }
+      }
+    }
+    areas[id] = {
+      n: area.name,
+      c: area.cluster || 'Other',
+      d: isDefault ? 1 : 0,
+      e: Number.isFinite(minY) ? [minY, maxY] : null,
+      v: (area.venues || []).map((v) => [v.key, v.display || v.key]),
+    };
+    if (isDefault) {
+      ys[id] = [...totals.entries()].filter(([, total]) => total > 0).sort((a, b) => a[0] - b[0]);
+      keptByArea.set(id, kept);
+    }
+  }
+
+  const instList = [...usedInstIds].sort();
+  const instIdx = new Map(instList.map((id, idx) => [id, idx]));
+  const inst = instList.map((id) => {
+    const meta = institutions[id];
+    const sid = id.startsWith(OPENALEX_PREFIX) ? id.slice(OPENALEX_PREFIX.length) : id;
+    const type = meta.type ?? '';
+    return type === 'education' ? [sid, meta.name] : [sid, meta.name, type];
+  });
+
+  const data = {};
+  for (const [id, kept] of keptByArea) {
+    // Stable sort by institution index preserves each institution's original row order
+    // so floating-point sums in computeRankings() are bit-for-bit identical.
+    kept.sort((a, b) => instIdx.get(a.i) - instIdx.get(b.i));
+    const ci = [];
+    const cy = [];
+    const cp = [];
+    const ca = [];
+    let prev = 0;
+    for (const r of kept) {
+      const idx = instIdx.get(r.i);
+      ci.push(idx - prev);
+      prev = idx;
+      cy.push(r.y - from);
+      cp.push(r.p);
+      ca.push(r.a);
+    }
+    data[id] = [ci, cy, cp, ca];
+  }
+
+  return `${JSON.stringify({
+    v: 1,
+    manifest_sha256: manifestSha,
+    lcy: to,
+    gen: generated,
+    region,
+    from,
+    to,
+    countries,
+    areas,
+    paperYears,
+    inst,
+    ys,
+    data,
+  })}\n`;
+}
+
 export async function build(siteDir = path.join(ROOT, 'site')) {
   const read = (rel) => readFileSync(path.join(siteDir, rel));
   const json = (rel) => JSON.parse(read(rel).toString('utf8'));
@@ -233,6 +345,13 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
   const venueRows = (area, venue) => (existsSync(path.join(siteDir, 'data', area, `${venue}.json`))
     ? json(`data/${area}/${venue}.json`) : []);
   files.set('coverage-data.json', `${JSON.stringify(coverageSummary(registry, venueRows, to))}\n`);
+  files.set('bootstrap.json', buildBootstrap(siteDir));
+  for (const field of SISTER_FIELDS) {
+    const fieldDir = path.join(siteDir, field);
+    if (existsSync(path.join(fieldDir, 'data', 'manifest.json'))) {
+      files.set(`${field}/bootstrap.json`, buildBootstrap(fieldDir));
+    }
+  }
 
   // ---- One page per ranked institution ----
   const header = rooted(/<header class="site-header">[\s\S]*?<\/header>/.exec(html)[0]);

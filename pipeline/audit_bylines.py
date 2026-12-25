@@ -11,7 +11,7 @@ and reviewed publication-name variants.
 Credit is 1/N per author and the affiliation belongs to a position, so a
 shifted or truncated list moves credit even when every institution is right.
 
-    python3 pipeline/audit_bylines.py [--seed 2026] [--size 200] [--max-bad 0.05]
+    python3 pipeline/audit_bylines.py [--field biology] [--seed 2026] [--size 200] [--max-bad 0.05]
 
 Per work the outcome is one of:
     exact        same authors in the same order
@@ -43,10 +43,9 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audit_map_sample import wilson  # noqa: E402
+from fields import add_field_argument, get_field  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_DIR = os.path.join(REPO_ROOT, "cache")
-AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
 REPORT_DIR = os.path.join(REPO_ROOT, "data", "reports")
 USER_AGENT = "ece-rankings-byline-audit/1.0"
 NONRESEARCH = {"editorial", "erratum", "letter", "book-review", "peer-review", "retraction", "other"}
@@ -186,17 +185,20 @@ def fetch(doi):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    add_field_argument(parser, default="ece")
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--size", type=int, default=200)
-    parser.add_argument("--cache-dir", default=CACHE_DIR)
+    parser.add_argument("--cache-dir", help="default: the field's cache")
     parser.add_argument("--all-areas", action="store_true")
     parser.add_argument("--max-bad", type=float, default=0.05, help="exit 2 above this share of mismatched bylines")
     args = parser.parse_args()
     from cache_store import require_current
-    require_current(args.cache_dir)
-    with open(AREAS_JSON) as handle:
+    field = get_field(args.field)
+    cache_dir = args.cache_dir or str(field.cache_path)
+    require_current(cache_dir)
+    with open(field.areas_path) as handle:
         registry = json.load(handle)
-    sample, pool_size = collect(os.path.realpath(args.cache_dir), registry, args.seed, args.size, args.all_areas)
+    sample, pool_size = collect(os.path.realpath(cache_dir), registry, args.seed, args.size, args.all_areas)
     results, by_venue, examples = Counter(), defaultdict(Counter), defaultdict(list)
     for venue, year, doi, cached in sample:
         message = fetch(doi)
@@ -211,7 +213,7 @@ def main():
     judged = sum(v for k, v in results.items() if k != "no_reference")
     bad = sum(results[k] for k in BAD)
     p, low, high = wilson(bad, judged)
-    lines = [f"# Byline audit, seed {args.seed}, {date.today().isoformat()}", "",
+    lines = [f"# Byline audit, {field.id}, seed {args.seed}, {date.today().isoformat()}", "",
              f"{len(sample)} works sampled from {pool_size:,}; {judged} had a Crossref author list.", "",
              "Recognized name variants count as matches. Author positions and byline length still matter.", "",
              "| outcome | works |", "|---|---|"] + [f"| {k} | {v} |" for k, v in results.most_common()]
@@ -223,7 +225,7 @@ def main():
     if worst:
         lines += ["## Worst venues (at least 5 sampled)"] + [f"- {v}: {100 * r:.0f}% of {n}" for r, v, n in worst]
     os.makedirs(REPORT_DIR, exist_ok=True)
-    path = os.path.join(REPORT_DIR, f"byline-audit-{date.today().isoformat()}-seed{args.seed}.md")
+    path = os.path.join(REPORT_DIR, f"byline-audit-{field.id}-{date.today().isoformat()}-seed{args.seed}.md")
     with open(path, "w", encoding="utf8") as handle:
         handle.write("\n".join(lines) + "\n")
     print("\n".join(lines))
