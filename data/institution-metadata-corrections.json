@@ -68,9 +68,6 @@
     "display_name": "The University of Texas Southwestern Medical Center",
     "country_code": "US",
     "type": "education",
-    "fields": [
-      "biology"
-    ],
     "source_url": "https://www.utsouthwestern.edu/about-us/facts/",
     "evidence": "UT Southwestern describes four degree-granting schools on its own facts page: medicine, biomedical sciences, health professions and public health. OpenAlex types it as healthcare.",
     "reviewed_on": "2026-12-24"
@@ -80,9 +77,6 @@
     "display_name": "The University of Texas MD Anderson Cancer Center",
     "country_code": "US",
     "type": "education",
-    "fields": [
-      "biology"
-    ],
     "source_url": "https://www.mdanderson.org/education-training/degree-granting-schools.html",
     "evidence": "MD Anderson runs a School of Health Professions that awards bachelor's and graduate degrees, and a graduate school with UTHealth Houston that awards MS and PhD degrees. The graduate school states that MD Anderson is accredited by SACSCOC (https://gsbs.uth.edu/). OpenAlex types it as healthcare.",
     "reviewed_on": "2026-12-24"
@@ -92,9 +86,6 @@
     "display_name": "Memorial Sloan Kettering Cancer Center",
     "country_code": "US",
     "type": "education",
-    "fields": [
-      "biology"
-    ],
     "source_url": "https://www.sloankettering.edu/gerstner",
     "evidence": "Memorial Sloan Kettering runs the Gerstner Sloan Kettering Graduate School of Biomedical Sciences, which offers its own PhD programs. OpenAlex types it as healthcare.",
     "reviewed_on": "2026-12-24"
@@ -104,11 +95,170 @@
     "display_name": "Scripps Research Institute",
     "country_code": "US",
     "type": "education",
-    "fields": [
-      "biology"
-    ],
     "source_url": "https://www.wscuc.org/institutions/the-scripps-research-institute/",
     "evidence": "The accreditor WSCUC lists The Scripps Research Institute as an accredited institution since 1993. It awards PhDs through its Skaggs Graduate School. OpenAlex types it as nonprofit.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I59130452",
+    "display_name": "University of Nebraska Medical Center",
+    "country_code": "US",
+    "type": "education",
+    "source_url": "https://www.unmc.edu/aboutus/",
+    "evidence": "UNMC is the University of Nebraska's separately led health sciences campus, with its own chancellor and degree-granting colleges. OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I194839184",
+    "display_name": "Liverpool School of Tropical Medicine",
+    "country_code": "GB",
+    "type": "education",
+    "source_url": "https://www.lstmed.ac.uk/node/729",
+    "evidence": "LSTM has been a designated higher education institution since 2013 and has awarded its own degrees since 2017. OpenAlex types it as a funder.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I68368234",
+    "display_name": "Centro de Investigación y de Estudios Avanzados del Instituto Politécnico Nacional",
+    "country_code": "MX",
+    "type": "education",
+    "source_url": "https://www.cuentapublica.hacienda.gob.mx/work/models/CP/2024/tomo/VII/MAT_Print.11L4J.01.INTRO.pdf",
+    "evidence": "Cinvestav is a public body with its own legal status. Its founding decree empowers it to teach at master's and doctoral level and award degrees. OpenAlex types it as a facility.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I2802155305",
+    "display_name": "Brera Astronomical Observatory",
+    "country_code": "IT",
+    "type": "facility",
+    "source_url": "https://en.wikipedia.org/wiki/Brera_Astronomical_Observatory",
+    "evidence": "The observatory is a research institute of Italy's National Institute for Astrophysics. OpenAlex types it as an archive.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I922237871",
+    "display_name": "Netherlands Institute for Radio Astronomy",
+    "country_code": "NL",
+    "type": "facility",
+    "source_url": "https://www.astron.nl/about/",
+    "evidence": "ASTRON is the national radio astronomy institute, one of the institutes of the Dutch Research Council. OpenAlex types it as other.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I1338124936",
+    "display_name": "American Museum of Natural History",
+    "country_code": "US",
+    "type": "nonprofit",
+    "source_url": "https://www.amnh.org/research/physical-sciences",
+    "evidence": "The museum is a private nonprofit with research departments in astrophysics and in earth and planetary sciences. OpenAlex types it as an archive.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I2799486974",
+    "display_name": "China Geological Survey",
+    "country_code": "CN",
+    "type": "government",
+    "source_url": "https://en.wikipedia.org/wiki/China_Geological_Survey",
+    "evidence": "The survey is a national government agency under the Ministry of Natural Resources. OpenAlex types it as other.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I4210147535",
+    "display_name": "Thüringer Landessternwarte Tautenburg",
+    "country_code": "DE",
+    "type": "facility",
+    "source_url": "https://www.tls-tautenburg.de/",
+    "evidence": "The observatory is a research institute of the state of Thuringia for basic research in astrophysics. OpenAlex types it as an archive.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I1336856363",
+    "display_name": "Natural History Museum",
+    "country_code": "GB",
+    "type": "government",
+    "source_url": "https://www.nhm.ac.uk/our-science.html",
+    "evidence": "The museum is a UK public body that employs research scientists. OpenAlex types it as an archive.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I47686490",
+    "display_name": "Donostia International Physics Center",
+    "country_code": "ES",
+    "type": "facility",
+    "source_url": "https://dipc.ehu.eus/en/dipc",
+    "evidence": "DIPC is an independent physics research center run as a foundation. OpenAlex types it as other.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I2801711128",
+    "display_name": "Swedish Museum of Natural History",
+    "country_code": "SE",
+    "type": "government",
+    "source_url": "https://www.government.se/government-agencies/the-swedish-museum-of-natural-history/",
+    "evidence": "The museum is a Swedish government agency with research departments, including geosciences. OpenAlex types it as an archive.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I36080156",
+    "display_name": "National Institute of Polar Research",
+    "country_code": "JP",
+    "type": "facility",
+    "source_url": "https://www.nipr.ac.jp/english/",
+    "evidence": "NIPR is Japan's national polar research institute, part of an inter-university research corporation. OpenAlex types it as other or as a funder.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I154986956",
+    "display_name": "European Centre for Medium-Range Weather Forecasts",
+    "country_code": "GB",
+    "type": "facility",
+    "source_url": "https://www.ecmwf.int/en/about",
+    "evidence": "ECMWF describes itself as both a research institute and an operational weather service. OpenAlex types it as other.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I1313606977",
+    "display_name": "Museum für Naturkunde",
+    "country_code": "DE",
+    "type": "facility",
+    "source_url": "https://www.leibniz-gemeinschaft.de/en/institutes/list-of-leibniz-institutes/museum-fuer-naturkunde-leibniz-institute-for-evolution-and-biodiversity-science",
+    "evidence": "The museum is a Leibniz research institute. OpenAlex types it as an archive.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I80584463",
+    "display_name": "Joint Institute for VLBI ERIC",
+    "country_code": "NL",
+    "type": "facility",
+    "source_url": "https://www.jive.eu/",
+    "evidence": "JIVE is a European research infrastructure for radio astronomy with its own research staff. OpenAlex types it as other.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I2802841028",
+    "display_name": "Tartu Observatory",
+    "country_code": "EE",
+    "type": "facility",
+    "source_url": "https://kosmos.ut.ee/en",
+    "evidence": "Tartu Observatory is a space research center whose main task is research and development. OpenAlex types it as an archive.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I2801710774",
+    "display_name": "Instituto Geológico y Minero de España",
+    "country_code": "ES",
+    "type": "facility",
+    "source_url": "https://www.igme.es/en/",
+    "evidence": "IGME is Spain's geological survey and a national research center of CSIC. OpenAlex types it as other.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I1279955124",
+    "display_name": "Natural History Museum Vienna",
+    "country_code": "AT",
+    "type": "facility",
+    "source_url": "https://www.nhm.at/en/research",
+    "evidence": "The museum describes itself as a research museum with scientific departments. OpenAlex types it as an archive.",
     "reviewed_on": "2026-12-24"
   }
 ]

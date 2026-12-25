@@ -84,21 +84,19 @@ CREDIT_TYPES = {"education"}
 METADATA_CORRECTIONS = os.path.join(REPO_ROOT, "data", "institution-metadata-corrections.json")
 
 
-@lru_cache(maxsize=None)
-def type_corrections(field_id=None):
+@lru_cache(maxsize=1)
+def type_corrections():
     """Evidenced institution-type fixes for OpenAlex records ({id: type}).
 
     Applied to native and map resolutions alike, so an institution OpenAlex
     mistypes (IIT Palakkad as facility) is credited the same on both paths.
-    A correction that lists `fields` applies only to those fields.
     """
     try:
         with open(METADATA_CORRECTIONS, encoding="utf8") as handle:
             corrections = json.load(handle)
     except FileNotFoundError:
         return {}
-    return {institution_id(c["id"]): c["type"] for c in corrections
-            if "fields" not in c or field_id in c["fields"]}
+    return {institution_id(c["id"]): c["type"] for c in corrections}
 
 
 def institution_id(value):
@@ -359,12 +357,11 @@ def resolve_authorship(author, affil_map, aliases, credit_types, *, umbrellas=No
         iid = institution_id(inst.get("id"))
         if umbrellas is not None and iid:
             unit = aliases[iid][0] if iid in aliases else iid
-            owners = umbrellas.targets(unit, year)
-            if owners:
+            if umbrellas.targets(unit, year):
                 if listed is None:
                     ids = (institution_id(i.get("id")) for i in insts)
                     listed = {aliases[i][0] if i in aliases else i for i in ids}
-                for owner in [o for o in owners if o.id in listed] or owners:
+                for owner in umbrellas.owners(unit, year, listed):
                     unique.setdefault(owner.id, (owner.name, None))
                 continue
         if corrections.get(iid, inst.get("type")) not in credit_types:
@@ -689,7 +686,7 @@ def main():
     report = {}
     results = aggregate_venues(venue_keys, v2a, args.year, affil_map, excluded, aliases,
                               cache_dir, venue_exclusions, credit_types=CREDIT_TYPES, umbrellas=umbrellas,
-                              corrections=type_corrections(field_cfg.id), research_filter=field_research_filter(field_cfg),
+                              corrections=type_corrections(), research_filter=field_research_filter(field_cfg),
                               workers=args.workers,
                               executor=args.executor, sequential=args.sequential,
                               aggregation_cache_dir=None if args.no_aggregation_cache else args.aggregation_cache_dir,

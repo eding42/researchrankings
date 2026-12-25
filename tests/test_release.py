@@ -82,7 +82,7 @@ class ReleaseTests(unittest.TestCase):
         (site / 'data/areas.json').write_text(json.dumps(self.registry))
         (site / 'data/institutions.json').write_text('{}')
         (site / 'data/a.json').write_text('[]')
-        for name in ['index.html', '404.html', 'methodology.html', 'coverage.html', 'styles.css', 'main.js',
+        for name in ['index.html', '404.html', 'methodology.html', 'coverage.html', 'styles.css', 'main.js', 'unit-names.json',
                      'coverage-data.json', 'bootstrap.json', 'favicon.svg', 'apple-touch-icon.png', '_headers', 'robots.txt', 'sitemap.xml']:
             (site / name).write_text('fixture')
         self.add_sister_sites(site)
@@ -101,7 +101,7 @@ class ReleaseTests(unittest.TestCase):
         (site / 'data/a').mkdir()
         for name, text in files.items():
             (site / 'data' / name).write_text(text)
-        for name in ['index.html', '404.html', 'methodology.html', 'coverage.html', 'styles.css', 'main.js',
+        for name in ['index.html', '404.html', 'methodology.html', 'coverage.html', 'styles.css', 'main.js', 'unit-names.json',
                      'coverage-data.json', 'favicon.svg', 'apple-touch-icon.png', '_headers', 'robots.txt', 'sitemap.xml']:
             (site / name).write_text('fixture')
         self.add_sister_sites(site)
@@ -181,7 +181,7 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'matching umbrella rules artifact'):
                 promotion.check_inputs({**manifest, 'artifacts': {}})
             with self.assertRaisesRegex(ValueError, 'Curated input changed'):
-                promotion.check_inputs({**manifest, 'field': 'ece'})
+                promotion.check_inputs({**manifest, 'field': 'earth-space'})
             rules.write_text('changed rules')
             with self.assertRaisesRegex(ValueError, 'Curated input changed'):
                 promotion.check_inputs(manifest)
