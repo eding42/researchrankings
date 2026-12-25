@@ -1,7 +1,7 @@
 // Shared page state, formatters and the URL hash.
 
 import { encodeState, decodeState } from './rank.js';
-import { syncLanguageMenu, uiLocale } from './localization.js';
+import { syncLanguageMenu, formatLocale } from './localization.js';
 
 export const PAGE_SIZE = 100;
 export const COMPARE_MAX = 4;
@@ -54,11 +54,11 @@ export const app = {
 };
 
 export const $ = (id) => document.getElementById?.(id) ?? null;
-export const fmt1 = new Intl.NumberFormat(uiLocale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-export const fmt2 = new Intl.NumberFormat(uiLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const fmtInt = new Intl.NumberFormat(uiLocale, { maximumFractionDigits: 0 });
+export const fmt1 = new Intl.NumberFormat(formatLocale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+export const fmt2 = new Intl.NumberFormat(formatLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const fmtInt = new Intl.NumberFormat(formatLocale, { maximumFractionDigits: 0 });
 let countryNames = null;
-try { countryNames = new Intl.DisplayNames([uiLocale], { type: 'region' }); } catch { /* old browser */ }
+try { countryNames = new Intl.DisplayNames([formatLocale], { type: 'region' }); } catch { /* old browser */ }
 export const countryName = (cc) => {
   if (!cc) return '';
   try { return (countryNames && countryNames.of(cc)) || cc; } catch { return cc; }

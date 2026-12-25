@@ -1,4 +1,4 @@
-import { tr, uiLocale } from './localization.js';
+import { formatLocale, rtl, tr } from './localization.js';
 
 // Year strip: one column per year with a bar of that year's output, and a
 // band over the chosen years. Drag across columns to choose; the arrow keys
@@ -8,7 +8,7 @@ import { tr, uiLocale } from './localization.js';
 // mode 'single' -> one year or none; onChange(year | null). Pressing the
 //                  chosen year again clears it.
 
-const fmt = new Intl.NumberFormat(uiLocale, { maximumFractionDigits: 0 });
+const fmt = new Intl.NumberFormat(formatLocale, { maximumFractionDigits: 0 });
 
 /**
  * @param {HTMLElement} root
@@ -93,7 +93,9 @@ export function createYearStrip(root, { mode = 'range', label, onChange, onPrevi
     if (!y) return;
     tip.textContent = y.text || `${y.year} · ${fmt.format(y.values.reduce((s, v) => s + v, 0))}`;
     tip.hidden = false;
-    tip.style.left = `clamp(70px, ${((100 * (i + 0.5)) / count()).toFixed(2)}%, calc(100% - 70px))`;
+    const center = (100 * (i + 0.5)) / count();
+    const edge = rtl ? Math.ceil(tip.offsetWidth / 2) : 70;
+    tip.style.left = `clamp(${edge}px, ${center.toFixed(2)}%, calc(100% - ${edge}px))`;
   }
 
   function commit(lo, hi) {

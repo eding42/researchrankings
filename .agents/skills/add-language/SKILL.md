@@ -41,7 +41,7 @@ Run these from the repository root. Set `ece_review_locale` to the catalog’s l
 ```sh
 ece_review_locale=es
 python3.12 pipeline/localize_site.py
-python3.12 pipeline/package_site.py --field ece --preview-locale "$ece_review_locale" --out .tmp/locale-preview
+python3.12 pipeline/package_site.py --all-fields --preview-locale "$ece_review_locale" --out .tmp/locale-preview
 python3.12 -m unittest discover -s tests -p 'test_localization.py'
 PLAYWRIGHT_MODULE=/tmp/ece-browser-check/node_modules/playwright \
   ECE_REVIEW_LOCALE="$ece_review_locale" ECE_SCREENSHOTS=.tmp/locale-screens \
