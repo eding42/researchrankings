@@ -30,7 +30,8 @@ release is in [refresh-runbook.md](refresh-runbook.md).
   separate. Hosting, funding or minority membership alone leaves a unit
   separate. Credit follows changes in ownership. A rename or closure within the
   same university preserves its attribution. Individual decisions are recorded
-  in `data/institution-umbrellas-biology.json`. The list covers reviewed units.
+  in `data/institution-umbrellas.json`, and `data/fields.json` lists the fields
+  that use it. The list covers reviewed units.
 - **Credited institution types** are set per field in `data/fields.json`:
   education only for ECE and Biology; education, facility, government and
   nonprofit for Earth & Space, where national labs and observatories do much of

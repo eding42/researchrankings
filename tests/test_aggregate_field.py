@@ -35,7 +35,7 @@ class TestAggregateFieldCLI(unittest.TestCase):
             text=True,
         )
         self.assertNotEqual(res_bio.returncode, 0)
-        self.assertIn("Scoped runs require --out pointing outside data/biosciences_aggregates", res_bio.stderr)
+        self.assertIn("Scoped runs require --out pointing outside site/biology/data", res_bio.stderr)
 
 
 if __name__ == "__main__":
