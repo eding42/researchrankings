@@ -254,7 +254,10 @@ const ALIASES = {
 };
 
 function foldSearchCase(text, locale) {
-  return locale === 'tr' ? text.toLocaleLowerCase('tr') : text.toLowerCase();
+  if (locale === 'tr') return text.toLocaleLowerCase('tr');
+  // Arabic keyboards type different code points for the Persian yeh and kaf.
+  if (locale === 'fa') return text.toLowerCase().replace(/[\u064A\u0649]/g, '\u06CC').replace(/\u0643/g, '\u06A9').replace(/\u200C/g, '');
+  return text.toLowerCase();
 }
 
 // How well a name matches a typed query, best first: 0 known abbreviation,

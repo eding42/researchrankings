@@ -1,6 +1,6 @@
 // Optional current faculty context. This data is independent of ranking filters.
 
-import { tr, th, uiLocale } from './localization.js';
+import { tr, th, formatLocale } from './localization.js';
 import { esc } from './state.js';
 
 const METRICS = {
@@ -41,7 +41,7 @@ function facultyIndex(payload, fieldId) {
 // The count links to the roster it was taken from; the link title gives the date it was read.
 function renderFacultyCount(school) {
   if (!school || !Object.values(METRICS).includes(school.metric_id)) return '';
-  const date = new Date(`${school.observed_on}T00:00:00Z`).toLocaleDateString(uiLocale,
+  const date = new Date(`${school.observed_on}T00:00:00Z`).toLocaleDateString(formatLocale,
     { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   return `<a href="${esc(school.roster_url)}" target="_blank" rel="noopener noreferrer" title="${th('Checked {date}', { date })}">${school.headcount}</a>`;
 }

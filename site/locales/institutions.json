@@ -736,5 +736,56 @@
       ],
       "source": "https://www.puc-rio.br/"
     }
+  },
+  "https://openalex.org/I23946033": {
+    "fa": {
+      "name": "دانشگاه تهران",
+      "aliases": [],
+      "source": "https://ut.ac.ir/fa"
+    }
+  },
+  "https://openalex.org/I158248296": {
+    "fa": {
+      "name": "دانشگاه صنعتی امیرکبیر",
+      "aliases": [],
+      "source": "https://aut.ac.ir/"
+    }
+  },
+  "https://openalex.org/I170013655": {
+    "fa": {
+      "name": "دانشگاه صنعتی اصفهان",
+      "aliases": [],
+      "source": "https://www.iut.ac.ir/fa"
+    }
+  },
+  "https://openalex.org/I133529467": {
+    "fa": {
+      "name": "دانشگاه صنعتی شریف",
+      "aliases": [
+        "شریف"
+      ],
+      "source": "https://ac.sharif.ir/"
+    }
+  },
+  "https://openalex.org/I80543232": {
+    "fa": {
+      "name": "دانشگاه صنعتی خواجه نصیرالدین طوسی",
+      "aliases": [],
+      "source": "https://kntu.ac.ir/"
+    }
+  },
+  "https://openalex.org/I166459259": {
+    "fa": {
+      "name": "دانشگاه شیراز",
+      "aliases": [],
+      "source": "https://journals.shirazu.ac.ir/"
+    }
+  },
+  "https://openalex.org/I48379061": {
+    "fa": {
+      "name": "دانشگاه شهید بهشتی",
+      "aliases": [],
+      "source": "https://journals.sbu.ac.ir/"
+    }
   }
 }
