@@ -530,5 +530,176 @@
     "source_url": "https://www.jncasr.ac.in/academics/status-and-accreditation",
     "evidence": "Has been a Deemed to be University since 2002 and awards its own degrees. OpenAlex types it as a facility.",
     "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4405260259",
+    "display_name": "Albany Medical College",
+    "country_code": "US",
+    "type": "education",
+    "source_url": "https://www.amc.edu",
+    "evidence": "Awards its own medical and graduate degrees. OpenAlex types it as non-education.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I4210100923",
+    "display_name": "Munster Technological University",
+    "country_code": "IE",
+    "type": "education",
+    "source_url": "https://www.mtu.ie/",
+    "evidence": "Irish technological university that awards its own degrees. OpenAlex types it as facility.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I3017480383",
+    "display_name": "Southwest Medical University",
+    "country_code": "CN",
+    "type": "education",
+    "source_url": "https://www.swmu.edu.cn",
+    "evidence": "Medical university that awards its own degrees. OpenAlex types it as funder.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I100357981",
+    "display_name": "Wannan Medical College",
+    "country_code": "CN",
+    "type": "education",
+    "source_url": "https://www.wnmc.edu.cn/",
+    "evidence": "Medical college that awards its own degrees. OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I171246369",
+    "display_name": "École Nationale Supérieure de Mécanique et d'Aérotechnique",
+    "country_code": "FR",
+    "type": "education",
+    "source_url": "https://www.ensma.fr/",
+    "evidence": "Engineering school (ISAE-ENSMA) that awards its own degrees. OpenAlex types it as facility.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I7478328",
+    "display_name": "Waterford Institute of Technology",
+    "country_code": "IE",
+    "type": "education",
+    "source_url": "http://www.wit.ie/",
+    "evidence": "Awarded its own degrees until it became part of South East Technological University in 2022. OpenAlex types it as nonprofit.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I4210101451",
+    "display_name": "Nanjing University of Industry Technology",
+    "country_code": "CN",
+    "type": "education",
+    "source_url": "https://www.niit.edu.cn/",
+    "evidence": "Vocational university that awards bachelor degrees. OpenAlex types it as facility.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I207528943",
+    "display_name": "Chengdu Medical College",
+    "country_code": "CN",
+    "type": "education",
+    "source_url": "https://www.cmc.edu.cn/",
+    "evidence": "Medical college that awards its own degrees. OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I79995938",
+    "display_name": "China People's Police University",
+    "country_code": "CN",
+    "type": "education",
+    "source_url": "https://www.cppu.edu.cn/",
+    "evidence": "Police university that awards its own degrees. OpenAlex types it as funder.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I90669466",
+    "display_name": "École des hautes études en sciences sociales",
+    "country_code": "FR",
+    "type": "education",
+    "source_url": "https://www.ehess.fr/",
+    "evidence": "Grande école that awards its own degrees. OpenAlex types it as facility.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I230915877",
+    "display_name": "The American College of Greece",
+    "country_code": "GR",
+    "type": "education",
+    "source_url": "https://www.acg.edu/",
+    "evidence": "Private college that awards degrees. OpenAlex types it as nonprofit.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I430641",
+    "display_name": "United States Air Force Academy",
+    "country_code": "US",
+    "type": "education",
+    "source_url": "https://www.usafa.edu/",
+    "evidence": "Service academy that awards bachelor degrees. OpenAlex types it as government.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I2802777525",
+    "display_name": "R.O.C Military Academy",
+    "country_code": "TW",
+    "type": "education",
+    "source_url": "https://www.cma.edu.tw/",
+    "evidence": "Military academy that awards degrees. OpenAlex types it as government.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I2800697491",
+    "display_name": "Republic of China Naval Academy",
+    "country_code": "TW",
+    "type": "education",
+    "source_url": "https://www.cna.edu.tw/",
+    "evidence": "Naval academy that awards degrees. OpenAlex types it as government.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I59502557",
+    "display_name": "Korea Air Force Academy",
+    "country_code": "KR",
+    "type": "education",
+    "source_url": "https://www.afa.ac.kr/",
+    "evidence": "Air force academy that awards degrees. OpenAlex types it as government.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I44673925",
+    "display_name": "Inner Mongolia Medical University",
+    "country_code": "CN",
+    "type": "education",
+    "source_url": "https://www.immu.edu.cn/",
+    "evidence": "Medical university that awards its own degrees. OpenAlex types it as funder.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I68171755",
+    "display_name": "National Defense Medical Center",
+    "country_code": "TW",
+    "type": "education",
+    "source_url": "https://www.ndmctsgh.edu.tw/",
+    "evidence": "Military medical university that awards its own degrees. OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I75420490",
+    "display_name": "Louisiana State University Health Sciences Center New Orleans",
+    "country_code": "US",
+    "type": "education",
+    "source_url": "https://www.lsuhsc.edu",
+    "evidence": "Separately accredited LSU campus that awards its own degrees. OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I81020160",
+    "display_name": "Louisiana State University Health Sciences Center Shreveport",
+    "country_code": "US",
+    "type": "education",
+    "source_url": "https://www.lsuhs.edu/",
+    "evidence": "Separately accredited LSU campus that awards its own degrees. OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
   }
 ]
