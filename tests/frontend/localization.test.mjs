@@ -212,9 +212,10 @@ test('packaged Simplified Chinese edition through the ranking UI', {
 
   await page.goto('http://ece.test/zh-hans/institution/');
   assert.equal(await page.locator('.inst-index li').count(), 100);
+  const topSchool = await page.locator('.inst-index a').first().textContent();
   await page.locator('.inst-index a').first().click();
   assert.match(new URL(page.url()).pathname, /^\/zh-hans\/institution\//);
-  assert.match(await page.locator('h1').textContent(), /Georgia Institute of Technology/);
+  assert.equal(await page.locator('h1').textContent(), topSchool);
   assert.ok(await page.getByRole('heading', { name: '历年美国排名' }).isVisible());
   assert.match(await page.locator('.rank-cta a').getAttribute('href'), /^\/zh-hans\/#open=/);
   await page.setViewportSize({ width: 390, height: 844 });
