@@ -44670,21 +44670,6 @@
       "note": "Registry name: University of British Columbia Hospital. 1 of 1 sampled addresses also name it."
     },
     {
-      "unit_id": "https://openalex.org/I4210137570",
-      "from_year": 2016,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I75092371",
-          "name": "University of Hradec Králové",
-          "country": "CZ"
-        }
-      ],
-      "evidence_url": "https://www.fnhk.cz/",
-      "basis": "university hospital, user decision 2026-12-24",
-      "note": "University hospital of University of Hradec Králové. 0 of 4 sampled addresses also name it."
-    },
-    {
       "unit_id": "https://openalex.org/I4210088550",
       "from_year": 2016,
       "to_year": 2025,
@@ -45058,21 +45043,6 @@
       "evidence_url": "http://en.xydyfy.com/index.php?m=content&c=index&a=show&catid=6&id=13",
       "basis": "university hospital, user decision 2026-12-24",
       "note": "Registry name: First Affiliated Hospital of Xinjiang Medical University. 3 of 3 sampled addresses also name it."
-    },
-    {
-      "unit_id": "https://openalex.org/I2800132241",
-      "from_year": 2016,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I92008406",
-          "name": "University of Stavanger",
-          "country": "NO"
-        }
-      ],
-      "evidence_url": "https://www.helse-stavanger.no/",
-      "basis": "university hospital, user decision 2026-12-24",
-      "note": "University hospital of University of Stavanger. 1 of 9 sampled addresses also name it."
     },
     {
       "unit_id": "https://openalex.org/I4210111628",
@@ -46355,14 +46325,14 @@
       "to_year": 2025,
       "targets": [
         {
-          "id": "https://openalex.org/I118803816",
-          "name": "Liaoning University",
+          "id": "https://openalex.org/I2800959905",
+          "name": "Liaoning University of Traditional Chinese Medicine",
           "country": "CN"
         }
       ],
       "evidence_url": "http://www.lntcm.com.cn/en/",
       "basis": "university hospital, user decision 2026-12-24",
-      "note": "Registry name: Affiliated Hospital of Liaoning University of Traditional Chinese Medicine. 0 of 1 sampled addresses also name it."
+      "note": "Hospital of Liaoning University of Traditional Chinese Medicine."
     },
     {
       "unit_id": "https://openalex.org/I4210152252",
@@ -46895,14 +46865,14 @@
       "to_year": 2025,
       "targets": [
         {
-          "id": "https://openalex.org/I55022517",
-          "name": "Heilongjiang University",
+          "id": "https://openalex.org/I192327786",
+          "name": "Heilongjiang University of Chinese Medicine",
           "country": "CN"
         }
       ],
       "evidence_url": "http://www.hljzy.cn/",
       "basis": "university hospital, user decision 2026-12-24",
-      "note": "Registry name: First Affiliated Hospital of Heilongjiang University of Chinese Medicine. 1 of 1 sampled addresses also name it."
+      "note": "Hospital of Heilongjiang University of Chinese Medicine."
     },
     {
       "unit_id": "https://openalex.org/I4210133846",
@@ -47090,14 +47060,14 @@
       "to_year": 2025,
       "targets": [
         {
-          "id": "https://openalex.org/I75900474",
-          "name": "Hubei University",
+          "id": "https://openalex.org/I4210106563",
+          "name": "Hubei University for Nationalities",
           "country": "CN"
         }
       ],
       "evidence_url": "http://www.hbmdyy.com.cn/",
       "basis": "university hospital, user decision 2026-12-24",
-      "note": "Registry name: Minda Hospital Affiliated to Hubei University for Nationalities. 0 of 1 sampled addresses also name it."
+      "note": "Hospital of Hubei University for Nationalities."
     },
     {
       "unit_id": "https://openalex.org/I2801594805",
@@ -47158,21 +47128,6 @@
       "evidence_url": "http://www.med.shimane-u.ac.jp/hospital/",
       "basis": "university hospital, user decision 2026-12-24",
       "note": "Registry name: Shimane University Hospital. 1 of 1 sampled addresses also name it."
-    },
-    {
-      "unit_id": "https://openalex.org/I1289739345",
-      "from_year": 2016,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I169086405",
-          "name": "Winthrop University",
-          "country": "US"
-        }
-      ],
-      "evidence_url": "http://www.winthrop.org/",
-      "basis": "university hospital, user decision 2026-12-24",
-      "note": "Registry name: Winthrop-University Hospital. 0 of 2 sampled addresses also name it."
     },
     {
       "unit_id": "https://openalex.org/I4210097105",
@@ -47660,14 +47615,14 @@
       "to_year": 2025,
       "targets": [
         {
-          "id": "https://openalex.org/I15766117",
-          "name": "University of Graz",
+          "id": "https://openalex.org/I202276237",
+          "name": "Medical University of Graz",
           "country": "AT"
         }
       ],
       "evidence_url": "http://www.klinikum-graz.at/cms/ziel/2096145/en/",
       "basis": "university hospital, user decision 2026-12-24",
-      "note": "University hospital of University of Graz."
+      "note": "Hospital of Medical University of Graz."
     },
     {
       "unit_id": "https://openalex.org/I4210137515",
@@ -49528,21 +49483,6 @@
       "evidence_url": "http://www.yzsbh.com/Html/News/Articles/537.html",
       "basis": "university hospital, user decision 2026-12-24",
       "note": "Registry name: Affiliated Hospital to Yangzhou University. 3 of 8 sampled addresses also name it."
-    },
-    {
-      "unit_id": "https://openalex.org/I4210149821",
-      "from_year": 2016,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I22128151",
-          "name": "University of Derby",
-          "country": "GB"
-        }
-      ],
-      "evidence_url": "https://www.uhdb.nhs.uk/",
-      "basis": "university hospital, user decision 2026-12-24",
-      "note": "University hospital of University of Derby. 0 of 5 sampled addresses also name it."
     },
     {
       "unit_id": "https://openalex.org/I4392738148",

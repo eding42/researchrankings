@@ -157,6 +157,7 @@
     "Ranking filters": "ランキングの絞り込み",
     "Rankings": "ランキング",
     "Rankings cover whole institutions. ECERankings and BiologyRankings credit reviewed labs, institutes and hospitals to the universities that own or run them at the time of publication. Joint units split credit among their universities, with priority for those the author lists directly. Independent units and separately ranked campuses keep their own rows if eligible.": "ランキングは機関全体を対象とします。ECERankingsとBiologyRankingsでは、確認済みの研究室・研究所・病院の点数を、論文発表時点でその部門を所有または運営していた大学に配分します。共同運営部門の点数は関係大学で分けますが、著者が大学を直接記載している場合はその大学が優先されます。独立した機関や別に順位を付けるキャンパスは、対象要件を満たせば個別に掲載します。",
+    "On both sites, a hospital named after a university counts for that university, even if it is legally separate.": "どちらのサイトでも、大学名を冠する病院は、法的に別組織であってもその大学に算入します。",
     "Read methodology →": "集計方法を読む →",
     "Region": "地域",
     "Regions": "地域",
