@@ -162,7 +162,7 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(got['school.html'], f'<p class="stamp">{text} · <a href="#">Report</a></p>')
 
     def test_biology_promotion_requires_the_approved_rules_and_matching_artifact(self):
-        rules = self.path / promotion.BIOLOGY_RULES
+        rules = self.path / promotion.get_field('biology').institution_umbrellas
         rules.parent.mkdir()
         rules.write_text('approved rules')
         digest = promotion.digest(rules)

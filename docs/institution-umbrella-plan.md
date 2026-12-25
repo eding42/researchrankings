@@ -5,7 +5,7 @@ rollups for ECE and Earth & Space are pending. The exploratory measurements
 below are from 2026-12-08.
 
 The December 2026 Biology release reuses the published source cache and applies
-the dated decisions in `data/institution-umbrellas-biology.json`. The lineage
+the dated decisions in `data/institution-umbrellas.json`. The lineage
 inventory in `data/institution-units.csv` is for discovery. Its suggested
 actions do not drive aggregation.
 
@@ -125,7 +125,7 @@ without a stated default, and the audit passes.
 
 ### 3. Pipeline
 
-- One shared resolver used by `aggregate.py` and `aggregate_biosciences.py`.
+- One shared resolver in `aggregate.py`. Done: every field uses it.
 - Add the unit table to the aggregation cache fingerprint. Without this, cached
   venues keep the old credit.
 - Write a per-unit breakdown beside the ranking data, for units above a size

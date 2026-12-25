@@ -200,12 +200,11 @@ The builder checks source hashes, rejects writes into the field's site data,
 aggregates, splits, writes `institutions.json` (name, country, and the type each
 institution was credited under), reconciles credit across the CSV and JSON
 artifacts, and records code, input and artifact hashes in `manifest.json`.
-Biology's aggregator also produces all-institution tables; the release keeps the
-education-only tables the site ranks. Direct aggregation must always be
-followed by splitting.
+All fields use one credit engine, `aggregate.py`; `data/fields.json` sets what
+differs. Direct aggregation must always be followed by splitting.
 
-When present, `data/institution-umbrellas-biology.json` supplies the reviewed
-Biology rules. The builder copies the rules into the candidate and records their
+A field with `institution_umbrellas` in `data/fields.json` credits the reviewed
+units in that file to their universities. The builder copies the rules into the candidate and records their
 hash. Promotion checks that copy against the rules in the checkout.
 Passing `--institution-umbrellas` to the builder creates a comparison preview
 that cannot be promoted.

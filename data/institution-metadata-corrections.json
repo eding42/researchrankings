@@ -62,5 +62,53 @@
     "source_url": "https://api.openalex.org/institutions/I4210108341",
     "evidence": "Korea Institute of Materials Science (KIMS) is a government-funded research institute under Korea's National Research Council of Science & Technology, not a degree-granting university; OpenAlex's education classification is incorrect for this institution.",
     "reviewed_on": "2026-12-04"
+  },
+  {
+    "id": "https://openalex.org/I867280407",
+    "display_name": "The University of Texas Southwestern Medical Center",
+    "country_code": "US",
+    "type": "education",
+    "fields": [
+      "biology"
+    ],
+    "source_url": "https://www.utsouthwestern.edu/about-us/facts/",
+    "evidence": "UT Southwestern describes four degree-granting schools on its own facts page: medicine, biomedical sciences, health professions and public health. OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I1343551460",
+    "display_name": "The University of Texas MD Anderson Cancer Center",
+    "country_code": "US",
+    "type": "education",
+    "fields": [
+      "biology"
+    ],
+    "source_url": "https://www.mdanderson.org/education-training/degree-granting-schools.html",
+    "evidence": "MD Anderson runs a School of Health Professions that awards bachelor's and graduate degrees, and a graduate school with UTHealth Houston that awards MS and PhD degrees. The graduate school states that MD Anderson is accredited by SACSCOC (https://gsbs.uth.edu/). OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I1334819555",
+    "display_name": "Memorial Sloan Kettering Cancer Center",
+    "country_code": "US",
+    "type": "education",
+    "fields": [
+      "biology"
+    ],
+    "source_url": "https://www.sloankettering.edu/gerstner",
+    "evidence": "Memorial Sloan Kettering runs the Gerstner Sloan Kettering Graduate School of Biomedical Sciences, which offers its own PhD programs. OpenAlex types it as healthcare.",
+    "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I123431417",
+    "display_name": "Scripps Research Institute",
+    "country_code": "US",
+    "type": "education",
+    "fields": [
+      "biology"
+    ],
+    "source_url": "https://www.wscuc.org/institutions/the-scripps-research-institute/",
+    "evidence": "The accreditor WSCUC lists The Scripps Research Institute as an accredited institution since 1993. It awards PhDs through its Skaggs Graduate School. OpenAlex types it as nonprofit.",
+    "reviewed_on": "2026-12-24"
   }
 ]

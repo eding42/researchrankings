@@ -14,9 +14,8 @@
       "default_start_year": 2016,
       "default_end_year": 2025,
       "capabilities": {
-        "has_hospital_rollup": false,
         "has_sector_filter": true,
-        "has_all_insts_mode": false,
+        "front_matter_filter": false,
         "strict_manifest_checksums": true,
         "prerender_institutions": true
       },
@@ -32,13 +31,13 @@
       "areas_file": "data/areas_biosciences.json",
       "cache_dir": "cache_biosciences",
       "default_credit_types": ["education"],
+      "institution_umbrellas": "data/institution-umbrellas.json",
       "earliest_year": 2016,
       "default_start_year": 2016,
       "default_end_year": 2025,
       "capabilities": {
-        "has_hospital_rollup": false,
         "has_sector_filter": false,
-        "has_all_insts_mode": true,
+        "front_matter_filter": true,
         "strict_manifest_checksums": true,
         "prerender_institutions": false
       },
@@ -58,9 +57,8 @@
       "default_start_year": 2016,
       "default_end_year": 2025,
       "capabilities": {
-        "has_hospital_rollup": false,
         "has_sector_filter": true,
-        "has_all_insts_mode": false,
+        "front_matter_filter": false,
         "strict_manifest_checksums": true,
         "prerender_institutions": false
       },

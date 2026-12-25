@@ -32,6 +32,8 @@ class FieldConfig:
     default_end_year: int
     capabilities: Dict[str, Any] = field(default_factory=dict)
     aliases: List[str] = field(default_factory=list)
+    # Reviewed units credited to their university; None keeps every unit's own row.
+    institution_umbrellas: Optional[str] = None
     repo_root: str = REPO_ROOT
 
     def path(self, relative_path: str) -> str:
@@ -73,9 +75,8 @@ DEFAULT_FIELDS_DATA = {
         "default_start_year": 2016,
         "default_end_year": 2025,
         "capabilities": {
-            "has_hospital_rollup": False,
             "has_sector_filter": True,
-            "has_all_insts_mode": False,
+            "front_matter_filter": False,
             "strict_manifest_checksums": True,
             "prerender_institutions": True,
         },
@@ -91,13 +92,13 @@ DEFAULT_FIELDS_DATA = {
         "areas_file": "data/areas_biosciences.json",
         "cache_dir": "cache_biosciences",
         "default_credit_types": ["education"],
+        "institution_umbrellas": "data/institution-umbrellas.json",
         "earliest_year": 2016,
         "default_start_year": 2016,
         "default_end_year": 2025,
         "capabilities": {
-            "has_hospital_rollup": False,
             "has_sector_filter": False,
-            "has_all_insts_mode": True,
+            "front_matter_filter": True,
             "strict_manifest_checksums": True,
             "prerender_institutions": False,
         },
@@ -117,9 +118,8 @@ DEFAULT_FIELDS_DATA = {
         "default_start_year": 2016,
         "default_end_year": 2025,
         "capabilities": {
-            "has_hospital_rollup": False,
             "has_sector_filter": True,
-            "has_all_insts_mode": False,
+            "front_matter_filter": False,
             "strict_manifest_checksums": True,
             "prerender_institutions": False,
         },
@@ -160,6 +160,7 @@ def load_fields(
             default_end_year=int(cfg.get("default_end_year", 2025)),
             capabilities=dict(cfg.get("capabilities", {})),
             aliases=list(cfg.get("aliases", [fid])),
+            institution_umbrellas=cfg.get("institution_umbrellas"),
             repo_root=root,
         )
 

@@ -1,8 +1,7 @@
 {
-  "schema_version": 1,
-  "field": "biology",
-  "from_year": 2016,
-  "to_year": 2025,
+  "schema_version": 2,
+  "from_year": 2005,
+  "to_year": 2026,
   "decisions": [
     {
       "unit_id": "https://openalex.org/I100063501",
@@ -78,6 +77,21 @@
       "evidence_url": "https://sustainingprogress.umd.edu/climate-research",
       "basis": "two-model agreement",
       "note": "UMD identifies JGCRI as a partnership between the university and PNNL."
+    },
+    {
+      "unit_id": "https://openalex.org/I125029298",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I91045830",
+          "name": "Texas A&M University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Texas A&M Health Science Center is the medical school of Texas A&M University, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I1282105669",
@@ -263,6 +277,21 @@
       "evidence_url": "https://podcasts.ox.ac.uk/welcome-wellcome-trust-human-genetics",
       "basis": "primary-source second pass",
       "note": "The center is part of the University of Oxford’s Nuffield Department of Medicine."
+    },
+    {
+      "unit_id": "https://openalex.org/I133868755",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I24943067",
+          "name": "Fudan University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Shanghai Medical College of Fudan University is the medical school of Fudan University, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I133960621",
@@ -1102,6 +1131,21 @@
       "evidence_url": "https://www.stonybrookmedicine.edu/sites/default/files/Certificate%20of%20Need%20.pdf#page=35",
       "basis": "two-model agreement",
       "note": "The hospital is operated as a department of SUNY's Stony Brook campus."
+    },
+    {
+      "unit_id": "https://openalex.org/I2801518522",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I150149174",
+          "name": "Mercer University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Mercer University Health Sciences Center is the medical school of Mercer University, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I2801782436",
@@ -2547,6 +2591,21 @@
       "evidence_url": "https://bip.cnrs.fr/wp-content/uploads/2024/05/reglement_interieurBIP_2024_fr.pdf#page=9",
       "basis": "two-model agreement",
       "note": "BIP’s rules identify UMR 7281 as jointly supervised by CNRS and Aix-Marseille Université."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210089330",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I44265643",
+          "name": "Rowan University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Cooper Medical School of Rowan University is the medical school of Rowan University, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I4210089340",
@@ -5898,6 +5957,21 @@
       "note": "The university lists HPPIT as a joint unit with Inserm."
     },
     {
+      "unit_id": "https://openalex.org/I4210106353",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I139290212",
+          "name": "Hofstra University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Donald & Barbara Zucker School of Medicine at Hofstra/Northwell is the medical school of Hofstra University, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I4210106392",
       "from_year": 2016,
       "to_year": 2025,
@@ -8981,6 +9055,21 @@
       "evidence_url": "https://lnc.univ-amu.fr/fr/laboratoire/presentation.html",
       "basis": "two-model agreement",
       "note": "The laboratory is a mixed research unit under the joint tutelle of AMU and CNRS."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210120522",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I32574673",
+          "name": "Shantou University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Shantou University Medical College is the medical school of Shantou University, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I4210120602",
@@ -14158,6 +14247,21 @@
       "note": "The institute lists both Montpellier higher-education institutions as formal tutelles alongside CNRS."
     },
     {
+      "unit_id": "https://openalex.org/I4210145292",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I180726961",
+          "name": "Shenzhen University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Shenzhen University Health Science Center is the medical school of Shenzhen University, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I4210145544",
       "from_year": 2016,
       "to_year": 2025,
@@ -14800,6 +14904,21 @@
       "evidence_url": "https://www.verkuendung-bayern.de/gvbl/2024-259/",
       "basis": "reviewed release",
       "note": "From 1 August 2024, Deutsches Herzzentrum München became an organizational unit of TUM Klinikum."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210148386",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I3019271933",
+          "name": "Nicolaus Copernicus University",
+          "country": "PL"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Collegium Medicum in Bydgoszcz is the medical school of Nicolaus Copernicus University, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I4210148454",
@@ -19616,6 +19735,21 @@
       "note": "GEODE's listed tutelles are CNRS and Toulouse – Jean Jaurès; Champollion is not a tutelle."
     },
     {
+      "unit_id": "https://openalex.org/I4387153400",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I164861460",
+          "name": "Manipal Academy of Higher Education",
+          "country": "IN"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Kasturba Medical College, Mangalore is the medical school of Manipal Academy of Higher Education, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I4387153412",
       "from_year": 2016,
       "to_year": 2025,
@@ -19644,6 +19778,21 @@
       "evidence_url": "https://inibibb.conicet.gov.ar/linea-de-tiempo/",
       "basis": "two-model agreement",
       "note": "INIBIBB has been a dual-dependency institute of UNS and CONICET since 1973."
+    },
+    {
+      "unit_id": "https://openalex.org/I4387153466",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I205783295",
+          "name": "Cornell University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Weill Cornell Medicine is the medical school of Cornell University, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I4387153500",
@@ -25246,6 +25395,21 @@
       "note": "UPEC identifies itself as the laboratory’s sole tutelle."
     },
     {
+      "unit_id": "https://openalex.org/I4394709130",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I592451",
+          "name": "Indiana University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Indiana University School of Medicine is the medical school of Indiana University, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I4394709155",
       "from_year": 2023,
       "to_year": 2025,
@@ -26251,6 +26415,21 @@
       "note": "The office moved to NC State in 1980 and is now housed there."
     },
     {
+      "unit_id": "https://openalex.org/I4402554120",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I102322142",
+          "name": "Rutgers, The State University of New Jersey",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Rutgers New Jersey Medical School is the medical school of Rutgers, The State University of New Jersey, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I4402554163",
       "from_year": 2016,
       "to_year": 2025,
@@ -26414,6 +26593,21 @@
       "evidence_url": "https://appliweb.dgri.education.fr/rnsr/PresenteStruct.jsp?PUBLIC=OK&numNatStruct=201420835R",
       "basis": "two-model agreement",
       "note": "The RNSR lists CNRS, Inserm, and Université Paris Cité as tutelles; AP-HP is only a participant."
+    },
+    {
+      "unit_id": "https://openalex.org/I4403386600",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I63596082",
+          "name": "Tunis El Manar University",
+          "country": "TN"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Faculté de médecine de Tunis is the medical school of Tunis El Manar University, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I4403386609",
@@ -27941,6 +28135,21 @@
       "note": "The Institute of Agricultural Sciences is an ETH Zurich institute."
     },
     {
+      "unit_id": "https://openalex.org/I4405255059",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I169521973",
+          "name": "University of New Mexico",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "University of New Mexico Health Sciences Center is the medical school of University of New Mexico, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I4405255119",
       "from_year": 2016,
       "to_year": 2025,
@@ -28901,6 +29110,21 @@
       "note": "ETH’s organization ordinance lists the Institute of Microbiology as a unit of its Department of Biology."
     },
     {
+      "unit_id": "https://openalex.org/I4405257352",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I126744593",
+          "name": "University of Maryland, Baltimore",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "University of Maryland School of Medicine is the medical school of University of Maryland, Baltimore, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I4405257428",
       "from_year": 2016,
       "to_year": 2025,
@@ -29844,6 +30068,21 @@
       "evidence_url": "https://seoul.hyumc.com/rheumatism/conts/104001001000000.do",
       "basis": "two-model agreement",
       "note": "The rheumatology hospital is one of the hospitals in Hanyang University Medical Center."
+    },
+    {
+      "unit_id": "https://openalex.org/I4405259572",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I138006243",
+          "name": "University of Arizona",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "University of Arizona College of Medicine- Phoenix is the medical school of University of Arizona, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I4405259601",
@@ -37716,6 +37955,21 @@
       "note": "User decision 2026-12-11: governance sits inside Harvard."
     },
     {
+      "unit_id": "https://openalex.org/I51317819",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I91357014",
+          "name": "Banaras Hindu University",
+          "country": "IN"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Institute of Medical Sciences is the medical school of Banaras Hindu University, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I55513165",
       "from_year": 2016,
       "to_year": 2025,
@@ -37746,6 +38000,21 @@
       "note": "The institute describes itself as a joint entity of the University of Calgary and Alberta Health Services."
     },
     {
+      "unit_id": "https://openalex.org/I61515104",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I33213144",
+          "name": "University of Florida",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "University of Florida Health Science Center is the medical school of University of Florida, which OpenAlex records separately."
+    },
+    {
       "unit_id": "https://openalex.org/I69048370",
       "from_year": 2016,
       "to_year": 2025,
@@ -37774,6 +38043,21 @@
       "evidence_url": "https://www.fau.edu/research/harbor-branch/",
       "basis": "two-model agreement",
       "note": "FAU acquired Harbor Branch in 2008 and operates it as an institute within the university."
+    },
+    {
+      "unit_id": "https://openalex.org/I76414455",
+      "from_year": 2005,
+      "to_year": 2026,
+      "targets": [
+        {
+          "id": "https://openalex.org/I164861460",
+          "name": "Manipal Academy of Higher Education",
+          "country": "IN"
+        }
+      ],
+      "evidence_url": "",
+      "basis": "reviewed medical school",
+      "note": "Kasturba Medical College, Manipal is the medical school of Manipal Academy of Higher Education, which OpenAlex records separately."
     },
     {
       "unit_id": "https://openalex.org/I79266365",

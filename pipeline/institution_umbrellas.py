@@ -1,5 +1,9 @@
-"""Load time-bounded, source-reviewed targets for a staged ranking scenario."""
+"""Reviewed units credited to the universities that own them, for the years they did.
 
+Fields opt in through `institution_umbrellas` in data/fields.json.
+"""
+
+import hashlib
 import json
 import re
 from collections import defaultdict
@@ -8,7 +12,6 @@ from pathlib import Path
 
 
 ID = re.compile(r'https://openalex\.org/I[0-9]+\Z')
-BIOLOGY_RULES = 'data/institution-umbrellas-biology.json'
 RELEASE_ARTIFACT = 'institution-umbrellas.json'
 
 
@@ -28,9 +31,11 @@ class Rule:
 
 class Umbrellas:
     def __init__(self, path):
-        document = json.loads(Path(path).read_text(encoding='utf-8'))
-        if document['field'] != 'biology' or document['schema_version'] != 1:
-            raise ValueError('Expected version 1 Biology umbrella decisions')
+        raw = Path(path).read_bytes()
+        self.sha256 = hashlib.sha256(raw).hexdigest()
+        document = json.loads(raw)
+        if document['schema_version'] != 2:
+            raise ValueError('Expected version 2 umbrella decisions')
         self.rules = defaultdict(list)
         self.years = (document['from_year'], document['to_year'])
         for decision in document['decisions']:
@@ -54,3 +59,7 @@ class Umbrellas:
             if rule.start <= year <= rule.end:
                 return rule.targets
         return None
+
+    def universities(self):
+        """Every university that receives a unit's credit, by ID."""
+        return {target.id: target for rules in self.rules.values() for rule in rules for target in rule.targets}

@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'pipeline'))
 from aggregation_runtime import available_cpus, digest, digest_files  # noqa: E402
 from cache_store import ensure_current, pack  # noqa: E402
 from fields import add_field_argument, get_field  # noqa: E402
-from institution_umbrellas import BIOLOGY_RULES, RELEASE_ARTIFACT  # noqa: E402
+from institution_umbrellas import RELEASE_ARTIFACT  # noqa: E402
 from update_readme_stats import render_readme, write_readme  # noqa: E402
 
 INPUTS = {
@@ -40,12 +40,13 @@ def check_inputs(manifest, registry='data/areas.json'):
     hashes = manifest['input_hashes']
     if manifest.get('scenario'):
         raise ValueError('A comparison preview cannot be promoted')
-    if manifest.get('field') == 'biology' and (ROOT / BIOLOGY_RULES).is_file():
-        inputs['institution_umbrellas'] = BIOLOGY_RULES
+    rules = get_field(manifest.get('field', 'ece')).institution_umbrellas
+    if rules:
+        inputs['institution_umbrellas'] = rules
         if 'institution_umbrellas' not in hashes:
-            raise ValueError('Biology candidate omits the approved umbrella rules')
+            raise ValueError('Candidate omits the approved umbrella rules')
         if manifest['artifacts'].get(RELEASE_ARTIFACT, {}).get('sha256') != hashes['institution_umbrellas']:
-            raise ValueError('Biology candidate omits the matching umbrella rules artifact')
+            raise ValueError('Candidate omits the matching umbrella rules artifact')
     for name, expected in hashes.items():
         if name not in inputs or not (ROOT / inputs[name]).is_file() or digest(ROOT / inputs[name]) != expected:
             raise ValueError(f'Curated input changed since build: {name}')
