@@ -10,8 +10,8 @@ Why it exists: the first hand audit (2026-11-12, 58 credit-weighted rows) found
 3 wrong, about 5%, and one of the three (a company named "... Laboratories"
 credited to San Francisco State University) was invisible to every rule.
 
-    draw   --seed 2026 --size 300      write the sample and blind batches
-    score  --seed 2026 decisions...    compare the judge's decisions, write the report
+    draw   --field ece --seed 2026 --size 300      write the sample and blind batches
+    score  --field ece --seed 2026 decisions...    compare the judge's decisions, write the report
 
 Strata (shares of --size). Each is reported on its own, because a rare failure
 shows up in a risky stratum long before it moves the overall rate:
@@ -222,7 +222,7 @@ def score(sample, decisions, aliases):
 
 
 def render_report(sample, per_stratum, outcomes, seed, credited_total, max_error):
-    lines = [f"# Affiliation map audit, seed {seed}, {date.today().isoformat()}", "",
+    lines = [f"# Affiliation map audit, {sample.get('meta', {}).get('field', 'ece')}, seed {seed}, {date.today().isoformat()}", "",
              f"{sum(1 for _ in sample['items'])} strings sampled, {len(outcomes)} judged.", "",
              "| stratum | judged | disputed destination/type | disputed omission | undecidable | disagreement rate | 95% interval |",
              "|---|---|---|---|---|---|---|"]
@@ -266,19 +266,33 @@ def render_report(sample, per_stratum, outcomes, seed, credited_total, max_error
     return "\n".join(lines) + "\n", failing
 
 
+def default_out(args):
+    return os.path.join(DEFAULT_OUT, args.field, f"seed-{args.seed}")
+
+
 def cmd_draw(args):
     index = adjudication.load_index()
     with open(MAP_CSV, newline="", encoding="utf8") as handle:
         rows = list(csv.DictReader(handle))
     _, share = adjudication.string_weights(args.cache_dir, args.venues)
+    # Fields share the map, so judge only the rows this field's papers use.
+    known = {r["raw_affiliation"] for r in rows}
+    rows = [r for r in rows if r["raw_affiliation"] in share]
+    unseen = sum(v for raw, v in share.items() if raw not in known)
+    print(f"{args.field}: {sum(share.values()):,.0f} paper credits rely on the map, "
+          f"{unseen:,.0f} of them on strings it has never seen")
+    if not any(accepted_education(r) for r in rows):
+        print("No accepted map row carries credit in this field, so there is nothing to judge. "
+              "audit_credit_paths.py samples the credit it does give.")
+        return 0
     sample, pool_sizes = draw_sample(rows, share, index, args.size, args.seed)
-    out = args.out or os.path.join(DEFAULT_OUT, f"seed-{args.seed}")
+    out = args.out or default_out(args)
     with open(MAP_CSV, "rb") as handle:
         map_hash = hashlib.sha256(handle.read()).hexdigest()
     batches = write_sample(out, sample, {"seed": args.seed, "size": args.size, "pools": pool_sizes,
                                          "map_rows": len(rows), "drawn": date.today().isoformat(),
                                          "map_sha256": map_hash,
-                                         "sampling_version": 2,
+                                         "sampling_version": 3,
                                          "field": args.field, "cache_dirs": args.cache_dir,
                                          "opportunity_share": sum(share.get(r["raw_affiliation"], 0.0) for r in rows if accepted_education(r))})
     counts = Counter(s for item in sample.values() for s in item["strata"])
@@ -289,7 +303,7 @@ def cmd_draw(args):
 
 
 def cmd_score(args):
-    out = args.out or os.path.join(DEFAULT_OUT, f"seed-{args.seed}")
+    out = args.out or default_out(args)
     with open(os.path.join(out, "sample.json"), encoding="utf8") as handle:
         sample = json.load(handle)
     decisions = load_decisions(args.decisions or [os.path.join(out, "decisions-*.json")])
@@ -304,7 +318,7 @@ def cmd_score(args):
     credited_total = sample.get("meta", {}).get("opportunity_share", sum(share.get(r["raw_affiliation"], 0.0) for r in rows if accepted_education(r)))
     report, failing = render_report(sample, per_stratum, outcomes, args.seed, credited_total, args.max_error)
     os.makedirs(REPORT_DIR, exist_ok=True)
-    report_path = os.path.join(REPORT_DIR, f"map-audit-{date.today().isoformat()}-seed{args.seed}.md")
+    report_path = os.path.join(REPORT_DIR, f"map-audit-{args.field}-{date.today().isoformat()}-seed{args.seed}.md")
     with open(report_path, "w", encoding="utf8") as handle:
         handle.write(report)
     fixes = []

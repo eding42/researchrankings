@@ -1,4 +1,6 @@
+import contextlib
 import csv
+import io
 import json
 import os
 import sys
@@ -225,6 +227,13 @@ class BaselineTests(unittest.TestCase):
                     mock.patch.object(verify, 'PUBLISHED_DATA', str(published)):
                 self.assertEqual(verify.load_baseline('.ranking-snapshot.json'), {'I1': {'rank': 1}})
                 self.assertIsNone(verify.load_baseline('.coverage-snapshot.json'))
+
+    def test_a_baseline_covers_the_whole_field(self):
+        for scope in (['--phase', '1'], ['--all', '--area', 'comms']):
+            with mock.patch.object(sys, 'argv', ['verify.py', '--field', 'ece', '--update-snapshots', *scope]), \
+                    contextlib.redirect_stderr(io.StringIO()) as err, self.assertRaises(SystemExit):
+                verify.main()
+            self.assertIn('needs --all without --area', err.getvalue())
 
     def test_a_baseline_never_covers_a_critical_or_unreviewed_finding(self):
         def flags(critical=(), high=()):

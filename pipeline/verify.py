@@ -87,23 +87,12 @@ NONRESEARCH_TITLE_RE = re.compile(
 
 
 # ════════════════════════════════════════════════════════════════════
-# Shared: affiliation map + one-pass authorship quality scan
+# Shared: one-pass authorship quality scan
 # ════════════════════════════════════════════════════════════════════
-
-def load_affiliation_map_dict():
-    """Load affiliation-map.csv as {raw_affiliation: row} for resolution lookups."""
-    mapping = {}
-    if not os.path.exists(MAP_CSV):
-        return mapping
-    with open(MAP_CSV, newline="") as f:
-        for r in csv.DictReader(f):
-            mapping[r["raw_affiliation"]] = r
-    return mapping
-
 
 _QUALITY_RULES = None
 _HARVEST_EXCLUDED = frozenset()
-_HARVEST_CREDIT_TYPES = frozenset()
+_HARVEST_RULES = None
 
 
 def _init_quality_worker(rules):
@@ -275,7 +264,7 @@ def load_snapshot():
     return load_baseline(".coverage-snapshot.json")
 
 
-def save_snapshot(vy_stats, global_stats, nested_institutions, affil_map):
+def save_snapshot(vy_stats, global_stats):
     data = {
         "generated": date.today().isoformat(),
         "global": {
@@ -309,10 +298,10 @@ def by_venue_lines(low, what):
             for venue, years in sorted(venues.items())]
 
 
-def _init_harvest_worker(excluded_keys, credit_types):
-    global _HARVEST_EXCLUDED, _HARVEST_CREDIT_TYPES
+def _init_harvest_worker(excluded_keys, rules):
+    global _HARVEST_EXCLUDED, _HARVEST_RULES
     _HARVEST_EXCLUDED = excluded_keys
-    _HARVEST_CREDIT_TYPES = credit_types
+    _HARVEST_RULES = rules
 
 
 def _scan_harvest_venue(args):
@@ -346,8 +335,7 @@ def _scan_harvest_venue(args):
                     dups.append(pid)
                 seen_ids.add(pid)
                 aus = w.get("authorships") or []
-                if any(i.get("type") in _HARVEST_CREDIT_TYPES
-                       for a in aus for i in (a.get("institutions") or [])):
+                if any(_HARVEST_RULES.credited(a, yr) for a in aus):
                     k = work_key(w, vkey, yd)
                     if k not in _HARVEST_EXCLUDED:
                         credited += 1
@@ -362,7 +350,7 @@ def _scan_harvest_venue(args):
     return cached_years, counts, dup_ids, credited, solo_count, blatant
 
 
-def phase1_harvest(areas, args, vy_stats, global_stats, prev_snapshot):
+def phase1_harvest(areas, args, rules, vy_stats, global_stats, prev_snapshot):
     """Check venue-year coverage, affiliation coverage, and coverage
     regressions vs. the last recorded run."""
     print("\n═══ Phase 1: Harvest Integrity ═══")
@@ -386,7 +374,7 @@ def phase1_harvest(areas, args, vy_stats, global_stats, prev_snapshot):
     sorted_vkeys = sorted(v2a)
     worker_count = 1 if getattr(args, "sequential", False) else max(1, getattr(args, "workers", None) or available_cpus())
     if worker_count <= 1 or len(sorted_vkeys) <= 2:
-        _init_harvest_worker(frozenset(excluded_keys), frozenset(CREDIT_TYPES))
+        _init_harvest_worker(frozenset(excluded_keys), rules)
         harvest_results = [_scan_harvest_venue((vk, CACHE_DIR)) for vk in sorted_vkeys]
     else:
         ctx = multiprocessing.get_context("spawn")
@@ -394,7 +382,7 @@ def phase1_harvest(areas, args, vy_stats, global_stats, prev_snapshot):
             max_workers=min(worker_count, len(sorted_vkeys)),
             mp_context=ctx,
             initializer=_init_harvest_worker,
-            initargs=(frozenset(excluded_keys), frozenset(CREDIT_TYPES)),
+            initargs=(frozenset(excluded_keys), rules),
         ) as pool:
             harvest_results = list(pool.map(_scan_harvest_venue, [(vk, CACHE_DIR) for vk in sorted_vkeys]))
 
@@ -836,7 +824,7 @@ def phase2_normalization(areas, args, vy_stats, global_stats, nested_institution
            and resolution_pct(s) < RESOLUTION_LOW
            and not (args.area and args.area != "all" and v2a.get(vk) != args.area)]
     flags["high"].extend(by_venue_lines(
-        low, f"under {RESOLUTION_LOW}% of raw affiliations map to a university"))
+        low, f"under {RESOLUTION_LOW}% of raw affiliations map to a credited institution"))
     print(f"  Venue-years below {RESOLUTION_LOW}% resolution: {len(low)}")
 
     if prev_snapshot:
@@ -1140,9 +1128,9 @@ def phase3_aggregate(areas, args):
 def write_report(all_flags, args, global_stats=None):
     os.makedirs(REPORTS_DIR, exist_ok=True)
     today = date.today().isoformat()
-    path = os.path.join(REPORTS_DIR, f"verify-{today}.md")
+    path = os.path.join(REPORTS_DIR, f"verify-{args.field}-{today}.md")
     with open(path, "w") as f:
-        f.write(f"# Verification Report — {today}\n\n")
+        f.write(f"# Verification Report — {args.field}, {today}\n\n")
         f.write(f"Area: {args.area or 'all'}  |  Phases: {args.phase or 'all'}\n\n")
 
         if global_stats:
@@ -1191,7 +1179,7 @@ def main():
     parser.add_argument("--data-dir", default=None, help="Candidate aggregate directory to audit (default: field-specific site data)")
     parser.add_argument("--areas-json", default=None, help="Path to areas registry (default: field-specific areas.json)")
     parser.add_argument("--update-snapshots", action="store_true",
-                        help="Write this run's snapshots as the new baseline")
+                        help="Write this run's snapshots as the new baseline (needs --all and every area)")
     parser.add_argument("--accept-high", action="store_true",
                         help="With --update-snapshots: the high findings were reviewed and are known")
     parser.add_argument("--workers", type=int, default=None,
@@ -1212,6 +1200,10 @@ def main():
         parser.print_help()
         sys.exit(1)
 
+    # A baseline from part of a field would hide every later regression elsewhere.
+    if args.update_snapshots and (not args.all or args.area not in (None, "all")):
+        parser.error("--update-snapshots needs --all without --area")
+
     areas = json.load(open(AREAS_JSON))
     if args.area and args.area != "all" and args.area not in areas["areas"]:
         print(f"Unknown area: {args.area}. Known areas: {list(areas['areas'].keys())}", file=sys.stderr)
@@ -1231,12 +1223,13 @@ def main():
     need_scan = args.all or args.phase in (1, 2)
     vy_stats = global_stats = nested_institutions = prev_snapshot = None
     if need_scan:
-        print("Scanning cache/ for authorship quality (coverage/purity/lineage)...")
-        vy_stats, global_stats, nested_institutions = compute_quality_scan(areas, args, load_rules(field_cfg))
+        rules = load_rules(field_cfg)
+        print("Scanning the cache for authorship quality (coverage/purity/lineage)...")
+        vy_stats, global_stats, nested_institutions = compute_quality_scan(areas, args, rules)
         prev_snapshot = load_snapshot()
 
     if args.all or args.phase == 1:
-        all_flags["Phase 1: Harvest Integrity"] = phase1_harvest(areas, args, vy_stats, global_stats, prev_snapshot)
+        all_flags["Phase 1: Harvest Integrity"] = phase1_harvest(areas, args, rules, vy_stats, global_stats, prev_snapshot)
     if args.all or args.phase == 2:
         all_flags["Phase 2: Normalization Integrity"] = phase2_normalization(
             areas, args, vy_stats, global_stats, nested_institutions, prev_snapshot
@@ -1261,12 +1254,12 @@ def main():
     accepted = args.update_snapshots and may_accept(all_flags, args.accept_high)
     if args.update_snapshots and not accepted:
         print("\nSnapshots not updated: critical findings, or high ones not passed with --accept-high.")
-    if need_scan and accepted:
-        affil_map = load_affiliation_map_dict()
-        save_snapshot(vy_stats, global_stats, nested_institutions, affil_map)
+    if accepted:
+        save_snapshot(vy_stats, global_stats)
     if accepted and hasattr(args, "_ranking_snapshot"):
         with open(os.path.join(SITE_DATA, ".ranking-snapshot.json"), "w") as f:
             json.dump(args._ranking_snapshot, f, indent=2)
+        print(f"\nBaseline written in {SITE_DATA}")
 
     # Summary
     print("\n" + "=" * 60)

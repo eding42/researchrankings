@@ -135,8 +135,8 @@ affiliation strings for review.
 
 `audit_credit_paths.py --field <id> --cache-dir <candidate-cache> --seed <seed> --out <new-dir>`
 samples the production resolver's credited authorships. Its blind file contains
-publisher-deposited affiliations only when the full name uniquely matches at
-the same position in a complete byline. The sealed file records the credited
+publisher-deposited affiliations only when the full name, or printed initials
+that fit no other author, matches at the same position in a complete byline. The sealed file records the credited
 targets. Judge the blind file first, then compare; report missing source
 evidence separately. Curated, evidenced records for institutions missing from
 the local index can be added to `institution-metadata-overrides.json`, which is
@@ -258,7 +258,9 @@ python3 pipeline/verify.py --field <field> --all --update-snapshots --accept-hig
 ```
 
 `--accept-high` states that you reviewed the high findings and that they are
-known gaps. A critical finding always blocks the update.
+known gaps. A critical finding always blocks the update. The command prints
+`Baseline written` when it saves, and still exits 2 while high findings remain.
+Commit the two `.*-snapshot.json` files with the release.
 
 With commit approval, create a review branch and stage only reviewed paths:
 

@@ -42,7 +42,7 @@ Read [phases and severity](references/phases-and-severity.md) for per-phase chec
 | Did an ML edition meet its gates? | `python3.12 pipeline/harvest_ml.py --venue <v> --year <y> --stage gates` |
 | Would rankings change, and why? | `python3.12 pipeline/compare_aggregates.py --reference <ref> --candidate <cand>` |
 
-`verify.py` is read-only by default. It compares every field with the snapshots beside that field's published data. Pass `--update-snapshots` only right after a promotion; it refuses on critical findings, and on high ones unless `--accept-high` states you reviewed them. `--report` writes the full detail file to `data/reports/verify-YYYY-MM-DD.md`.
+`verify.py` is read-only by default. It compares every field with the snapshots beside that field's published data. Pass `--update-snapshots` only right after a promotion; it refuses on critical findings, and on high ones unless `--accept-high` states you reviewed them. It needs `--all`, because a baseline from part of a field would hide regressions in the rest. `--report` writes the full detail file to `data/reports/verify-<field>-YYYY-MM-DD.md`.
 
 ## How to read a run
 
@@ -57,7 +57,7 @@ Read [phases and severity](references/phases-and-severity.md) for per-phase chec
 Run on the candidate in order:
 1. `verify.py --field <id> --all --cache-dir <cache> --data-dir <candidate> --report`: no critical findings and no unexplained high findings absent from unchanged `main`.
 2. `adjudication.py check`: every trap passes.
-3. `audit_map_sample.py draw --field <id>` with a fresh seed: credit-weighted error rate <= 3%.
+3. `audit_map_sample.py draw --field <id>` with a fresh seed: credit-weighted error rate <= 3%. Biology and Earth & Space take almost all credit from OpenAlex rather than the map; when `draw` finds little or nothing to judge, sample with `audit_credit_paths.py --field <id>` instead.
 4. `audit_bylines.py --field <id>`: mismatched bylines <= 5%.
 5. `compare_aggregates.py` against live data: every credit change explained; coverage has not dropped > 5 points; no `known-strong` at zero; default-on top-20 membership change <= 10% without documented cause.
 

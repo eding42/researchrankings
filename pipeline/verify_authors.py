@@ -30,7 +30,7 @@ found all of these in default-on venues:
 Each check aggregates to one line per venue, ranked by the credit it moves.
 Run through verify.py (`--all` or `--phase 5`) or directly:
 
-    python3 pipeline/verify_authors.py [--cache-dir DIR] [--all-areas]
+    python3 pipeline/verify_authors.py [--field biology] [--cache-dir DIR] [--all-areas]
 
 Read-only. Python stdlib only.
 """
@@ -46,12 +46,11 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aggregation_runtime import available_cpus  # noqa: E402
+from fields import add_field_argument, get_field  # noqa: E402
 from front_matter import is_research  # noqa: E402
 from workkey import record_key, work_key  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
-CACHE_DIR = os.path.join(REPO_ROOT, "cache")
 EXCLUDED_CSV = os.path.join(REPO_ROOT, "data", "excluded-works.csv")
 
 
@@ -240,8 +239,7 @@ def check(flags, result):
     return flags
 
 
-def run(registry, cache_dir=None, area=None, all_areas=False, workers=None):
-    cache_dir = cache_dir or CACHE_DIR
+def run(registry, cache_dir, area=None, all_areas=False, workers=None):
     if area and area != "all":
         registry = {**registry, "areas": {area: registry["areas"][area]}}
     flags = {"critical": [], "high": [], "medium": [], "low": []}
@@ -261,15 +259,18 @@ def run(registry, cache_dir=None, area=None, all_areas=False, workers=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Author-list integrity of the ECERankings corpus.")
-    parser.add_argument("--cache-dir", default=CACHE_DIR)
+    add_field_argument(parser, default="ece")
+    parser.add_argument("--cache-dir", help="default: the field's cache")
     parser.add_argument("--all-areas", action="store_true", help="include areas that are off by default")
     parser.add_argument("--area", default=None)
     args = parser.parse_args()
     from cache_store import require_current
-    require_current(args.cache_dir)
-    with open(AREAS_JSON) as handle:
+    field = get_field(args.field)
+    cache_dir = os.path.realpath(args.cache_dir or field.cache_path)
+    require_current(cache_dir)
+    with open(field.areas_path) as handle:
         registry = json.load(handle)
-    flags = run(registry, os.path.realpath(args.cache_dir), args.area, args.all_areas)
+    flags = run(registry, cache_dir, args.area, args.all_areas)
     for severity, icon in (("critical", "🔴"), ("high", "🟠"), ("medium", "🟡"), ("low", "⚪")):
         if flags[severity]:
             print(f"\n{icon} {severity.upper()}:")

@@ -2,25 +2,25 @@
 
 ## What each phase checks
 
-**Phase 1: harvest** (`cache/*/*/works.jsonl`)
+**Phase 1: harvest** (the field's cache, `*/*/works.jsonl`)
 - zero-work venues (critical); missing registered years; counts versus `expected_per_year`;
 - author completeness; per-venue-year affiliation coverage and regression versus snapshot;
 - duplicate IDs and titles; solo-author share; titles that look non-research but are still credited.
 
-**Phase 2: normalization** (`data/affiliation-map.csv`)
+**Phase 2: normalization** (`data/affiliation-map.csv`, shared by every field, so its map findings repeat in each)
 - resolution rate and type mix; one institution ID with conflicting countries; geo-heuristic mismatches;
 - compound strings; acronym and campus checks; ambiguous lineage; per-area affiliation gap; purity and resolution scorecards.
 
-**Phase 3: aggregate** (`site/data` or candidate `--data-dir`)
+**Phase 3: aggregate** (the field's published data or candidate `--data-dir`)
 - `known-strong` zero audit; venues contributing zero credit; under-collected areas;
 - top-50 ranking regression; top-5 per area; authors at several institutions in one area-year; year-over-year outliers; institution cliff drops.
 
 **Phase 4: global audit** (`verify_global.py`). Read this first; critical and high lines print above the others. Each line is one venue or institution, ranked by credit.
 - `[map/country]`: a raw string naming one country, mapped to an institution in another (e.g., Southeast University, Nanjing, credited to Southeast University in Bangladesh);
-- `[map/company]`: a company string credited to a university through a city name;
+- `[map/company]`: a company string credited to an institution through a city name;
 - a default-window venue with no papers for a year; a venue-year whose credited share collapses against the venue's own median; a paper count far off its neighbours; single-author items carrying large credit; front matter with authors; years only a few venues cover;
-- reference lists that cannot fail (`known-strong` IDs found nowhere, a missing or empty trap file);
-- `[drop/retyped]`, `[drop/untyped]`: institutions whose credit is dropped because a map row is typed as a non-credit type, or OpenAlex gave no type, while the index says education;
+- reference lists that cannot fail (`known-strong` IDs found nowhere, areas without any, a missing or empty trap file);
+- `[drop/retyped]`, `[drop/untyped]`: institutions whose credit is dropped because a map row is typed as a non-credit type, or OpenAlex gave no type, while the index gives a type the field credits;
 - `[drop/no-affiliation]`, `[drop/stale]`: venues where most authors carry no affiliation anywhere, and works nothing ever retried.
 
 **Phase 5: author integrity** (`verify_authors.py`).

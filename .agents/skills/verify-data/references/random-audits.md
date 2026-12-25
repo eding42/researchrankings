@@ -6,13 +6,15 @@ Sampling is seeded (replayable) and judged blind (the judge cannot agree with th
 
 ```bash
 python3.12 pipeline/audit_map_sample.py draw --field <id> --seed <new seed> --size 300
-# judge every .tmp/map-audit/seed-<seed>/blind-batch-*.json, save decisions-NN.json beside them
-python3.12 pipeline/audit_map_sample.py score --seed <seed>
+# judge every .tmp/map-audit/<id>/seed-<seed>/blind-batch-*.json, save decisions-NN.json beside them
+python3.12 pipeline/audit_map_sample.py score --field <id> --seed <seed>
 ```
+
+Fields share one map, and `draw` samples only the rows the field's papers use. The map serves authors OpenAlex gave no institution, which is most of ECE's conference papers but almost no credit in Biology or Earth & Space. When `draw` finds little or nothing to judge, use `audit_credit_paths.py --field <id>`, which samples credited authors whichever way they were resolved.
 
 The sample is stratified: **credit** (drawn in proportion to the credit a string carries; this stratum alone estimates misassigned credits), **short** strings, **manual** rows, rows with **no academic evidence**, rows **not credited** (the false-negative direction), and **unmatched** rows.
 
-`score` writes `data/reports/map-audit-<date>-seed<seed>.md` and `disagreements.json` in adjudication format without applying changes.
+`score` writes `data/reports/map-audit-<id>-<date>-seed<seed>.md` and `disagreements.json` in adjudication format without applying changes.
 - Above 3% credit-weighted error, `score` exits `2` and the map is not promotable.
 - Review `disagreements.json` with `adjudicate-affiliations`, dry-run, then apply.
 - Add a trap row in `data/adjudication-traps.csv` or a new rule for every confirmed error.
@@ -42,4 +44,4 @@ python3.12 pipeline/check_stale_affiliations.py --field <id>
 
 Measures how many all-empty OpenAlex-native works have since gained affiliations (read-only). To repair, run `python3.12 pipeline/refresh_openalex_affiliations.py --field <id> --pilot 200`, then `--apply` (accepts updates only when the author list matches position by position), then normalize, adjudicate, and re-verify.
 
-`cache/.backfill-negative.txt` records DOIs OpenAlex once lacked so `backfill_openalex.py` skips them. After a new year's proceedings land or when a venue-year's coverage collapses, probe a sample of its negatives and clear stale entries.
+`.backfill-negative.txt` in the cache records DOIs OpenAlex once lacked so `backfill_openalex.py` skips them. After a new year's proceedings land or when a venue-year's coverage collapses, probe a sample of its negatives and clear stale entries.

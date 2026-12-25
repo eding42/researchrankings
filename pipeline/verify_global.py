@@ -35,7 +35,7 @@ live in the published data while phases 1-3 either missed them or buried them:
       authors carry no affiliation, and works nothing ever retried.
 
 Run through verify.py (`--all` or `--phase 4`), or directly:
-    python3 pipeline/verify_global.py [--cache-dir DIR] [--data-dir DIR]
+    python3 pipeline/verify_global.py [--field biology] [--cache-dir DIR] [--data-dir DIR]
 
 Read-only. Python stdlib only.
 """
@@ -143,9 +143,8 @@ def latest_complete_year(data_dir):
     return date.today().year - 1
 
 
-def accepted(row, credit_types):
-    return bool(row) and row.get("status") in ("auto", "manual", "joint") and row.get("institution_type") in credit_types \
-        and bool(row.get("institution_id"))
+def accepted(row):
+    return bool(row) and row.get("status") in ("auto", "manual", "joint") and bool(row.get("institution_id"))
 
 
 def paper_signature(work):
@@ -209,7 +208,9 @@ def _scan_venue(args):
                         continue
                     credited += weight
                     if not author.get("institutions"):
-                        hits = [raw for raw in raw_affiliations(author) if raw in rules.affil_map]
+                        # A company beside the university earned none of this.
+                        hits = [raw for raw in raw_affiliations(author)
+                                if rules.credited({"raw_affiliations": [raw]}, year)]
                         for raw in hits:
                             usage[raw] += weight / len(hits)
                 c["credit"] += credited
@@ -257,7 +258,8 @@ def check_mismapped(flags, affil_map, usage, credit_types=frozenset({"education"
                         ("company", lambda raw, row: looks_like_company(raw))):
         by_target = defaultdict(lambda: [0.0, 0, "", 0.0])   # credit, rows, example, example credit
         for raw, row in affil_map.items():
-            if not accepted(row, credit_types):
+            # A unit credited to its university earns credit whatever its own type is.
+            if not accepted(row) or not (row.get("institution_type") in credit_types or raw in usage):
                 continue
             evidence = test(raw, row)
             if not evidence:
@@ -384,7 +386,7 @@ def check_venue_years(flags, registry, stats, window):
                             else "high" if ratio < COVERAGE_HIGH_RATIO else None)
                 if severity:
                     flags[severity if visible else "medium"].append(
-                        f"[{venue}/{y}] {shares[y]:.0f}% of paper credit reaches a university;"
+                        f"[{venue}/{y}] {shares[y]:.0f}% of paper credit reaches an institution;"
                         f" this venue's median is {norm:.0f}% ({years[y]['papers']} papers)")
             near = sorted((abs(o - y), o) for o in ordered if o != y and o <= end)[:2 * COUNT_NEIGHBOURS]
             near = [o for _, o in near if abs(o - y) <= 2 * COUNT_NEIGHBOURS]
@@ -490,6 +492,10 @@ def check_reference_lists(flags, data_dir, area_keys=None):
             known = json.load(handle)
         if area_keys is not None:
             known = {ak: values for ak, values in known.items() if ak in area_keys}
+        bare = sorted((area_keys or set()) - {ak for ak, values in known.items() if values})
+        if bare and any(known.values()):
+            flags["medium"].append(
+                f"[known-strong] no reference institutions for {', '.join(bare)}; these areas have no zero-count tripwire")
         if not any(known.values()):
             flags["high"].append("[known-strong] no reference institutions configured for this registry; zero-count tripwires remain unassessed")
         ids = sorted({i for values in known.values() if isinstance(values, list) for i in values
@@ -525,8 +531,8 @@ def check_dropped_credit(flags, result):
         for name, credit in result["institutions"][reason].most_common():
             severity = grade(credit, DROP_BUG_CRITICAL, DROP_BUG_HIGH) or ("medium" if credit >= 1.0 else None)
             if severity:
-                what = ("its map rows are typed as a non-credit type but the index says education"
-                        if reason == "retyped_row" else "OpenAlex gives it no type but the index says education")
+                what = ("its map rows are typed as a non-credit type but the index says otherwise"
+                        if reason == "retyped_row" else "OpenAlex gives it no type but the index gives a credited one")
                 flags[severity].append(f"[drop/{reason.split('_')[0]}] {name}: ~{credit:.0f} credits dropped; {what}")
     for venue, counts in sorted(result["by_venue"].items(), key=lambda kv: -sum(
             v for k, v in kv[1].items() if k.startswith("no_affiliation"))):
