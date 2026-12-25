@@ -1242,10 +1242,8 @@ def main():
     if args.all or args.phase == 4:
         # Corpus-wide findings ranked by the credit they move; see verify_global.py.
         import verify_global
-        research_filter = None
-        if field_cfg.id == "biology":
-            from aggregate_biosciences import is_research_article
-            research_filter = is_research_article
+        from aggregate import field_research_filter
+        research_filter = field_research_filter(field_cfg)
         workers = 1 if args.sequential else (args.workers or available_cpus())
         all_flags["Phase 4: Global Audit"] = verify_global.run(
             areas, CACHE_DIR, SITE_DATA, args.area, research_filter=research_filter, workers=workers)

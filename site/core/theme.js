@@ -40,4 +40,26 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.site-header nav')?.append(button);
   });
+
+  // Capture clicks on prerendered institution rows before main.js finishes loading.
+  const pendingOpens = [];
+  window.__ecePendingOpens = pendingOpens;
+  const captureEarlyClick = (e) => {
+    if (window.__eceAppBound) {
+      document.removeEventListener('click', captureEarlyClick);
+      return;
+    }
+    const btn = e.target?.closest?.('#ranking-body button.inst[data-id]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const idx = pendingOpens.indexOf(id);
+    const open = idx < 0;
+    if (open) pendingOpens.push(id);
+    else pendingOpens.splice(idx, 1);
+    btn.setAttribute('aria-expanded', String(open));
+    const tri = btn.querySelector('.tri');
+    if (tri) tri.textContent = open ? '▾' : '▸';
+    btn.closest('tr')?.classList.toggle('open', open);
+  };
+  document.addEventListener('click', captureEarlyClick);
 })();

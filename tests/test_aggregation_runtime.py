@@ -222,6 +222,7 @@ class RuntimeTests(unittest.TestCase):
         (data / 'affiliation-map.csv').write_text('raw_affiliation,institution_id,status\n')
         (data / 'institution-aliases.csv').write_text('duplicate_id,canonical_id,canonical_name\n')
         (data / 'excluded-works.csv').write_text('work_key\n')
+        (data / 'institution-metadata-corrections.json').write_text('[]')
         (data / 'institutions.json').write_text(json.dumps({'by_id': {
             'https://openalex.org/I1': {'display_name': 'University', 'country_code': 'US'}}}))
         manifest = self.path / 'refresh.json'

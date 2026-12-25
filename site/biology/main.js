@@ -7,6 +7,7 @@ import { localizedPage, setupLanguageMenu, sharedPageAsset, uiLocale } from '../
 setupLanguageMenu({ suggest: false });
 initRankingsApp({
   dataPath: sharedPageAsset('data/'),
+  bootstrapPath: sharedPageAsset('bootstrap.json'),
   fieldId: 'biology',
   exportPrefix: 'biorankings',
   methodologyHref: uiLocale === 'en' ? '../methodology.html' : localizedPage('/methodology.html'),

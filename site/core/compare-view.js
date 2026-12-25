@@ -1,6 +1,7 @@
 // Side-by-side comparison of up to four schools.
 
 import { renderComparison, compareSchools, searchOptions, ALL_AREAS } from './comparison.js';
+import { ensureFullInstitutions } from './data.js';
 import { createYearStrip } from './year-strip.js';
 import { findInstitutions, renderTable, setStatus } from './table.js';
 import { $, app, COMPARE_MAX, esc, fmt1, hashInstitutions, hashParams, isPartialYear, writeHash } from './state.js';
@@ -17,7 +18,9 @@ export function readComparisonHash() {
 }
 
 function setComparisonMode(mode) {
+  if (!app.sel) return;
   if (mode !== 'compare') stopComparisonPlayback();
+  else if (!app.fullInstitutions) void ensureFullInstitutions().catch(() => {});
   app.compare.mode = mode;
   updateComparison();
   if (mode === 'rankings') renderTable();
@@ -30,6 +33,11 @@ function schoolsChanged() {
     stopComparisonPlayback();
     app.compare.year = null;
     app.compare.area = null;
+  }
+  if (app.result?.fromBootstrap && app.compare.ids.some((id) => !app.bootstrap?.instSet.has(id))) {
+    writeHash(app.sel);
+    app.refresh?.();
+    return;
   }
   renderTable();
   updateComparison();
@@ -79,6 +87,12 @@ function renderComparisonSearchResults(slot, query) {
   const ranked = app.result.rows.map(r => ({ id: r.id, name: r.name }));
   let candidates = findInstitutions(ranked, query || '').slice(0, query?.trim() ? 15 : 10);
   if (query?.trim() && candidates.length < 10) {
+    if (!app.fullInstitutions && app.bootstrap) {
+      ensureFullInstitutions().then(() => {
+        const input = $(`compare-search-${slot}`);
+        if (input && input.value === query) renderComparisonSearchResults(slot, query);
+      }).catch(() => {});
+    }
     // Institutions outside the current selection can still be compared.
     const seen = new Set(ranked.map(r => r.id));
     const rest = Object.entries(app.institutions).filter(([id]) => !seen.has(id)).map(([id, meta]) => ({ id, name: meta.name || id }));

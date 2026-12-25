@@ -3,8 +3,7 @@
 import { areaRanks, reportUrl } from './rank.js';
 import { institutionHistory, renderRankHistory } from './rank-history.js';
 import { facultyDefinition, renderFacultyCount } from './faculty.js';
-import { fetchJson } from './data.js';
-import { openPaperDetails } from './paper-details.js';
+import { ensureManifest, fetchJson } from './data.js';
 import { ensureAnnualRanks } from './trends.js';
 import { app, esc, fmt1, fmtInt } from './state.js';
 import { institutionLabel, sharedPageAsset, th, tr } from './localization.js';
@@ -77,8 +76,13 @@ export function detailRow(r, did) {
     const count = fmtInt.format(x.pubs);
     let hasEvidence = false;
     if (x.pubs) {
-      for (let year = from; year <= to && !hasEvidence; year++) {
-        hasEvidence = Object.hasOwn(app.paperArtifacts, `papers/${x.area}/${year}.json`);
+      const years = app.paperYears?.[x.area];
+      if (years) {
+        hasEvidence = years.some((year) => year >= from && year <= to);
+      } else {
+        for (let year = from; year <= to && !hasEvidence; year++) {
+          hasEvidence = Object.hasOwn(app.paperArtifacts, `papers/${x.area}/${year}.json`);
+        }
       }
     }
     const papers = hasEvidence
@@ -102,13 +106,14 @@ export function detailRow(r, did) {
     `<p class="report"><a href="${esc(reportUrl({ name: r.name, id: r.id, page: typeof location === 'object' ? location.href : '' }))}" target="_blank" rel="noopener">${th('Report a problem')}</a></p></td></tr>`;
 }
 
-export function showPaperDetails(trigger) {
+export async function showPaperDetails(trigger) {
   const { areaById, result } = app;
   const id = trigger.dataset.paperInstitution;
   const area = trigger.dataset.paperArea;
   const meta = areaById.get(area);
   const row = result?.rows.find(r => r.id === id);
   if (!meta || !row) return;
+  const { openPaperDetails } = await import('./paper-details.js');
   const { from, to } = result.sel;
   const counts = new Map();
   for (const record of result.data.get(area)) {
@@ -123,6 +128,9 @@ export function showPaperDetails(trigger) {
     esc,
     async loadYear(year) {
       const path = `papers/${encodeURIComponent(area)}/${year}.json`;
+      if (!Object.hasOwn(app.paperArtifacts, path) && !app.fullManifest) {
+        await ensureManifest();
+      }
       const artifact = app.paperArtifacts[path];
       if (!artifact?.sha256) throw new Error('Paper evidence unavailable for this year');
       const payload = await fetchJson(`${app.config.dataPath}${path}?v=${encodeURIComponent(artifact.sha256)}`);

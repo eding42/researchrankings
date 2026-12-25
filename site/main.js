@@ -10,6 +10,7 @@ if (!setupLanguageMenu()) initRankingsApp({
   fieldId: 'ece',
   exportPrefix: 'ecerankings',
   dataPath: relativeToSite('data/'),
+  bootstrapPath: relativeToSite('bootstrap.json'),
   methodologyHref: localizedPage('/methodology.html'),
   hasSectorFilter: true,
   hasPrerenderedTable: true,

@@ -2,177 +2,180 @@
   "schema_version": 1,
   "field": "earth-space",
   "description": "Institutions ranked by peer-reviewed research papers in Astronomy & Astrophysics, Planetary Science, Geosciences, and Cryosphere & Climate Dynamics.",
-  "generated_at": "2026-11-24T23:53:19.428473+00:00",
-  "source_revision": "bb92567bee6ab99b2fc2a843a4232d48fd629aaa",
+  "generated_at": "2026-12-25T04:36:22.593303+00:00",
+  "source_revision": "496f2711e914a94073ab8325a8c7c2fe7f8aad9c",
   "source_tree_dirty": true,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
   "code_hashes": {
-    "pipeline/aggregate.py": "3d42b1d689fff74b06dca334e044df36a4211146ae4905b85dfdc85017fff6db",
-    "pipeline/aggregate_biosciences.py": "e8d1e55760dcfbd2f0901bc9b5af9acfcbb9e153ece77235a7c1fa6cf8e458b8",
-    "pipeline/aggregation_runtime.py": "b5dbb4cd338969fa8a8954d9653cf57bb03b2eaf1acc21ad4dffee63c43baa59",
-    "pipeline/fields.py": "b34c92cae0100af1c1dc1e7d4e7a607dde984ae32a7f16bb886feda99989a419",
-    "pipeline/workkey.py": "639e71f64299af09b346e6983a60af2cf928d08732fd851adc8266a5e2cee538",
-    "pipeline/split.py": "57d0b2e19817a1a6822779e0597207bf74329c50309ddc55f58a6da2789b3836",
-    "pipeline/build_release.py": "f09c53936e09b3d891318fa25eb3df37540b2297bf4b1b2906cc1fcbc50fbc82",
-    "pipeline/verify.py": "35556b4de0b8178065cfabba8cdcbd5878d036f33195a63f149bac81d4f350a3",
-    "pipeline/promote_release.py": "a21f8566ffe1af8b4cb1fecd148566f6faf1111c4f157365b2d4f9b7639e605b"
+    "pipeline/aggregate.py": "a0ee6a9ee38219078512f70765d12d575e934b0bdd18c59366a11613803ca89d",
+    "pipeline/aggregate_biosciences.py": "c291548067d80cfb93c95b90b1821bda137ebee90053a17c8939ff07abee6ae8",
+    "pipeline/aggregation_runtime.py": "7f0108eeb3e526e4a7dcf9bf4149d387a62bcc717a392531b004a7b3b6c9052f",
+    "pipeline/fields.py": "f402397b1b9617b3d268c44dadcbef123403b1a66c375188bef1a20fa683bfd4",
+    "pipeline/institution_umbrellas.py": "8cef5264ba9050657b70727850427add4217d304bf565d6e28b38b831a2b9d5c",
+    "pipeline/workkey.py": "a6218a5a62d33f198cd398f31468085818ca600d95a86a7bcbf7565b1cb71e78",
+    "pipeline/paper_details.py": "b43e98fb3f0ea9dd4ecad445f576843da8ef6875a681a4b5f0d265ef0dcff4f6",
+    "pipeline/split.py": "6ac755d1e23a28ccefff01904b6456914b86ba1d1c96c29c334235654294b8b2",
+    "pipeline/build_release.py": "1cfc6ef8ed9bb353fe678036d06afad2948a8846faca47c6eab53dfe6a1cf257",
+    "pipeline/verify.py": "0815ce7cd8a6a0c3c14a939d81d4847e69ea099c94489e74433fb47c42df7fed",
+    "pipeline/promote_release.py": "797473b18e7851e82f0155594946ff83e68943efd0d7291d0a790074408a5579",
+    "pipeline/cache_store.py": "cd09d0a5d02fe39dde9086f78f3491ff7768813c5768df1c5d5449e1324afdd3"
   },
   "aggregation": {
     "executor": "processes",
-    "workers": 16,
-    "cache_hits": 0,
-    "cache_misses": 27,
+    "workers": 8,
+    "cache_hits": 27,
+    "cache_misses": 0,
     "venues": [
       {
         "venue": "aa",
-        "fingerprint": "a74cb30cdf9ea2adea0f38447b454a4986c3d8f9f3854831272a899200772ba6",
-        "cache_hit": false
+        "fingerprint": "201087ead363ac35bcee3a350ce931b86e6767ddde0bcd4292c7201cdf77b954",
+        "cache_hit": true
       },
       {
         "venue": "aj",
-        "fingerprint": "41ca4f175bf2c06f70c17ec14c4f2439cc7dfddb1670410f5893ff38e7e8bec6",
-        "cache_hit": false
+        "fingerprint": "84d59dd2df56ab88627e9a19701154e1a9f5b093ce6be8ee9bd0b1d00f86d45d",
+        "cache_hit": true
       },
       {
         "venue": "apj",
-        "fingerprint": "9dc68d41bfab3dbf44fd5fd9dd6bf900cb49a1184f5f69a1cf1672be7f18bcb1",
-        "cache_hit": false
+        "fingerprint": "4445a4834b3a8d1ac41231ecc1449f3cccbfca110bcf113d6d751b677234842d",
+        "cache_hit": true
       },
       {
         "venue": "apjl",
-        "fingerprint": "d5c263494c60639262aef1411d79dbc74ae9b035f06ae9987d467307dcb9fbbc",
-        "cache_hit": false
+        "fingerprint": "ba2ef86734de6e96e2ea713fffa5387c40a664308b31ccf8043e76c042ea6a21",
+        "cache_hit": true
       },
       {
         "venue": "apjs",
-        "fingerprint": "e520c693e0ffb6d417bfe60321a4e77cbcd03ad55a63f1df403478e119246a6c",
-        "cache_hit": false
+        "fingerprint": "78eac1e9affd5ff378caa79e9ecfb00a277de6bd4cfb5ff6e025e0fed5cc7ada",
+        "cache_hit": true
       },
       {
         "venue": "cryosphere",
-        "fingerprint": "09aead42072b1aee0a498bf13cf0e83f6e7e8421dc990a2d39abe0709e6e9997",
-        "cache_hit": false
+        "fingerprint": "a8ab007372a9fc86362e8bca6da1f31ca83f29df0275f07cf771f224669e5bba",
+        "cache_hit": true
       },
       {
         "venue": "epsl",
-        "fingerprint": "f5cb0f5e4147dbb20cb04e00d284091474e697fd7ab40e841348a506f9bad11d",
-        "cache_hit": false
+        "fingerprint": "6ee1cb08df6ef174c65931f30aaf6e8d672cb730e83b6812e78786cd93909409",
+        "cache_hit": true
       },
       {
         "venue": "ess",
-        "fingerprint": "f228ee33664159e0cce0dfa246a4ab40b269f53489cb8e79c5fc917314eb4601",
-        "cache_hit": false
+        "fingerprint": "2a6031c95bedab6524239df4173fcd04f866b04a23364ba96f735f0a67bbe85e",
+        "cache_hit": true
       },
       {
         "venue": "geology",
-        "fingerprint": "899059f27aeafc63446634b2df52d5192ac69d49fb3dbdd3f2a3ece49b9f1007",
-        "cache_hit": false
+        "fingerprint": "bb88fb50f69dcd35161d6bd3bb2504b36ae682d19a7103d0bd2cccc83027d9b4",
+        "cache_hit": true
       },
       {
         "venue": "geoscience-frontiers",
-        "fingerprint": "a224e1bff5d0af280178a0826a9870fbf54e92c9d660059ad14149af19a23162",
-        "cache_hit": false
+        "fingerprint": "aadefece5a2889f5d7df68f0cd4147b6eba0e51e8922e0b8cc36becf83fe9f53",
+        "cache_hit": true
       },
       {
         "venue": "gsa-bulletin",
-        "fingerprint": "b96db0ada13e7b0b48fe74ed1311d9fcfd3cb6b61d1b1b3f7b3dbf17a90e3b96",
-        "cache_hit": false
+        "fingerprint": "81d9f6825f71e69db29190dd2e6faaea1073d37d5ab598144196d5d09232c7d5",
+        "cache_hit": true
       },
       {
         "venue": "icarus",
-        "fingerprint": "567d24cbe4b1492c23ebcc3b91e29e1a88e5b3a6d9caf43f4db86256fd8d9240",
-        "cache_hit": false
+        "fingerprint": "84d06052ed9f9709c849cf9428c1b3e930f73e657c235b81aa6d9ffaf2f5ed6a",
+        "cache_hit": true
       },
       {
         "venue": "jglac",
-        "fingerprint": "23a5ab537d5507fe8c442d55a9c3db54b75a319c9b4f546f7ba10fcbe0e68d2b",
-        "cache_hit": false
+        "fingerprint": "2bc5b2a089a2a413f3e0cbab75f7a6113cf4e0e288ca163a976cda1f0524bf12",
+        "cache_hit": true
       },
       {
         "venue": "jgr-atmospheres",
-        "fingerprint": "3e9394ff6d2ac06ff39d30fd08b0d14482f8a86e358afa52d896dca96f1da0e7",
-        "cache_hit": false
+        "fingerprint": "36d472c91a9fe4bf49c0466400d51849a976b8ec3c6b094fb2f6305b52a5e9b2",
+        "cache_hit": true
       },
       {
         "venue": "jgr-oceans",
-        "fingerprint": "ee8745b90dba943562eaef67f8edf058ab0af0a71cd92ee4811ecc6ce5c1d18a",
-        "cache_hit": false
+        "fingerprint": "3f909418ae3be4dcbdd1d039dc9d9b7f0f75705f9eb637ff41da2dff6e376d89",
+        "cache_hit": true
       },
       {
         "venue": "jgr-planets",
-        "fingerprint": "463417b0a3c8fcb75635245199c0d328263ed168c52f01318a8384acf7619ea5",
-        "cache_hit": false
+        "fingerprint": "1207ad51ec45381ee2b0ee5ad9e0652f635c9f1d3110c467ab3ab5e3582b0cc5",
+        "cache_hit": true
       },
       {
         "venue": "jgr-solid-earth",
-        "fingerprint": "8c33d04188840ef702605dda69d423acc446b5ccc6873c8f0003148381b7ecd6",
-        "cache_hit": false
+        "fingerprint": "fcc34d055c88b8156d1f7df6b748a31521f00f1e1e8771e6ac1613291ef50aa2",
+        "cache_hit": true
       },
       {
         "venue": "maps",
-        "fingerprint": "128ef9e0f4dce8216d651f42e914600e227f17745b6584e7d824159ad98ad90e",
-        "cache_hit": false
+        "fingerprint": "a3f947b1aa4af71f6738f40befc2ba2fdb43a69b39b5807eff8356128116226c",
+        "cache_hit": true
       },
       {
         "venue": "mnras",
-        "fingerprint": "4e16718f50f7ac6fb03fbfdbc04a567bae5afabedfa10ed7c556f926eaa37afc",
-        "cache_hit": false
+        "fingerprint": "fa4078706000bf3fb7942b9c7b6258449869d3c234f8b01dcb5180e246f0b5ee",
+        "cache_hit": true
       },
       {
         "venue": "nat-astro",
-        "fingerprint": "15554d3633b5abf37d5198a29a9d70571a0ad03e5bffdf0428874a9cf1206ca9",
-        "cache_hit": false
+        "fingerprint": "96cc48390dae2b7cf320be7b71a1431ec4773620ad2af3a5dda9fc0c29fe83c9",
+        "cache_hit": true
       },
       {
         "venue": "nat-geo",
-        "fingerprint": "5b510edd39de6fa06ca5110162966f5dc674264920168a578d364f6b9b8d5189",
-        "cache_hit": false
+        "fingerprint": "35ee067fa9da0b359c32d224b8763a3169c467c94128a7ae876ecf57073b95d2",
+        "cache_hit": true
       },
       {
         "venue": "precambrian-res",
-        "fingerprint": "9c1a26e5ea4ea65147b514a15dd7b9a7a502711a8f11ce536b0964e169398f58",
-        "cache_hit": false
+        "fingerprint": "53ad46c79a95da009a55bdbc1506d7811f40238b9ac6bc99e07085925abb0e75",
+        "cache_hit": true
       },
       {
         "venue": "psj",
-        "fingerprint": "da17304361cbf2d1fa1729c51982581936ce577cba3f19ee04d2f7f6ef7669c9",
-        "cache_hit": false
+        "fingerprint": "ae9a43ae612b3a99f5d34bbeaab775534564ed2987d0b4ed4658cef74e95090d",
+        "cache_hit": true
       },
       {
         "venue": "qsr",
-        "fingerprint": "0574b0bce6638ca560f8b89519a46d6ff75103a9141ef69ec449b2731d559700",
-        "cache_hit": false
+        "fingerprint": "49afae301d2a4ce7a2f6acf00aac6189c3f0d19dac066e00bea4e1123d085fda",
+        "cache_hit": true
       },
       {
         "venue": "science-astro",
-        "fingerprint": "b1c1626c914f8db285ed6b778429f9bef9294065c2a72989193b5113a230f72f",
-        "cache_hit": false
+        "fingerprint": "da2e278e48b10e2ce96faf73eb14ae807ca08eb09b06fc7aa9a8aeb380d38b5a",
+        "cache_hit": true
       },
       {
         "venue": "solid-earth",
-        "fingerprint": "d7ba0b35a79783eb0e099f10c21a843611340b8bfce56b9e3ac7c44e5be99937",
-        "cache_hit": false
+        "fingerprint": "1146b4aeb16481a35589ef88b64ae368eff11b990ab76d925847b3424afd092e",
+        "cache_hit": true
       },
       {
         "venue": "ssr",
-        "fingerprint": "8d4bcb9b0944dd6acadc68d67142f22e6d80dcb38b5afa272210aa0825f841e3",
-        "cache_hit": false
+        "fingerprint": "5389eaecb00aadb45b407ee30d29fc01a2cee1501d81d92e164b5f11a3ebfdbe",
+        "cache_hit": true
       }
     ],
     "runtime": {
-      "version": "3.14.9 | packaged by Anaconda, Inc. | (main, Oct 23 2026, 01:11:11) [GCC 14.3.0]",
+      "version": "3.12.16 (main, Dec 15 2026, 20:41:48) [Clang 23.1.3 ]",
       "gil_disabled": false
     },
-    "fingerprint": "5991c9cdf41e7adefc7ceed025d31d68bb907d8f7b4363143c38cf3aa63b3eac",
+    "fingerprint": "7199ecf960707ee9c0ec615ae3a04820c8aac034174640d9ae65b45b38d6ad82",
     "table_cache_hit": false,
-    "aggregation_seconds": 10.94485912800883,
+    "aggregation_seconds": 21.585405081998033,
     "metrics": {
       "works": 300550,
       "authorships": 2488296,
-      "dropped_no_education": 125490,
+      "dropped_no_education": 125438,
       "crossref_resolved": 0,
-      "multi_institution_authors": 853835,
+      "multi_institution_authors": 854013,
       "excluded_works": 2384,
       "nonresearch_works": 6361
     }
@@ -185,10 +188,11 @@
   "methodology": "Equal 1/N author credit, split between the unique credited institutions (education, facility, government, nonprofit) each author lists; geometric mean of 1+area counts minus 1.",
   "input_hashes": {
     "registry": "9397b6aa588cb3222dbadaed27cb16d55e00cbe2ee6ac158d72fae746be126ae",
-    "affiliation_map": "e42af98878e6c2acb093b2838216af6907fd4b7167c2192bd07f4dce3a51a77b",
-    "institution_aliases": "6212b67b32a68f418bf133f5571c0032d77f708f0f8fbea4bdb65508a6140f02",
-    "excluded_works": "17d6b5d6020be221b5f1aec94fd7616a6ee3b4ae37c7ea769abe54004c44741d",
-    "institution_metadata_corrections": "5cb48aef600283dbc4a821e7c722fd27282866e8abb76d3fa01c48b533725bb4",
+    "affiliation_map": "a4d53afa6ebaa8d38b72b06f143145ee149fbe565f358713da2fe5783470b7bf",
+    "institution_aliases": "7ffccf62872496d053c6630e82796a37de3549d2f7d8d8474356c0e880885043",
+    "excluded_works": "6f120b73f918b9c47f4856658625915cacfc0f5fce1ba4957734c8aa1bc4eba9",
+    "institution_metadata_overrides": "c5c8f89738490e009000621fc0071e0e2f5d95d868ae83435b86862351847aaa",
+    "institution_metadata_corrections": "55f8fc128c12a3682f61688582d95754c8ad2e89139999da97e7f00f0ddca68d",
     "institution_metadata_snapshot": "31eb5f1a179964306ab85233df1e59f49c62b795cec9b30a1de7c01c8cc4edb3",
     "institution_metadata_refresh": "5b7f84011a6016dae7390cdc191d1401b4b7032ea786d91801010413650dbf9b"
   },
@@ -198,144 +202,484 @@
       "bytes": 13048
     },
     "astronomy/aa.json": {
-      "sha256": "6384e4084e0a7f9f1b1c2071b4d4fea36505ead752ce8f2721b7bfd285caeb32",
-      "bytes": 2775254
+      "sha256": "b09bfe187e05b9a119ad755a11b517ce151c365c473fbbac6b3fa7a9d2dec469",
+      "bytes": 2777647
     },
     "astronomy/aj.json": {
-      "sha256": "edcaa10cad302bbb7f7e63155d1a59ca3108a9d84b25c5dbd147490f23c61409",
-      "bytes": 1396672
+      "sha256": "b5ace2f736612ca364c36bafb97fc95775f72a92b5e2c662bb02c3dcc7dd8c21",
+      "bytes": 1397122
     },
     "astronomy/apj.json": {
-      "sha256": "ffb26f8a88fc442b15218f7d92bb23350627bb9a86c2ed9aeea214b5b6590502",
-      "bytes": 3258391
+      "sha256": "8a64bae5426f6f531b4dc0a50712eff9d0aca7361eba36fbd1ac9a8800be6be9",
+      "bytes": 3260646
     },
     "astronomy/apjl.json": {
-      "sha256": "8dc60266f023b0ac0a262e6c8c2ff61aeb79c3cb31675df39263375b8482d16a",
-      "bytes": 1666360
+      "sha256": "9e87ffb35dc40541c97bbbd99b765f7c81828610625a0c163833b2cf02c3b86e",
+      "bytes": 1668044
     },
     "astronomy/apjs.json": {
-      "sha256": "4f4b860c149d9d3797e6e68a7a4a0245fe684a8d496effca9762a1fbb4be4f88",
-      "bytes": 1233512
+      "sha256": "ef48cb05fb434b94410ab2e42f87c89e36d29a65e1b2a629c7203f4af2406767",
+      "bytes": 1234413
     },
     "astronomy/mnras.json": {
-      "sha256": "0eb497c5cf054e7e2cc1507622c52f70b74bb7a4b258bd522992278f13b6dc66",
-      "bytes": 2839332
+      "sha256": "814e68a4e90ab0391d5cf79900948479f2bcb5db443dde916588492563b09a51",
+      "bytes": 2841478
     },
     "astronomy/nat-astro.json": {
-      "sha256": "58e7948768828ab014ef8893d261d33d81c6923476076eff6722181abb3807ec",
-      "bytes": 590571
+      "sha256": "b8b757ade872f72fc141b2b74904424710095ca387d4dfe5eceaafa27b719673",
+      "bytes": 591254
     },
     "astronomy/science-astro.json": {
-      "sha256": "97712a2d5602396c4e34064722da0b2c378ed1002f59abc884d34d703aa45ef6",
-      "bytes": 367229
+      "sha256": "89e7af5c5f15bc6fc3af920b73a522f0fe8889ead3be23f0e144810923e83a50",
+      "bytes": 367458
     },
     "astronomy.json": {
-      "sha256": "cef58c5def9b38a7c74b876ac3150927de9ed9eafbee5c389535ed93afb83ac4",
-      "bytes": 4866024
+      "sha256": "d414eb5ebc41ad23fa786853613d6cad63890a8d948ffcb64405a9986cf4b0fd",
+      "bytes": 4868409
     },
     "author-info.csv": {
-      "sha256": "8c401a308329d5be0be7e241cb8de99918f512b26ff795bcdd4b61295f021241",
-      "bytes": 219662309
+      "sha256": "a01a86cb8c3f91bcc857392e44e2de3fe52cd817a15f433639a11254e1254a57",
+      "bytes": 219597510
     },
     "cryosphere_climate/cryosphere.json": {
-      "sha256": "e7ac197800ca03054ec0ea804945a2f49b493f27c0a3258c7594c5371d07fadf",
-      "bytes": 622568
+      "sha256": "ee6c100ee9d2c98231f86693c49d2c6f1eb7e2503bdf165c9dd1e1ddc32e5aac",
+      "bytes": 623815
     },
     "cryosphere_climate/jglac.json": {
-      "sha256": "caa0e2cf3486a2585174febb417fa7008dfb6e0771a3c3046000c44fe2aef3a2",
-      "bytes": 426218
+      "sha256": "268bc6ef7410a6dc499a3ab3154f487ca3278967ef1f4781ead7bdd83095643d",
+      "bytes": 426444
     },
     "cryosphere_climate/jgr-atmospheres.json": {
-      "sha256": "037da5cb3c0f3e019a4c7ec4e0e5ca14d2c3332d6fb223a304400b0d84abd0f7",
-      "bytes": 2489932
+      "sha256": "659c3665253a7c594cf334436d7ff8c996abb81a6d10ef2ecb1e79a8da943f9e",
+      "bytes": 2492198
     },
     "cryosphere_climate/jgr-oceans.json": {
-      "sha256": "d56130316466de31ff4af3168af669334f08a36d6405b71a77ad6fb6abb7e0bb",
-      "bytes": 842498
+      "sha256": "7d9654d7f634d64c48a35358737ae5dd2b238bfdbe6cb6a9a4417669d24660b7",
+      "bytes": 843532
     },
     "cryosphere_climate/qsr.json": {
-      "sha256": "c5f344da3a3cbea7dd51cdb39b2e29c215c4baf83db202a787054712e19ba647",
-      "bytes": 1462101
+      "sha256": "39ed93cc042680318ab9277c2cd4fbdc36407a08247ba40638a60825a2d2338f",
+      "bytes": 1463582
     },
     "cryosphere_climate/solid-earth.json": {
-      "sha256": "0014010f271769957370e40a5ec2665fbb822e58741521a138acdb2a6094ea87",
-      "bytes": 268460
+      "sha256": "103816dd230a2928b7031ab99e2e5dcf6b5cfe16655849b146e3eb8d053776b9",
+      "bytes": 268795
     },
     "cryosphere_climate.json": {
-      "sha256": "4a93cc37b4993d892c8378318e5adc9c35a04e5d9f9bc9cab46ab474150d34fc",
-      "bytes": 3928505
+      "sha256": "755dbde249f6a2a702bd19a996671f53ced1f978c47f94cf870d6f16fbd75165",
+      "bytes": 3930885
     },
     "geosciences/geology.json": {
-      "sha256": "d6367be5c53a18eff7fccc7a3f52641961f94b32d209837b18523cb48fe0667f",
-      "bytes": 1024179
+      "sha256": "ac401e3e6e5caaf9b74b08c5ad1cfb920b0329cfc5c1db4f4f611a875b982619",
+      "bytes": 1025075
     },
     "geosciences/geoscience-frontiers.json": {
-      "sha256": "e6da332c1f7b6574094fef2bacb73a5590ade1160be877571a6c37cd02a9d4d4",
-      "bytes": 403568
+      "sha256": "c8f7de47d07ed00a9b05b94bdf74ab67a572082a3f9e03d8ab6d2533b2171d47",
+      "bytes": 403681
     },
     "geosciences/gsa-bulletin.json": {
-      "sha256": "0b9090f775cc1cac22751553af32182ff8c4d5e27e71587b1db537eddc679b07",
-      "bytes": 627507
+      "sha256": "30065b0af7ca0c738961501e8c244150bd67c6486bcb93ef8d546fab09730eaa",
+      "bytes": 627728
     },
     "geosciences/jgr-solid-earth.json": {
-      "sha256": "44b31fbcdeeb453c03c2b88053751170af67b9724646575b1614b96599c3082f",
-      "bytes": 919229
+      "sha256": "1c4fab182660faee09eeb51b233ddbb622092b6a43dab1ab1090770cccd077d2",
+      "bytes": 920708
     },
     "geosciences/nat-geo.json": {
-      "sha256": "31127db2e0d5038054c7117aab3ada93a63a48189349754dc0ed5faacc73a973",
-      "bytes": 948135
+      "sha256": "86970eb33648ff9dd58f3d71cd3f6d8ff719950ea2ca71f7dc793866f7b5f5da",
+      "bytes": 949593
     },
     "geosciences/precambrian-res.json": {
       "sha256": "e502b7f9f68cc45f907f7b2ae829b82d5873e7abe8e7fc047f1aa9c4cd3b9bb7",
       "bytes": 685050
     },
     "geosciences.json": {
-      "sha256": "418bd9b78ed3faad2a01179659e7b2ba44019672449e4460b97b9f706f1faa46",
-      "bytes": 2584670
+      "sha256": "a06a1cd4d41f244698f484c6dcfc25cf08f6f17912e2e6cae9b185c70251bef1",
+      "bytes": 2586590
     },
     "inst-area-year.csv": {
-      "sha256": "4429cf536e92c93895bf5ab064c54ca58fb4b961ab9d5b408e523e008380de96",
-      "bytes": 12419626
+      "sha256": "07914f93d384bf9cf82d11cbefe2fe5ce72a339e944c63e31471333ec3acf41f",
+      "bytes": 12427107
     },
     "inst-venue-year.csv": {
-      "sha256": "c400062cd59f7bb0abf1a3dcc35f8b8f547fa76f136a9d0ce42fe16d4fba0454",
-      "bytes": 28032812
+      "sha256": "0248674f4d644e69a4961d0ac684a57dcaa0db46489cf1fb4b7fbe4a16221095",
+      "bytes": 28058900
     },
     "institutions.json": {
-      "sha256": "8159eccdd51a7000b003952429c3ffb682654a8d5a2c3a071d3719de72eb6dfb",
-      "bytes": 1210421
+      "sha256": "90ca2999abc48cfa62a0b210d6f6ba64e54a465bdae9137be63915cea604ee48",
+      "bytes": 1210530
+    },
+    "papers/astronomy/2005.json": {
+      "sha256": "c3d2d67770a989e1b39a6d07d0883e66b82dd31f113fb244d0aaab4159817467",
+      "bytes": 1914856
+    },
+    "papers/astronomy/2006.json": {
+      "sha256": "f32139338ddb89def95f3d57ef61c1923d9e191bd77c306d3b206b3d37571970",
+      "bytes": 2307549
+    },
+    "papers/astronomy/2007.json": {
+      "sha256": "1f92b45fb326fa637006a661dfd6978b0e8c03b2bc09e3d58d2c0f8fcf8abdde",
+      "bytes": 2183626
+    },
+    "papers/astronomy/2008.json": {
+      "sha256": "b83806ea42fcbb2fc84e16915bd8e34eb564d02378909030d7373c90dae56caa",
+      "bytes": 2297095
+    },
+    "papers/astronomy/2009.json": {
+      "sha256": "07ac90ebeafab0d11cfc82a8f64ba670f178877248343ac20d68401519949aef",
+      "bytes": 2944557
+    },
+    "papers/astronomy/2010.json": {
+      "sha256": "1e90c75684d3c3be14cf661dd924fff3ef39a6e4411d2aa0f1e62d5fc8dd78b3",
+      "bytes": 3441647
+    },
+    "papers/astronomy/2011.json": {
+      "sha256": "2b95f3f0e56d2809b5025afd592a2b6d8d2d53e6679330b600c0c33aa1806247",
+      "bytes": 3410680
+    },
+    "papers/astronomy/2012.json": {
+      "sha256": "9b50f8fffdd63e6bb014d867b5a9fc04d8f36b181f8dc610cfa6be54519fcff2",
+      "bytes": 3610460
+    },
+    "papers/astronomy/2013.json": {
+      "sha256": "dfb4cc8f58bc933136de7408f24a2697d19af62fd1e7513abb52a4875de6bdd5",
+      "bytes": 3550415
+    },
+    "papers/astronomy/2014.json": {
+      "sha256": "f6be0ef50f60d26a11eff006467cffbb08564c82af53ada47d555c7d7454fa40",
+      "bytes": 3852992
+    },
+    "papers/astronomy/2015.json": {
+      "sha256": "d42ec02d0b316ab5672db6342252e0ec85e906ce6391f70f92cd5ea839b7ed91",
+      "bytes": 3994705
+    },
+    "papers/astronomy/2016.json": {
+      "sha256": "dbed674eff065c8ff2d3dd6145453c57778decd257d1c1d0651e53063d593e02",
+      "bytes": 4825125
+    },
+    "papers/astronomy/2017.json": {
+      "sha256": "fccd2445a96e18b06aecdb57937f99585e21c397096e4aea3248594012a55761",
+      "bytes": 4707105
+    },
+    "papers/astronomy/2018.json": {
+      "sha256": "252cb760c12488e58c142a1502c6f8200ebd4f2417629f5e9e3f53162994a90c",
+      "bytes": 4638085
+    },
+    "papers/astronomy/2019.json": {
+      "sha256": "3af47c635f772692f23a50c1bffa078b0ed2bd83f9ca7c4bac5b99afa99f4201",
+      "bytes": 5161604
+    },
+    "papers/astronomy/2020.json": {
+      "sha256": "ff91f41ff3ffbddb11b46864e9374e8f4bb63a13f71287f048b8b0ad439e9309",
+      "bytes": 5591380
+    },
+    "papers/astronomy/2021.json": {
+      "sha256": "487d4b4bf93d672c94606e4e9a8f873a930e074fac14c3723b4e6bf9a67b3b0f",
+      "bytes": 5731401
+    },
+    "papers/astronomy/2022.json": {
+      "sha256": "7bb7a778f0d63085fcad703bb9a7c82febd2f4f84959ffc32d372c272557f9f4",
+      "bytes": 5802875
+    },
+    "papers/astronomy/2023.json": {
+      "sha256": "3782d9ec5d5dde8788de951b1d32aaa7e6326143f60d9a80fdbc44b96296e851",
+      "bytes": 6063548
+    },
+    "papers/astronomy/2024.json": {
+      "sha256": "a396cd6209e0865e7de9f4b86cd57d50a508d3112ab81dd8885bb4407b935d9b",
+      "bytes": 6589680
+    },
+    "papers/astronomy/2025.json": {
+      "sha256": "da97eda6a1a8e2e965240ddc1d99d55018704148455c9f68e26d567d36f109e7",
+      "bytes": 6772233
+    },
+    "papers/astronomy/2026.json": {
+      "sha256": "2b8da9381004c01414c8d45c7ac9029616aec27ad974a827852082577b255dd6",
+      "bytes": 370301
+    },
+    "papers/cryosphere_climate/2005.json": {
+      "sha256": "71a8e91dff6ef04f4b9ecf2b5c5eeae5ed6a6816156f222677ea6ea7948ebcb8",
+      "bytes": 699243
+    },
+    "papers/cryosphere_climate/2006.json": {
+      "sha256": "1921e97ff73811cfae528b85020d582236e1d864eb5a7260a7bb0828a79a7d09",
+      "bytes": 833117
+    },
+    "papers/cryosphere_climate/2007.json": {
+      "sha256": "33501c61144078850377df30a00eb72304f036a44011314aaa5c1c5c18105cce",
+      "bytes": 936043
+    },
+    "papers/cryosphere_climate/2008.json": {
+      "sha256": "c49189bcde086c79f0a71b2f0e08725436709adc4d43cd5f06326c1cc8d77b3a",
+      "bytes": 1068970
+    },
+    "papers/cryosphere_climate/2009.json": {
+      "sha256": "7f962550caa1a57fec6d5ac230efcee4eb22b23742944a86fccdf46845fc2c6f",
+      "bytes": 905209
+    },
+    "papers/cryosphere_climate/2010.json": {
+      "sha256": "026016ddf696b517a1415c9bc37c473873f2e04fa9578154b4570d141a38353a",
+      "bytes": 1168468
+    },
+    "papers/cryosphere_climate/2011.json": {
+      "sha256": "ffa61fac73a05d0b0fdd41089467feca8c472f16c1c9a3f2e0fccf3caae78ca9",
+      "bytes": 1223839
+    },
+    "papers/cryosphere_climate/2012.json": {
+      "sha256": "1c42513c6fc035dfd55b385f273ebb00a6d3cc7c97d596069a4313d8020a54fb",
+      "bytes": 1060593
+    },
+    "papers/cryosphere_climate/2013.json": {
+      "sha256": "665617fc6ab01d5da934141a49dccbc5e25d366d820b801693fc07e4200c881c",
+      "bytes": 731877
+    },
+    "papers/cryosphere_climate/2014.json": {
+      "sha256": "69174416eb637dfc66769dd2c41ffd5d8730d68d9501178da72ead39455bdbe0",
+      "bytes": 726760
+    },
+    "papers/cryosphere_climate/2015.json": {
+      "sha256": "aff5b3078e4d52f7cb33eaa16ee2e0690f9d62f47f4012bbef94f7472ff7c2b4",
+      "bytes": 713569
+    },
+    "papers/cryosphere_climate/2016.json": {
+      "sha256": "03d55f255ddb2c1b966f8e76e2e280266fe4b83a46302e2d3dfb9679488c0c45",
+      "bytes": 807366
+    },
+    "papers/cryosphere_climate/2017.json": {
+      "sha256": "f13aa103fa14bc9d15700393350a2b1f1e57499b7565d08cd48afa9f87a7b8dd",
+      "bytes": 767448
+    },
+    "papers/cryosphere_climate/2018.json": {
+      "sha256": "7764d6d9706f5f05ec0f3778f27e828989928cdc85fccfdb80f5b5d88d116b52",
+      "bytes": 838048
+    },
+    "papers/cryosphere_climate/2019.json": {
+      "sha256": "12bd0c0e92c70029652e3f4d0c63e503435b5d3edd62e3535122da9946490efa",
+      "bytes": 837712
+    },
+    "papers/cryosphere_climate/2020.json": {
+      "sha256": "4cf02e232c77c890c345f02ca8373ec792c88231b8b1e5395d48650b9da541c3",
+      "bytes": 898260
+    },
+    "papers/cryosphere_climate/2021.json": {
+      "sha256": "f3becc5923837e654ca20c3f9033fea5461675e606fc73ce87031b498164ee8d",
+      "bytes": 907057
+    },
+    "papers/cryosphere_climate/2022.json": {
+      "sha256": "05c027639d148cc0bf08c323a5f113adb42da94846f8a595420ceb2499aadcf3",
+      "bytes": 842001
+    },
+    "papers/cryosphere_climate/2023.json": {
+      "sha256": "6910f02edaaf3e965a2d358084b55269f36951b19866b0c1a4f19643789c49ff",
+      "bytes": 780416
+    },
+    "papers/cryosphere_climate/2024.json": {
+      "sha256": "0e949c66c5cc89e6901506424848d5964446626c6aca1aee7a6b79d89b8bed11",
+      "bytes": 931134
+    },
+    "papers/cryosphere_climate/2025.json": {
+      "sha256": "f70e182c1193c2bf76550de4d3c5550cb4bd94f905fa05163f1be72e65100451",
+      "bytes": 1002163
+    },
+    "papers/geosciences/2005.json": {
+      "sha256": "fce0780fb2b4786f6a0228da7cc3790b43f820ca7da1eb6ef9a74b08512b0ee5",
+      "bytes": 151821
+    },
+    "papers/geosciences/2006.json": {
+      "sha256": "6cdca41c8e9494831a82d57cd6e8de7fce3348b7adfafa6630697473ce8b7898",
+      "bytes": 177031
+    },
+    "papers/geosciences/2007.json": {
+      "sha256": "f65a5e32a5faacda01618070ed7740eed724eb0dad7ede4d77a1f82a35524ec0",
+      "bytes": 197348
+    },
+    "papers/geosciences/2008.json": {
+      "sha256": "fbfea4d3c24d67340e8847e2b35c873d4da1349fc010a46314f97d5d90df8c42",
+      "bytes": 194493
+    },
+    "papers/geosciences/2009.json": {
+      "sha256": "b43902926eed107f8dffc23a11a2d98aaf330a29e30606bfc491a4ee8f7be971",
+      "bytes": 230546
+    },
+    "papers/geosciences/2010.json": {
+      "sha256": "b3ae52feabbbf62c71ff1ca6ff752a5eea8837a6563b5ec45f42c33f11080874",
+      "bytes": 268393
+    },
+    "papers/geosciences/2011.json": {
+      "sha256": "765c2aa63b2c2c5e76543109187d54978b8afb20085302020c4fd3545ce027e8",
+      "bytes": 295504
+    },
+    "papers/geosciences/2012.json": {
+      "sha256": "13085f4d6e1ae50fb735d4fbc40e7e39952af03372d8f62dfd8ee6ae82fea446",
+      "bytes": 323154
+    },
+    "papers/geosciences/2013.json": {
+      "sha256": "ed375d3b92f870e891dc0b2a61946ed66d7636713282889fc5dc7637ca4d4de3",
+      "bytes": 448061
+    },
+    "papers/geosciences/2014.json": {
+      "sha256": "ac9865d69095e079e61c98529570d50129977ed9ef3e8140afafff583e75bd54",
+      "bytes": 499853
+    },
+    "papers/geosciences/2015.json": {
+      "sha256": "6dc718da5e42d0803eee0c2df1cfdb4a1679a368f23c4f0771e4488ace90751e",
+      "bytes": 487183
+    },
+    "papers/geosciences/2016.json": {
+      "sha256": "c5867e94221f329a493bb255b57a9bfa5ebf4ed5ec47d9055c24bc63b2512387",
+      "bytes": 488938
+    },
+    "papers/geosciences/2017.json": {
+      "sha256": "b7de166cfb538612788e5892abdeee2211e7e36a86fc53fccb42a19b12a53459",
+      "bytes": 591372
+    },
+    "papers/geosciences/2018.json": {
+      "sha256": "c6f3631bf91262b209d5c303f2ff1a9e2aca6ea64b74a1f50527ec9541502492",
+      "bytes": 582153
+    },
+    "papers/geosciences/2019.json": {
+      "sha256": "af089c7063b8504d7a3f00ff2a903a2f94ba80f1061b191066dffa5f4684403f",
+      "bytes": 676075
+    },
+    "papers/geosciences/2020.json": {
+      "sha256": "15e29fc994000e76547a3aeb91533399da2ed68c1ad86eeab3bcf98000529ecf",
+      "bytes": 709328
+    },
+    "papers/geosciences/2021.json": {
+      "sha256": "693be58f5d62943da398c135e6d25a488aa75ac5862bd9c027b2ea8755acff9e",
+      "bytes": 734108
+    },
+    "papers/geosciences/2022.json": {
+      "sha256": "75a8a9ccc0bde8268ae055d43e3b2e39e9c780de59a4bfc4af883cf13aba8f82",
+      "bytes": 650312
+    },
+    "papers/geosciences/2023.json": {
+      "sha256": "e560469a4ab9af3ccd54bb61210aa0c4d9eb7f2861d36d19b6492f3635d1b3d9",
+      "bytes": 613537
+    },
+    "papers/geosciences/2024.json": {
+      "sha256": "42b2903f4397966e16bd4253eb6c371d9a1043ab34dd52d439eeff21dedebb64",
+      "bytes": 640926
+    },
+    "papers/geosciences/2025.json": {
+      "sha256": "fb873a278988d45d4a964664849d1fccf1cf66d99c037bd89aa423a9d755b11f",
+      "bytes": 681098
+    },
+    "papers/planetary/2005.json": {
+      "sha256": "ae79ec3e05099d1c78ab88c436e48b4a255dc93d027bb265b0544d3f0b944774",
+      "bytes": 308723
+    },
+    "papers/planetary/2006.json": {
+      "sha256": "092c65f1c012156fb84ff364b16f598f165e5b13cc05f0d0d8097c08f54de03e",
+      "bytes": 370233
+    },
+    "papers/planetary/2007.json": {
+      "sha256": "9911e2a68ef62d92edc7b66201277c83ac52c6376364e922c8e7eecc8ce06625",
+      "bytes": 416490
+    },
+    "papers/planetary/2008.json": {
+      "sha256": "a7134d0f65110e1fc205e2f9349caede64194d21bad3c37c6a43f326c8454185",
+      "bytes": 378933
+    },
+    "papers/planetary/2009.json": {
+      "sha256": "77d1f56a006499844dd30a588db3833cea8b423c199d40686805d6c1f8ef0131",
+      "bytes": 398970
+    },
+    "papers/planetary/2010.json": {
+      "sha256": "60517f00c4782a56639afda569aa98d7ec2b3218dba1a32d7c19bfc9e136bcdc",
+      "bytes": 400281
+    },
+    "papers/planetary/2011.json": {
+      "sha256": "8d542a202f293233df1a2c9f774781909235824e638edf7d251ba6a81fce7814",
+      "bytes": 406702
+    },
+    "papers/planetary/2012.json": {
+      "sha256": "c25a46a3fb42f412e3f2fd72e54cfc454398f5a2ff9baaed93905cd4314017b7",
+      "bytes": 422253
+    },
+    "papers/planetary/2013.json": {
+      "sha256": "006f42dc48a62f4a27082041e0b4c9664168891a9098f4b05cf7c578066da9af",
+      "bytes": 485732
+    },
+    "papers/planetary/2014.json": {
+      "sha256": "822fb7f4986f7abf4eed5efe74111c93b57edaba28d5a77e1647d7c91a7a6247",
+      "bytes": 592644
+    },
+    "papers/planetary/2015.json": {
+      "sha256": "733cc4a02b62b2e8d37a5a7fe1e943192dcccb34cc6eff10026558514116934f",
+      "bytes": 524231
+    },
+    "papers/planetary/2016.json": {
+      "sha256": "8f34d16e474d1bcbdabf87051453b18bb4975b973d10eb5450cb400349c7ee0b",
+      "bytes": 551999
+    },
+    "papers/planetary/2017.json": {
+      "sha256": "032fec8547dfcfa1a6af4c9cc744d6b4a8fb66d4dbda84190a2b020a7db0b282",
+      "bytes": 583066
+    },
+    "papers/planetary/2018.json": {
+      "sha256": "915d6263c5ee219bab91d329a420b8e1fb87577104d17bc8e72682845e34c18a",
+      "bytes": 576966
+    },
+    "papers/planetary/2019.json": {
+      "sha256": "ca8b4d3e1986badc7b4c4ebd748c7812afc269a82e82d1fdf38e727425da0309",
+      "bytes": 597586
+    },
+    "papers/planetary/2020.json": {
+      "sha256": "8e6d812cb7ed95ed7edad962731138522fa7f0159cad1baa328fc5f765e5d6c8",
+      "bytes": 748778
+    },
+    "papers/planetary/2021.json": {
+      "sha256": "c4b3c162ac835ee7d4d0a2b3778ee89b68cb3a7b477816a0edc7553564f7cdbc",
+      "bytes": 746459
+    },
+    "papers/planetary/2022.json": {
+      "sha256": "565f427561d769738246de5f3ed8c71fdf377be7868f1563f0b808e7e7c0e083",
+      "bytes": 783950
+    },
+    "papers/planetary/2023.json": {
+      "sha256": "ff7e2b34ba3992bdf595c7e4a992b84a104b667f96a59f22f7e1e4a3bfc9df58",
+      "bytes": 758793
+    },
+    "papers/planetary/2024.json": {
+      "sha256": "ca7ad7d49c03246b417afa42daa9f99811beb67e9ea5721139e6f12d715ed32e",
+      "bytes": 828692
+    },
+    "papers/planetary/2025.json": {
+      "sha256": "17092fed97f328be55e35b54e9a891b616f1edbbcd716032ac6071a5f896bd55",
+      "bytes": 822591
     },
     "planetary/epsl.json": {
-      "sha256": "0a14d652d6b4a8d0212c0a0e536774935583f8ff827991146ee2645f7fc5a9d9",
-      "bytes": 1490946
+      "sha256": "4530602486f7f22cd9a3b38fd53f992ead7df935ad1e961bf91023fbad58ef89",
+      "bytes": 1493194
     },
     "planetary/ess.json": {
-      "sha256": "269a47793f5315b4328735fb3cbdd49eb85a464dd70745619c6ebb9e25868961",
-      "bytes": 474139
+      "sha256": "6be234b6541770824bea3641fda6f448beba9d7d4cf2260736b63153003daf71",
+      "bytes": 474925
     },
     "planetary/icarus.json": {
-      "sha256": "3a111cd932ec25affb8e594b742a723d577f734c4a4201e80fa76b3e81a23ec6",
-      "bytes": 1019024
+      "sha256": "188196a13bb1a14f4a4712ded0c7d9708d01e66561b91c5fa4dae69a94d9775b",
+      "bytes": 1020947
     },
     "planetary/jgr-planets.json": {
-      "sha256": "522e52ee4327accc7cf61dc442e20af42e5b6c6181d0613871bcc1d85991984e",
-      "bytes": 477244
+      "sha256": "2b89e2e2fcd43fb5aac615651c50755d6872255c762539a09c4bd7133d37156e",
+      "bytes": 478154
     },
     "planetary/maps.json": {
-      "sha256": "894c1897154b93791a36f794a32295cd1cb37e5c9c1abd6b15bc27f23e213f16",
-      "bytes": 593852
+      "sha256": "78941b5b9bd27747ebd2bb8aaf5163e6a4d6369fcf50f12b67c53246af7b653f",
+      "bytes": 594656
     },
     "planetary/psj.json": {
-      "sha256": "afb1032ca16fc906b5ca78414984174491ace79d38522da46e3535f0511dfd92",
-      "bytes": 250273
+      "sha256": "b570aae77a0b18edaa2ed1c82b02108c9bddc9a3c5477f5449979621276b2620",
+      "bytes": 250731
     },
     "planetary/ssr.json": {
-      "sha256": "6213205fc4671ecb997f8c4a754d814e2582a5bfc4453c7f10859e7c129d6ec2",
-      "bytes": 603036
+      "sha256": "28e4205525bd0dfadaf7ec0000c4408b8e5129a0f2c63f2b78983e326d4bfaef",
+      "bytes": 603944
     },
     "planetary.json": {
-      "sha256": "856cc387b8f5dde385411f8ee346cc355beaad854a76d38e0bc0b32ebc9672cc",
-      "bytes": 2749993
+      "sha256": "c546fb69d94a01518e7cdc4cb82937f83a68b25392e76fcd9a8642abc0a6e8b7",
+      "bytes": 2752406
     }
   },
   "validation": {
@@ -350,18 +694,19 @@
       "author-to-area credit reconciliation within declared rounding bound",
       "nonempty default-on areas"
     ],
-    "aggregate_rows": 132065,
-    "institutions": 10509,
+    "aggregate_rows": 132145,
+    "institutions": 10510,
     "year_min": 2005,
     "year_max": 2026,
     "adjusted_count_by_area": {
-      "astronomy": 184209.75978,
-      "planetary": 29282.60667,
-      "geosciences": 24687.69831,
-      "cryosphere_climate": 48955.697
+      "astronomy": 184221.30538,
+      "planetary": 29282.99384,
+      "geosciences": 24687.96568,
+      "cryosphere_climate": 48957.17241
     },
     "venues_without_credit": [],
-    "institutions_without_country": 0
+    "institutions_without_country": 0,
+    "paper_files": 85
   },
   "refresh": {
     "files": [
@@ -1340,8 +1685,8 @@
       {
         "venue": "automatica",
         "year": "2019",
-        "bytes": 763361,
-        "sha256": "6d72954cbcae68044ed8f451791eab1bb4dcbe3398ed4168b22fe4f218729bf4"
+        "bytes": 723423,
+        "sha256": "f6a591283f531d7d7708081aec0f741968a828a5062b65eacc45e1718f538bbe"
       },
       {
         "venue": "automatica",
@@ -1430,8 +1775,8 @@
       {
         "venue": "cdc",
         "year": "2012",
-        "bytes": 1588345,
-        "sha256": "d98a625302753caffeb54bc8cccbb823b040436b44b6525b13215dd6b83f9cb1"
+        "bytes": 1504311,
+        "sha256": "8f42b1f3c6d423613ae1331c3f1e6a8ee072c662439e0307ca4fa3426eead2ed"
       },
       {
         "venue": "cdc",
@@ -1442,8 +1787,8 @@
       {
         "venue": "cdc",
         "year": "2014",
-        "bytes": 1424456,
-        "sha256": "62a4eb0eb8ef16edbdad3b0cfcc2a49dadd7b729331853407d668220a9227a72"
+        "bytes": 1349214,
+        "sha256": "88e0b803d2f155e47d306d9637efa931de808fe0e7b145c418d3564d436e66f2"
       },
       {
         "venue": "cdc",
@@ -1874,8 +2219,8 @@
       {
         "venue": "cvpr",
         "year": "2025",
-        "bytes": 3633137,
-        "sha256": "8d874917ff2ebb4885beeb42c53d8c670e0145725401146bf71b97e3392b9270"
+        "bytes": 3446715,
+        "sha256": "41a7bcadb825eb963cf7c47976928137d5aff49b4862f11f4a1dc4a3d44194d7"
       },
       {
         "venue": "dac",
@@ -1894,6 +2239,12 @@
         "year": "2003",
         "bytes": 218069,
         "sha256": "e01545a2f8d44ef85dd28aa4f1209e6bc7b9da5107abf0ef5e4818c2c8858b59"
+      },
+      {
+        "venue": "dac",
+        "year": "2004",
+        "bytes": 244688,
+        "sha256": "8ef7fbc683b4270498219beef93b14b9e38e74506f6c5911d56c4f9b59fe5515"
       },
       {
         "venue": "dac",
@@ -1960,6 +2311,12 @@
         "year": "2015",
         "bytes": 311447,
         "sha256": "2c6be2efea6887b33068b44cbba714cd0375601ac47c50d33663d4c7ca61fe4e"
+      },
+      {
+        "venue": "dac",
+        "year": "2016",
+        "bytes": 174182,
+        "sha256": "7c1ad58593bd4d507ceeebb82fcfe8cd107b5ddcdcb4d959d22be8cb484bfe33"
       },
       {
         "venue": "dac",
@@ -3446,50 +3803,50 @@
       {
         "venue": "iccad",
         "year": "2005",
-        "bytes": 190619,
-        "sha256": "e9afecac71a6581227354483f3e64062316ecc0025b7252931a71f6db8f6ce66"
+        "bytes": 170435,
+        "sha256": "583c810aa8b2a685ad3217e19ede99dd5b2befd77d0e1027da80dff30aa80d74"
       },
       {
         "venue": "iccad",
         "year": "2006",
-        "bytes": 2403,
-        "sha256": "28675d4aea3953c9cad7e0db9c5100ccb5bdbef871d1c003c2ef712e53bcd7e4"
+        "bytes": 216092,
+        "sha256": "4953e16729dc223b45ebcacc4ae9c5e9e2f7908b41f137b32083fe23035f86de"
       },
       {
         "venue": "iccad",
         "year": "2007",
-        "bytes": 3980,
-        "sha256": "0f37e7dd782b0ac013ed50a57ddbc77f3154db1e08583fd260e3a9a1e4e2aa0a"
+        "bytes": 237960,
+        "sha256": "fd5f01df38368a2b24e6b5b7cdd0dbaf6ad7512322840c0ebadbf14fa9c48edd"
       },
       {
         "venue": "iccad",
         "year": "2008",
-        "bytes": 4976,
-        "sha256": "7d02dd2575ba363ab80bd54f5ad604de59d245627539066beffafa238f85b14c"
+        "bytes": 206476,
+        "sha256": "b3b9da68a4171c8355eec8d3b74f72dbb5249634cca34f97f169869e0e3f73c9"
       },
       {
         "venue": "iccad",
         "year": "2009",
-        "bytes": 2670,
-        "sha256": "3d9784d70294ce9302f05df290205c7f84e5be2f073c3b9f88460c588afec5d9"
+        "bytes": 202475,
+        "sha256": "651ce1a8b7dc8ed06e392b25180c8d96f174b2ad02cf4f960eaa633bb1a57384"
       },
       {
         "venue": "iccad",
         "year": "2010",
-        "bytes": 510,
-        "sha256": "69949c3fb174e574e52742c519503022900cbc108bf0847364e838bf7015d077"
+        "bytes": 200683,
+        "sha256": "29fa9fd82b7c23abac7f4df69eae7d1ce0fd1163f6479c045a28b85e083d3fd3"
       },
       {
         "venue": "iccad",
         "year": "2011",
-        "bytes": 11711,
-        "sha256": "0e729149d915526e889714fd326ee3d3a88f293f75624d4b8d379d34e24fa78b"
+        "bytes": 241639,
+        "sha256": "b829a8b617200bf65cbfe862c32c6265d5f941f3dc4cb353c8ac83c44aa4a861"
       },
       {
         "venue": "iccad",
         "year": "2012",
-        "bytes": 5295,
-        "sha256": "e491bb55bb6e40936e028d48c31b0f50b58a191b346912c0a23012ffd614b31e"
+        "bytes": 199590,
+        "sha256": "59f9638dcc184290816c6b5358e7d42ee1343eb6fc4c2d195a8e9c3813291e48"
       },
       {
         "venue": "iccad",
@@ -3508,6 +3865,12 @@
         "year": "2015",
         "bytes": 193292,
         "sha256": "3f2e37fdd629d166b2706eb25a43f6a43eb9224c47c811cbeccf6172e33aaef2"
+      },
+      {
+        "venue": "iccad",
+        "year": "2016",
+        "bytes": 266602,
+        "sha256": "bff0021d98ca02f1768b8ee51c3d84656946059cf0d4c979a0007a113ba9fc0f"
       },
       {
         "venue": "iccad",
@@ -3662,8 +4025,8 @@
       {
         "venue": "iclr",
         "year": "2016",
-        "bytes": 127011,
-        "sha256": "4f9f570c4ece8408aaa0e98c1b2692aeafa9bf67eb5c5ca72ad05dabbb4c0b43"
+        "bytes": 137906,
+        "sha256": "e8dde3d0c2f52368f86c17b92a791ba3a58b2037fd2984dd6311d0e9275eed46"
       },
       {
         "venue": "iclr",
@@ -3710,14 +4073,14 @@
       {
         "venue": "iclr",
         "year": "2024",
-        "bytes": 4649905,
-        "sha256": "3849a3f3072d5827c27f296369c06d78cf5bf79dc9281dceac922751f53f4d70"
+        "bytes": 4653489,
+        "sha256": "afbddd354a15fa13af4c520436622bc7c4d48937a0ff2a55b624e431d14b887d"
       },
       {
         "venue": "iclr",
         "year": "2025",
-        "bytes": 7781101,
-        "sha256": "8ea85e457bbfe35e2e65de0cb86215df35b4b72c3e840765b13abfecd5ca8c87"
+        "bytes": 7796847,
+        "sha256": "44e3e40a72d6cc42e10a99404be1f171ec279a9c4994696dec8dff0f91353e67"
       },
       {
         "venue": "iclr",
@@ -3926,20 +4289,20 @@
       {
         "venue": "icml",
         "year": "2021",
-        "bytes": 2005814,
-        "sha256": "7e69b00655b12f646a504782b10755124723e36912940e845d250c8e1ce5b19c"
+        "bytes": 2007428,
+        "sha256": "6d40fbf0575bb87022ada75e0b111b479d38d07abd05f1ee3f300a4e3c1a5f96"
       },
       {
         "venue": "icml",
         "year": "2022",
-        "bytes": 1857753,
-        "sha256": "765a836ecdc1fadb7365f87ae24a262da261856238fba457e557d3162f5f1c9f"
+        "bytes": 1861524,
+        "sha256": "d79240c03a9d1adc625c2fc817619156f8e4a4072023ef44061d9e51216bed54"
       },
       {
         "venue": "icml",
         "year": "2023",
-        "bytes": 2766513,
-        "sha256": "3f60943d38066f63cd242b81b5499d74c871e8d6d827a7dd6e213d048498f617"
+        "bytes": 2767585,
+        "sha256": "01db55fa93cfe1d99a54a854ef67219d4f9fff95b67f07321debfc0652b1670b"
       },
       {
         "venue": "icml",
@@ -3950,8 +4313,8 @@
       {
         "venue": "icml",
         "year": "2025",
-        "bytes": 5772064,
-        "sha256": "78f0dee6c6656dffc4a5b57d09851829bd2b7adfc1ad0f5e4fb5e919b0d85d56"
+        "bytes": 5778546,
+        "sha256": "101eed75309d0f64a2bee2875a833c0eb7e8f5fba0548546cfe23ad5f013826c"
       },
       {
         "venue": "icml",
@@ -4212,6 +4575,132 @@
         "sha256": "1ce60103ffc6d2d52b4c4ae1454487d35af15870d9f48b308458892d06f8f715"
       },
       {
+        "venue": "ieeemems",
+        "year": "2005",
+        "bytes": 542472,
+        "sha256": "eec864e10a2cb00ffcb275e062b8817223c4d473353ec906c7531e404dc7f75c"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2006",
+        "bytes": 554435,
+        "sha256": "5f6555ab7b48447e8140dcc2e7cd0274607f81fe3bfe1f74797b87600be10231"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2007",
+        "bytes": 574976,
+        "sha256": "a594aad8afe5c02504d4d49f97afb678d8edcdea8173cf2f8044814a3530a10e"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2008",
+        "bytes": 650954,
+        "sha256": "cabfb15deedc9cf08a399d4a04c9ac4ff87efa586d37790b0e9a688bfa19551c"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2009",
+        "bytes": 738058,
+        "sha256": "cd179f37da41935b0ff045eee969c2aa824f7b34e8cb8f0c46220268f3f14dff"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2010",
+        "bytes": 759145,
+        "sha256": "e075cd8337f69765f2ef5154e757636e41aaebbdd5787330dd70796fb9e28778"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2011",
+        "bytes": 939735,
+        "sha256": "d2b1417362ccc16773526349cb6f9d924d5a8af399a6085c3e8f08dda24b239a"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2012",
+        "bytes": 950478,
+        "sha256": "9a9f920bbbc606b397553f3e97ae4e963d41aff96c10b26bcd7d94b4f1aa59b5"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2013",
+        "bytes": 867212,
+        "sha256": "eb9370a2daeddc65788ce93cc123034814473bc42dc7bfec119dd9795c24a9ff"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2014",
+        "bytes": 923660,
+        "sha256": "e0d83b122f31a1d162dfd1be3c2eb100aa6403a4aa6e0ecfe4a7a07b24f39bb5"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2015",
+        "bytes": 830408,
+        "sha256": "3d8a478e4ce2eecfe08086a1b34241fb05ea3bca8b818fc77fa848adfb7f1d10"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2016",
+        "bytes": 850598,
+        "sha256": "614925acf6d6c3b0698582bbde41560770632deb1d3865ecf21d9a9f0aed0818"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2017",
+        "bytes": 907819,
+        "sha256": "8d5d643b0e7edb1b7192082b03b4414ff83c5c38b4490b6c7bf529dd24a4cb8f"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2018",
+        "bytes": 928738,
+        "sha256": "5d2594dadddb5503419ee083a05bc324aec96bddfd85ca3ee0d266e6a353139e"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2019",
+        "bytes": 718493,
+        "sha256": "5120766d4d78148d127163a99c3638727b87ffcbab951e5295bd429c925a5205"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2020",
+        "bytes": 620917,
+        "sha256": "d4fb813a34c8c2325634f7cbd2b018ed99429fac4eb896536b4a4d3d16c68e18"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2021",
+        "bytes": 819265,
+        "sha256": "2a4bfc73332f1c8505ac0c30e0af4691aebbd06229b528b3825985562fb629a2"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2022",
+        "bytes": 420780,
+        "sha256": "4f88d237183f53f96969e0f9f7028b2ee0a1042489e4cfe1e91343390f44283d"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2023",
+        "bytes": 449437,
+        "sha256": "351980255b9bfa425d2fdb379a2edc3085bfa364e3473aadfd0e2630b191001e"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2024",
+        "bytes": 438470,
+        "sha256": "db1bf9393c4731f4756c822945a471a73c542ffa9900b17ad078a365171ca04f"
+      },
+      {
+        "venue": "ieeemems",
+        "year": "2025",
+        "bytes": 461239,
+        "sha256": "9fb4bff20ba5d72234da6f566496cfcb9efb68d98082b0418e61663c2ff3cbe2"
+      },
+      {
         "venue": "ims",
         "year": "2005",
         "bytes": 2461041,
@@ -4470,6 +4959,132 @@
         "sha256": "6bb90193a770287350773fd5df226fef719de5a9ebc5301f3fea3e4ff911368c"
       },
       {
+        "venue": "interspeech",
+        "year": "2005",
+        "bytes": 783390,
+        "sha256": "8a18fe52a6b396bc2235d17758881d1cbaf3d9398c98f7cd6a640fa378044d97"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2006",
+        "bytes": 608942,
+        "sha256": "7266b1adf750be17e809217ada616329cd6b30b904383c84ff35157d7f797263"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2007",
+        "bytes": 653103,
+        "sha256": "803b6b632088971ba1e19356929edb20eacf64cf02880a6ebfabba7390ff8d53"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2008",
+        "bytes": 711418,
+        "sha256": "b1ed47c0bfd2db69f918fcb449bb88bc9a0a5be72bc622da5ce86f86212a0755"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2009",
+        "bytes": 682232,
+        "sha256": "6941dbb3c27a9e4813ddfbc1ebf3fedddd8b4f8f2803de19ab4b40697169ee8b"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2010",
+        "bytes": 727965,
+        "sha256": "54228a37fd06d924190a3fdb34ed138731acaac99ed9e1989e5f37d5f34f3c1a"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2011",
+        "bytes": 744271,
+        "sha256": "73563b5345a6c24d2c2ffb43c261f2120884cf551e5633bc19c5dc1d1ed0a320"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2012",
+        "bytes": 626600,
+        "sha256": "fab026592b7880de0d3322ba6b9a61120e9244edf98d7d60ff58099e756c1f79"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2013",
+        "bytes": 752689,
+        "sha256": "e810085681a4c1290b0b771b1206733e5f6744cff81eb74ec2744badb5d2b5aa"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2014",
+        "bytes": 604936,
+        "sha256": "e14d3b30153a826a7ad0b817886f23d1164cfb3f1af1a315aac91e7d3254b513"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2015",
+        "bytes": 742038,
+        "sha256": "4ecac9ce951d156967909649d195d827702e8185799e21e97f33e7df0c46e9cd"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2016",
+        "bytes": 800601,
+        "sha256": "8c1be51459736d908ea425f77f6e6e7450e832660513839a1cafaf45e67e57ba"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2017",
+        "bytes": 786595,
+        "sha256": "4f08db7b0cf0d09397f4b3be02956a423bf151359b38aee0fc8638b65a1a3be8"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2018",
+        "bytes": 762227,
+        "sha256": "7b5b37c3b1d451a928827f7128d902a09968b7537444259139e83d22a6b4339d"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2019",
+        "bytes": 953022,
+        "sha256": "dcea281f790297eedd7fed2bb380a034373d54bf41715349738408ba9e15a7cf"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2020",
+        "bytes": 1087098,
+        "sha256": "c1c9ad0862df651aca90fc4f4f530e2c68c49e0196ead0409e7dc0f2d9e1073f"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2021",
+        "bytes": 1087952,
+        "sha256": "60c8df707d84b4ce0a95a19d0acd5b5b19c06f1d56e2ebc0eb81bf4cc8209c6a"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2022",
+        "bytes": 1228445,
+        "sha256": "c26569ee459d7bb6ce68e790e90cb6981d3e003a0f318d0fa2b14ce7843cd5e0"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2023",
+        "bytes": 1183598,
+        "sha256": "d196b46feee4d22b78cfcab5b8265c01c00744f522da55711ae180bb4b017bad"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2024",
+        "bytes": 1131935,
+        "sha256": "6e423292fdd2e717e3cd5da017a2787b70cc4390116e138910c48896c220a80a"
+      },
+      {
+        "venue": "interspeech",
+        "year": "2025",
+        "bytes": 1297007,
+        "sha256": "6b1a74a51698201cef5974320de8eec9eabb525ec118654b1f1ff4ef2d8a9432"
+      },
+      {
         "venue": "isca",
         "year": "2005",
         "bytes": 76519,
@@ -4534,6 +5149,12 @@
         "year": "2015",
         "bytes": 111484,
         "sha256": "f3ccf95ef288df692aa779aa6c8eb1dd28dec92563defe9fc5d2fd8a40d1989d"
+      },
+      {
+        "venue": "isca",
+        "year": "2016",
+        "bytes": 137797,
+        "sha256": "3c5a503352c40f3356c25841b2304c3422e82f5eaef74a12d021873dbe76adcf"
       },
       {
         "venue": "isca",
@@ -6294,6 +6915,132 @@
         "sha256": "0cc8c93d006295f699c1725fc295c254f2d7d3099333d4a34c09244bf18abdc3"
       },
       {
+        "venue": "miccai",
+        "year": "2005",
+        "bytes": 648134,
+        "sha256": "73c7acddac2d6cd5ce8528eb710b3ec4767ec180e024794daba9e2f868fd0ba5"
+      },
+      {
+        "venue": "miccai",
+        "year": "2006",
+        "bytes": 629651,
+        "sha256": "1c1751c3febcc12fc3ace251f7ce596552e8636345c3acbaa6a556ff31feddd9"
+      },
+      {
+        "venue": "miccai",
+        "year": "2007",
+        "bytes": 718879,
+        "sha256": "6d8a2de89c5de957aa1a0a4814010387c011fee39d0b8ce0549f49222e61b675"
+      },
+      {
+        "venue": "miccai",
+        "year": "2008",
+        "bytes": 808014,
+        "sha256": "447f6a65e803676221bd2bcff15b68f51b112e3beb06c88af3d238fc98440330"
+      },
+      {
+        "venue": "miccai",
+        "year": "2009",
+        "bytes": 806405,
+        "sha256": "553521ce3430132df98e5dceb5dd3b6814416f91ae6ce2834ef61a20b2986954"
+      },
+      {
+        "venue": "miccai",
+        "year": "2010",
+        "bytes": 807105,
+        "sha256": "c35113ffd706fa6b112bc26ecc34788bf24696ef07bd064110b9e42971d538d2"
+      },
+      {
+        "venue": "miccai",
+        "year": "2011",
+        "bytes": 797078,
+        "sha256": "902a5e078ad36559fd4a431ff70436dff96e41fa30b04f3ce031dafbb5b5db93"
+      },
+      {
+        "venue": "miccai",
+        "year": "2012",
+        "bytes": 780636,
+        "sha256": "d5a27bce823bba629a81acb4b58499a491071aa5f7cfb7b3779370aedd7cb57a"
+      },
+      {
+        "venue": "miccai",
+        "year": "2013",
+        "bytes": 857667,
+        "sha256": "4c5f928ab945d84d379091bbbceb205ea811a7a49b66293fc070bfa433e37902"
+      },
+      {
+        "venue": "miccai",
+        "year": "2014",
+        "bytes": 821858,
+        "sha256": "0c9986826af90678f4060b1fe91a8cd210a5b3e3fd4e508e84cc43ecd9d6cae1"
+      },
+      {
+        "venue": "miccai",
+        "year": "2015",
+        "bytes": 855818,
+        "sha256": "b88067a9cfe36a67fd685c222cfba825de6e24b216345f9d47a03c5856c1e350"
+      },
+      {
+        "venue": "miccai",
+        "year": "2016",
+        "bytes": 756814,
+        "sha256": "4406392b93c8b0948ca6df053c09c7162292e95f9cb4b1c528923c8d0c96ade3"
+      },
+      {
+        "venue": "miccai",
+        "year": "2017",
+        "bytes": 871532,
+        "sha256": "cc076dfd9d0c6f9efcb68aac0ba2299e4ff2020a31cae6744c5872c33836f080"
+      },
+      {
+        "venue": "miccai",
+        "year": "2018",
+        "bytes": 1313026,
+        "sha256": "7290cdc622a04de066c6aacf8b66203c95d996c900800be0ca08ef1fcbb7d778"
+      },
+      {
+        "venue": "miccai",
+        "year": "2019",
+        "bytes": 1874829,
+        "sha256": "cfee706abe26157daaa5987e9af65992d52f5894bb4046e0bd692e33239c8c8d"
+      },
+      {
+        "venue": "miccai",
+        "year": "2020",
+        "bytes": 1941370,
+        "sha256": "b0b6c30eb272dffd185eca397d7eefed06503e1b066ffbb9be165657e114ec35"
+      },
+      {
+        "venue": "miccai",
+        "year": "2021",
+        "bytes": 1877079,
+        "sha256": "11ba0fdca24b8041a6d379f95afecf64f6327a87ce7bec471dfe054174a22749"
+      },
+      {
+        "venue": "miccai",
+        "year": "2022",
+        "bytes": 1970257,
+        "sha256": "68f92c269ad61f6dcca195d2c0544159f55ae6aec7ce1631c9f53ddb611dbdbe"
+      },
+      {
+        "venue": "miccai",
+        "year": "2023",
+        "bytes": 2600454,
+        "sha256": "e66b0fe24051c0add47243cba18fdb075a551e81b095b2416b4bc9fc680766ef"
+      },
+      {
+        "venue": "miccai",
+        "year": "2024",
+        "bytes": 3103555,
+        "sha256": "c51db1e6962509570e372817018403cab232c1ed832901a929dab90458d67d31"
+      },
+      {
+        "venue": "miccai",
+        "year": "2025",
+        "bytes": 3633281,
+        "sha256": "234ea3f7bb8a5d04045ccb6f3c0b468243253b8aa4595394d9472ac1c25c9ae9"
+      },
+      {
         "venue": "micro",
         "year": "2005",
         "bytes": 144444,
@@ -6546,6 +7293,132 @@
         "sha256": "62572241a0f67733f674bbb22476313b8c185efc2c4187c79686f31061f27958"
       },
       {
+        "venue": "mobicom",
+        "year": "2005",
+        "bytes": 18744,
+        "sha256": "f5556836b7b62a8ce85eba425ae6cda116072ac19cbf83d38914526c4fe2a26c"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2006",
+        "bytes": 29047,
+        "sha256": "b6171ec8aeaf588a12eeb1a4d7123d101ae02b70182eb1ce5eb04925779edf29"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2007",
+        "bytes": 20570,
+        "sha256": "ca9e71b577463e64864da99731bbefa4979e4919208fa43cb6728d1b364589e9"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2008",
+        "bytes": 27342,
+        "sha256": "04cac56c335c4a7c6c62cebde41315bf12ff5596f4b7377fc291cde29c0b58f9"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2009",
+        "bytes": 30378,
+        "sha256": "855b00771e91b4cd85626d50156a1c42f580ab909bd9641e5d2f8c7041d9b3bc"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2010",
+        "bytes": 33980,
+        "sha256": "85499b5db07ea4abd88127003629c6a91df0f5920da231033da56e46a5434e3a"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2011",
+        "bytes": 29604,
+        "sha256": "55888c11d254af399e1eaf4eae980498fc99ece7921253a0b4b2aed88bcc8056"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2012",
+        "bytes": 32403,
+        "sha256": "4256c3f3f80bfdc1211c230ea6f8ba6ec0b2e363ae92d57e69a8883df4583ade"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2013",
+        "bytes": 49640,
+        "sha256": "03993ddc151e85941f985ab3fab7f9262402fc30abb5928fe86dd99aa458b6ca"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2014",
+        "bytes": 40595,
+        "sha256": "3e679c878bdf4ad0962686a2c7e7f7fcc88b422c12274aaf2a28bced63e141e3"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2015",
+        "bytes": 37923,
+        "sha256": "3b75a05da6a18440819f56f9635d7f4927a74398b355997b4da18a13602f4c93"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2016",
+        "bytes": 28439,
+        "sha256": "e1bd3ad0d3778ba3814317da2ae249751a30e1fc53933f91aea43d746f06386e"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2017",
+        "bytes": 39646,
+        "sha256": "fff7f3f51142a9edefa01bc73486629848171da95c901567d55b1c85e63f1466"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2018",
+        "bytes": 48893,
+        "sha256": "d444b81fbb83bfcabe8444f70d2b0219ac16b6b3332c5b7727e43d6e097109bb"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2019",
+        "bytes": 65091,
+        "sha256": "1703ab843c3741b35f927d6685575d537f7ce15c2ea9cb9f4cc52aac20ed1b08"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2020",
+        "bytes": 69283,
+        "sha256": "8af452cb0d16261ba099f81a482e024b4a48ce3a8101b100b53f2dd85e77c2d9"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2021",
+        "bytes": 71516,
+        "sha256": "297518bdcf6fa0e45f9f75396015b886af29c4bcf754415e86bf155fae1b47b0"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2022",
+        "bytes": 68805,
+        "sha256": "779d0f420f36b531e984ad4c74c4aee2712f56ab4499fb150831827f588a7456"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2023",
+        "bytes": 120181,
+        "sha256": "5344b486e032ada43be54871592092c4f72e235c2394aa701850005d08ea886e"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2024",
+        "bytes": 149598,
+        "sha256": "dbe983fe3353b2fecf8e4f290465746107ab1ef3582eebf28d3cd8c068f6ef73"
+      },
+      {
+        "venue": "mobicom",
+        "year": "2025",
+        "bytes": 104727,
+        "sha256": "408cebdb6394a938627acd6bb7a397ca04501fec097e0051d3e0989233938c43"
+      },
+      {
         "venue": "nat-astro",
         "year": "2017",
         "bytes": 646570,
@@ -6598,6 +7471,42 @@
         "year": "2025",
         "bytes": 1547355,
         "sha256": "a29dba968b59000b479720e1ed273dba058928d8aa0b4493f927deb96193355f"
+      },
+      {
+        "venue": "nat-comms",
+        "year": "2010",
+        "bytes": 790528,
+        "sha256": "6cd68bb2797fd3889a1dcc98f3b3d8c182e7f26f1d6b27a6bc2bdc21787ae69f"
+      },
+      {
+        "venue": "nat-comms",
+        "year": "2011",
+        "bytes": 2345115,
+        "sha256": "fa4bbdc2893c40e61ab3868f55908b7f03dd078c79631e159f5355c8f0d4aec5"
+      },
+      {
+        "venue": "nat-comms",
+        "year": "2012",
+        "bytes": 4015490,
+        "sha256": "9ad9b462bc56364692a545e7d16d737c425ccc975781d1ffd37a914bacce4533"
+      },
+      {
+        "venue": "nat-comms",
+        "year": "2013",
+        "bytes": 9842668,
+        "sha256": "e69150c79a3212a7665c412f38f0e535829dc52811c001bf6be81acded2269f7"
+      },
+      {
+        "venue": "nat-comms",
+        "year": "2014",
+        "bytes": 19641627,
+        "sha256": "f64cbb043472b2bb2a23a32b22f1da96a3a9b7f8d520cd2d18904349b6ccd430"
+      },
+      {
+        "venue": "nat-comms",
+        "year": "2015",
+        "bytes": 24634256,
+        "sha256": "ef9bee0ecf840ac60f16633112e150e813ed56963742d13609b211c92881a5de"
       },
       {
         "venue": "nat-comms",
@@ -6961,6 +7870,72 @@
       },
       {
         "venue": "nat-phys",
+        "year": "2005",
+        "bytes": 165706,
+        "sha256": "b72625bcea9c2aff95241e3e5414c7b800b1331bf48d5971dcee10e5053c4c33"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2006",
+        "bytes": 603543,
+        "sha256": "298c9614c568e56bd3a83f80de2520562c76799fab7294e3ae27d85a5ecfb6a1"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2007",
+        "bytes": 654316,
+        "sha256": "8bbbfa52cd9f4b4a7650fa14d415e059cd1ff0d32a5e155e29e8369e0ffbd495"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2008",
+        "bytes": 700089,
+        "sha256": "e55b0e92f05f15b830d9ecae7d14f14c496fba67fbc94030e0b6642d329c9628"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2009",
+        "bytes": 782181,
+        "sha256": "24c7736a0a499b4c74c76089452f4dee7f4c82233d6b0844c7ce847b2beb376a"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2010",
+        "bytes": 910868,
+        "sha256": "417b81c1e8becc7abc463a779a03f64a09ca40e62036cfd7d04d94eea820771a"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2011",
+        "bytes": 889930,
+        "sha256": "300b3d9f6c966576616d532d1459da7a3e6bf33f4d46ef03336ceff831a2eae4"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2012",
+        "bytes": 846321,
+        "sha256": "fecf27f573413038dd36dbd753243e71845204bf19163c4071bd5f7fa396292b"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2013",
+        "bytes": 712110,
+        "sha256": "c9db10b8ebac1e7bea6940567e522de2947c8e062146c35e39174f5ef465dfef"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2014",
+        "bytes": 766624,
+        "sha256": "36f2a05cacefc6f8428882e3afa86425698bd8569eb1c1e9dac7333589098dc9"
+      },
+      {
+        "venue": "nat-phys",
+        "year": "2015",
+        "bytes": 1246733,
+        "sha256": "ae238b7fbf683779363212cedb29297e1184701579a7586d4159217d3f68ce01"
+      },
+      {
+        "venue": "nat-phys",
         "year": "2016",
         "bytes": 785622,
         "sha256": "a78fd4f88f28ffc93348c84a3fd24350fe0a95012c6ac2993e66799b8d8ea164"
@@ -7018,6 +7993,72 @@
         "year": "2025",
         "bytes": 1250650,
         "sha256": "a2d10f5a810cebbd096dbc199bd341b00ff4f552e4f91397832b803f4ffaf0da"
+      },
+      {
+        "venue": "nature",
+        "year": "2005",
+        "bytes": 6401854,
+        "sha256": "860db50b4654b278e4fb40e9804eed0202e83099ace29760457a8c2293e70eaa"
+      },
+      {
+        "venue": "nature",
+        "year": "2006",
+        "bytes": 6636620,
+        "sha256": "c7453fb5ca5214003d2ae3f371c6944c0e9d807748d2587853a6eb99a2ce471c"
+      },
+      {
+        "venue": "nature",
+        "year": "2007",
+        "bytes": 5975995,
+        "sha256": "b04a5c086d03d599283b3645c2928522afd4f2eeabbc19ac6f04c5759e363f4d"
+      },
+      {
+        "venue": "nature",
+        "year": "2008",
+        "bytes": 6919150,
+        "sha256": "17ce051f21b2ec9994f013ea786db953c3416f621038eafdc88d0a923265bc84"
+      },
+      {
+        "venue": "nature",
+        "year": "2009",
+        "bytes": 6335150,
+        "sha256": "378af366f2deaf8748fc36c4fcd3dbf5aef8b67b721640a0dea9b5a3dbb73eb3"
+      },
+      {
+        "venue": "nature",
+        "year": "2010",
+        "bytes": 7732140,
+        "sha256": "047d3bf2a8efdaabdf852502e5d24c8013721beaa27f0a02ff020a0010db8d0f"
+      },
+      {
+        "venue": "nature",
+        "year": "2011",
+        "bytes": 8298723,
+        "sha256": "8c09e9b47d44eee6e915ec5a8be492c98d4ffd5f17906feac484781f44fd75fe"
+      },
+      {
+        "venue": "nature",
+        "year": "2012",
+        "bytes": 9624258,
+        "sha256": "12dacf784c72147be398cccf393a5a1c6a76e84800bf9dc1e5696eec9275b257"
+      },
+      {
+        "venue": "nature",
+        "year": "2013",
+        "bytes": 8954024,
+        "sha256": "d6654f6839953a2e5c9fe1b2b833b55273661cd4df490a30f0ec73dbc80dcdf7"
+      },
+      {
+        "venue": "nature",
+        "year": "2014",
+        "bytes": 10637423,
+        "sha256": "0bdc8cf77446eb01201117c5182b411fa1c615744138a225719f3ed668fb751c"
+      },
+      {
+        "venue": "nature",
+        "year": "2015",
+        "bytes": 9963947,
+        "sha256": "a1fb2dd693bbf5c489856cacf99395ebfd3e2b184f6d57aad2e52a006f2a427a"
       },
       {
         "venue": "nature",
@@ -7262,56 +8303,56 @@
       {
         "venue": "neurips",
         "year": "2017",
-        "bytes": 1013931,
-        "sha256": "bd1ea391e55384807296658d108631b15355a5399136ae3939bec003a20532d4"
+        "bytes": 1015129,
+        "sha256": "c32fdcf4c4fbf17a5943395914e3b2061dee8ee9281af45ce17875736837feb9"
       },
       {
         "venue": "neurips",
         "year": "2018",
-        "bytes": 1531094,
-        "sha256": "ac9f1f85b8944b897e4284864971e4e281749239adfdd96dff15b4bd504b5ac9"
+        "bytes": 1533505,
+        "sha256": "1328eec969f4b14e1a5708c4d42374c01e830adf4c14c78b1fc1ba49f8b80843"
       },
       {
         "venue": "neurips",
         "year": "2019",
-        "bytes": 2138712,
-        "sha256": "0ceca70578a69c89c26bd07feba6231b920458b08b8fde85392951f1e7dab71f"
+        "bytes": 2142202,
+        "sha256": "8f5d98bac59f07b10d90d31a4bc80fd1045e0502f9fe161b2168144cca33fe00"
       },
       {
         "venue": "neurips",
         "year": "2020",
-        "bytes": 2940609,
-        "sha256": "46085bcddf21d3c7e6a30e675487d52776016878ffca8b890a99dcf3bbd003ce"
+        "bytes": 2945996,
+        "sha256": "1d7989bd4612f01cab1075d417feb43a13d73e79e0b6bac0c9e257162ebf9bc4"
       },
       {
         "venue": "neurips",
         "year": "2021",
-        "bytes": 3672801,
-        "sha256": "937984f61022fc9ec75fbcbf67230dc7ef75fe76b54218eade34708adda49572"
+        "bytes": 3681636,
+        "sha256": "ac5e553748c71d14276e35d144470a5bdd9df6b6a7432a0f924c7f0d3aa19350"
       },
       {
         "venue": "neurips",
         "year": "2022",
-        "bytes": 4770812,
-        "sha256": "0c74b6d716213a2f94d44643b90f45759c1c4fcba3432d16e00cfd61131a946a"
+        "bytes": 4776270,
+        "sha256": "7b091ddefe12009c4e45f251ab3e5933365cfb65eb1df8fb801c2d2760b2f1bf"
       },
       {
         "venue": "neurips",
         "year": "2023",
-        "bytes": 6082019,
-        "sha256": "30d39bf3599a36db75f8cbe80002508cba75b1dc4bdcbc594bebf1e2d697caf2"
+        "bytes": 6089180,
+        "sha256": "5825b33c04949386b88825b1eff18947f5f2c3d1189203ac743d7316791e0d85"
       },
       {
         "venue": "neurips",
         "year": "2024",
-        "bytes": 8366188,
-        "sha256": "11444dddf366b3239f6b7bf6d4e7ed4a8dc1a141b53d81fc67db2db041c735a3"
+        "bytes": 8372134,
+        "sha256": "36088d30ae15e4ec468539433b767c89d2066bd9fd86e5422f73633498d32009"
       },
       {
         "venue": "neurips",
         "year": "2025",
-        "bytes": 11904439,
-        "sha256": "64a4d2ab69e13adf3c89f8a344615bfe7774e4702c2d204c8c65c8cd1b8501bb"
+        "bytes": 11919483,
+        "sha256": "45cbc85ae1ebb483dbe2f5088a7480222e842b19bbd0cd3fe85ae7ed05ad8ec3"
       },
       {
         "venue": "neurips",
@@ -7454,14 +8495,80 @@
       {
         "venue": "optica",
         "year": "2024",
-        "bytes": 572683,
-        "sha256": "6710a11ae23708d2ec05559f86c39332b6083a5187c8d8fd4b2b06a148995adb"
+        "bytes": 572520,
+        "sha256": "9a04a2dce0d4888df22d1dc675be1b298d6f39b2bb6fa0afcb3d55e98a7ab7ac"
       },
       {
         "venue": "optica",
         "year": "2025",
-        "bytes": 523166,
-        "sha256": "80e04d760a9e9859fdb282db04c7b0874156a656f6f96b4e9605a81d84fc29ad"
+        "bytes": 530562,
+        "sha256": "dd4459e77d1437bba47c251d238f78fd17c66482e0086da850b5a8f6bbacdd57"
+      },
+      {
+        "venue": "pnas",
+        "year": "2005",
+        "bytes": 21912556,
+        "sha256": "35d8bb85a7795afbade915b7e4d34e3d736f7bb180b99f026c3444c50c73d388"
+      },
+      {
+        "venue": "pnas",
+        "year": "2006",
+        "bytes": 13154506,
+        "sha256": "b9ba361b8bda3e13c5b58d0c05af37a68d6c0aa3d236a1682182d4998b9e7fd9"
+      },
+      {
+        "venue": "pnas",
+        "year": "2007",
+        "bytes": 14043888,
+        "sha256": "4f2049b3404258797ba4e4f608e31a7de6d713c60f89371cf507962d83fc3cba"
+      },
+      {
+        "venue": "pnas",
+        "year": "2008",
+        "bytes": 14293218,
+        "sha256": "fd70785d110da3b16ecc78f2b7ab2b4d2f8d5e45d4f41a3618ee443c4eacc8d4"
+      },
+      {
+        "venue": "pnas",
+        "year": "2009",
+        "bytes": 17202757,
+        "sha256": "7458640545afc464df9e342d6ac41078c8fbdf5343a772eff56b6a8e52f76eca"
+      },
+      {
+        "venue": "pnas",
+        "year": "2010",
+        "bytes": 16811516,
+        "sha256": "11b59c7cfcc512128f976bef3040b93680e02f181b70e90253b3babd71d0d361"
+      },
+      {
+        "venue": "pnas",
+        "year": "2011",
+        "bytes": 16603928,
+        "sha256": "5f26b540998f59dff0b41436c1c62a33b247b48085344c43538251437828f98e"
+      },
+      {
+        "venue": "pnas",
+        "year": "2012",
+        "bytes": 18940197,
+        "sha256": "b9d1ec692bad811a41264278b3aff36ebd4824ea8a949e68b223fb3d96cf4424"
+      },
+      {
+        "venue": "pnas",
+        "year": "2013",
+        "bytes": 20228822,
+        "sha256": "4c07f38034e450d0a110d0fee4e55c7b1aeaeeb9fbcb6776ac79ee4c81732c8b"
+      },
+      {
+        "venue": "pnas",
+        "year": "2014",
+        "bytes": 18376009,
+        "sha256": "b2d60ae9643a97b280de1ae56f33e5407b753fd2279542ff2e71c5f3766ef553"
+      },
+      {
+        "venue": "pnas",
+        "year": "2015",
+        "bytes": 23411795,
+        "sha256": "218a5636d6edff8b66b1072089ce52a39506af6c41d06db273c535e0c75019b1"
       },
       {
         "venue": "pnas",
@@ -7490,8 +8597,8 @@
       {
         "venue": "pnas",
         "year": "2020",
-        "bytes": 14297829,
-        "sha256": "9f6fabf195fe321b5e66779b1d9f934478ac52f783af9b554a80d201eb79409e"
+        "bytes": 13541262,
+        "sha256": "0f70e47d68938d55524bf9499dc912a5d4f8110b7a6cc76adde61a48e367017b"
       },
       {
         "venue": "pnas",
@@ -7651,6 +8758,72 @@
       },
       {
         "venue": "prl",
+        "year": "2005",
+        "bytes": 16629941,
+        "sha256": "ff191fbb28d783c1558c4745ecf8da37dbe785c69cd95d080a306cb59532a46a"
+      },
+      {
+        "venue": "prl",
+        "year": "2006",
+        "bytes": 16636309,
+        "sha256": "605dc4e2440c117144046165d2f5586cb57ff2fff50f4b21e6fffc9f3132338c"
+      },
+      {
+        "venue": "prl",
+        "year": "2007",
+        "bytes": 16553577,
+        "sha256": "f7130b9df63362f662659785f6e6f0fb93c7e4246f38ed37a7ca7a04073da9d8"
+      },
+      {
+        "venue": "prl",
+        "year": "2008",
+        "bytes": 18557860,
+        "sha256": "cde34e71c9d62a829959e53dded7cdc7fe1387f17299bbedbffa0049561c74b7"
+      },
+      {
+        "venue": "prl",
+        "year": "2009",
+        "bytes": 16474656,
+        "sha256": "011202b6554b0b99799373ed13948f52fa21ba5c008326091f1462e338f1f283"
+      },
+      {
+        "venue": "prl",
+        "year": "2010",
+        "bytes": 15021961,
+        "sha256": "11ef4b59354360aa2484068539f4f430243898b3d00f1c37d3a15c3cc53929f0"
+      },
+      {
+        "venue": "prl",
+        "year": "2011",
+        "bytes": 17260233,
+        "sha256": "156d65ca592c1c655c0272f37a4980e38dd5d2f2e86a186b9a8d27f94214936b"
+      },
+      {
+        "venue": "prl",
+        "year": "2012",
+        "bytes": 20163584,
+        "sha256": "d289690343599d00f9baa7647d0225a4f38c69e39d48d03dec4a56c8d6ac759b"
+      },
+      {
+        "venue": "prl",
+        "year": "2013",
+        "bytes": 18470585,
+        "sha256": "7d7571b0f660302e690d5da29f0689909ff5c2471634325c3acca726048f8398"
+      },
+      {
+        "venue": "prl",
+        "year": "2014",
+        "bytes": 16917760,
+        "sha256": "855cf4304b8a08920fbc21276169a4b27f318f9b9b7cddd72ace5cf8073d5aad"
+      },
+      {
+        "venue": "prl",
+        "year": "2015",
+        "bytes": 14377643,
+        "sha256": "b18793c08eb1d3a2d08fa0e51cd91da3e07b9dfd203533a2b7220e8438d4dde1"
+      },
+      {
+        "venue": "prl",
         "year": "2016",
         "bytes": 9807479,
         "sha256": "0036fcceb6fceb7c98156d2675163e1b2c2bd7d4a0e3fb7ec76d8f79dbcb2917"
@@ -7708,6 +8881,36 @@
         "year": "2025",
         "bytes": 13118780,
         "sha256": "9d96ed072c707bec50199d96949b79fc3966aab2ac210702e7c9ac1b4f9ab6fa"
+      },
+      {
+        "venue": "prx",
+        "year": "2011",
+        "bytes": 128202,
+        "sha256": "f3b9758ad60e2637cd80fe2619aa7a359e9ec235deeb257da8912bdc628df3d1"
+      },
+      {
+        "venue": "prx",
+        "year": "2012",
+        "bytes": 263642,
+        "sha256": "4329f24f5d893fc8db38ad8ed134c79681ee28da73129546cb3490c0860ae28a"
+      },
+      {
+        "venue": "prx",
+        "year": "2013",
+        "bytes": 357549,
+        "sha256": "5bedb84417182705856e666b061f697757e8ef5c3450e6c4ad8335749d7bffa1"
+      },
+      {
+        "venue": "prx",
+        "year": "2014",
+        "bytes": 783303,
+        "sha256": "1533b1b524d9cd040478c4ae27194ea2a2b6db82a018c7456678ebdc6a6d2c67"
+      },
+      {
+        "venue": "prx",
+        "year": "2015",
+        "bytes": 693140,
+        "sha256": "25d6f04d5f9eadab4849abf0d4512b17be85e2f8462764e9534ae8674321950d"
       },
       {
         "venue": "prx",
@@ -8395,6 +9598,12 @@
       },
       {
         "venue": "sci-adv",
+        "year": "2015",
+        "bytes": 1468526,
+        "sha256": "10533ae7ed7090fb55b87e5e338c8d9d6bec4679e4991b43f1f987164678f82e"
+      },
+      {
+        "venue": "sci-adv",
         "year": "2016",
         "bytes": 1748958,
         "sha256": "2666cb3a1f47ab8b8a13814076c4457b09488807c0afe021ef5fefb33b80d4c1"
@@ -8452,6 +9661,72 @@
         "year": "2025",
         "bytes": 14343089,
         "sha256": "36a5d751c508b2c3fa30a2e40bb51339f2746cc8af15bbe4d501e90e5be72cc1"
+      },
+      {
+        "venue": "science",
+        "year": "2005",
+        "bytes": 11400471,
+        "sha256": "8f1f0e14285043c895eacf175564c1447eea2298416e9d2cd09613ea531eda62"
+      },
+      {
+        "venue": "science",
+        "year": "2006",
+        "bytes": 11811702,
+        "sha256": "f2aa4152436dbb995cb0600bf429ae4549ed5611017db394e6bdfdae05db2f13"
+      },
+      {
+        "venue": "science",
+        "year": "2007",
+        "bytes": 12175170,
+        "sha256": "922a0f53c53941acbd1f7bc656c5f6f705986880a7201d18fd62ec2b5b6e23c5"
+      },
+      {
+        "venue": "science",
+        "year": "2008",
+        "bytes": 11614884,
+        "sha256": "45b42ae1590f109631852262c598ab7274f44cc8d36bee1590122468083237e9"
+      },
+      {
+        "venue": "science",
+        "year": "2009",
+        "bytes": 8165669,
+        "sha256": "952b30b8a974358752ebee6d33788126261b7e0572e48302f54b1160d7416053"
+      },
+      {
+        "venue": "science",
+        "year": "2010",
+        "bytes": 6627701,
+        "sha256": "714d2db3e7ae94fbdd3a4cccb1dacd9b300b973c1a1fec4ee1b0e9c2464624e8"
+      },
+      {
+        "venue": "science",
+        "year": "2011",
+        "bytes": 6943918,
+        "sha256": "7a4964dbdef8bd89fc4f53d0abfeae6ed7637cc699da38c71d4552e5eb093dec"
+      },
+      {
+        "venue": "science",
+        "year": "2012",
+        "bytes": 6641411,
+        "sha256": "895983a0aeaaa8ffc461214a3b68a9e0006e3e3a63a5d14df1384bd7ca3d18e7"
+      },
+      {
+        "venue": "science",
+        "year": "2013",
+        "bytes": 7569073,
+        "sha256": "64877473e785208d84942202ff4e49e1114c48d92916eda971c796ab4c9c9825"
+      },
+      {
+        "venue": "science",
+        "year": "2014",
+        "bytes": 7610883,
+        "sha256": "f3e9399016e0cfbe2f78ada6fd93e5c6880229cd1c2fbb30b43e51e3e5cde3a0"
+      },
+      {
+        "venue": "science",
+        "year": "2015",
+        "bytes": 8785192,
+        "sha256": "d50751c1bdc8e86a508a6d1451216e994593be9964c0c5b85006540b8efd1987"
       },
       {
         "venue": "science",
@@ -8768,8 +10043,14 @@
       {
         "venue": "sigcomm",
         "year": "2015",
-        "bytes": 0,
-        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "bytes": 104037,
+        "sha256": "0c029e6bafbe070bc6c6cdc8f0f38b2a1d53f659a406698f5ca5002fcd62353a"
+      },
+      {
+        "venue": "sigcomm",
+        "year": "2016",
+        "bytes": 76690,
+        "sha256": "6e5911a50e6da6e39ef80ad9f9fffd1b3d58e4f8d10afe4c476b9c2e42599690"
       },
       {
         "venue": "sigcomm",
@@ -10902,6 +12183,72 @@
         "sha256": "df3d62e7a7c9141da1220086f5987dd22fc1d9677e9bc3a941958a5bceafe633"
       },
       {
+        "venue": "transducers",
+        "year": "2005",
+        "bytes": 655346,
+        "sha256": "6ef037272c9c8402dcde2336099dc6b3d3396e17b216a1921281fa677f4abcab"
+      },
+      {
+        "venue": "transducers",
+        "year": "2007",
+        "bytes": 1891089,
+        "sha256": "529e10edd70bbe8082dd11a98c811aa3fdcff711a0e32bbf711dc446c1292a97"
+      },
+      {
+        "venue": "transducers",
+        "year": "2009",
+        "bytes": 1686878,
+        "sha256": "eac103c9c402dcc9846e31838723c83450a165366366dc3c46886ebc785fa629"
+      },
+      {
+        "venue": "transducers",
+        "year": "2011",
+        "bytes": 2182953,
+        "sha256": "c6df8fa5c3e1448c5a474cfc6dc272deeb30a3d9a4a7ada3fefd80af51a77b47"
+      },
+      {
+        "venue": "transducers",
+        "year": "2013",
+        "bytes": 2177183,
+        "sha256": "5e958193e48d204f2b60cef9fef3e442a2f9cfbff3b97b3196cc4e42b761e9a3"
+      },
+      {
+        "venue": "transducers",
+        "year": "2015",
+        "bytes": 1596625,
+        "sha256": "0d871f3cb7f586cde44c473a9773d0e3edec1d419eb602300b9126e68171d45a"
+      },
+      {
+        "venue": "transducers",
+        "year": "2017",
+        "bytes": 1512911,
+        "sha256": "bc8ba8444a01f3bd840c8ea5e07ca0c248bde6252b20a3ca4faa7dc215dd6ded"
+      },
+      {
+        "venue": "transducers",
+        "year": "2019",
+        "bytes": 1761147,
+        "sha256": "51cf5ac78d572db4d2fa2e87e76fccb322d2aeb7ad76d75118198f4c273ef69c"
+      },
+      {
+        "venue": "transducers",
+        "year": "2021",
+        "bytes": 903115,
+        "sha256": "48a9c30cb1efa79510c8442c0e2acb50f8c93f90b3aa73e6bba76408c148c44a"
+      },
+      {
+        "venue": "transducers",
+        "year": "2023",
+        "bytes": 740924,
+        "sha256": "cb4e88cb711d3398bccac283e2cf8ad3c6c13b28c01740d0d81a5bc08834e874"
+      },
+      {
+        "venue": "transducers",
+        "year": "2025",
+        "bytes": 742321,
+        "sha256": "3797bcf9954ed3d92ab2fd89be618403c84abe0af3c72316b96a41d777954557"
+      },
+      {
         "venue": "tro",
         "year": "2005",
         "bytes": 147887,
@@ -11402,68 +12749,104 @@
       {
         "venue": "vlsi-circuits",
         "year": "2005",
-        "bytes": 285208,
-        "sha256": "68948b2f9a603ac8a49387dcfcef5a23b50664e0f0bdfddae81195eef24e5450"
+        "bytes": 736062,
+        "sha256": "30c123ed62d84b6db823de2850bfb728fc6917dc005bbea483737160a9738911"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2006",
-        "bytes": 205042,
-        "sha256": "5fadf3cf73725698fc09457c9f4adf80ab7a04b90d029496f118fdf6757ee48f"
+        "bytes": 892078,
+        "sha256": "e40f41fe921d1fac86e44852de2d44465c64dbff698914f0977527de830857e6"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2007",
-        "bytes": 205376,
-        "sha256": "f4497dc6d2ed1b9fc66199c4950950936548a6df0f0e3d775a90753db3f9ad93"
+        "bytes": 674679,
+        "sha256": "9888c869ecba87efc5b52817ac0264d2024d09c01467c98bbed3755722cf03c8"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2008",
-        "bytes": 173535,
-        "sha256": "f4da9e1a66b7c75f86e33dbe7f62bf2e711d3cdd54b7c34c356066480ee4f915"
+        "bytes": 543458,
+        "sha256": "a9a223ef0d3cf4d04eab895466ef5cc359c4c32a3a912b3f841cb110781467c4"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2009",
-        "bytes": 148359,
-        "sha256": "99ba81fa39f4193adfe3a336ab22f1083c216482be1d634144a4406ce17d6838"
+        "bytes": 321970,
+        "sha256": "ccdc5d89a031a33d65878fde82f9b0b9d0bd15274ca20b880690497deddf019a"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2010",
-        "bytes": 196640,
-        "sha256": "e924638f7c4b0e45d81ce1306b01b95bd0dfd8c408139ccef4cc62db1d25495d"
+        "bytes": 600952,
+        "sha256": "2c73621901a1a606c7c1b3123adaeeaa13bcaa725f17c392fa324e86502f4344"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2011",
-        "bytes": 217806,
-        "sha256": "1ff5fbc4e6df0464feabba7bc108bc865b2897939fc8977ee932ffd5996aede8"
+        "bytes": 495866,
+        "sha256": "f80c5aa9d6bd40b4fc66565c55a7447027f55436e36756de912267341a344620"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2012",
-        "bytes": 211326,
-        "sha256": "9ceb2e9587f7f006a2356898d6db30538aa550604f8caa1ae8e85b6befe3e62d"
+        "bytes": 653769,
+        "sha256": "8e3b9b691e9765333671c8f4a53f98fe25157a95c882ea35b4f53cecc3f86888"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2013",
-        "bytes": 218615,
-        "sha256": "989f791da05f50f8405a385db361ccb16ae7df9fc48762f0403d5a1da0cac7bd"
+        "bytes": 373413,
+        "sha256": "e72fd42d078d52e861babf7960d082e65c0237bb2fd807d6767113dbf652c880"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2014",
-        "bytes": 226290,
-        "sha256": "ee77b1bee9919729eee4df7a7f50c9760e41204d3eb48f28e9d2a8e9b43192f8"
+        "bytes": 622525,
+        "sha256": "6c8403a2c41b7bc715bc85ba24724b6e266c3c7eee59f2b7625d9bfe55f419d4"
       },
       {
         "venue": "vlsi-circuits",
         "year": "2015",
-        "bytes": 324646,
-        "sha256": "044aeaab808ec338437197002891ee145901396bdc7ea6d71482621c6afaa215"
+        "bytes": 690959,
+        "sha256": "7f1e80bced6b2680d6d25fed6b3ee3ea9d479e5ff3047929a49e345eed6bbc9f"
+      },
+      {
+        "venue": "vlsi-circuits",
+        "year": "2016",
+        "bytes": 915808,
+        "sha256": "1a8d6a8bb48b7d51a4594f98a854059121ebc7fbfe621d4765af8bae6d9f91cc"
+      },
+      {
+        "venue": "vlsi-circuits",
+        "year": "2017",
+        "bytes": 879197,
+        "sha256": "1546ce8956a7cc4461cc1f1c9a614fa28bce5a908e2fd85a49674daa188524ca"
+      },
+      {
+        "venue": "vlsi-circuits",
+        "year": "2018",
+        "bytes": 826063,
+        "sha256": "f176a15b716dab01eeea97a4e4e1c0e3d99a319c89e2c48f42d0b32b16482dbc"
+      },
+      {
+        "venue": "vlsi-circuits",
+        "year": "2019",
+        "bytes": 868611,
+        "sha256": "fd98c1b8be1f478c4d599518b73fa82cdfe4ededa82e02f5af019a757662654d"
+      },
+      {
+        "venue": "vlsi-circuits",
+        "year": "2020",
+        "bytes": 1013086,
+        "sha256": "1bd839264771cfe4985d924138acd2177f3f57156d75f3bae66f862c8f897855"
+      },
+      {
+        "venue": "vlsi-circuits",
+        "year": "2021",
+        "bytes": 684109,
+        "sha256": "0729fe36a5112220232b7d83b4821412a84065af55b9033a6fe6df67d0c1152f"
       },
       {
         "venue": "vlsi-circuits",
@@ -11488,108 +12871,6 @@
         "year": "2025",
         "bytes": 636668,
         "sha256": "2ceeb64b64973f6c8926a6f6adf7e5317ef000ff5bfd4425efafe85e2a1c8098"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2005",
-        "bytes": 450854,
-        "sha256": "4557ff8da0fdebf962d0fb7ba9c35d796125b4fae52d6bb7be56940bff7c8175"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2006",
-        "bytes": 687036,
-        "sha256": "6376a389ca9193d1903712d6b8e71e893ccc5f3003f46d551030cb86519d6200"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2007",
-        "bytes": 469303,
-        "sha256": "915e8e39743c635e653600f43c26d99ee12dcc29691252bc6ab13f836d21bb5b"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2008",
-        "bytes": 369923,
-        "sha256": "e17fe331456eb0ea6cf2da9dead7b1d39ef85c1146408eb76de780532c1570ed"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2009",
-        "bytes": 34665,
-        "sha256": "a9aa9a10bbff69f7ec77f1a038e0fe7270453abaab3f219eed68e2368beba0be"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2010",
-        "bytes": 404312,
-        "sha256": "17c7bd567c234e22559b6079b39a6f2f6d6ffb7d2a932fecc14924a62d25fb71"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2011",
-        "bytes": 278060,
-        "sha256": "222d0bb1c25441bc3b098996b89b2f66ac62cf99b9e84259aefc3e2e8ccacd16"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2012",
-        "bytes": 442443,
-        "sha256": "b0a35e21f0014b9b77fdb840d66228a3c03e354ed48ec9c7445cde921eb76746"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2013",
-        "bytes": 154798,
-        "sha256": "a080fe97fb9b986477263bb5217e466585fb8899ca51797cf2867fa4064a09a9"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2014",
-        "bytes": 396235,
-        "sha256": "a64e06dc4b30a61e06d7b65786204a98fc40d551df7428b1859d4ade4b1dbe74"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2015",
-        "bytes": 366313,
-        "sha256": "f5e8487cab0f1728ff6a6dc3882bebf067740ec7788d314b821fa57ed329c7ec"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2016",
-        "bytes": 587683,
-        "sha256": "487a5f9748a36ad3994238184e5a42f91d93bf85e6c2baf08e848df0483ad291"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2017",
-        "bytes": 488498,
-        "sha256": "7479da3e7d6d8f7dca8655790195844ddce5366c991a1204bc62b6d604a2a351"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2018",
-        "bytes": 463599,
-        "sha256": "d32e8c4c60e9aaf7f373cabd3d4b21602df2c28b4d159317d193c222f77b577c"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2019",
-        "bytes": 455319,
-        "sha256": "2e8ccb0ab9cb4ad37df64d2469cf4b33c0ba003c8b561e61315bfcaa09d934aa"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2020",
-        "bytes": 604527,
-        "sha256": "096f54dbe20bca572cf88f8d02c1e5893a3ba896e212ca9aad04d4ca41752d4b"
-      },
-      {
-        "venue": "vlsi-tech",
-        "year": "2021",
-        "bytes": 309903,
-        "sha256": "fc86c4b281051e4c4a70c68e8cba21ca56229e4c1847a5a7f176313f0a535115"
       }
     ]
   },
