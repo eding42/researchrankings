@@ -331,6 +331,19 @@ table.breakdown th, table.breakdown td { padding-block: 2px; padding-inline: 0 1
 table.breakdown thead th { color: var(--muted); border-bottom: 1px solid var(--rule); }
 table.breakdown .num { text-align: end; padding-inline-start: 16px; }
 table.breakdown tr.zero { color: var(--faint); }
+[data-units] details {
+  margin-block: 12px 0;
+  margin-inline-start: 1em;
+  max-width: 64ch;
+  font-size: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-units] summary { cursor: pointer; color: var(--link); font-weight: 600; }
+[data-units] ul { list-style: none; margin: 6px 0 0; padding: 0; padding-inline-start: 1.1em; }
+[data-units] li { padding: 3px 0; }
+[data-units] a { color: var(--text-2); }
+[data-units] a:hover { color: var(--link); }
 .report { margin: 8px 0 0 1.1em; font-size: 13px; }
 
 .pager { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }

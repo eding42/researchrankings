@@ -313,18 +313,24 @@ for (const name of (process.env.ECE_BROWSERS || 'chromium').split(',')) {
       } finally { await desktop.close(); }
     });
 
-    await t.test('sister sites and coverage page load cleanly at desktop and phone widths', async () => {
+    await t.test('sister sites, coverage and methodology pages load cleanly at desktop and phone widths', async () => {
       for (const [slug, url] of [
         ['coverage', 'http://ece.test/coverage.html'],
         ['biology', 'http://ece.test/biology/'],
+        ['biology-coverage', 'http://ece.test/biology/coverage.html'],
+        ['biology-methodology', 'http://ece.test/biology/methodology.html'],
         ['earth-space', 'http://ece.test/earth-space/'],
+        ['earth-space-coverage', 'http://ece.test/earth-space/coverage.html'],
+        ['earth-space-methodology', 'http://ece.test/earth-space/methodology.html'],
       ]) {
+        const loaded = (page) => (slug.endsWith('coverage') ? page.locator('#venues .cov').first().waitFor()
+          : slug.endsWith('methodology') ? page.locator('.formula').waitFor() : ready(page));
         const sub = await browser.newPage({ viewport: { width: 1280, height: 900 } });
         try {
           await sub.route('http://ece.test/**', serveSite);
           sub.on('pageerror', (error) => errors.push(`${slug}: ${error.message}`));
           await sub.goto(url);
-          if (slug !== 'coverage') await ready(sub);
+          await loaded(sub);
           await sub.setViewportSize({ width: 390, height: 844 });
           const overflow = await sub.evaluate(() => document.documentElement.scrollWidth - innerWidth);
           assert.ok(overflow <= 1, `${slug} overflows at 390px by ${overflow}px`);
@@ -334,7 +340,7 @@ for (const name of (process.env.ECE_BROWSERS || 'chromium').split(',')) {
           assert.equal(await sub.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'dark');
           await sub.getByRole('button', { name: 'Switch to light mode' }).click();
           assert.equal(await sub.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'light');
-          if (slug !== 'coverage') await ready(sub);
+          await loaded(sub);
           if (slug === 'biology') {
             await sub.locator('.inst').filter({ hasText: 'Stanford University' }).first().click();
             await sub.locator('[data-units] summary').click();
