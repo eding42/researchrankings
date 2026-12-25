@@ -105,6 +105,16 @@
         "आईआईटी मद्रास"
       ],
       "source": "https://civil.iitm.ac.in/pcoe/tlc/img/WHY%20IIT%20MADRAS_Summary_.pdf#page=1"
+    },
+    "ta": {
+      "name": "இந்திய தொழில்நுட்ப கழகம் மெட்ராஸ்",
+      "aliases": [
+        "ஐஐடி மெட்ராஸ்",
+        "ஐஐடி சென்னை",
+        "IIT Madras",
+        "இந்திய தொழில்நுட்பக் கழகம் மெட்ராஸ்"
+      ],
+      "source": "https://www.iitm.ac.in/themes/custom/iitm/assets/images/iitm_logo.png"
     }
   },
   "https://openalex.org/I59270414": {
@@ -786,6 +796,1694 @@
       "name": "دانشگاه شهید بهشتی",
       "aliases": [],
       "source": "https://journals.sbu.ac.ir/"
+    }
+  },
+  "https://openalex.org/I98358874": {
+    "nl": {
+      "name": "Technische Universiteit Delft",
+      "aliases": [
+        "TU Delft"
+      ],
+      "source": "https://www.tudelft.nl/disclaimer/"
+    }
+  },
+  "https://openalex.org/I83019370": {
+    "nl": {
+      "name": "Technische Universiteit Eindhoven",
+      "aliases": [
+        "TU/e"
+      ],
+      "source": "https://pure.tue.nl/ws/portalfiles/portal/46942229/761244-1.pdf#page=39"
+    }
+  },
+  "https://openalex.org/I94624287": {
+    "nl": {
+      "name": "Universiteit Twente",
+      "aliases": [
+        "UT"
+      ],
+      "source": "https://www.utwente.nl/over-ons/campus/"
+    }
+  },
+  "https://openalex.org/I887064364": {
+    "nl": {
+      "name": "Universiteit van Amsterdam",
+      "aliases": [
+        "UvA"
+      ],
+      "source": "https://campus.uva.nl/visie"
+    }
+  },
+  "https://openalex.org/I865915315": {
+    "nl": {
+      "name": "Vrije Universiteit Amsterdam",
+      "aliases": [
+        "VU Amsterdam",
+        "VU"
+      ],
+      "source": "https://vu.nl/nl/medewerker/beleid-en-organisatie/naamgeving-vrije-universiteit-amsterdam"
+    }
+  },
+  "https://openalex.org/I121797337": {
+    "nl": {
+      "name": "Universiteit Leiden",
+      "aliases": [],
+      "source": "https://www.universiteitleiden.nl/over-ons"
+    }
+  },
+  "https://openalex.org/I193662353": {
+    "nl": {
+      "name": "Universiteit Utrecht",
+      "aliases": [],
+      "source": "https://www.uu.nl/sites/default/files/UU-Jaarverslag-2023-NL.pdf#page=17"
+    }
+  },
+  "https://openalex.org/I169381384": {
+    "nl": {
+      "name": "Rijksuniversiteit Groningen",
+      "aliases": [
+        "RUG"
+      ],
+      "source": "https://www.rug.nl/about-ug/"
+    }
+  },
+  "https://openalex.org/I134635517": {
+    "id": {
+      "name": "Institut Teknologi Bandung",
+      "aliases": [
+        "ITB"
+      ],
+      "source": "https://itb.ac.id/about-itb/"
+    }
+  },
+  "https://openalex.org/I165230279": {
+    "id": {
+      "name": "Universitas Gadjah Mada",
+      "aliases": [
+        "UGM"
+      ],
+      "source": "https://ugm.ac.id/id/tentang-ugm/"
+    }
+  },
+  "https://openalex.org/I21881038": {
+    "id": {
+      "name": "IPB University",
+      "aliases": [
+        "Institut Pertanian Bogor",
+        "IPB"
+      ],
+      "source": "https://global.ipb.ac.id/wp-content/uploads/2025/01/Booklet-IPB-at-a-Glance-2025-edited-140525.pdf#page=3"
+    }
+  },
+  "https://openalex.org/I29617571": {
+    "id": {
+      "name": "Universitas Indonesia",
+      "aliases": [
+        "UI"
+      ],
+      "source": "https://humas.ui.ac.id/sites/default/files/ProfilUI_LowRes.pdf#page=4"
+    }
+  },
+  "https://openalex.org/I166843116": {
+    "id": {
+      "name": "Institut Teknologi Sepuluh Nopember",
+      "aliases": [
+        "ITS"
+      ],
+      "source": "https://www.its.ac.id/brief-profile/"
+    }
+  },
+  "https://openalex.org/I205133468": {
+    "id": {
+      "name": "Universitas Airlangga",
+      "aliases": [
+        "UNAIR"
+      ],
+      "source": "https://unair.ac.id/tentang-unair-landasan-hukum/"
+    }
+  },
+  "https://openalex.org/I11855966": {
+    "id": {
+      "name": "Universitas Diponegoro",
+      "aliases": [
+        "Undip"
+      ],
+      "source": "https://undip.ac.id/lokasi"
+    }
+  },
+  "https://openalex.org/I91819753": {
+    "id": {
+      "name": "Universitas Padjadjaran",
+      "aliases": [
+        "Unpad"
+      ],
+      "source": "https://ppid.unpad.ac.id/profil/"
+    }
+  },
+  "https://openalex.org/I94518387": {
+    "vi": {
+      "name": "Đại học Bách khoa Hà Nội",
+      "aliases": [
+        "HUST",
+        "Trường Đại học Bách khoa Hà Nội",
+        "Dai hoc Bach khoa Ha Noi",
+        "Truong Dai hoc Bach khoa Ha Noi"
+      ],
+      "source": "https://hust.edu.vn/"
+    }
+  },
+  "https://openalex.org/I177233841": {
+    "vi": {
+      "name": "Đại học Quốc gia Hà Nội",
+      "aliases": [
+        "ĐHQGHN",
+        "Dai hoc Quoc gia Ha Noi",
+        "DHQGHN"
+      ],
+      "source": "https://vnu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I123565023": {
+    "vi": {
+      "name": "Đại học Quốc gia Thành phố Hồ Chí Minh",
+      "aliases": [
+        "ĐHQG-HCM",
+        "Đại học Quốc gia TPHCM",
+        "Đại học Quốc gia TP.HCM",
+        "Dai hoc Quoc gia Thanh pho Ho Chi Minh",
+        "DHQG-HCM",
+        "Dai hoc Quoc gia TPHCM",
+        "Dai hoc Quoc gia TP.HCM"
+      ],
+      "source": "https://www.uit.edu.vn/"
+    }
+  },
+  "https://openalex.org/I67868205": {
+    "vi": {
+      "name": "Trường Đại học Khoa học Tự nhiên, ĐHQGHN",
+      "aliases": [
+        "Truong Dai hoc Khoa hoc Tu nhien, DHQGHN"
+      ],
+      "source": "https://hus.vnu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I47265099": {
+    "vi": {
+      "name": "Trường Đại học Bách khoa, ĐHQG-HCM",
+      "aliases": [
+        "HCMUT",
+        "Đại học Bách khoa TP.HCM",
+        "Truong Dai hoc Bach khoa, DHQG-HCM",
+        "Dai hoc Bach khoa TP.HCM"
+      ],
+      "source": "https://hcmut.edu.vn/"
+    }
+  },
+  "https://openalex.org/I23582244": {
+    "vi": {
+      "name": "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
+      "aliases": [
+        "HCMUS",
+        "Truong Dai hoc Khoa hoc Tu nhien, DHQG-HCM"
+      ],
+      "source": "https://hcmus.edu.vn/"
+    }
+  },
+  "https://openalex.org/I4405277059": {
+    "vi": {
+      "name": "Trường Đại học Công nghệ, ĐHQGHN",
+      "aliases": [
+        "VNU-UET",
+        "Truong Dai hoc Cong nghe, DHQGHN"
+      ],
+      "source": "https://tuyensinh.uet.vnu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I4210124651": {
+    "vi": {
+      "name": "Đại học Phenikaa",
+      "aliases": [
+        "Dai hoc Phenikaa"
+      ],
+      "source": "https://phenikaa-uni.edu.vn/vi"
+    }
+  },
+  "https://openalex.org/I4400600977": {
+    "vi": {
+      "name": "Học viện Công nghệ Bưu chính Viễn thông",
+      "aliases": [
+        "PTIT",
+        "Hoc vien Cong nghe Buu chinh Vien thong"
+      ],
+      "source": "https://ptit.edu.vn/"
+    }
+  },
+  "https://openalex.org/I141445968": {
+    "vi": {
+      "name": "Trường Đại học Tôn Đức Thắng",
+      "aliases": [
+        "TDTU",
+        "Truong Dai hoc Ton Duc Thang"
+      ],
+      "source": "https://www.tdtu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I4210148201": {
+    "vi": {
+      "name": "Trường Đại học Công nghệ Kỹ thuật TP. HCM",
+      "aliases": [
+        "HCMUTE",
+        "Trường Đại học Sư phạm Kỹ thuật TP. HCM",
+        "Truong Dai hoc Cong nghe Ky thuat TP. HCM",
+        "Truong Dai hoc Su pham Ky thuat TP. HCM",
+        "Trường Đại học Công nghệ Kỹ thuật TP.HCM",
+        "Trường Đại học Sư phạm Kỹ thuật TP.HCM",
+        "Truong Dai hoc Cong nghe Ky thuat TP.HCM",
+        "Truong Dai hoc Su pham Ky thuat TP.HCM"
+      ],
+      "source": "https://hcmute.edu.vn/"
+    }
+  },
+  "https://openalex.org/I109689652": {
+    "vi": {
+      "name": "Trường Đại học FPT",
+      "aliases": [
+        "Truong Dai hoc FPT"
+      ],
+      "source": "https://daihoc.fpt.edu.vn/"
+    }
+  },
+  "https://openalex.org/I170238339": {
+    "vi": {
+      "name": "Đại học Duy Tân",
+      "aliases": [
+        "Dai hoc Duy Tan"
+      ],
+      "source": "https://duytan.edu.vn/"
+    }
+  },
+  "https://openalex.org/I157358134": {
+    "vi": {
+      "name": "Đại học RMIT Việt Nam",
+      "aliases": [
+        "Dai hoc RMIT Viet Nam"
+      ],
+      "source": "https://www.rmit.edu.vn/vi"
+    }
+  },
+  "https://openalex.org/I4210137358": {
+    "vi": {
+      "name": "Trường Đại học Quy Nhơn",
+      "aliases": [
+        "Truong Dai hoc Quy Nhon"
+      ],
+      "source": "https://qnu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I3129492623": {
+    "vi": {
+      "name": "Đại học Đà Nẵng",
+      "aliases": [
+        "Dai hoc Da Nang"
+      ],
+      "source": "https://www.udn.vn/"
+    }
+  },
+  "https://openalex.org/I135822937": {
+    "vi": {
+      "name": "Trường Đại học Sư phạm Hà Nội",
+      "aliases": [
+        "HNUE",
+        "Truong Dai hoc Su pham Ha Noi"
+      ],
+      "source": "https://hnue.edu.vn/"
+    }
+  },
+  "https://openalex.org/I202539009": {
+    "vi": {
+      "name": "Đại học Công nghiệp Thành phố Hồ Chí Minh",
+      "aliases": [
+        "IUH",
+        "Đại học Công nghiệp TP.HCM",
+        "Dai hoc Cong nghiep Thanh pho Ho Chi Minh",
+        "Dai hoc Cong nghiep TP.HCM"
+      ],
+      "source": "https://iuh.edu.vn/"
+    }
+  },
+  "https://openalex.org/I45756140": {
+    "vi": {
+      "name": "Đại học Công nghiệp Hà Nội",
+      "aliases": [
+        "HaUI",
+        "Dai hoc Cong nghiep Ha Noi"
+      ],
+      "source": "https://haui.edu.vn/vn"
+    }
+  },
+  "https://openalex.org/I4210115718": {
+    "vi": {
+      "name": "Đại học Thái Nguyên",
+      "aliases": [
+        "Dai hoc Thai Nguyen"
+      ],
+      "source": "https://tnu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I177733328": {
+    "vi": {
+      "name": "Đại học Cần Thơ",
+      "aliases": [
+        "Dai hoc Can Tho"
+      ],
+      "source": "https://www.ctu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I4210123993": {
+    "vi": {
+      "name": "Trường Đại học Văn Lang",
+      "aliases": [
+        "Truong Dai hoc Van Lang"
+      ],
+      "source": "https://www.vlu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I121799043": {
+    "vi": {
+      "name": "Trường Đại học Điện lực",
+      "aliases": [
+        "Truong Dai hoc Dien luc"
+      ],
+      "source": "https://epu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I182526193": {
+    "vi": {
+      "name": "Trường Đại học Thủy lợi",
+      "aliases": [
+        "Truong Dai hoc Thuy loi"
+      ],
+      "source": "https://www.tlu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I70349855": {
+    "vi": {
+      "name": "Viện Hàn lâm Khoa học và Công nghệ Việt Nam",
+      "aliases": [
+        "VAST",
+        "Vien Han lam Khoa hoc va Cong nghe Viet Nam"
+      ],
+      "source": "https://vast.gov.vn/"
+    }
+  },
+  "https://openalex.org/I29199639": {
+    "vi": {
+      "name": "Trường Đại học Mỏ - Địa chất",
+      "aliases": [
+        "HUMG",
+        "Truong Dai hoc Mo - Dia chat"
+      ],
+      "source": "https://humg.edu.vn/"
+    }
+  },
+  "https://openalex.org/I189643551": {
+    "vi": {
+      "name": "Trường Đại học Y Hà Nội",
+      "aliases": [
+        "Truong Dai hoc Y Ha Noi"
+      ],
+      "source": "https://hmu.edu.vn/vn/default.aspx"
+    }
+  },
+  "https://openalex.org/I4210095101": {
+    "vi": {
+      "name": "Đại học Huế",
+      "aliases": [
+        "Dai hoc Hue"
+      ],
+      "source": "https://hueuni.edu.vn/portal/vi/"
+    }
+  },
+  "https://openalex.org/I4405269321": {
+    "vi": {
+      "name": "Học viện Khoa học và Công nghệ",
+      "aliases": [
+        "Hoc vien Khoa hoc va Cong nghe"
+      ],
+      "source": "https://gust.edu.vn/vn"
+    }
+  },
+  "https://openalex.org/I4210159515": {
+    "vi": {
+      "name": "Trường Đại học Hồng Đức",
+      "aliases": [
+        "Truong Dai hoc Hong Duc"
+      ],
+      "source": "https://hdu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I228151691": {
+    "vi": {
+      "name": "Trường Đại học Quốc tế, ĐHQG-HCM",
+      "aliases": [
+        "HCMIU",
+        "Truong Dai hoc Quoc te, DHQG-HCM"
+      ],
+      "source": "https://hcmiu.edu.vn/"
+    }
+  },
+  "https://openalex.org/I93860229": {
+    "it": {
+      "name": "Politecnico di Milano",
+      "aliases": [
+        "PoliMi"
+      ],
+      "source": "https://www.polimi.it/"
+    }
+  },
+  "https://openalex.org/I138689650": {
+    "it": {
+      "name": "Università degli Studi di Padova",
+      "aliases": [
+        "Università di Padova",
+        "UniPd"
+      ],
+      "source": "https://www.unipd.it/"
+    }
+  },
+  "https://openalex.org/I177477856": {
+    "it": {
+      "name": "Politecnico di Torino",
+      "aliases": [
+        "PoliTo"
+      ],
+      "source": "https://www.polito.it/"
+    }
+  },
+  "https://openalex.org/I861853513": {
+    "it": {
+      "name": "Sapienza Università di Roma",
+      "aliases": [
+        "Università La Sapienza",
+        "Uniroma1"
+      ],
+      "source": "https://www.uniroma1.it/it/"
+    }
+  },
+  "https://openalex.org/I9360294": {
+    "it": {
+      "name": "Università di Bologna",
+      "aliases": [
+        "Alma Mater Studiorum",
+        "UniBo"
+      ],
+      "source": "https://www.unibo.it/it"
+    }
+  },
+  "https://openalex.org/I193223587": {
+    "it": {
+      "name": "Università di Trento",
+      "aliases": [
+        "Università degli Studi di Trento",
+        "UniTn"
+      ],
+      "source": "https://www.unitn.it/it"
+    }
+  },
+  "https://openalex.org/I25217355": {
+    "it": {
+      "name": "Università di Pavia",
+      "aliases": [
+        "Università degli Studi di Pavia",
+        "UniPv"
+      ],
+      "source": "https://portale.unipv.it/it"
+    }
+  },
+  "https://openalex.org/I108290504": {
+    "it": {
+      "name": "Università di Pisa",
+      "aliases": [
+        "UniPi"
+      ],
+      "source": "https://www.unipi.it/"
+    }
+  },
+  "https://openalex.org/I122346577": {
+    "it": {
+      "name": "Università degli Studi di Modena e Reggio Emilia",
+      "aliases": [
+        "Università di Modena e Reggio Emilia",
+        "UniMoRe"
+      ],
+      "source": "https://www.unimore.it/it"
+    }
+  },
+  "https://openalex.org/I71267560": {
+    "it": {
+      "name": "Università degli Studi di Napoli Federico II",
+      "aliases": [
+        "Università di Napoli Federico II",
+        "UniNa"
+      ],
+      "source": "https://www.unina.it/it/"
+    }
+  },
+  "https://openalex.org/I116067653": {
+    "it": {
+      "name": "Università degli Studi di Roma Tor Vergata",
+      "aliases": [
+        "Università di Roma Tor Vergata",
+        "Uniroma2"
+      ],
+      "source": "https://web.uniroma2.it/it"
+    }
+  },
+  "https://openalex.org/I26415053": {
+    "it": {
+      "name": "Università degli Studi dell’Aquila",
+      "aliases": [
+        "Università dell'Aquila",
+        "UnivAQ",
+        "Università degli Studi dell'Aquila"
+      ],
+      "source": "https://www.univaq.it/"
+    }
+  },
+  "https://openalex.org/I45084792": {
+    "it": {
+      "name": "Università degli Studi di Firenze",
+      "aliases": [
+        "Università di Firenze",
+        "UniFi"
+      ],
+      "source": "https://www.unifi.it/it"
+    }
+  },
+  "https://openalex.org/I83816512": {
+    "it": {
+      "name": "Università di Genova",
+      "aliases": [
+        "Università degli Studi di Genova",
+        "UniGe"
+      ],
+      "source": "https://unige.it/"
+    }
+  },
+  "https://openalex.org/I102064193": {
+    "it": {
+      "name": "Università di Siena",
+      "aliases": [
+        "Università degli Studi di Siena",
+        "UniSi"
+      ],
+      "source": "https://www.unisi.it/"
+    }
+  },
+  "https://openalex.org/I119003972": {
+    "it": {
+      "name": "Università degli Studi Roma Tre",
+      "aliases": [
+        "Università Roma Tre",
+        "Uniroma3"
+      ],
+      "source": "https://www.uniroma3.it/"
+    }
+  },
+  "https://openalex.org/I39063666": {
+    "it": {
+      "name": "Università di Catania",
+      "aliases": [
+        "Università degli Studi di Catania",
+        "UniCt"
+      ],
+      "source": "https://www.unict.it/"
+    }
+  },
+  "https://openalex.org/I124601658": {
+    "it": {
+      "name": "Università di Parma",
+      "aliases": [
+        "Università degli Studi di Parma",
+        "UniPr"
+      ],
+      "source": "https://www.unipr.it/"
+    }
+  },
+  "https://openalex.org/I129043915": {
+    "it": {
+      "name": "Università degli Studi di Udine",
+      "aliases": [
+        "Università di Udine",
+        "UniUd"
+      ],
+      "source": "https://www.uniud.it/it"
+    }
+  },
+  "https://openalex.org/I131729948": {
+    "it": {
+      "name": "Università degli Studi di Salerno",
+      "aliases": [
+        "Università di Salerno",
+        "UniSa"
+      ],
+      "source": "https://web.unisa.it/"
+    }
+  },
+  "https://openalex.org/I68618741": {
+    "it": {
+      "name": "Politecnico di Bari",
+      "aliases": [
+        "PoliBa"
+      ],
+      "source": "https://www.poliba.it/"
+    }
+  },
+  "https://openalex.org/I119439378": {
+    "it": {
+      "name": "Università di Verona",
+      "aliases": [
+        "Università degli Studi di Verona",
+        "UniVr"
+      ],
+      "source": "https://www.univr.it/it/"
+    }
+  },
+  "https://openalex.org/I172446870": {
+    "it": {
+      "name": "Università degli Studi di Cagliari",
+      "aliases": [
+        "Università di Cagliari"
+      ],
+      "source": "https://www.unica.it/it"
+    }
+  },
+  "https://openalex.org/I27483092": {
+    "it": {
+      "name": "Università degli Studi di Perugia",
+      "aliases": [
+        "Università di Perugia",
+        "UniPg"
+      ],
+      "source": "https://www.unipg.it/"
+    }
+  },
+  "https://openalex.org/I122534668": {
+    "it": {
+      "name": "Università Politecnica delle Marche",
+      "aliases": [
+        "UnivPM"
+      ],
+      "source": "https://www.ingegneria.univpm.it/"
+    }
+  },
+  "https://openalex.org/I79940851": {
+    "it": {
+      "name": "Università degli Studi di Brescia",
+      "aliases": [
+        "Università di Brescia",
+        "UniBs"
+      ],
+      "source": "https://www.unibs.it/it"
+    }
+  },
+  "https://openalex.org/I45204951": {
+    "it": {
+      "name": "Università della Calabria",
+      "aliases": [
+        "UniCal"
+      ],
+      "source": "https://www.unical.it/"
+    }
+  },
+  "https://openalex.org/I127077003": {
+    "it": {
+      "name": "Scuola IMT Alti Studi Lucca",
+      "source": "https://www.imtlucca.it/"
+    }
+  },
+  "https://openalex.org/I900890020": {
+    "it": {
+      "name": "Università degli Studi di Palermo",
+      "aliases": [
+        "Università di Palermo",
+        "UniPa"
+      ],
+      "source": "https://www.unipa.it/"
+    }
+  },
+  "https://openalex.org/I189158943": {
+    "it": {
+      "name": "Università degli Studi di Milano",
+      "aliases": [
+        "Università di Milano",
+        "Statale di Milano",
+        "UniMi"
+      ],
+      "source": "https://www.unimi.it/it"
+    }
+  },
+  "https://openalex.org/I197809005": {
+    "it": {
+      "name": "Università degli Studi della Campania Luigi Vanvitelli",
+      "aliases": [
+        "Università della Campania Luigi Vanvitelli"
+      ],
+      "source": "https://www.unicampania.it/"
+    }
+  },
+  "https://openalex.org/I142910587": {
+    "it": {
+      "name": "Università del Salento",
+      "source": "https://www.unisalento.it/"
+    }
+  },
+  "https://openalex.org/I142444530": {
+    "it": {
+      "name": "Università degli Studi di Trieste",
+      "aliases": [
+        "Università di Trieste",
+        "UniTs"
+      ],
+      "source": "https://portale.units.it/it"
+    }
+  },
+  "https://openalex.org/I201324441": {
+    "it": {
+      "name": "Università degli Studi di Ferrara",
+      "aliases": [
+        "Università di Ferrara",
+        "UniFe"
+      ],
+      "source": "https://www.unife.it/it"
+    }
+  },
+  "https://openalex.org/I171543936": {
+    "it": {
+      "name": "Libera Università di Bolzano",
+      "aliases": [
+        "unibz"
+      ],
+      "source": "https://www.unibz.it/it"
+    }
+  },
+  "https://openalex.org/I16337185": {
+    "it": {
+      "name": "Università degli Studi del Sannio",
+      "aliases": [
+        "Università del Sannio"
+      ],
+      "source": "https://www.unisannio.it/it"
+    }
+  },
+  "https://openalex.org/I112862951": {
+    "it": {
+      "name": "Università degli Studi di Messina",
+      "aliases": [
+        "Università di Messina",
+        "UniMe"
+      ],
+      "source": "https://www.unime.it/"
+    }
+  },
+  "https://openalex.org/I71209653": {
+    "it": {
+      "name": "Università Bocconi",
+      "source": "https://www.unibocconi.it/it"
+    }
+  },
+  "https://openalex.org/I66752286": {
+    "it": {
+      "name": "Università degli Studi di Milano-Bicocca",
+      "aliases": [
+        "Università di Milano-Bicocca",
+        "UniMiB"
+      ],
+      "source": "https://www.unimib.it/"
+    }
+  },
+  "https://openalex.org/I55143463": {
+    "it": {
+      "name": "Università di Torino",
+      "aliases": [
+        "Università degli Studi di Torino",
+        "UniTo"
+      ],
+      "source": "https://www.unito.it/"
+    }
+  },
+  "https://openalex.org/I5561750": {
+    "it": {
+      "name": "Università degli Studi di Bari Aldo Moro",
+      "aliases": [
+        "Università di Bari",
+        "UniBa"
+      ],
+      "source": "https://www.uniba.it/it"
+    }
+  },
+  "https://openalex.org/I154387261": {
+    "it": {
+      "name": "Università Vita-Salute San Raffaele",
+      "aliases": [
+        "UniSR"
+      ],
+      "source": "https://www.unisr.it/"
+    }
+  },
+  "https://openalex.org/I115752224": {
+    "it": {
+      "name": "Università degli Studi dell’Insubria",
+      "aliases": [
+        "Università dell'Insubria",
+        "Università degli Studi dell'Insubria"
+      ],
+      "source": "https://www.uninsubria.it/"
+    }
+  },
+  "https://openalex.org/I149461666": {
+    "it": {
+      "name": "Università Ca’ Foscari Venezia",
+      "aliases": [
+        "Università Ca' Foscari Venezia"
+      ],
+      "source": "https://www.unive.it/"
+    }
+  },
+  "https://openalex.org/I875825670": {
+    "it": {
+      "name": "Istituto Nazionale di Astrofisica",
+      "aliases": [
+        "INAF"
+      ],
+      "source": "https://www.media.inaf.it/"
+    }
+  },
+  "https://openalex.org/I4210155236": {
+    "it": {
+      "name": "Consiglio Nazionale delle Ricerche",
+      "aliases": [
+        "CNR"
+      ],
+      "source": "https://www.isti.cnr.it/it/"
+    }
+  },
+  "https://openalex.org/I2799986158": {
+    "it": {
+      "name": "Osservatorio Astrofisico di Arcetri",
+      "source": "https://www.arcetri.inaf.it/"
+    }
+  },
+  "https://openalex.org/I2800313864": {
+    "it": {
+      "name": "Osservatorio Astronomico di Roma",
+      "source": "https://www.oa-roma.inaf.it/"
+    }
+  },
+  "https://openalex.org/I2801536946": {
+    "it": {
+      "name": "Osservatorio Astronomico di Trieste",
+      "source": "https://www.oats.inaf.it/index.php/it/"
+    }
+  },
+  "https://openalex.org/I2801954024": {
+    "it": {
+      "name": "Osservatorio Astronomico di Capodimonte",
+      "source": "https://www.oacn.inaf.it/"
+    }
+  },
+  "https://openalex.org/I4210100742": {
+    "it": {
+      "name": "Istituto di Astrofisica e Planetologia Spaziali",
+      "aliases": [
+        "IAPS"
+      ],
+      "source": "https://www.iaps.inaf.it/it"
+    }
+  },
+  "https://openalex.org/I4654613": {
+    "pl": {
+      "name": "Uniwersytet Warszawski",
+      "aliases": [],
+      "source": "https://www.uw.edu.pl/"
+    }
+  },
+  "https://openalex.org/I108403487": {
+    "pl": {
+      "name": "Politechnika Warszawska",
+      "aliases": [],
+      "source": "https://www.pw.edu.pl/"
+    }
+  },
+  "https://openalex.org/I126596746": {
+    "pl": {
+      "name": "Uniwersytet Jagielloński",
+      "aliases": [
+        "Uniwersytet Jagiellonski"
+      ],
+      "source": "https://www.uj.edu.pl/"
+    }
+  },
+  "https://openalex.org/I169333911": {
+    "pl": {
+      "name": "Politechnika Gdańska",
+      "aliases": [
+        "Politechnika Gdanska"
+      ],
+      "source": "https://pg.edu.pl/"
+    }
+  },
+  "https://openalex.org/I686019": {
+    "pl": {
+      "name": "Akademia Górniczo-Hutnicza im. Stanisława Staszica w Krakowie",
+      "aliases": [
+        "AGH",
+        "Akademia Górniczo-Hutnicza",
+        "Akademia Gorniczo-Hutnicza im. Stanislawa Staszica w Krakowie"
+      ],
+      "source": "https://www.agh.edu.pl/"
+    }
+  },
+  "https://openalex.org/I11923345": {
+    "pl": {
+      "name": "Politechnika Wrocławska",
+      "aliases": [
+        "PWr",
+        "Politechnika Wroclawska"
+      ],
+      "source": "https://pwr.edu.pl/kontakt"
+    }
+  },
+  "https://openalex.org/I59411706": {
+    "pl": {
+      "name": "Uniwersytet im. Adama Mickiewicza w Poznaniu",
+      "aliases": [],
+      "source": "https://amu.edu.pl/"
+    }
+  },
+  "https://openalex.org/I46597724": {
+    "pl": {
+      "name": "Politechnika Poznańska",
+      "aliases": [
+        "Politechnika Poznanska"
+      ],
+      "source": "https://put.poznan.pl/"
+    }
+  },
+  "https://openalex.org/I40413290": {
+    "pl": {
+      "name": "Uniwersytet Gdański",
+      "aliases": [
+        "Uniwersytet Gdanski"
+      ],
+      "source": "https://ug.edu.pl/"
+    }
+  },
+  "https://openalex.org/I3019271933": {
+    "pl": {
+      "name": "Uniwersytet Mikołaja Kopernika w Toruniu",
+      "aliases": [
+        "UMK",
+        "Uniwersytet Mikolaja Kopernika w Toruniu"
+      ],
+      "source": "https://www.umk.pl/"
+    }
+  },
+  "https://openalex.org/I46305939": {
+    "pl": {
+      "name": "Uniwersytet Zielonogórski",
+      "aliases": [
+        "Uniwersytet Zielonogorski"
+      ],
+      "source": "https://uz.zgora.pl/"
+    }
+  },
+  "https://openalex.org/I2800249161": {
+    "pl": {
+      "name": "Wojskowa Akademia Techniczna",
+      "aliases": [],
+      "source": "https://bip.wat.edu.pl/kontakt"
+    }
+  },
+  "https://openalex.org/I188884621": {
+    "pl": {
+      "name": "Politechnika Łódzka",
+      "aliases": [
+        "PŁ",
+        "Politechnika Lodzka"
+      ],
+      "source": "https://p.lodz.pl/"
+    }
+  },
+  "https://openalex.org/I219388962": {
+    "pl": {
+      "name": "Uniwersytet Wrocławski",
+      "aliases": [
+        "UWr",
+        "Uniwersytet Wroclawski"
+      ],
+      "source": "https://uwr.edu.pl/"
+    }
+  },
+  "https://openalex.org/I119004910": {
+    "pl": {
+      "name": "Politechnika Śląska",
+      "aliases": [
+        "PŚ",
+        "Politechnika Slaska"
+      ],
+      "source": "https://www.polsl.pl/"
+    }
+  },
+  "https://openalex.org/I864159182": {
+    "pl": {
+      "name": "Uniwersytet Śląski w Katowicach",
+      "aliases": [
+        "UŚ",
+        "Uniwersytet Slaski w Katowicach"
+      ],
+      "source": "https://us.edu.pl/"
+    }
+  },
+  "https://openalex.org/I1323121030": {
+    "pl": {
+      "name": "Politechnika Białostocka",
+      "aliases": [
+        "Politechnika Bialostocka"
+      ],
+      "source": "https://pb.edu.pl/"
+    }
+  },
+  "https://openalex.org/I4210138771": {
+    "pl": {
+      "name": "Centrum Astronomiczne im. Mikołaja Kopernika",
+      "aliases": [
+        "CAMK",
+        "Centrum Astronomiczne im. Mikolaja Kopernika"
+      ],
+      "source": "https://www.camk.edu.pl/pl/"
+    }
+  },
+  "https://openalex.org/I158708052": {
+    "th": {
+      "name": "จุฬาลงกรณ์มหาวิทยาลัย",
+      "aliases": [
+        "จุฬาฯ",
+        "จุฬา"
+      ],
+      "source": "https://www.chula.ac.th/"
+    }
+  },
+  "https://openalex.org/I4210153049": {
+    "th": {
+      "name": "สถาบันวิทยสิริเมธี",
+      "aliases": [
+        "VISTEC"
+      ],
+      "source": "https://www.vistec.ac.th/"
+    }
+  },
+  "https://openalex.org/I25399158": {
+    "th": {
+      "name": "มหาวิทยาลัยมหิดล",
+      "aliases": [],
+      "source": "https://muaa.mahidol.ac.th/contact-1/"
+    }
+  },
+  "https://openalex.org/I48076826": {
+    "th": {
+      "name": "มหาวิทยาลัยเชียงใหม่",
+      "aliases": [
+        "มช."
+      ],
+      "source": "https://www.cmu.ac.th/"
+    }
+  },
+  "https://openalex.org/I82828225": {
+    "th": {
+      "name": "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ",
+      "aliases": [
+        "มจพ."
+      ],
+      "source": "https://www.kmutnb.ac.th/"
+    }
+  },
+  "https://openalex.org/I91538806": {
+    "th": {
+      "name": "สถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง",
+      "aliases": [
+        "สจล."
+      ],
+      "source": "https://www.kmitl.ac.th/th"
+    }
+  },
+  "https://openalex.org/I82475049": {
+    "th": {
+      "name": "มหาวิทยาลัยเทคโนโลยีสุรนารี",
+      "aliases": [
+        "มทส."
+      ],
+      "source": "https://www.sut.ac.th/"
+    }
+  },
+  "https://openalex.org/I198105771": {
+    "th": {
+      "name": "มหาวิทยาลัยเกษตรศาสตร์",
+      "aliases": [],
+      "source": "https://www.ku.ac.th/th/"
+    }
+  },
+  "https://openalex.org/I179193067": {
+    "th": {
+      "name": "มหาวิทยาลัยขอนแก่น",
+      "aliases": [
+        "มข."
+      ],
+      "source": "https://www.kku.ac.th/th/"
+    }
+  },
+  "https://openalex.org/I55913730": {
+    "th": {
+      "name": "มหาวิทยาลัยกรุงเทพ",
+      "aliases": [
+        "ม.กรุงเทพ"
+      ],
+      "source": "https://www.bu.ac.th/th/"
+    }
+  },
+  "https://openalex.org/I108108428": {
+    "th": {
+      "name": "มหาวิทยาลัยธรรมศาสตร์",
+      "aliases": [
+        "มธ."
+      ],
+      "source": "https://tu.ac.th/"
+    }
+  },
+  "https://openalex.org/I60837268": {
+    "th": {
+      "name": "มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี",
+      "aliases": [
+        "มจธ."
+      ],
+      "source": "https://www.kmutt.ac.th/"
+    }
+  },
+  "https://openalex.org/I131868736": {
+    "th": {
+      "name": "มหาวิทยาลัยสงขลานครินทร์",
+      "aliases": [
+        "ม.อ."
+      ],
+      "source": "https://www.eng.psu.ac.th/"
+    }
+  },
+  "https://openalex.org/I4210090662": {
+    "th": {
+      "name": "มหาวิทยาลัยพะเยา",
+      "aliases": [
+        "มพ."
+      ],
+      "source": "https://www.up.ac.th/"
+    }
+  },
+  "https://openalex.org/I66200439": {
+    "th": {
+      "name": "มหาวิทยาลัยนเรศวร",
+      "aliases": [],
+      "source": "https://www.nu.ac.th/"
+    }
+  },
+  "https://openalex.org/I129488602": {
+    "th": {
+      "name": "มหาวิทยาลัยบูรพา",
+      "aliases": [],
+      "source": "https://www.buu.ac.th/"
+    }
+  },
+  "https://openalex.org/I85156444": {
+    "th": {
+      "name": "สถาบันวิจัยดาราศาสตร์แห่งชาติ (องค์การมหาชน)",
+      "aliases": [
+        "สดร."
+      ],
+      "source": "https://www.narit.or.th/th"
+    }
+  },
+  "https://openalex.org/I202483615": {
+    "uk": {
+      "name": "Національний технічний університет України «Київський політехнічний інститут імені Ігоря Сікорського»",
+      "aliases": [
+        "КПІ ім. Ігоря Сікорського",
+        "Київська політехніка",
+        "КПІ"
+      ],
+      "source": "https://kpi.ua/"
+    }
+  },
+  "https://openalex.org/I189238007": {
+    "uk": {
+      "name": "Київський національний університет імені Тараса Шевченка",
+      "aliases": [
+        "КНУ імені Тараса Шевченка"
+      ],
+      "source": "https://knu.ua/ua/"
+    }
+  },
+  "https://openalex.org/I98435010": {
+    "uk": {
+      "name": "Національний університет «Львівська політехніка»",
+      "aliases": [
+        "Львівська політехніка"
+      ],
+      "source": "https://lpnu.ua/"
+    }
+  },
+  "https://openalex.org/I8765205": {
+    "uk": {
+      "name": "Харківський національний університет імені В. Н. Каразіна",
+      "aliases": [
+        "Каразінський університет"
+      ],
+      "source": "https://karazin.ua/"
+    }
+  },
+  "https://openalex.org/I67256668": {
+    "uk": {
+      "name": "Національний технічний університет «Харківський політехнічний інститут»",
+      "aliases": [
+        "ХПІ",
+        "Харківський політехнічний інститут"
+      ],
+      "source": "https://www.kpi.kharkov.ua/ukr/"
+    }
+  },
+  "https://openalex.org/I107158390": {
+    "uk": {
+      "name": "Харківський національний університет радіоелектроніки",
+      "aliases": [
+        "ХНУРЕ"
+      ],
+      "source": "https://nure.ua/"
+    }
+  },
+  "https://openalex.org/I200280692": {
+    "uk": {
+      "name": "Львівський національний університет імені Івана Франка",
+      "aliases": [
+        "Львівський університет"
+      ],
+      "source": "https://lnu.edu.ua/"
+    }
+  },
+  "https://openalex.org/I112412981": {
+    "uk": {
+      "name": "Національний університет «Києво-Могилянська академія»",
+      "aliases": [
+        "НаУКМА",
+        "Києво-Могилянська академія"
+      ],
+      "source": "https://www.ukma.edu.ua/"
+    }
+  },
+  "https://openalex.org/I90281761": {
+    "uk": {
+      "name": "Національний університет «Київський авіаційний інститут»",
+      "aliases": [
+        "Київський авіаційний інститут"
+      ],
+      "source": "https://nau.edu.ua/"
+    }
+  },
+  "https://openalex.org/I23686167": {
+    "uk": {
+      "name": "Національний аерокосмічний університет «Харківський авіаційний інститут»",
+      "aliases": [
+        "Харківський авіаційний інститут"
+      ],
+      "source": "https://khai.edu/"
+    }
+  },
+  "https://openalex.org/I130701412": {
+    "uk": {
+      "name": "Чернівецький національний університет імені Юрія Федьковича",
+      "aliases": [
+        "Чернівецький університет"
+      ],
+      "source": "https://www.chnu.edu.ua/"
+    }
+  },
+  "https://openalex.org/I40179345": {
+    "uk": {
+      "name": "Національний університет «Одеська політехніка»",
+      "aliases": [
+        "Одеська політехніка"
+      ],
+      "source": "https://op.edu.ua/"
+    }
+  },
+  "https://openalex.org/I4210100610": {
+    "uk": {
+      "name": "Вінницький національний технічний університет",
+      "aliases": [],
+      "source": "https://vntu.edu.ua/"
+    }
+  },
+  "https://openalex.org/I883679329": {
+    "uk": {
+      "name": "Дніпровський національний університет імені Олеся Гончара",
+      "aliases": [
+        "ДНУ"
+      ],
+      "source": "https://www.dnu.dp.ua/"
+    }
+  },
+  "https://openalex.org/I160977438": {
+    "uk": {
+      "name": "Західноукраїнський національний університет",
+      "aliases": [],
+      "source": "https://www.wunu.edu.ua/"
+    }
+  },
+  "https://openalex.org/I25822123": {
+    "uk": {
+      "name": "Сумський державний університет",
+      "aliases": [
+        "СумДУ"
+      ],
+      "source": "https://sumdu.edu.ua/"
+    }
+  },
+  "https://openalex.org/I149851306": {
+    "uk": {
+      "name": "Національна академія наук України",
+      "aliases": [
+        "НАН України"
+      ],
+      "source": "https://www.nas.gov.ua/"
+    }
+  },
+  "https://openalex.org/I205746353": {
+    "bn": {
+      "name": "ঢাকা বিশ্ববিদ্যালয়",
+      "aliases": [],
+      "source": "https://www.du.ac.bd/"
+    }
+  },
+  "https://openalex.org/I183697816": {
+    "bn": {
+      "name": "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়",
+      "aliases": [
+        "বুয়েট",
+        "BUET"
+      ],
+      "source": "https://regoffice.buet.ac.bd/wp-content/uploads/2026/07/GOR-203.pdf#page=1"
+    }
+  },
+  "https://openalex.org/I102782458": {
+    "bn": {
+      "name": "চট্টগ্রাম প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
+      "aliases": [
+        "চুয়েট",
+        "CUET"
+      ],
+      "source": "https://cuet.ac.bd/"
+    }
+  },
+  "https://openalex.org/I1307585291": {
+    "bn": {
+      "name": "খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
+      "aliases": [
+        "KUET"
+      ],
+      "source": "https://bdlaws.minlaw.gov.bd/act-909.html"
+    }
+  },
+  "https://openalex.org/I17477748": {
+    "bn": {
+      "name": "রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়",
+      "aliases": [
+        "রুয়েট",
+        "RUET"
+      ],
+      "source": "https://math.ruet.ac.bd/notice/ruet-bulletin"
+    }
+  },
+  "https://openalex.org/I4210144275": {
+    "bn": {
+      "name": "ঢাকা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয়, গাজীপুর",
+      "aliases": [
+        "DUET"
+      ],
+      "source": "https://bdlaws.minlaw.gov.bd/act-910.html"
+    }
+  },
+  "https://openalex.org/I46080048": {
+    "bn": {
+      "name": "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+      "aliases": [],
+      "source": "https://juniv.edu/"
+    }
+  },
+  "https://openalex.org/I902853133": {
+    "bn": {
+      "name": "রাজশাহী বিশ্ববিদ্যালয়",
+      "aliases": [],
+      "source": "https://www.ru.ac.bd/"
+    }
+  },
+  "https://openalex.org/I894293524": {
+    "bn": {
+      "name": "চট্টগ্রাম বিশ্ববিদ্যালয়",
+      "aliases": [
+        "চবি"
+      ],
+      "source": "https://cu.ac.bd/"
+    }
+  },
+  "https://openalex.org/I124386471": {
+    "bn": {
+      "name": "খুলনা বিশ্ববিদ্যালয়",
+      "aliases": [
+        "খুবি"
+      ],
+      "source": "https://ku.ac.bd/"
+    }
+  },
+  "https://openalex.org/I4210125938": {
+    "bn": {
+      "name": "জগন্নাথ বিশ্ববিদ্যালয়",
+      "aliases": [],
+      "source": "https://jnu.ac.bd/"
+    }
+  },
+  "https://openalex.org/I170979836": {
+    "bn": {
+      "name": "যাদবপুর বিশ্ববিদ্যালয়",
+      "aliases": [],
+      "source": "https://jadavpuruniversity.in/"
+    }
+  },
+  "https://openalex.org/I98365261": {
+    "bn": {
+      "name": "ভারতীয় প্রকৌশল বিজ্ঞান এবং প্রযুক্তিবিদ্যা প্রতিষ্ঠান, শিবপুর",
+      "aliases": [
+        "IIEST Shibpur"
+      ],
+      "source": "https://www.iiests.ac.in/bn"
+    }
+  },
+  "https://openalex.org/I155837530": {
+    "bn": {
+      "name": "জাতীয় প্রযুক্তি প্রতিষ্ঠান, দুর্গাপুর",
+      "aliases": [
+        "NIT দুর্গাপুর",
+        "NIT Durgapur"
+      ],
+      "source": "https://nitdgp.ac.in/bn"
+    }
+  },
+  "https://openalex.org/I127439422": {
+    "bn": {
+      "name": "ভারতীয় বিজ্ঞান শিক্ষা এবং গবেষণা প্রতিষ্ঠান কলকাতা",
+      "aliases": [
+        "IISER Kolkata"
+      ],
+      "source": "https://www.iiserkol.ac.in/web/bn/"
+    }
+  },
+  "https://openalex.org/I132359460": {
+    "bn": {
+      "name": "বর্ধমান বিশ্ববিদ্যালয়",
+      "aliases": [],
+      "source": "https://www.buruniv.ac.in/"
+    }
+  },
+  "https://openalex.org/I77501641": {
+    "bn": {
+      "name": "কল্যাণী বিশ্ববিদ্যালয়",
+      "aliases": [],
+      "source": "https://klyuniv.ac.in/"
+    }
+  },
+  "https://openalex.org/I33585257": {
+    "ta": {
+      "name": "அண்ணா பல்கலைக்கழகம்",
+      "aliases": [],
+      "source": "https://www.annauniv.edu/CentreTamil/contactus.php"
+    }
+  },
+  "https://openalex.org/I122964287": {
+    "ta": {
+      "name": "தேசிய தொழில்நுட்பக் கழகம், திருச்சிராப்பள்ளி",
+      "aliases": [
+        "என்ஐடி திருச்சி",
+        "NIT Trichy"
+      ],
+      "source": "https://ts.nitt.edu/"
+    }
+  },
+  "https://openalex.org/I215927": {
+    "ta": {
+      "name": "சென்னைப் பல்கலைக்கழகம்",
+      "aliases": [
+        "சென்னை பல்கலைக்கழகம்"
+      ],
+      "source": "https://www.unom.ac.in/webportal/uploads/announcements/DirectoryofInformation-2025_20250307071254_67949.pdf#page=1"
+    }
+  },
+  "https://openalex.org/I4076070": {
+    "ta": {
+      "name": "பாரதிதாசன் பல்கலைக்கழகம்",
+      "aliases": [],
+      "source": "https://www.bdu.ac.in/"
+    }
+  },
+  "https://openalex.org/I111575329": {
+    "ta": {
+      "name": "பாரதியார் பல்கலைக்கழகம்",
+      "aliases": [],
+      "source": "https://b-u.ac.in/sites/b-u.ac.in/files/logo2.png"
+    }
+  },
+  "https://openalex.org/I125392429": {
+    "ta": {
+      "name": "தமிழ்ப் பல்கலைக்கழகம்",
+      "aliases": [],
+      "source": "https://www.tamiluniversity.ac.in/"
+    }
+  },
+  "https://openalex.org/I4210098610": {
+    "ta": {
+      "name": "தமிழ்நாடு திறந்தநிலைப் பல்கலைக்கழகம்",
+      "aliases": [],
+      "source": "https://tnou.ac.in/"
+    }
+  },
+  "https://openalex.org/I141431873": {
+    "ta": {
+      "name": "பெரியார் பல்கலைக்கழகம்",
+      "aliases": [],
+      "source": "https://www.periyaruniversity.ac.in/"
+    }
+  },
+  "https://openalex.org/I198412587": {
+    "ta": {
+      "name": "யாழ்ப்பாணப் பல்கலைக்கழகம்",
+      "aliases": [
+        "யாழ்ப்பாண பல்கலைக்கழகம்"
+      ],
+      "source": "https://www.jfn.ac.lk/"
+    }
+  },
+  "https://openalex.org/I28022161": {
+    "ar": {
+      "name": "جامعة الملك سعود",
+      "aliases": [
+        "KSU"
+      ],
+      "source": "https://ksu.edu.sa/"
+    }
+  },
+  "https://openalex.org/I71920554": {
+    "ar": {
+      "name": "جامعة الملك عبدالله للعلوم والتقنية",
+      "aliases": [
+        "جامعة الملك عبد الله للعلوم والتقنية",
+        "كاوست",
+        "KAUST"
+      ],
+      "source": "https://www.kaust.edu.sa/ar"
+    }
+  },
+  "https://openalex.org/I134085113": {
+    "ar": {
+      "name": "جامعة الملك فهد للبترول والمعادن",
+      "aliases": [
+        "KFUPM"
+      ],
+      "source": "https://admissions.kfupm.edu.sa/"
+    }
+  },
+  "https://openalex.org/I185163786": {
+    "ar": {
+      "name": "جامعة الملك عبدالعزيز",
+      "aliases": [
+        "جامعة الملك عبد العزيز",
+        "KAU"
+      ],
+      "source": "https://www.kau.edu.sa/"
+    }
+  },
+  "https://openalex.org/I145487455": {
+    "ar": {
+      "name": "جامعة القاهرة",
+      "aliases": [],
+      "source": "https://cu.edu.eg/ar/"
+    }
+  },
+  "https://openalex.org/I84524832": {
+    "ar": {
+      "name": "جامعة الإسكندرية",
+      "aliases": [
+        "جامعة الاسكندرية"
+      ],
+      "source": "https://alexu.edu.eg/index.php/"
+    }
+  },
+  "https://openalex.org/I135120706": {
+    "ar": {
+      "name": "جامعة بغداد",
+      "aliases": [],
+      "source": "https://uobaghdad.edu.iq/"
+    }
+  },
+  "https://openalex.org/I36721946": {
+    "ar": {
+      "name": "جامعة الكويت",
+      "aliases": [],
+      "source": "https://www.ku.edu.kw/ar"
+    }
+  },
+  "https://openalex.org/I60342839": {
+    "ar": {
+      "name": "جامعة قطر",
+      "aliases": [],
+      "source": "https://www.qu.edu.qa/ar"
+    }
+  },
+  "https://openalex.org/I29891158": {
+    "ar": {
+      "name": "جامعة الشارقة",
+      "aliases": [],
+      "source": "https://www.sharjah.ac.ae/ar"
+    }
+  },
+  "https://openalex.org/I47818738": {
+    "ar": {
+      "name": "جامعة السلطان قابوس",
+      "aliases": [],
+      "source": "https://www.squ.edu.om/"
     }
   }
 }

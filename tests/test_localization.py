@@ -151,6 +151,33 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('score = (∏ (1 + count<sub>i</sub>))', methodology)
         self.assertNotIn('/fa/', (self.stage / 'sitemap.xml').read_text(encoding='utf-8'))
 
+    def test_pilot_aliases_stay_in_the_requested_preview(self):
+        self.update_catalog(lambda entry: entry.update(status='published'))
+        english = self.stage / 'index.html'
+
+        def names():
+            localization = english.read_text(encoding='utf-8').split('id="ranking-localization">', 1)[1]
+            return json.loads(localization.split('</script>', 1)[0])['names']
+
+        self.install()
+        self.assertFalse(any('uk' in entries for entries in names().values()))
+        self.install('uk')
+        preview_names = names()
+        self.assertTrue(any('uk' in entries for entries in preview_names.values()))
+        self.assertFalse(any('ar' in entries for entries in preview_names.values()))
+
+    def test_ukrainian_static_numbers_match_the_ranking_locale(self):
+        self.install('uk')
+        profile_path = 'institution/georgia-institute-of-technology/index.html'
+        english = (self.site / profile_path).read_text(encoding='utf-8')
+        localized = (self.stage / 'uk' / profile_path).read_text(encoding='utf-8')
+        self.assertRegex(english, r'<dd>\d,\d{3}\.\d</dd>')
+        self.assertRegex(localized, '<dd>\\d\N{NO-BREAK SPACE}\\d{3},\\d</dd>')
+        directory = (self.stage / 'uk/institution/index.html').read_text(encoding='utf-8')
+        self.assertRegex(directory, r'<span class="s">\d+,\d{2}</span>')
+        ranking = (self.stage / 'uk/index.html').read_text(encoding='utf-8')
+        self.assertRegex(ranking, r'<td class="num score">\d+,\d{2}</td>')
+
     def test_missing_dynamic_message_fails_validation(self):
         self.update_catalog(lambda entry: entry['messages'].pop('Updated {date}'))
         with self.assertRaisesRegex(ValueError, 'missing.*Updated'):

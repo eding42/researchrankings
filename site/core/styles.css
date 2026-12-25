@@ -382,7 +382,7 @@ table.breakdown tr.zero { color: var(--faint); }
     padding-left: max(16px, env(safe-area-inset-left));
     padding-right: max(16px, env(safe-area-inset-right));
   }
-  .site-branding { width: 100%; display: flex; align-items: baseline; gap: 12px; }
+  .site-branding { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }
   .site-title a, .site-brand-tab { display: inline-flex; align-items: center; min-height: 44px; }
   .site-header nav { width: 100%; gap: 0 12px; font-size: 13px; }
   .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -412,6 +412,7 @@ table.breakdown tr.zero { color: var(--faint); }
   .ranking .rank { width: 34px; }
   .ranking thead th:nth-child(3) { width: 76px; }
   .ranking thead th:nth-child(3):is(:lang(de), :lang(pt-BR)) { width: 92px; }
+  .ranking thead th:nth-child(3):lang(it) { width: 81px; }
   .ranking thead th, .ranking td { padding: 8px 6px; }
   .ranking td { vertical-align: top; }
   .ranking .name { overflow-wrap: anywhere; }
@@ -436,7 +437,7 @@ table.breakdown tr.zero { color: var(--faint); }
   table.breakdown th:nth-child(2) { width: 15%; }
   table.breakdown .num { padding-inline-start: 4px; }
   table.breakdown thead th { white-space: normal; }
-  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru), :lang(fa)) { white-space: normal; }
+  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru), :lang(fa), :lang(bn), :lang(uk)) { white-space: normal; }
   .inst-areas:lang(fa) thead th, .inst-areas:lang(fa) thead th abbr { white-space: normal; }
   table.breakdown th:first-child:lang(ru) { width: 35%; }
   .breakdown td:first-child:lang(ru) { hyphens: auto; }
@@ -526,10 +527,11 @@ table.breakdown tr.zero { color: var(--faint); }
   .breakdown :is(th, td:first-child):lang(de) { hyphens: auto; }
 }
 @media (max-width: 400px) {
-  .inst-areas thead th, .inst-areas thead th abbr { white-space: normal; }
-  .inst-areas tbody th { overflow-wrap: anywhere; hyphens: auto; }
-  .inst-areas td.bar { width: 16%; padding-inline-start: 6px; }
+  .inst-areas thead :is(.num, abbr) { white-space: normal; overflow-wrap: anywhere; }
+  .inst-areas tbody th { width: 40%; overflow-wrap: anywhere; hyphens: auto; }
   .inst-areas th, .inst-areas td { padding-inline-end: 5px; }
+  .inst-areas td.bar { width: 0; padding: 0; }
+  .inst-areas td.bar span { display: none; }
 }
 
 /* ---- Sister-site links: tabs on wide screens, a menu on narrow ones ---- */
@@ -634,8 +636,19 @@ table.breakdown tr.zero { color: var(--faint); }
 }
 .institution-original-name { margin: 0 0 8px; color: var(--muted); }
 
+/* Keep Bengali conjuncts together in institution type labels. */
+.inst-type:lang(bn) { letter-spacing: 0; }
+
 /* Korean breaks between words, not syllables. */
 body:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+
+@media (max-width: 340px) {
+  table.breakdown:lang(pl) { font-size: 11px; }
+  table.breakdown:lang(pl) :is(th, td) { padding-inline: 2px; }
+  table.breakdown:lang(pl) th:nth-child(2) { width: 17%; }
+  table.breakdown:lang(pl) th:nth-child(3) { width: 21%; }
+  table.breakdown:lang(pl) th:nth-child(4) { width: 24%; }
+}
 
 .paper-count {
   border: 0;
@@ -685,9 +698,10 @@ body:has(.paper-dialog[open]) { overflow: hidden; }
 
 /* Give the year controls room for four digits on narrow localized pages. */
 @media (max-width: 390px) {
-  html:is(:lang(ru), :lang(tr), :lang(fa)) .site-branding { flex-wrap: wrap; }
-  html:is(:lang(ru), :lang(tr), :lang(fa)) .filters :is(.field-region, .field-type) { grid-column: 1 / -1; }
-  html:is(:lang(ru), :lang(tr), :lang(fa)) .filters .field:has(#year-from, #year-to) { grid-column: span 2; }
+  .filters .field:has(#year-from, #year-to) { grid-column: span 2; }
+  .filters:not(:has(.field-type)) .field-region { grid-column: 1 / -1; }
+  html:is(:lang(ru), :lang(tr), :lang(fa), :lang(ar)) .filters :is(.field-region, .field-type) { grid-column: 1 / -1; }
+  html:is(:lang(nl), :lang(uk), :lang(ta), :lang(ar)) .filters .field-grow { grid-column: 1 / -1; }
 }
 
 /* Timelines and formulae keep their left-to-right coordinate system. */

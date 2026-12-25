@@ -42,7 +42,7 @@ function facultyIndex(payload, fieldId) {
 function renderFacultyCount(school) {
   if (!school || !Object.values(METRICS).includes(school.metric_id)) return '';
   const date = new Date(`${school.observed_on}T00:00:00Z`).toLocaleDateString(formatLocale,
-    { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC', calendar: 'gregory' });
   return `<a href="${esc(school.roster_url)}" target="_blank" rel="noopener noreferrer" title="${th('Checked {date}', { date })}">${school.headcount}</a>`;
 }
 

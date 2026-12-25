@@ -30,6 +30,12 @@ DATES = re.compile(r'Updated .+?(?=\s*·|$)', re.S)
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 YEAR_RANGE = r'(?P<first>\d{4})–(?P<last>\d{4})'
 COUNT = r'[\d,]+'
+DISPLAY_NUMBER = re.compile(r'(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?')
+# Match the display grouping of the supported comma-decimal locales.
+DISPLAY_NUMBER_FORMATS = {
+    'id': ('.', 4), 'it': ('.', 5), 'nl': ('.', 4),
+    'pl': ('\N{NO-BREAK SPACE}', 5), 'uk': ('\N{NO-BREAK SPACE}', 4), 'vi': ('.', 4),
+}
 PAGE_PATTERNS = (
     (rf'Years covered: {YEAR_RANGE}', 'Years covered: {first}–{last}'),
     (rf'Top (?P<count>{COUNT}) US institutions in electrical and computer engineering research, {YEAR_RANGE}',
@@ -98,6 +104,18 @@ def substitutions(template, values, *, rtl=False):
 ARROW_MIRROR = str.maketrans('→←', '←→')
 
 
+def display_number(text, code):
+    number_format = DISPLAY_NUMBER_FORMATS.get(code)
+    match = DISPLAY_NUMBER.fullmatch(text) if number_format else None
+    if not match:
+        return text
+    whole, fraction = match.groups()
+    separator, min_digits = number_format
+    if ',' in whole:
+        whole = whole.replace(',', separator if len(whole.replace(',', '')) >= min_digits else '')
+    return f'{whole},{fraction}' if fraction is not None else whole
+
+
 class SitePage(HTMLParser):
     """Translate static HTML without copying the shared site templates or data."""
 
@@ -129,6 +147,11 @@ class SitePage(HTMLParser):
         return self.starts[line - 1] + column
 
     def translate(self, text):
+        is_profile = self.filename.startswith('institution/')
+        if is_profile or self.filename in RANKING_PAGES:
+            localized_number = display_number(text, self.code)
+            if localized_number != text:
+                return localized_number
         if self.rtl:
             if text in {'→', '←'}:
                 return text.translate(ARROW_MIRROR)
@@ -142,7 +165,7 @@ class SitePage(HTMLParser):
         for pattern, template in PAGE_PATTERNS:
             if match := re.fullmatch(pattern, text):
                 return self.message(template, **match.groupdict())
-        if self.filename.startswith('institution/'):
+        if is_profile:
             if text in self.area_ids:
                 return self.locale.get('areas', {}).get(self.area_ids[text], text)
             if DATES.match(text):
@@ -169,6 +192,8 @@ class SitePage(HTMLParser):
     def message(self, key, **values):
         self.keys.add(key)
         text = self.messages.get(key, key)
+        if 'count' in values and self.filename.startswith('institution/'):
+            values['count'] = display_number(values['count'], self.code)
         return substitutions(text, values, rtl=self.rtl) if values else text
 
     def local_url(self, value, *, absolute=False):
@@ -407,12 +432,13 @@ def install_localizations(site, stage, build_time, preview_locales=(), *, html_f
         if code not in available:
             raise ValueError(f'Unknown preview locale {code}')
         visible[code] = available[code]
-    # Verified aliases also work when searching the English rankings.
-    public_names = {
-        institution: {code: {key: value for key, value in entry.items() if key != 'source'}
-                      for code, entry in entries.items()}
-        for institution, entries in names.items()
-    }
+    # Verified aliases from editions in this package also work in English.
+    public_names = {}
+    for institution, entries in names.items():
+        visible_names = {code: {key: value for key, value in entry.items() if key != 'source'}
+                         for code, entry in entries.items() if code in visible}
+        if visible_names:
+            public_names[institution] = visible_names
     if not visible and not public_names:
         return []
     institutions = read_json(site / 'data/institutions.json')
