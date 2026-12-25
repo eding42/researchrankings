@@ -11,6 +11,8 @@ import re
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
+from split_sites import ORIGINS
+
 
 SITE = Path(__file__).resolve().parents[1] / 'site'
 ATTR = re.compile(r'([\w:-]+)="([^"]*)"')
@@ -27,39 +29,36 @@ RUNTIME_FILES = ('engine.js', 'state.js', 'controls.js', 'table.js', 'trends.js'
                  'compare-view.js', 'comparison.js', 'rank-history.js', 'year-strip.js', 'faculty.js',
                  'localization.js', 'coverage.js', 'paper-details.js')
 STATIC_PAGES = ('index.html', 'methodology.html', 'coverage.html', '404.html',
-                'biology/index.html', 'earth-space/index.html', 'earth-space/methodology.html',
-                'earth-space/coverage.html')
+                'biology/index.html', 'biology/methodology.html', 'biology/coverage.html',
+                'earth-space/index.html', 'earth-space/methodology.html', 'earth-space/coverage.html')
 RANKING_PAGES = {'index.html', 'biology/index.html', 'earth-space/index.html'}
 FIELDS = {'': 'ece', 'biology/': 'biology', 'earth-space/': 'earth-space'}
-DEFAULT_ORIGIN = 'https://ecerankings.eding.dev/'
+PROFILE = re.compile(r'(?:biology/|earth-space/)?institution/')
+DEFAULT_ORIGIN = ORIGINS['ece']
 DATES = re.compile(r'Updated .+?(?=\s*·|$)', re.S)
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 YEAR_RANGE = r'(?P<first>\d{4})–(?P<last>\d{4})'
 COUNT = r'[\d,]+'
 DISPLAY_NUMBER = re.compile(r'(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?')
-# Match the display grouping of the supported comma-decimal locales.
+# Grouping mark and fewest grouped digits in comma-decimal locales, as Intl.NumberFormat writes them.
 DISPLAY_NUMBER_FORMATS = {
-    'id': ('.', 4), 'it': ('.', 5), 'nl': ('.', 4),
-    'pl': ('\N{NO-BREAK SPACE}', 5), 'uk': ('\N{NO-BREAK SPACE}', 4), 'vi': ('.', 4),
+    **dict.fromkeys(('de', 'id', 'nl', 'pt-BR', 'tr', 'vi'), ('.', 4)),
+    **dict.fromkeys(('es', 'it'), ('.', 5)),
+    **dict.fromkeys(('ru', 'uk'), ('\N{NO-BREAK SPACE}', 4)),
+    'pl': ('\N{NO-BREAK SPACE}', 5), 'fr': ('\N{NARROW NO-BREAK SPACE}', 4),
 }
+SUBJECT = r'(?P<subject>electrical and computer engineering|ECE|biology|Earth and space science)'
+SITE_NAME = r'(?P<brand> · \w+Rankings)?'
 PAGE_PATTERNS = (
-    (rf'Years covered: {YEAR_RANGE}', 'Years covered: {first}–{last}'),
-    (rf'Top (?P<count>{COUNT}) US institutions in electrical and computer engineering research, {YEAR_RANGE}',
-     'Top {count} US institutions in electrical and computer engineering research, {first}–{last}'),
+    (rf'Top (?P<count>{COUNT}) US institutions in {SUBJECT} research, {YEAR_RANGE}{SITE_NAME}',
+     'Top {count} US institutions in {subject} research, {first}–{last}{brand}'),
 )
 SCHOOL_PATTERNS = (
     (r'View 1 (?P<area>.+) paper', 'View 1 {area} paper'),
     (r'View (?P<count>[\d,]+) (?P<area>.+) papers', 'View {count} {area} papers'),
-    (rf'Electrical and computer engineering research, {YEAR_RANGE}\.',
-     'Electrical and computer engineering research, {first}–{last}.'),
-    (rf'(?P<name>.+) ranks #(?P<rank>\d+) of (?P<count>{COUNT}) US institutions in electrical and computer engineering research, {YEAR_RANGE}, with its rank in each research area and year\.',
-     '{name} ranks #{rank} of {count} US institutions in electrical and computer engineering research, {first}–{last}, with its rank in each research area and year.'),
-    (rf'The top (?P<count>{COUNT}) US institutions in electrical and computer engineering research, {YEAR_RANGE}(?P<detail>.*)',
-     'The top {count} US institutions in electrical and computer engineering research, {first}–{last}{detail}'),
-    (rf'Top (?P<count>{COUNT}) US institutions in ECE research(?P<brand> · ECERankings)?',
-     'Top {count} US institutions in ECE research{brand}'),
-    (r'(?P<name>.+) ECE research ranking(?P<brand> · ECERankings)?',
-     '{name} ECE research ranking{brand}'),
+    (rf'(?P<name>.+) ranks #(?P<rank>{COUNT}) of (?P<count>{COUNT}) US institutions in {SUBJECT} research, {YEAR_RANGE}\.',
+     '{name} ranks #{rank} of {count} US institutions in {subject} research, {first}–{last}.'),
+    (rf'(?P<name>.+?) {SUBJECT} research ranking{SITE_NAME}', '{name} {subject} research ranking{brand}'),
     (r'(?P<name>.+): US rank by year\. (?P<ranks>.+)', '{name}: US rank by year. {ranks}'),
     (rf'of (?P<count>{COUNT})', 'of {count}'),
 )
@@ -81,14 +80,23 @@ def localized_route(route, code):
 
 def public_pages(site):
     pages = {name: (site / name).read_text(encoding='utf-8') for name in STATIC_PAGES}
-    pages.update({path.relative_to(site).as_posix(): path.read_text(encoding='utf-8')
-                  for path in sorted((site / 'institution').rglob('index.html'))})
+    pages.update({path.relative_to(site).as_posix(): path.read_text(encoding='utf-8') for prefix in FIELDS
+                  for path in sorted((site / prefix / 'institution').rglob('index.html'))})
     return pages
 
 
 def field_registries(site):
     return {field: read_json(site / f'{prefix}data/areas.json')['areas']
             for prefix, field in FIELDS.items()}
+
+
+def institution_ids(site):
+    """Every institution name across the fields, with the IDs that use it."""
+    ids = {}
+    for prefix in FIELDS:
+        for institution_id, entry in read_json(site / f'{prefix}data/institutions.json').items():
+            ids.setdefault(entry['name'], set()).add(institution_id)
+    return ids
 
 
 def english_area_ids(site, registries):
@@ -153,7 +161,7 @@ class SitePage(HTMLParser):
         return self.starts[line - 1] + column
 
     def translate(self, text):
-        is_profile = self.filename.startswith('institution/')
+        is_profile = bool(PROFILE.match(self.filename))
         if is_profile or self.filename in RANKING_PAGES:
             localized_number = display_number(text, self.code)
             if localized_number != text:
@@ -170,7 +178,7 @@ class SitePage(HTMLParser):
             return self.people[text]
         for pattern, template in PAGE_PATTERNS:
             if match := re.fullmatch(pattern, text):
-                return self.message(template, **match.groupdict())
+                return self.message(template, **self.with_subject(match.groupdict('')))
         if is_profile:
             if text in self.area_ids:
                 return self.locale.get('areas', {}).get(self.area_ids[text], text)
@@ -190,15 +198,16 @@ class SitePage(HTMLParser):
                     values['area'] = self.locale.get('areas', {}).get(self.area_ids[area], area)
                 if 'ranks' in values:
                     values['ranks'] = values['ranks'].replace('unranked', self.message('unranked'))
-                if values.get('detail'):
-                    values['detail'] = self.message(values['detail'])
-                return self.message(template, **values)
+                return self.message(template, **self.with_subject(values))
         return self.message(text)
+
+    def with_subject(self, values):
+        return {**values, 'subject': self.message(values['subject'])} if 'subject' in values else values
 
     def message(self, key, **values):
         self.keys.add(key)
         text = self.messages.get(key, key)
-        if 'count' in values and self.filename.startswith('institution/'):
+        if 'count' in values and PROFILE.match(self.filename):
             values['count'] = display_number(values['count'], self.code)
         return substitutions(text, values, rtl=self.rtl) if values else text
 
@@ -206,6 +215,12 @@ class SitePage(HTMLParser):
         if not value or value.startswith(('#', '?')):
             return value
         target = urlsplit(urljoin(self.url, value))
+        for prefix, field in FIELDS.items():
+            # A sister site's own address, as its pages give it: keep the site, change the language.
+            if prefix and value.startswith(ORIGINS[field]):
+                route = self.routes.get(f'/{prefix.rstrip("/")}{target.path}')
+                return value if route is None else urljoin(ORIGINS[field], localized_route(target.path, self.code)) + (
+                    f'#{target.fragment}' if target.fragment else '')
         if target.netloc != urlsplit(self.origin).netloc or target.scheme not in {'http', 'https'}:
             return value
         route = self.routes.get(target.path)
@@ -217,8 +232,8 @@ class SitePage(HTMLParser):
         if self.skipped:
             return
         attrs = dict(attrs)
-        if tag in {'script', 'style'} or attrs.get('id') == 'data-stamp' or (
-                'formula' in (attrs.get('class') or '').split()):
+        if tag in {'script', 'style', 'cite'} or attrs.get('id') == 'data-stamp' or (
+                {'formula', 'cc'} & set((attrs.get('class') or '').split())):
             self.skipped = tag
         original = self.get_starttag_text()
         start = self.source_offset()
@@ -260,7 +275,8 @@ class SitePage(HTMLParser):
         key = data.strip()
         if not key:
             return
-        translated = self.translate(key)
+        # The browser points a closed row's triangle along the reading direction.
+        translated = '◂' if self.rtl and key == '▸' else self.translate(key)
         if translated == key:
             return
         start = self.source_offset()
@@ -299,10 +315,10 @@ def route_index(pages):
     return {path: public_route(name) for name in pages for path in ('/' + name, public_route(name))}
 
 
-def source_messages(site, pages, institutions, registries):
+def source_messages(site, pages, registries):
     origin = site_origin(pages)
     routes = route_index(pages)
-    people = {entry['name']: entry['name'] for entry in institutions.values()}
+    people = {name: name for name in institution_ids(site)}
     area_ids = english_area_ids(site, registries)
     keys = {'Language', 'View in {language}'}
     for name, source in pages.items():
@@ -313,9 +329,10 @@ def source_messages(site, pages, institutions, registries):
     for filename in RUNTIME_FILES:
         for match in RUNTIME.finditer((site / 'core' / filename).read_text(encoding='utf-8')):
             keys.add(re.sub(r"""\\(['"\\])""", r"\1", match[1][1:-1]))
-    coverage = read_json(site / 'coverage-data.json')
-    keys.update(note for area in coverage['areas'] for venue in area['venues']
-                for note in venue['none'].values())
+    for prefix in FIELDS:
+        coverage = read_json(site / f'{prefix}coverage-data.json')
+        keys.update(note for area in coverage['areas'] for venue in area['venues']
+                    for note in venue['none'].values())
     return keys
 
 
@@ -365,8 +382,7 @@ def validate_translations(actual, expected, label):
 def load_locales(site):
     pages = public_pages(site)
     registries = field_registries(site)
-    institutions = read_json(site / 'data/institutions.json')
-    expected = source_messages(site, pages, institutions, registries)
+    expected = source_messages(site, pages, registries)
     areas = {key for registry in registries.values() for key in registry}
     clusters = {area.get('cluster') or 'Other' for registry in registries.values() for area in registry.values()}
     rank_source = (site / 'core/rank.js').read_text(encoding='utf-8')
@@ -393,10 +409,7 @@ def load_locales(site):
             if Counter(PLACEHOLDER.findall(key)) != Counter(PLACEHOLDER.findall(translation)):
                 raise ValueError(f'{code}: placeholder mismatch for {key!r}')
         locales[code] = entry
-    all_institutions = set(institutions)
-    for prefix in FIELDS:
-        if prefix:
-            all_institutions.update(read_json(site / f'{prefix}data/institutions.json'))
+    all_institutions = set().union(*institution_ids(site).values())
     names = validate_names(site / 'locales/institutions.json', all_institutions, locales)
     return pages, locales, names
 
@@ -450,10 +463,9 @@ def install_localizations(site, stage, build_time, preview_locales=(), *, html_f
             public_names[institution] = visible_names
     if not visible and not public_names:
         return []
-    institutions = read_json(site / 'data/institutions.json')
+    ids_by_name = institution_ids(site)
     registries = field_registries(site)
     area_ids = english_area_ids(site, registries)
-    name_counts = Counter(entry['name'] for entry in institutions.values())
     origin = site_origin(sources)
     routes = route_index(sources)
     date = datetime.fromisoformat(build_time).astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat()
@@ -463,11 +475,9 @@ def install_localizations(site, stage, build_time, preview_locales=(), *, html_f
         locale = visible.get(code, {})
         messages = locale.get('messages', {})
         areas = locale.get('areas', {})
-        people = {
-            entry['name']: (public_names.get(iid, {}).get(code, {}).get('name', entry['name'])
-                            if name_counts[entry['name']] == 1 else entry['name'])
-            for iid, entry in institutions.items()
-        }
+        # A name shared by several institutions stays in English.
+        people = {name: public_names.get(min(ids), {}).get(code, {}).get('name', name) if len(ids) == 1 else name
+                  for name, ids in ids_by_name.items()}
         for name, original in sources.items():
             interactive = name in RANKING_PAGES
             if code == 'en' and not visible and name != 'index.html':
@@ -527,8 +537,7 @@ if __name__ == '__main__':
     parser.add_argument('--messages', action='store_true', help='Print the English message keys for translators')
     options = parser.parse_args()
     if options.messages:
-        institutions = read_json(SITE / 'data/institutions.json')
-        keys = source_messages(SITE, public_pages(SITE), institutions, field_registries(SITE))
+        keys = source_messages(SITE, public_pages(SITE), field_registries(SITE))
         print(json.dumps(sorted(keys), ensure_ascii=False, indent=2))
     else:
         _, locales, names = load_locales(SITE)

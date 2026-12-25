@@ -322,11 +322,12 @@ npx wrangler pages deploy dist/ece --project-name ecerankings --branch main   # 
 ```
 
 `prerender_site.mjs` writes the default ranking into `site/index.html`, one page per
-ranked institution under `site/institution/`, and `site/sitemap.xml`. It also writes
+ranked institution under `site/institution/`, the same for `site/biology/` and
+`site/earth-space/`, and one combined `site/sitemap.xml`. It also writes
 a compact copy of each field's default US view (`bootstrap.json` in `site/`,
 `site/biology/` and `site/earth-space/`), so run it after a release in any field and
 commit the result with the data. The packager refuses an `index.html` or
-`bootstrap.json` built from other data. Only ECE has prerendered pages. In the source tree and in a local
+`bootstrap.json` built from other data. Every field has prerendered pages. In the source tree and in a local
 preview of `site/`, the other fields live at `biology/` and `earth-space/`;
 `split_sites.py` gives each its own site at packaging time, rewrites the links
 between them, and redirects the old addresses. The packager also writes each

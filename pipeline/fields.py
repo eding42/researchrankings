@@ -99,7 +99,7 @@ DEFAULT_FIELDS_DATA = {
         "capabilities": {
             "has_sector_filter": False,
             "strict_manifest_checksums": True,
-            "prerender_institutions": False,
+            "prerender_institutions": True,
         },
         "aliases": ["bio", "biology", "biosciences"],
     },
@@ -119,7 +119,7 @@ DEFAULT_FIELDS_DATA = {
         "capabilities": {
             "has_sector_filter": True,
             "strict_manifest_checksums": True,
-            "prerender_institutions": False,
+            "prerender_institutions": True,
         },
         "aliases": ["earth-space", "earth_space", "geo", "space"],
     },

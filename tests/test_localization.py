@@ -10,7 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
 
-from localize_site import STATIC_PAGES, install_localizations, load_locales
+from localize_site import FIELDS, STATIC_PAGES, install_localizations, load_locales
 
 
 class LocalizationTests(unittest.TestCase):
@@ -23,14 +23,15 @@ class LocalizationTests(unittest.TestCase):
         source = ROOT / 'site'
         for part in ('core', 'locales'):
             shutil.copytree(source / part, self.site / part)
-        inputs = [*STATIC_PAGES, 'data/areas.json', 'data/institutions.json', 'coverage-data.json',
-                  'biology/data/areas.json', 'biology/data/institutions.json',
-                  'earth-space/data/areas.json', 'earth-space/data/institutions.json']
+        inputs = [*STATIC_PAGES, *(prefix + name for prefix in FIELDS for name in
+                                   ('data/areas.json', 'data/institutions.json', 'coverage-data.json'))]
         for part in inputs:
             destination = self.site / part
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source / part, destination)
-        shutil.copytree(source / 'institution', self.site / 'institution')
+        for prefix in FIELDS:
+            shutil.copytree(source / prefix / 'institution', self.site / prefix / 'institution')
+        self.page_count = len(STATIC_PAGES) + len(list(self.site.rglob('institution/**/index.html')))
         self.stage = directory / 'public'
         self.stage.mkdir()
         shutil.copyfile(source / 'sitemap.xml', self.stage / 'sitemap.xml')
@@ -53,7 +54,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(self.install(), [])
         self.assertFalse((self.stage / 'zh-hans').exists())
         localized = self.install('zh-Hans')
-        self.assertEqual(len(localized), len(STATIC_PAGES) + len(list((self.site / 'institution').rglob('index.html'))))
+        self.assertEqual(len(localized), self.page_count)
         page = (self.stage / 'zh-hans/index.html').read_text(encoding='utf-8')
         self.assertIn('<html lang="zh-Hans">', page)
         self.assertIn('href="/styles.css', page)
@@ -106,7 +107,7 @@ class LocalizationTests(unittest.TestCase):
             path.write_text(json.dumps(catalog), encoding='utf-8')
         self.install()
         sitemap = (self.stage / 'sitemap.xml').read_text(encoding='utf-8')
-        page_count = len(STATIC_PAGES) + len(list((self.site / 'institution').rglob('index.html')))
+        page_count = self.page_count
         for code in codes:
             prefix = code.lower()
             with self.subTest(code=code):
@@ -135,6 +136,11 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn('href="/zh-hans/methodology"', profile)
         self.assertIn('<h2>历年美国排名</h2>', profile)
         self.assertIn('"inLanguage":"zh-Hans"', profile)
+        sister = (self.stage / 'zh-hans/biology/institution/stanford-university/index.html').read_text(encoding='utf-8')
+        self.assertIn('年美国生命科学研究排名', sister)
+        self.assertIn('href="/zh-hans/biology/methodology"', sister)
+        self.assertIn('"url":"https://biologyrankings.eding.dev/zh-hans/institution/stanford-university/"', sister)
+        self.assertRegex(sister, r'<cite dir="ltr">BiologyRankings, \d{4}-\d{2}-\d{2}, https://biologyrankings\.eding\.dev/institution/stanford-university/</cite>')
         error = (self.stage / 'zh-hans/404.html').read_text(encoding='utf-8')
         self.assertIn('href="/zh-hans/"', error)
 
