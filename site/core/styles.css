@@ -437,7 +437,8 @@ table.breakdown tr.zero { color: var(--faint); }
   table.breakdown thead th { white-space: normal; }
   .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru), :lang(fa)) { white-space: normal; }
   .inst-areas:lang(fa) thead th, .inst-areas:lang(fa) thead th abbr { white-space: normal; }
-  .breakdown tbody th:lang(ru) { hyphens: auto; }
+  table.breakdown th:first-child:lang(ru) { width: 35%; }
+  .breakdown td:first-child:lang(ru) { hyphens: auto; }
   table.breakdown th:nth-child(2):lang(ru) { width: 18%; }
 
   .site-footer { margin-top: 32px; }
