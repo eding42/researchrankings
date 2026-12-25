@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Data coverage · BiologyRankings</title>
+  <link rel="canonical" href="https://biologyrankings.eding.dev/coverage">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=bio2">
+  <script type="module" src="../core/coverage.js?v=geo1"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="site-branding">
+        <a href="../" class="site-brand-tab">ECERankings</a>
+        <p class="site-title"><a href="./">BiologyRankings</a></p>
+        <a href="../earth-space/" class="site-brand-tab">EarthSpaceRankings</a>
+        <details class="site-switch">
+          <summary>Other rankings</summary>
+          <div class="site-switch-menu"><a href="../">ECERankings</a><a href="../earth-space/">EarthSpaceRankings</a></div>
+        </details>
+      </div>
+      <nav aria-label="Site">
+        <a class="eding-project-link" href="https://eding.dev/">Eding</a>
+        <a href="./">Rankings</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="coverage.html" aria-current="page">Data coverage</a>
+        <a href="https://github.com/eding42/researchrankings">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Data coverage</h1>
+    <ul class="cov-legend">
+      <li><i class="cov-key cov-ok"></i> In the rankings</li>
+      <li><i class="cov-key cov-none"></i> Not published, or part of another conference</li>
+      <li id="legend-absent" hidden><i class="cov-key cov-absent"></i> Not in the rankings</li>
+    </ul>
+    <div id="venues"></div>
+    <noscript><p>The venue list needs JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

@@ -40,7 +40,7 @@
         "has_sector_filter": false,
         "front_matter_filter": true,
         "strict_manifest_checksums": true,
-        "prerender_institutions": false
+        "prerender_institutions": true
       },
       "aliases": ["bio", "biology", "biosciences"]
     },
@@ -61,7 +61,7 @@
         "has_sector_filter": true,
         "front_matter_filter": false,
         "strict_manifest_checksums": true,
-        "prerender_institutions": false
+        "prerender_institutions": true
       },
       "aliases": ["earth-space", "earth_space", "geo", "space"]
     }

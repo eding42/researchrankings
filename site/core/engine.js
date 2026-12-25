@@ -23,7 +23,7 @@ import {
   $, app, CURRENT_YEAR, DEFAULT_CONFIG, esc, fmtInt, hashInstitutions, hashParams, isPartialYear, PAGE_SIZE,
   rawHashInstitutions, readHash, writeHash,
 } from './state.js';
-import { th, tr, uiAreas, uiClusters, formatLocale } from './localization.js';
+import { th, tr, uiAreas, uiClusters, formatLocale, nextTriangle } from './localization.js';
 
 // ---- Start -----------------------------------------------------------------
 
@@ -325,7 +325,7 @@ function bindStaticEvents() {
       const open = app.expanded.has(id);
       b.setAttribute('aria-expanded', String(open));
       const tri = b.querySelector('.tri');
-      if (tri) tri.textContent = open ? '▾' : '▸';
+      if (tri) tri.textContent = open ? '▾' : nextTriangle;
       b.closest('tr')?.classList.toggle('open', open);
       if (app.sel) writeHash(app.sel);
       return;
