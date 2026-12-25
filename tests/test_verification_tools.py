@@ -191,7 +191,7 @@ class BylineAuditTests(unittest.TestCase):
 class FieldAuditTests(unittest.TestCase):
     def test_byline_audit_reads_the_chosen_fields_venues(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for venue, doi in (('cell', '10.1/bio'), ('apj', '10.1/earth'), ('tcad', '10.1/ece')):
+            for venue, doi in (('neuron', '10.1/bio'), ('apj', '10.1/earth'), ('tcad', '10.1/ece')):
                 folder = pathlib.Path(tmp, venue, '2024')
                 folder.mkdir(parents=True)
                 (folder / 'works.jsonl').write_text(json.dumps(

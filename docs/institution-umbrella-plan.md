@@ -62,6 +62,15 @@ Copying every child link is unsafe:
    ranked years stays separate.
 8. Aliases apply first. Native OpenAlex institutions and affiliation-map results
    then go through the same rules.
+9. OpenAlex sometimes files a university's papers under an unrelated record
+   (MIT addresses under "Moscow Institute of Thermal Technology"). Such a
+   record counts for the university only when at least 9 in 10 sampled
+   addresses name it. Its decision has the basis "mislabelled OpenAlex ID" and
+   a `shown_as` label, so the "Included units" list does not present it as a
+   unit of the university. A record that mixes several institutions stays out.
+10. An institution that only takes part in a unit is not an owner. The French
+    national register names the owners as "tutelles" and the others as
+    "participants".
 
 An earlier Biology trial rolled up every non-university child, let a listed
 parent take precedence, and merged only the already reviewed university

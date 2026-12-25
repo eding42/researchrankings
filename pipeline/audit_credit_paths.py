@@ -22,9 +22,11 @@ from source_api import MAILTO  # noqa: E402
 
 try:
     from . import aggregate
+    from .front_matter import is_research
     from .workkey import work_key, record_key, norm_doi
 except ImportError:
     import aggregate
+    from front_matter import is_research
     from workkey import work_key, record_key, norm_doi
 
 
@@ -63,7 +65,7 @@ def draw(cache, registry, seed, size):
                     if key in seen:
                         continue
                     seen.add(key)
-                    if not work.get('doi') or work_key(work, venue['key'], year) in venue_excluded or (work.get('type') or '').lower() in aggregate.NONRESEARCH_TYPES:
+                    if not work.get('doi') or work_key(work, venue['key'], year) in venue_excluded or not is_research(work, venue['key']):
                         continue
                     authors = work.get('authorships') or []
                     for i, author in enumerate(authors):

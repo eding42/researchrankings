@@ -53,6 +53,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from front_matter import NONRESEARCH_TYPES  # noqa: E402
 from workkey import work_key  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -101,7 +102,6 @@ RESEARCH_EXEMPLARS = [
 
 # Cheap prefilter. Embedding 554K titles is wasteful when the overwhelming
 # majority are unambiguous research papers; these are the shapes worth scoring.
-NONRESEARCH_TYPES = {"editorial", "erratum", "letter", "book-review", "peer-review"}
 TITLE_HINTS = re.compile(
     r"\b(editorial|erratum|corrigendum|correction|obituary|in memoriam|book review|"
     r"news and views|in this issue|reply|comment on|tribute|interview|retraction)\b",

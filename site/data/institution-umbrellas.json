@@ -114,6 +114,48 @@
       "id": "https://openalex.org/I15807432",
       "name": "Osaka Prefecture University",
       "merged_or_renamed": 2022
+    },
+    {
+      "university_id": "https://openalex.org/I4405258862",
+      "university_name": "Université de Toulouse",
+      "id": "https://openalex.org/I134560555",
+      "name": "Université Toulouse III - Paul Sabatier",
+      "merged_or_renamed": 2025
+    },
+    {
+      "university_id": "https://openalex.org/I4210107720",
+      "university_name": "CentraleSupélec",
+      "id": "https://openalex.org/I102475099",
+      "name": "Supélec",
+      "merged_or_renamed": 2015
+    },
+    {
+      "university_id": "https://openalex.org/I4210107720",
+      "university_name": "CentraleSupélec",
+      "id": "https://openalex.org/I216852786",
+      "name": "École Centrale Paris",
+      "merged_or_renamed": 2015
+    },
+    {
+      "university_id": "https://openalex.org/I4210142324",
+      "university_name": "CY Cergy Paris Université",
+      "id": "https://openalex.org/I4387155829",
+      "name": "Université de Cergy-Pontoise",
+      "merged_or_renamed": 2020
+    },
+    {
+      "university_id": "https://openalex.org/I899635006",
+      "university_name": "Université Grenoble Alpes",
+      "id": "https://openalex.org/I177483745",
+      "name": "Université Joseph Fourier",
+      "merged_or_renamed": 2016
+    },
+    {
+      "university_id": "https://openalex.org/I2279609970",
+      "university_name": "Université de Lille",
+      "id": "https://openalex.org/I4387154560",
+      "name": "Université Lille 1",
+      "merged_or_renamed": 2018
     }
   ],
   "decisions": [
@@ -1500,11 +1542,26 @@
           "id": "https://openalex.org/I4210127572",
           "name": "IMT Atlantique",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I2802204017",
+          "name": "Université de Bretagne Sud",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210146044",
+          "name": "École Normale Supérieure de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210107720",
+          "name": "CentraleSupélec",
+          "country": "FR"
         }
       ],
-      "evidence_url": "https://www.irisa.fr/umr-6074",
-      "basis": "user-approved holdout answer 2026-12-10",
-      "note": "Confirmed university tutelles: Rennes 1 / Université de Rennes, INSA Rennes, and Télécom Bretagne, whose successor IMT Atlantique (2017) is the only OpenAlex target, so it takes 2016 too. Follows OpenAlex's own mapping, which credits Université de Rennes (not Rennes 1) for authors listing 'Univ Rennes' before 2023 (user decision 2026-12-11). Other co-supervisors wait for dated registry confirmation."
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200012163A",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists six universities as owners (tutelles)."
     },
     {
       "unit_id": "https://openalex.org/I2802581871",
@@ -2005,16 +2062,11 @@
           "id": "https://openalex.org/I4405259976",
           "name": "Université Jean Monnet",
           "country": "FR"
-        },
-        {
-          "id": "https://openalex.org/I4210091746",
-          "name": "Institut d’Optique Graduate School",
-          "country": "FR"
         }
       ],
-      "evidence_url": "https://laboratoirehubertcurien.univ-st-etienne.fr/en/index.html",
-      "basis": "owner added 2026-12-24",
-      "note": "The national HAL registry lists UMR5516 under Université Jean Monnet, Institut d'Optique Graduate School and CNRS."
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199511960B",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists Institut d’Optique as a participant, not an owner."
     },
     {
       "unit_id": "https://openalex.org/I4210085939",
@@ -2527,11 +2579,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -2571,11 +2618,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -4276,26 +4318,6 @@
       "note": "CESCO lists MNHN, CNRS and Sorbonne Université as tutelles; MNHN awards higher-education degrees."
     },
     {
-      "unit_id": "https://openalex.org/I4210096250",
-      "from_year": 2016,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I20231570",
-          "name": "Peking University",
-          "country": "CN"
-        },
-        {
-          "id": "https://openalex.org/I37796252",
-          "name": "Beijing University of Technology",
-          "country": "CN"
-        }
-      ],
-      "evidence_url": "https://www.bibdr.org/en/",
-      "basis": "two-model agreement",
-      "note": "BIBDR says it was jointly sponsored by the two universities, Zhongguancun Science Park, and Haidian District government."
-    },
-    {
       "unit_id": "https://openalex.org/I4210096450",
       "from_year": 2016,
       "to_year": 2025,
@@ -4721,11 +4743,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -4815,11 +4832,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -4946,11 +4958,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -5005,11 +5012,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -5076,11 +5078,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -5108,7 +5105,7 @@
     {
       "unit_id": "https://openalex.org/I4210100151",
       "from_year": 2016,
-      "to_year": 2021,
+      "to_year": 2023,
       "targets": [
         {
           "id": "https://openalex.org/I56067802",
@@ -5131,13 +5128,13 @@
           "country": "FR"
         }
       ],
-      "evidence_url": "https://aurehal.archives-ouvertes.fr/structure/read/id/185974",
-      "basis": "official source 2026-12-24",
-      "note": "The national registry lists the joint unit under Rennes, INSA Rennes, CentraleSupélec, Nantes and CNRS until the end of 2021."
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200212224H",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists Nantes Université as a current owner; ENS Rennes joined in 2024."
     },
     {
       "unit_id": "https://openalex.org/I4210100151",
-      "from_year": 2022,
+      "from_year": 2024,
       "to_year": 2025,
       "targets": [
         {
@@ -5154,11 +5151,21 @@
           "id": "https://openalex.org/I4210107720",
           "name": "CentraleSupélec",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I97188460",
+          "name": "Nantes Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210146044",
+          "name": "École Normale Supérieure de Rennes",
+          "country": "FR"
         }
       ],
-      "evidence_url": "https://aurehal.archives-ouvertes.fr/structure/read/id/1089025",
-      "basis": "official source 2026-12-24",
-      "note": "The national registry lists the joint unit under Rennes, INSA Rennes, CentraleSupélec and CNRS from 2022."
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200212224H",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists Nantes Université as a current owner; ENS Rennes joined in 2024."
     },
     {
       "unit_id": "https://openalex.org/I4210100268",
@@ -5204,11 +5211,16 @@
           "id": "https://openalex.org/I2801509770",
           "name": "Institut National des Sciences Appliquées de Strasbourg",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210120727",
+          "name": "Ecole Nationale du Génie de l'Eau et de l'Environnement de Strasbourg (ENGEES)",
+          "country": "FR"
         }
       ],
       "evidence_url": "https://rnsr.adc.education.fr/structure/201320497C",
-      "basis": "reviewed release",
-      "note": "The three degree-awarding institutions and CNRS have been ICube’s four tutelles since 2013."
+      "basis": "ECE list review 2026-12-24",
+      "note": "ENGEES is also an owner."
     },
     {
       "unit_id": "https://openalex.org/I4210100385",
@@ -5490,11 +5502,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -6911,11 +6918,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -7316,11 +7318,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -7395,11 +7392,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -7510,11 +7502,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -8017,7 +8004,7 @@
     },
     {
       "unit_id": "https://openalex.org/I4210113675",
-      "from_year": 2016,
+      "from_year": 2021,
       "to_year": 2025,
       "targets": [
         {
@@ -8041,15 +8028,30 @@
       "note": "The center's core institutions are the universities of Stuttgart and Ulm, Karlsruhe Institute of Technology and a Max Planck institute."
     },
     {
+      "unit_id": "https://openalex.org/I4210113675",
+      "from_year": 2016,
+      "to_year": 2020,
+      "targets": [
+        {
+          "id": "https://openalex.org/I100066346",
+          "name": "University of Stuttgart",
+          "country": "DE"
+        },
+        {
+          "id": "https://openalex.org/I196349391",
+          "name": "Universität Ulm",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://web.archive.org/web/2020/https://www.iqst.org/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The centre’s archived 2020 page names Stuttgart, Ulm and a Max Planck institute only."
+    },
+    {
       "unit_id": "https://openalex.org/I4210113758",
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -8189,16 +8191,11 @@
           "id": "https://openalex.org/I99065089",
           "name": "Tsinghua University",
           "country": "CN"
-        },
-        {
-          "id": "https://openalex.org/I95457486",
-          "name": "University of California, Berkeley",
-          "country": "US"
         }
       ],
-      "evidence_url": "https://policy.ucop.edu/_files/da/da2593.pdf#page=1",
-      "basis": "reviewed release",
-      "note": "UC Regents and Tsinghua hold equal interests, while Shenzhen provides capital and appoints governing-board members."
+      "evidence_url": "https://api.openalex.org/works/W4319866562?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Berkeley co-owned the institute, but OpenAlex uses this ID mostly for Tsinghua’s Shenzhen graduate school: 35 of 40 sampled addresses name only Tsinghua."
     },
     {
       "unit_id": "https://openalex.org/I4210114166",
@@ -8326,31 +8323,6 @@
       "note": "LMGC lists CNRS and Montpellier as its supervisory institutions."
     },
     {
-      "unit_id": "https://openalex.org/I4210115277",
-      "from_year": 2016,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I48430043",
-          "name": "Institut National des Sciences Appliquées de Lyon",
-          "country": "FR"
-        },
-        {
-          "id": "https://openalex.org/I100532134",
-          "name": "Lyon 1 Université",
-          "country": "FR"
-        },
-        {
-          "id": "https://openalex.org/I4405259976",
-          "name": "Université Jean Monnet",
-          "country": "FR"
-        }
-      ],
-      "evidence_url": "https://imp-umr5223.cnrs.fr/laboratoire/tutelles-et-partenaires/",
-      "basis": "held unit released",
-      "note": "The unit’s tutelles are CNRS, INSA Lyon, Lyon 1 and Jean Monnet; Université de Lyon is only a partner."
-    },
-    {
       "unit_id": "https://openalex.org/I4210115377",
       "from_year": 2016,
       "to_year": 2025,
@@ -8441,11 +8413,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -8535,11 +8502,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -9171,30 +9133,10 @@
       "note": "Inserm U1065 with Université Côte d'Azur, whose predecessor Université Nice Sophia Antipolis supervised it from 2012."
     },
     {
-      "unit_id": "https://openalex.org/I4210119060",
-      "from_year": 2016,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I196454796",
-          "name": "Institut National des Sciences Appliquées de Toulouse",
-          "country": "FR"
-        }
-      ],
-      "evidence_url": "https://rnsr.adc.education.fr/structure/197417418A",
-      "basis": "official registry",
-      "note": "Official registry supervisors, read 2026-12-11."
-    },
-    {
       "unit_id": "https://openalex.org/I4210119061",
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -9611,11 +9553,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -9735,11 +9672,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -9896,11 +9828,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -9975,11 +9902,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -10630,11 +10552,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -11575,11 +11492,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -12666,51 +12578,6 @@
       "note": "Cambridge University Press is part of the University of Cambridge."
     },
     {
-      "unit_id": "https://openalex.org/I4210135147",
-      "from_year": 2016,
-      "to_year": 2024,
-      "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
-          "id": "https://openalex.org/I4405258862",
-          "name": "Université de Toulouse",
-          "country": "FR"
-        },
-        {
-          "id": "https://openalex.org/I196454796",
-          "name": "Institut National des Sciences Appliquées de Toulouse",
-          "country": "FR"
-        }
-      ],
-      "evidence_url": "https://www.cemes.fr/presentation/",
-      "basis": "held unit released",
-      "note": "CEMES describes a CNRS laboratory associated with Université de Toulouse and INSA Toulouse."
-    },
-    {
-      "unit_id": "https://openalex.org/I4210135147",
-      "from_year": 2025,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I4405258862",
-          "name": "Université de Toulouse",
-          "country": "FR"
-        },
-        {
-          "id": "https://openalex.org/I196454796",
-          "name": "Institut National des Sciences Appliquées de Toulouse",
-          "country": "FR"
-        }
-      ],
-      "evidence_url": "https://www.cemes.fr/presentation/",
-      "basis": "held unit released",
-      "note": "CEMES describes a CNRS laboratory associated with Université de Toulouse and INSA Toulouse."
-    },
-    {
       "unit_id": "https://openalex.org/I4210135169",
       "from_year": 2016,
       "to_year": 2025,
@@ -13578,7 +13445,7 @@
     {
       "unit_id": "https://openalex.org/I4210139461",
       "from_year": 2016,
-      "to_year": 2025,
+      "to_year": 2019,
       "targets": [
         {
           "id": "https://openalex.org/I142476485",
@@ -13589,6 +13456,26 @@
       "evidence_url": "https://www.lix.polytechnique.fr/?language=fr",
       "basis": "two-model agreement",
       "note": "LIX is a mixed research unit under École Polytechnique and CNRS; its Institut Polytechnique de Paris membership is not a tutelle."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210139461",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210145102",
+          "name": "Institut Polytechnique de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200519331V",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Institut Polytechnique de Paris has been an owner since 2020."
     },
     {
       "unit_id": "https://openalex.org/I4210139531",
@@ -13731,11 +13618,6 @@
       "to_year": 2020,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -13750,11 +13632,6 @@
       "from_year": 2021,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -13861,11 +13738,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -13934,31 +13806,11 @@
           "id": "https://openalex.org/I881766915",
           "name": "Nanjing University",
           "country": "CN"
-        },
-        {
-          "id": "https://openalex.org/I24943067",
-          "name": "Fudan University",
-          "country": "CN"
-        },
-        {
-          "id": "https://openalex.org/I76130692",
-          "name": "Zhejiang University",
-          "country": "CN"
-        },
-        {
-          "id": "https://openalex.org/I126520041",
-          "name": "University of Science and Technology of China",
-          "country": "CN"
-        },
-        {
-          "id": "https://openalex.org/I183067930",
-          "name": "Shanghai Jiao Tong University",
-          "country": "CN"
         }
       ],
-      "evidence_url": "https://stuex.nju.edu.cn/en_/66/31/c23274a353841/page.htm",
-      "basis": "two-model agreement",
-      "note": "Nanjing University describes the center as led by five universities with participation from a CAS institute and Huawei."
+      "evidence_url": "https://api.openalex.org/works/W2610802678?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Nanjing leads the centre, and 33 of 40 sampled addresses name it."
     },
     {
       "unit_id": "https://openalex.org/I4210140640",
@@ -14926,11 +14778,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -15080,11 +14927,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -15240,11 +15082,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -15468,11 +15305,16 @@
           "id": "https://openalex.org/I4210142324",
           "name": "CY Cergy Paris Université",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I86175216",
+          "name": "École Nationale Supérieure de l'Électronique et de ses Applications",
+          "country": "FR"
         }
       ],
-      "evidence_url": "https://www.etis-lab.fr/wp-content/uploads/2024/09/Organigramme-ETIS-05-09-2024.pdf",
-      "basis": "held unit released",
-      "note": "The unit's supervisory institutions are CNRS, CY Cergy Paris Université, and ENSEA."
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200212719W",
+      "basis": "ECE list review 2026-12-24",
+      "note": "ENSEA is also an owner."
     },
     {
       "unit_id": "https://openalex.org/I4210148734",
@@ -15679,11 +15521,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -17050,11 +16887,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -17118,21 +16950,6 @@
       "evidence_url": "https://lbti.ibcp.fr/?page_id=223",
       "basis": "two-model agreement",
       "note": "The laboratory describes itself as a mixed research unit of CNRS and Université Claude Bernard Lyon 1."
-    },
-    {
-      "unit_id": "https://openalex.org/I4210156583",
-      "from_year": 2016,
-      "to_year": 2025,
-      "targets": [
-        {
-          "id": "https://openalex.org/I4210091279",
-          "name": "Université Sorbonne Paris Nord",
-          "country": "FR"
-        }
-      ],
-      "evidence_url": "https://lipn.univ-paris13.fr/fr/",
-      "basis": "two-model agreement",
-      "note": "LIPN is UMR 7030 jointly supervised by CNRS and Université Sorbonne Paris Nord."
     },
     {
       "unit_id": "https://openalex.org/I4210156643",
@@ -17552,16 +17369,11 @@
           "id": "https://openalex.org/I76130692",
           "name": "Zhejiang University",
           "country": "CN"
-        },
-        {
-          "id": "https://openalex.org/I98677209",
-          "name": "University of Edinburgh",
-          "country": "GB"
         }
       ],
-      "evidence_url": "https://zje.intl.zju.edu.cn/zje/2023/1130/c81822a2832464/page.psp",
-      "basis": "reviewed release",
-      "note": "The two universities established ZJE jointly and award its dual-degree programs."
+      "evidence_url": "https://api.openalex.org/works/W4406951686?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "All 74 sampled addresses name Zhejiang University; none names Edinburgh as the author’s university."
     },
     {
       "unit_id": "https://openalex.org/I4210158597",
@@ -17798,11 +17610,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -18222,11 +18029,16 @@
           "id": "https://openalex.org/I56067802",
           "name": "Université de Rennes",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210146044",
+          "name": "École Normale Supérieure de Rennes",
+          "country": "FR"
         }
       ],
       "evidence_url": "https://rnsr.adc.education.fr/structure/199612396W",
-      "basis": "official registry",
-      "note": "Official registry supervisors, read 2026-12-11."
+      "basis": "ECE list review 2026-12-24",
+      "note": "ENS Rennes is also an owner."
     },
     {
       "unit_id": "https://openalex.org/I4210161782",
@@ -18499,11 +18311,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -18744,11 +18551,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -18821,7 +18623,7 @@
     {
       "unit_id": "https://openalex.org/I4210165912",
       "from_year": 2016,
-      "to_year": 2025,
+      "to_year": 2019,
       "targets": [
         {
           "id": "https://openalex.org/I12356871",
@@ -18832,6 +18634,26 @@
       "evidence_url": "https://www.telecom-paris.fr/fr/recherche/labos/traitement-information-ltci",
       "basis": "held unit released",
       "note": "LTCI is a Télécom Paris research lab; CNRS ceased to be a tutelle in 2017."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210165912",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I12356871",
+          "name": "Télécom Paris",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210145102",
+          "name": "Institut Polytechnique de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200319327Z",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Institut Polytechnique de Paris has been an owner since 2020."
     },
     {
       "unit_id": "https://openalex.org/I4210165931",
@@ -19563,11 +19385,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -20543,11 +20360,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -22398,11 +22210,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -24506,22 +24313,32 @@
     {
       "unit_id": "https://openalex.org/I4391767838",
       "from_year": 2016,
+      "to_year": 2022,
+      "targets": [
+        {
+          "id": "https://openalex.org/I76130692",
+          "name": "Zhejiang University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://sklict.zju.edu.cn/85585/list.htm",
+      "basis": "ECE list review 2026-12-24",
+      "note": "All 270 readable sampled addresses name Zhejiang University and none names East China University of Science and Technology, which joined in the 2022 reorganisation."
+    },
+    {
+      "unit_id": "https://openalex.org/I4391767838",
+      "from_year": 2023,
       "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I76130692",
           "name": "Zhejiang University",
           "country": "CN"
-        },
-        {
-          "id": "https://openalex.org/I143593769",
-          "name": "East China University of Science and Technology",
-          "country": "CN"
         }
       ],
       "evidence_url": "https://sklict.zju.edu.cn/85585/list.htm",
-      "basis": "held unit released",
-      "note": "After its 2022 reorganization, Zhejiang leads the national lab with East China University of Science and Technology and SUPCON as co-builders."
+      "basis": "ECE list review 2026-12-24",
+      "note": "All 270 readable sampled addresses name Zhejiang University and none names East China University of Science and Technology, which joined in the 2022 reorganisation."
     },
     {
       "unit_id": "https://openalex.org/I4391767839",
@@ -26489,11 +26306,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -26738,11 +26550,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -32094,11 +31901,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -32143,11 +31945,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -32268,11 +32065,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -32424,11 +32216,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -32458,11 +32245,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -32583,11 +32365,6 @@
       "from_year": 2016,
       "to_year": 2024,
       "targets": [
-        {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
         {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
@@ -38694,11 +38471,6 @@
       "to_year": 2024,
       "targets": [
         {
-          "id": "https://openalex.org/I134560555",
-          "name": "Université Toulouse III - Paul Sabatier",
-          "country": "FR"
-        },
-        {
           "id": "https://openalex.org/I4405258862",
           "name": "Université de Toulouse",
           "country": "FR"
@@ -38792,6 +38564,2369 @@
       "evidence_url": "https://www.macdiarmid.ac.nz/our-people/governance-representative-board/",
       "basis": "two-model agreement",
       "note": "The institute is governed by a board drawn largely from its partner institutions, with Victoria as host."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210144801",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I161103922",
+          "name": "Philipps University of Marburg",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.uni-marburg.de/en/synmikro",
+      "basis": "official source 2026-12-25",
+      "note": "A research center of Philipps-Universität Marburg."
+    },
+    {
+      "unit_id": "https://openalex.org/I4405259612",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I8204097",
+          "name": "Ludwig-Maximilians-Universität München",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.isd-research.de/isd-research",
+      "basis": "official source 2026-12-25",
+      "note": "An institute of LMU Munich University Hospital."
+    },
+    {
+      "unit_id": "https://openalex.org/I4405263808",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I241749",
+          "name": "University of Cambridge",
+          "country": "GB"
+        }
+      ],
+      "evidence_url": "https://mrclmb.ac.uk/research-leaders/molecular-immunity-unit/",
+      "basis": "official source 2026-12-25",
+      "note": "A unit of the University of Cambridge Department of Medicine, housed at the MRC Laboratory of Molecular Biology."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210108044",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I15766117",
+          "name": "University of Graz",
+          "country": "AT"
+        },
+        {
+          "id": "https://openalex.org/I4092182",
+          "name": "Graz University of Technology",
+          "country": "AT"
+        }
+      ],
+      "evidence_url": "https://www.nawigraz.at/en/",
+      "basis": "official source 2026-12-25",
+      "note": "A cooperation between the University of Graz and Graz University of Technology in the natural sciences."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210100942",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I83399316",
+          "name": "Rockefeller University",
+          "country": "US"
+        },
+        {
+          "id": "https://openalex.org/I205783295",
+          "name": "Cornell University",
+          "country": "US"
+        },
+        {
+          "id": "https://openalex.org/I1334819555",
+          "name": "Memorial Sloan Kettering Cancer Center",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://chembio.triiprograms.org/",
+      "basis": "official source 2026-12-25",
+      "note": "A PhD program of Rockefeller University, Weill Cornell and Memorial Sloan Kettering."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210142748",
+      "from_year": 2017,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I152269853",
+          "name": "Qilu University of Technology",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://www.qlu.edu.cn/",
+      "basis": "official source 2026-12-25",
+      "note": "The academy merged with the university, which publishes as Qilu University of Technology (Shandong Academy of Sciences)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4388482679",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I1174212",
+          "name": "University of Southern California",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://ict.usc.edu/about-us/",
+      "basis": "official source 2026-12-24",
+      "note": "A University Affiliated Research Center that the Army placed at USC, which runs it."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210145640",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I98358874",
+          "name": "Delft University of Technology",
+          "country": "NL"
+        }
+      ],
+      "evidence_url": "https://qutech.nl/about-us/",
+      "basis": "official source 2026-12-24",
+      "note": "Founded in 2015 by Delft University of Technology and TNO, which is not a university."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210108409",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I66946132",
+          "name": "University of Maryland, College Park",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://quics.umd.edu/about",
+      "basis": "official source 2026-12-24",
+      "note": "A partnership of the University of Maryland and NIST, located at the university."
+    },
+    {
+      "unit_id": "https://openalex.org/I169645620",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I198244214",
+          "name": "Université Clermont Auvergne",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://www.institutpascal.uca.fr/index.php/en/",
+      "basis": "official source 2026-12-24",
+      "note": "Joint research unit UMR 6602 of Université Clermont Auvergne and CNRS."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210120156",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://laboratoire-albert-fert.cnrs-thales.fr/",
+      "basis": "official source 2026-12-24",
+      "note": "Joint research unit of CNRS, Thales and Université Paris-Saclay."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210095736",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I201841394",
+          "name": "Université Côte d'Azur",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://leat.univ-cotedazur.fr/",
+      "basis": "official source 2026-12-24",
+      "note": "Joint research unit of Université Côte d'Azur and CNRS."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210115519",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I2279609970",
+          "name": "Université de Lille",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I7454413",
+          "name": "Centrale Lille Institut",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2904033891?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "OpenAlex uses this ID for CRIStAL in Lille: 23 of 25 sampled addresses name Lille and none names Mines Paris."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210139715",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I106785703",
+          "name": "Institut polytechnique de Grenoble",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I70900168",
+          "name": "Université Savoie Mont Blanc",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://croma.grenoble-inp.fr/",
+      "basis": "official source 2026-12-24",
+      "note": "UMR 5130 (now CROMA) of Grenoble INP, Université Grenoble Alpes, Université Savoie Mont Blanc and CNRS."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210110987",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I63966007",
+          "name": "Massachusetts Institute of Technology",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2794764818?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from MIT addresses (29 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “IIT@MIT”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210096112",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I102322142",
+          "name": "Rutgers, The State University of New Jersey",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2963966654?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from plain \"Rutgers University\" addresses (26 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Rutgers Sexual and Reproductive Health and Rights”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210109586",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I63966007",
+          "name": "Massachusetts Institute of Technology",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W3158192271?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from plain \"MIT\" addresses, not the Moscow institute (28 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Moscow Institute of Thermal Technology”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210112840",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I63966007",
+          "name": "Massachusetts Institute of Technology",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W4411847137?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the MIT Research Laboratory of Electronics (30 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Cambridge Electronics (United States)”"
+    },
+    {
+      "unit_id": "https://openalex.org/I1300504238",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I108290504",
+          "name": "University of Pisa",
+          "country": "IT"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2912332929?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the Pisa research centre named after E. Piaggio, not the company (30 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Piaggio (Italy)”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210146410",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I40120149",
+          "name": "University of Oxford",
+          "country": "GB"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W3083317029?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from University of Oxford addresses (29 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Science Oxford”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210128628",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I20231570",
+          "name": "Peking University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W3129209669?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The university’s own hospital or health system. Its papers come from the Peking University Shenzhen Graduate School."
+    },
+    {
+      "unit_id": "https://openalex.org/I20039902",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I98677209",
+          "name": "University of Edinburgh",
+          "country": "GB"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2620883262?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the Edinburgh Institute for Digital Communications (27 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Digital Curation Centre”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210143392",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I79576946",
+          "name": "University of Pennsylvania",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2558121610?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The university’s own hospital or health system. Its papers come from University of Pennsylvania engineering."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210132426",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I24943067",
+          "name": "Fudan University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W4377231483?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the Fudan School of Microelectronics (30 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Shanghai Fudan Microelectronics (China)”"
+    },
+    {
+      "unit_id": "https://openalex.org/I2799798094",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I161318765",
+          "name": "University of California, Los Angeles",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W3175958943?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The university’s own hospital or health system. Its papers come from plain \"UCLA\" addresses."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210137750",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I204250578",
+          "name": "University of California, Irvine",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2962898942?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The university’s own hospital or health system. Its papers come from plain \"UC Irvine\" addresses."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210087927",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I98677209",
+          "name": "University of Edinburgh",
+          "country": "GB"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W3193380182?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from Edinburgh Integrated Micro and Nano Systems (18 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “National Microelectronics Institute”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210143601",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I63966007",
+          "name": "Massachusetts Institute of Technology",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W3019513882?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the MIT Laboratory for Information and Decision Systems (30 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Decision Systems (United States)”"
+    },
+    {
+      "unit_id": "https://openalex.org/I245417339",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I78650965",
+          "name": "Technische Universität Dresden",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W3032939240?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the Vodafone Chair at TU Dresden, not the company (29 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Vodafone (Germany)”"
+    },
+    {
+      "unit_id": "https://openalex.org/I2802805919",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I111979921",
+          "name": "Northwestern University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2778775889?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from Northwestern EECS (12 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Science North”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210148457",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I205237279",
+          "name": "Nankai University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W4417233006?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the Nankai TEDA institute (29 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Institute of Applied Physics”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210132461",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I114027177",
+          "name": "University of North Carolina at Chapel Hill",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2896783098?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the UNC Department of Applied Physical Sciences (29 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Applied Physical Sciences (United States)”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210098188",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I9360294",
+          "name": "University of Bologna",
+          "country": "IT"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2886940223?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the Bologna \"Guglielmo Marconi\" department (29 sampled addresses).",
+      "shown_as": "Papers OpenAlex files under “Laboratori Guglielmo Marconi (Italy)”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4210161128",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I36234482",
+          "name": "University of Bristol",
+          "country": "GB"
+        },
+        {
+          "id": "https://openalex.org/I178535277",
+          "name": "University of the West of England",
+          "country": "GB"
+        }
+      ],
+      "evidence_url": "https://www.bristolroboticslab.com/about-us",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Partnership of the two universities."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210138186",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I47720641",
+          "name": "Huazhong University of Science and Technology",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "http://wnlo.hust.edu.cn/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The centre's own site calls it a HUST centre. All 29 sampled addresses name HUST."
+    },
+    {
+      "unit_id": "https://openalex.org/I4387153096",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I123044942",
+          "name": "Universitat Autònoma de Barcelona",
+          "country": "ES"
+        }
+      ],
+      "evidence_url": "https://web.archive.org/web/2019/http://www.cvc.uab.es/about-us/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Set up by the Catalan government and Universitat Autònoma de Barcelona."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210093282",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I9617848",
+          "name": "Universitat Politècnica de Catalunya",
+          "country": "ES"
+        }
+      ],
+      "evidence_url": "https://web.archive.org/web/2020/https://www.iri.upc.edu/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Joint institute of CSIC and Universitat Politècnica de Catalunya."
+    },
+    {
+      "unit_id": "https://openalex.org/I121345201",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I141596103",
+          "name": "University of Lisbon",
+          "country": "PT"
+        }
+      ],
+      "evidence_url": "https://www.inesc-id.pt/about-us/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Jointly owned by Instituto Superior Técnico, a school of the University of Lisbon."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210104545",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I79238269",
+          "name": "Universidad de Sevilla",
+          "country": "ES"
+        }
+      ],
+      "evidence_url": "https://www.hipeac.net/network/institutions/8053/imse-cnm/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Joint institute of CSIC and Universidad de Sevilla; all 25 sampled addresses name Seville."
+    },
+    {
+      "unit_id": "https://openalex.org/I2801237587",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I45129253",
+          "name": "University College London",
+          "country": "GB"
+        },
+        {
+          "id": "https://openalex.org/I47508984",
+          "name": "Imperial College London",
+          "country": "GB"
+        },
+        {
+          "id": "https://openalex.org/I183935753",
+          "name": "King's College London",
+          "country": "GB"
+        }
+      ],
+      "evidence_url": "https://www.london-nano.com/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Owned by three London universities."
+    },
+    {
+      "unit_id": "https://openalex.org/I4391768253",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I76569877",
+          "name": "Southeast University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://mmw.seu.edu.cn/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The laboratory calls itself a Southeast University laboratory; 26 of 30 addresses agree."
+    },
+    {
+      "unit_id": "https://openalex.org/I4391768273",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I87445476",
+          "name": "Xi'an Jiaotong University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://ee.xjtu.edu.cn/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "A Xi'an Jiaotong electrical engineering laboratory; 29 of 30 addresses agree."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210166131",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I153718931",
+          "name": "University of Ottawa",
+          "country": "CA"
+        }
+      ],
+      "evidence_url": "https://www.canada.ca/en/news/archive/2009/12/university-ottawa-laboratory-positions-nation-capital-attosecond-science-capital-world.html",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Joint laboratory of the university and the National Research Council; the council gets nothing."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210133912",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I887968799",
+          "name": "RWTH Aachen University",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.jara.org/en/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Joint alliance of RWTH and the Jülich centre."
+    },
+    {
+      "unit_id": "https://openalex.org/I1285013897",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I76198965",
+          "name": "Friedrich Schiller University Jena",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.helmholtz.de/en/about-us/structure-and-governance/helmholtz-institutes/helmholtz-institut-jena/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "A cooperation between GSI and Friedrich Schiller University Jena, like the Helmholtz Institute Mainz."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210133036",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I204730241",
+          "name": "Université Paris Cité",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200512544T",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210096782",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I12449238",
+          "name": "Université d'Orléans",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210143826",
+          "name": "Institut National des Sciences Appliquées Centre Val de Loire",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200822710E",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210145979",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I106785703",
+          "name": "Institut polytechnique de Grenoble",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200315016N",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210143168",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I100532134",
+          "name": "Lyon 1 Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199911703E",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210136613",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I11559806",
+          "name": "École Normale Supérieure Paris-Saclay",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I124158823",
+          "name": "Conservatoire National des Arts et Métiers",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210146044",
+          "name": "École Normale Supérieure de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210142324",
+          "name": "CY Cergy Paris Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200212702C",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210136613",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I11559806",
+          "name": "École Normale Supérieure Paris-Saclay",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I124158823",
+          "name": "Conservatoire National des Arts et Métiers",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210146044",
+          "name": "École Normale Supérieure de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210142324",
+          "name": "CY Cergy Paris Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210154111",
+          "name": "Université Gustave Eiffel",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200212702C",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210136458",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199712634A",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210132720",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I201181511",
+          "name": "École Nationale Supérieure de Techniques Avancées",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199719338M",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210132720",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I201181511",
+          "name": "École Nationale Supérieure de Techniques Avancées",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210145102",
+          "name": "Institut Polytechnique de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199719338M",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I3019908861",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I4210107720",
+          "name": "CentraleSupélec",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199812843Y",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I2801766991",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200112483U",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210116740",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I32881790",
+          "name": "Université de Poitiers",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I171246369",
+          "name": "École Nationale Supérieure de Mécanique et d'Aérotechnique",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201220299S",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists Université de Poitiers and ISAE-ENSMA as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210165697",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I106785703",
+          "name": "Institut polytechnique de Grenoble",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200711931T",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210147295",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I90183372",
+          "name": "Université de Lorraine",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200918462H",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210113621",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I187986737",
+          "name": "Collège de France",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201119724W",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210110254",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I98702875",
+          "name": "Université de Caen Normandie",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I194210350",
+          "name": "École Nationale Supérieure d'Ingénieurs de Caen",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199612324T",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210138704",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I100532134",
+          "name": "Lyon 1 Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I48430043",
+          "name": "Institut National des Sciences Appliquées de Lyon",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4405259976",
+          "name": "Université Jean Monnet",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200717526Z",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210141568",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199712659C",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210135251",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200316919G",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210115729",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/202023526P",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210143523",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I15057530",
+          "name": "Université de Bordeaux",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/196817561G",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210112016",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I21491767",
+          "name": "Aix-Marseille Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I143002897",
+          "name": "Université de Toulon",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201220336G",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210087526",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199719334H",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210087526",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210145102",
+          "name": "Institut Polytechnique de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199719334H",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210109224",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201119432D",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210155549",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I198244214",
+          "name": "Université Clermont Auvergne",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199112391M",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210115903",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142631665",
+          "name": "École nationale des ponts et chaussées",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200718421X",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210115903",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142631665",
+          "name": "École nationale des ponts et chaussées",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210154111",
+          "name": "Université Gustave Eiffel",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200718421X",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210089617",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I70348806",
+          "name": "Université Polytechnique Hauts-de-France",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201220427F",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210090783",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I28221208",
+          "name": "Institut National des Sciences Appliquées de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210115835",
+          "name": "École Nationale Supérieure de Chimie de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I56067802",
+          "name": "Université de Rennes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200612270R",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210151406",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201019049S",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210151406",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210145102",
+          "name": "Institut Polytechnique de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201019049S",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210125915",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I4405259976",
+          "name": "Université Jean Monnet",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I198244214",
+          "name": "Université Clermont Auvergne",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200817617U",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210154535",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I195731000",
+          "name": "Université de Versailles Saint-Quentin-en-Yvelines",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200918434C",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4405261500",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I4387153010",
+          "name": "Télécom SudParis",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200319330C",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Télécom SudParis runs the laboratory; Institut Polytechnique de Paris joined it in 2020."
+    },
+    {
+      "unit_id": "https://openalex.org/I4405261500",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I4387153010",
+          "name": "Télécom SudParis",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210145102",
+          "name": "Institut Polytechnique de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200319330C",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Télécom SudParis runs the laboratory; Institut Polytechnique de Paris joined it in 2020."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210156361",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199511789R",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210110956",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I90183372",
+          "name": "Université de Lorraine",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/197612609P",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210120813",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I194210350",
+          "name": "École Nationale Supérieure d'Ingénieurs de Caen",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I98702875",
+          "name": "Université de Caen Normandie",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200812288B",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210099807",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I70900168",
+          "name": "Université Savoie Mont Blanc",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199111793M",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4392021253",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I141576021",
+          "name": "Université Le Havre Normandie",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200014518K",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210148061",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I90183372",
+          "name": "Université de Lorraine",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210107720",
+          "name": "CentraleSupélec",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200919011E",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210123794",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I19894307",
+          "name": "Université de Montpellier",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I52585520",
+          "name": "Université des Antilles",
+          "country": "GP"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200711908T",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210110196",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I4210160189",
+          "name": "Institut Polytechnique de Bordeaux",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I15057530",
+          "name": "Université de Bordeaux",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199017451S",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210091049",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I97188460",
+          "name": "Nantes Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199612297N",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210162320",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I201841394",
+          "name": "Université Côte d'Azur",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200816914E",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210153175",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199719337L",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210153175",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210145102",
+          "name": "Institut Polytechnique de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199719337L",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210150028",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I100532134",
+          "name": "Lyon 1 Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200711921G",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210132810",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I187986737",
+          "name": "Collège de France",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201420919G",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210132387",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I4210108471",
+          "name": "Le Mans Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201220197F",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210109007",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I97188460",
+          "name": "Nantes Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210127572",
+          "name": "IMT Atlantique",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199612295L",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210099416",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I198244214",
+          "name": "Université Clermont Auvergne",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200212221E",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210095986",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I19894307",
+          "name": "Université de Montpellier",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201119459H",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210151753",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200919210W",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210115972",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I90183372",
+          "name": "Université de Lorraine",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200918457C",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210116041",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I90183372",
+          "name": "Université de Lorraine",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200918508H",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4387153832",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I4210108471",
+          "name": "Le Mans Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199612385J",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210148040",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I70768539",
+          "name": "École Nationale Supérieure des Mines de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200920615Y",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210105151",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199712631X",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210094574",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I48430043",
+          "name": "Institut National des Sciences Appliquées de Lyon",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I100532134",
+          "name": "Lyon 1 Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/197311954R",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210103272",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199812942F",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210159287",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I11935315",
+          "name": "École Nationale Supérieure de Chimie de Montpellier",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I19894307",
+          "name": "Université de Montpellier",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199412064U",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210146808",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I49451733",
+          "name": "Université d'Angers",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210108471",
+          "name": "Le Mans Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I97188460",
+          "name": "Nantes Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200012185Z",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210148884",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I190861549",
+          "name": "Arts et Métiers",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I124158823",
+          "name": "Conservatoire National des Arts et Métiers",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199212995P",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210146665",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I106785703",
+          "name": "Institut polytechnique de Grenoble",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199511964F",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210149024",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I48430043",
+          "name": "Institut National des Sciences Appliquées de Lyon",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I100532134",
+          "name": "Lyon 1 Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I112936343",
+          "name": "École Centrale de Lyon",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199511953U",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4390039377",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I195731000",
+          "name": "Université de Versailles Saint-Quentin-en-Yvelines",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200615295D",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210111874",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I198244214",
+          "name": "Université Clermont Auvergne",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200810842E",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4401200345",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199719341R",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4401200345",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142476485",
+          "name": "École Polytechnique",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210145102",
+          "name": "Institut Polytechnique de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/199719341R",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210097099",
+      "from_year": 2016,
+      "to_year": 2024,
+      "targets": [
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200918450V",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210097099",
+      "from_year": 2025,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I39804081",
+          "name": "Sorbonne Université",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210142324",
+          "name": "CY Cergy Paris Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200918450V",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210118127",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I187986737",
+          "name": "Collège de France",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201220450F",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210128684",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200111811N",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210138837",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I56067802",
+          "name": "Université de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I28221208",
+          "name": "Institut National des Sciences Appliquées de Rennes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200012165C",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210087012",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I106785703",
+          "name": "Institut polytechnique de Grenoble",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200311834E",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210139483",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I98702875",
+          "name": "Université de Caen Normandie",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I194210350",
+          "name": "École Nationale Supérieure d'Ingénieurs de Caen",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/201722568L",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210152323",
+      "from_year": 2016,
+      "to_year": 2019,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142631665",
+          "name": "École nationale des ponts et chaussées",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200617605P",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210152323",
+      "from_year": 2020,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I142631665",
+          "name": "École nationale des ponts et chaussées",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210154111",
+          "name": "Université Gustave Eiffel",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://rnsr.adc.education.fr/structure/200617605P",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The national register lists these universities as owners (tutelles)."
+    },
+    {
+      "unit_id": "https://openalex.org/I2799891827",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I123900574",
+          "name": "Pohang University of Science and Technology",
+          "country": "KR"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W1857884451?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from POSTECH: 38 of 39 sampled addresses.",
+      "shown_as": "Papers OpenAlex files under “Korea Post”"
+    },
+    {
+      "unit_id": "https://openalex.org/I2801613365",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I91045830",
+          "name": "Texas A&M University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W4223595573?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from Texas A&M University: 39 of 39 sampled addresses.",
+      "shown_as": "Papers OpenAlex files under “Mitchell Institute”"
+    },
+    {
+      "unit_id": "https://openalex.org/I2801908541",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I121797337",
+          "name": "Leiden University",
+          "country": "NL"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W2795000381?select=id,authorships",
+      "basis": "mislabelled OpenAlex ID 2026-12-24",
+      "note": "Mislabelled OpenAlex ID. Its papers come from the Huygens-Kamerlingh Onnes Laboratory at Leiden: 38 of 39 sampled addresses.",
+      "shown_as": "Papers OpenAlex files under “Huygens Institute for History and Culture of the Netherlands”"
+    },
+    {
+      "unit_id": "https://openalex.org/I4391767976",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I47720641",
+          "name": "Huazhong University of Science and Technology",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://api.openalex.org/works/W4316021918?select=id,authorships",
+      "basis": "ECE list review 2026-12-24",
+      "note": "A HUST laboratory: 15 of 18 sampled addresses name HUST and none names another university."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210118728",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I37461747",
+          "name": "Wuhan University",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://liesmars.whu.edu.cn/",
+      "basis": "ECE list review 2026-12-24",
+      "note": "A Wuhan University laboratory; 39 of 40 sampled addresses agree."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210094059",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I97018004",
+          "name": "Stanford University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://en.wikipedia.org/wiki/Kavli_Institute_for_Particle_Astrophysics_and_Cosmology",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Joint laboratory of Stanford University and SLAC, which Stanford runs."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210106258",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I136199984",
+          "name": "Harvard University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://en.wikipedia.org/wiki/Harvard_College_Observatory",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Part of Harvard; all 13 sampled addresses name Harvard."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210095490",
+      "from_year": 2019,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I25974101",
+          "name": "University of Würzburg",
+          "country": "DE"
+        },
+        {
+          "id": "https://openalex.org/I78650965",
+          "name": "Technische Universität Dresden",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.ctqmat.de/en/about-us",
+      "basis": "ECE list review 2026-12-24",
+      "note": "Research cluster of both universities, which all 12 sampled addresses name."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210114445",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I27837315",
+          "name": "University of Michigan",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://en.wikipedia.org/wiki/Michigan_Medicine",
+      "basis": "ECE list review 2026-12-24",
+      "note": "The university's own medical centre; all 14 sampled addresses name Michigan."
     }
   ]
 }

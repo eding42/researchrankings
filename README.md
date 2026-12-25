@@ -17,9 +17,9 @@ Ranking math runs in the browser over precomputed static JSON:
 
 | Site | Scope | Venues | Papers | Entries | Institutions |
 |---|---|---:|---:|---:|---:|
-| [ECERankings](https://ecerankings.eding.dev/) | ECE journals & conferences | 20 areas · 71 venues | 968,075 | 234,859 | 9,635 |
-| [BiologyRankings](https://biologyrankings.eding.dev/) | Biosciences & biomedical journals | 12 areas · 36 venues | 267,585 | 132,131 | 5,691 |
-| [EarthSpaceRankings](https://earthspacerankings.eding.dev/) | Astronomy, planetary, geo & climate | 4 areas · 27 venues | 300,550 | 132,798 | 10,529 |
+| [ECERankings](https://ecerankings.eding.dev/) | ECE journals & conferences | 20 areas · 71 venues | 882,609 | 232,874 | 9,417 |
+| [BiologyRankings](https://biologyrankings.eding.dev/) | Biosciences & biomedical journals | 12 areas · 36 venues | 259,141 | 130,846 | 5,661 |
+| [EarthSpaceRankings](https://earthspacerankings.eding.dev/) | Astronomy, planetary, geo & climate | 4 areas · 27 venues | 298,217 | 132,444 | 10,521 |
 
 <!-- END DATASET STATS -->
 

@@ -243,7 +243,7 @@ def store_tables(cache, fingerprint, output, metrics):
 def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cache_dir,
                      venue_exclusions, credit_types=None, *, workers=None, executor='auto', sequential=False,
                      aggregation_cache_dir=None, report=None, output=None, paper_details=False,
-                     umbrellas=None, corrections=None, research_filter=None):
+                     umbrellas=None, corrections=None):
     """Yield one verified venue result at a time, in canonical reduction order."""
     start = time.perf_counter()
     report = report if report is not None else {}
@@ -275,12 +275,11 @@ def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cach
                            'credit_types': sorted(credit_types or []),
                            'umbrellas': umbrellas.sha256 if umbrellas is not None else None,
                            'corrections': corrections,
-                           'research_filter': research_filter.__name__ if research_filter else None,
                            'venue_exclusions': {v: sorted(keys) for v, keys in venue_exclusions.items()}})
     report.update(executor=backend, workers=n_workers, cache_hits=0, cache_misses=0, venues=[],
                   runtime={'version': sys.version, 'gil_disabled': gil_disabled()})
     arguments = (v2a, year, affiliation_map, excluded, aliases, str(cache_dir), venue_exclusions, credit_types)
-    arguments += ({'umbrellas': umbrellas, 'corrections': corrections, 'research_filter': research_filter},)
+    arguments += ({'umbrellas': umbrellas, 'corrections': corrections},)
     _initialize(*arguments)
     with tempfile.TemporaryDirectory(prefix='ecerankings-aggregation-') as temporary:
         destination = Path(aggregation_cache_dir) if aggregation_cache_dir else Path(temporary)

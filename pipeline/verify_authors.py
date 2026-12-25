@@ -46,6 +46,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aggregation_runtime import available_cpus  # noqa: E402
+from front_matter import is_research  # noqa: E402
 from workkey import record_key, work_key  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -53,7 +54,6 @@ AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
 CACHE_DIR = os.path.join(REPO_ROOT, "cache")
 EXCLUDED_CSV = os.path.join(REPO_ROOT, "data", "excluded-works.csv")
 
-NONRESEARCH_TYPES = {"editorial", "erratum", "letter", "book-review", "peer-review", "retraction", "other"}
 
 AUTHOR_CAP = 100             # OpenAlex returns at most this many authorships per work in list responses
 CAP_MIN_WORKS = 5            # works at the cap before a venue is worth a line...
@@ -124,7 +124,7 @@ def _scan_venue(args):
                 if identity in seen:
                     continue
                 seen.add(identity)
-                if (work.get("type") or "").lower() in NONRESEARCH_TYPES:
+                if not is_research(work, venue):
                     continue
                 if work_key(work, venue, year) in _EXCLUDED:
                     continue

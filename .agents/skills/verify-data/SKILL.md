@@ -35,7 +35,8 @@ Read [phases and severity](references/phases-and-severity.md) for per-phase chec
 | Are bylines right? | `python3.12 pipeline/verify.py --field <id> --phase 5` then `python3.12 pipeline/audit_bylines.py --field <id>` |
 | Where does dropped credit go? | `python3.12 pipeline/dropped_credit.py` |
 | Is the affiliation map trustworthy? | `python3.12 pipeline/adjudication.py check` and `audit_map_sample.py` |
-| Are cached OpenAlex affiliations stale? | `python3.12 pipeline/check_stale_affiliations.py --field <id>` (repair via `refresh_openalex_affiliations.py`) |
+| Are cached OpenAlex affiliations stale? | `python3.12 pipeline/check_stale_affiliations.py --field <id>` (repair via `refresh_openalex_affiliations.py --field <id>`) |
+| Is one paper counted twice, or a correction counted as a paper? | `python3.12 pipeline/find_repeated_papers.py` (all fields; `--fetch-notices` first, `--apply` after reading the proposals) |
 | Did an ML edition meet its gates? | `python3.12 pipeline/harvest_ml.py --venue <v> --year <y> --stage gates` |
 | Would rankings change, and why? | `python3.12 pipeline/compare_aggregates.py --reference <ref> --candidate <cand>` |
 

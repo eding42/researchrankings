@@ -21,6 +21,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from front_matter import length_fields  # noqa: E402
 from source_api import load_env, utc_now as now  # noqa: E402
 if __package__:
     from .workkey import norm_doi
@@ -128,7 +129,7 @@ def trim_work(w):
         })
     out = {"id": w.get("id"), "doi": w.get("doi"), "title": w.get("title"),
            "publication_year": w.get("publication_year"), "type": w.get("type"),
-           "source": "openalex", "authorships": auths}
+           "source": "openalex", **length_fields(w), "authorships": auths}
     for field in ("authors_count", "authorships_count", "is_authors_truncated"):
         if field in w:
             out[field] = w[field]

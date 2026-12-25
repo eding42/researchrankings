@@ -71,6 +71,7 @@ from collections import defaultdict
 from functools import lru_cache
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from front_matter import is_research  # noqa: E402
 from workkey import work_key, record_key  # noqa: E402
 from fields import add_field_argument, get_field  # noqa: E402
 
@@ -127,24 +128,6 @@ def canonical_aliases(aliases):
             name = label or name
         result[start] = (current, name)
     return result
-
-# OpenAlex `type` values that are not research contributions. Skipped outright,
-# because adjusted count is 1/N per author and these skew heavily single-author:
-# 961 of 2,483 editorials and 426 of 470 book reviews have exactly one author,
-# so each hands its institution a full 1.0 -- 4x what an author earns on a
-# 4-author paper. 8,928 credited works corpus-wide, 7,637 of them in flagship
-# venues (nature 21.1% single-author, science 19.2%).
-#
-# "review" is deliberately NOT in this set: review articles are legitimate
-# scholarly contributions and dropping them is a separate decision.
-#
-# This catches only what OpenAlex types correctly. It is NOT sufficient on its
-# own -- 66 single-author science-fiction columns in Science Robotics are all
-# typed `article`. data/excluded-works.csv covers what type cannot.
-NONRESEARCH_TYPES = {
-    "editorial", "erratum", "letter", "book-review",
-    "peer-review", "retraction", "other",
-}
 
 
 def load_aliases():
@@ -312,13 +295,6 @@ def load_umbrellas(field_cfg, path=None):
     return Umbrellas(path)
 
 
-def field_research_filter(field_cfg):
-    if not field_cfg.has_capability("front_matter_filter"):
-        return None
-    from front_matter import is_research_article
-    return is_research_article
-
-
 def find_cached_years(venue_key, cache_dir=None):
     venue_dir = os.path.join(cache_dir or CACHE_DIR, venue_key)
     if not os.path.isdir(venue_dir):
@@ -377,11 +353,8 @@ def resolve_authorship(author, affil_map, aliases, credit_types, *, umbrellas=No
 
 def process_venues(venue_keys, v2a, year_filter, affil_map, excluded=frozenset(),
                    aliases=None, cache_dir=None, venue_exclusions=None, credit_types=None, *, prepared=False, record_paper=None,
-                   umbrellas=None, corrections=None, research_filter=None):
+                   umbrellas=None, corrections=None):
     """Process a list of venue keys and return accumulated results.
-
-    research_filter(work, venue) returns False for front matter that the
-    record's type does not reveal.
 
     Returns: (inst_area_year, inst_venue_year, author_area_year_inst,
               inst_names, author_names, metrics, nested_institutions)
@@ -435,8 +408,7 @@ def process_venues(venue_keys, v2a, year_filter, affil_map, excluded=frozenset()
                     if identity in seen_works:
                         continue
                     seen_works.add(identity)
-                    if (w.get("type") or "").lower() in NONRESEARCH_TYPES or (
-                            research_filter is not None and not research_filter(w, venue_key)):
+                    if not is_research(w, venue_key):
                         nonresearch_works += 1
                         continue
                     if key in excluded:
@@ -686,7 +658,7 @@ def main():
     report = {}
     results = aggregate_venues(venue_keys, v2a, args.year, affil_map, excluded, aliases,
                               cache_dir, venue_exclusions, credit_types=CREDIT_TYPES, umbrellas=umbrellas,
-                              corrections=type_corrections(), research_filter=field_research_filter(field_cfg),
+                              corrections=type_corrections(),
                               workers=args.workers,
                               executor=args.executor, sequential=args.sequential,
                               aggregation_cache_dir=None if args.no_aggregation_cache else args.aggregation_cache_dir,
@@ -745,7 +717,7 @@ def main():
     print(f"Works processed:              {total_works}")
     print(f"Authorship-institution pairs: {total_authorship_pairs}")
     if nonresearch_works:
-        print(f"Skipped non-research types {sorted(NONRESEARCH_TYPES)}: {nonresearch_works}")
+        print(f"Skipped non-research items: {nonresearch_works}")
     if excluded_works:
         print(f"Excluded works (data/excluded-works.csv): {excluded_works}")
     print(f"Dropped (no education inst):  {dropped_no_edu_inst}")

@@ -127,8 +127,10 @@ def apply_metadata_corrections(index, corrections):
     for correction in corrections:
         iid = correction["id"]
         inst = index.get(iid)
-        if (not inst or inst.get("display_name") != correction["display_name"]
-                or inst.get("country_code") != correction["country_code"]
+        if not inst:  # newer than the local index, so no affiliation can map to it
+            continue
+        if (inst.get("display_name") != correction["display_name"]
+                or (inst.get("country_code") or correction["country_code"]) != correction["country_code"]
                 or correction.get("type") not in TYPES
                 or not correction.get("source_url") or not correction.get("evidence")):
             raise ValueError("Institution metadata correction does not match evidenced identity")

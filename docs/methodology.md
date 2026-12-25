@@ -32,7 +32,9 @@ release is in [refresh-runbook.md](refresh-runbook.md).
   separate. Credit follows changes in ownership. A rename or closure within the
   same university preserves its attribution. Individual decisions are recorded
   in `data/institution-umbrellas.json`, and `data/fields.json` lists the fields
-  that use it. The list covers reviewed units. Earth & Space gives units of
+  that use it. The list covers reviewed units. It also redirects an OpenAlex
+  record that is attached to the wrong organisation when at least nine in ten
+  sampled addresses name one university. Earth & Space gives units of
   every credited type their own rows, so labs such as JPL and the Center for
   Astrophysics are ranked by themselves.
 - **Credited institution types** are set per field in `data/fields.json`:
@@ -41,9 +43,15 @@ release is in [refresh-runbook.md](refresh-runbook.md).
   the research. `data/institution-metadata-corrections.json` corrects reviewed
   institutions that OpenAlex gives the wrong type, in every field.
 - **Default window** 2016–2025. Earlier years are cached for history views.
-- **Non-research items** (editorials, news, commentary, prefaces, tributes,
-  translated abstracts) are excluded by type and by `data/excluded-works.csv`.
-  This matters because a single-author item earns a full 1.0.
+- **Non-research items** (editorials, news, commentary, corrections, prefaces,
+  tributes, translated abstracts) do not count, because a single-author item
+  would earn a full 1.0. `pipeline/front_matter.py` applies one test in every
+  field: OpenAlex type, title, the journal's own numbering of research papers,
+  and length for journals that mix short items in. Review articles count.
+- **Each paper counts once.** `data/excluded-works.csv` lists single works left
+  out, including corrections that reuse the title of the paper they correct and
+  second records of one paper. `pipeline/find_repeated_papers.py` proposes them;
+  papers that share a title but not a length or reference list stay.
 
 ## Attribution at time of publication
 
