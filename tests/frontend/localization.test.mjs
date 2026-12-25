@@ -360,7 +360,7 @@ test('candidate locale renders and retains ranking filters', {
   assert.equal(await page.locator('#year-from').inputValue(), '2020');
   assert.deepEqual(await page.locator('.inst-row .inst').evaluateAll(items => items.map(item => item.dataset.id)), rows);
   const prefix = `http://ece.test/${reviewedLocale.toLowerCase()}`;
-  const pageTemplates = new Map([
+  const pageTemplates = [
     ['/methodology', '.formula'],
     ['/coverage', '#venues .cov'],
     ['/institution/', '.inst-index a'],
@@ -369,7 +369,7 @@ test('candidate locale renders and retains ranking filters', {
     ['/', '#ranking-table', 'https://earthspacerankings.eding.dev'],
     ['/methodology', '.formula', 'https://earthspacerankings.eding.dev'],
     ['/coverage', '#venues li', 'https://earthspacerankings.eding.dev'],
-  ]);
+  ];
   for (const [route, content, origin = 'http://ece.test'] of pageTemplates) {
     const response = await page.goto(origin + '/' + reviewedLocale.toLowerCase() + route);
     assert.equal(response.status(), 200);
