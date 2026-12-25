@@ -79,7 +79,9 @@ Copying every child link is unsafe:
 12. A government laboratory run by one university, alone or with a
     non-university partner, counts for that university. Laboratories run by a
     group of universities or by a university system (Fermilab, Los Alamos,
-    Lawrence Berkeley) stay separate.
+    Lawrence Berkeley) stay separate. ICFO counts for Universitat
+    Politècnica de Catalunya, which founded it with the Catalan government and
+    sits on its board (maintainer decision, 2026-12-25).
 13. A joint research centre, including each Australian Research Council centre of
     excellence, is split evenly between its member universities.
 

@@ -701,5 +701,14 @@
     "source_url": "https://www.lsuhs.edu/",
     "evidence": "Separately accredited LSU campus that awards its own degrees. OpenAlex types it as healthcare.",
     "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I4210132884",
+    "display_name": "Barcelona Institute of Science and Technology",
+    "country_code": "ES",
+    "type": "nonprofit",
+    "source_url": "https://bist.eu/talent/master-phd/",
+    "evidence": "BIST is a foundation that groups seven independent research centres and awards no degrees of its own: its master's degree is issued by Universitat Pompeu Fabra and its doctoral fellows take their degrees at partner universities. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
   }
 ]

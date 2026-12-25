@@ -52398,6 +52398,21 @@
       "evidence_url": "https://www.bnl.gov/about/bsa.php",
       "basis": "government laboratory run by a university, user decision 2026-12-24",
       "note": "Run for the US Department of Energy by Brookhaven Science Associates, a partnership of Stony Brook University and Battelle."
+    },
+    {
+      "unit_id": "https://openalex.org/I179630473",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I9617848",
+          "name": "Universitat Politècnica de Catalunya",
+          "country": "ES"
+        }
+      ],
+      "evidence_url": "https://www.icfo.eu/about-icfo/",
+      "basis": "user decision 2026-12-25",
+      "note": "Founded in 2002 by the Government of Catalonia and Universitat Politècnica de Catalunya, which both sit on its board of trustees."
     }
   ]
 }
