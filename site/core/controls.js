@@ -5,11 +5,10 @@ import { localRegion, preference, showOffer, th, tr, uiLocale, uiRegions } from 
 import { $, app, countryName, CURRENT_YEAR, esc, isPartialYear } from './state.js';
 
 export function renderRegionOptions() {
-  const counts = new Map();
-  for (const meta of Object.values(app.institutions)) {
-    if (meta.country) counts.set(meta.country, (counts.get(meta.country) || 0) + 1);
-  }
-  const countries = [...counts.keys()]
+  const codes = app.countries
+    ? [...new Set(app.countries.filter(Boolean))]
+    : [...new Set(Object.values(app.institutions).map((meta) => meta.country).filter(Boolean))];
+  const countries = codes
     .map((cc) => ({ cc, name: countryName(cc) }))
     .sort((a, b) => a.name.localeCompare(b.name, uiLocale));
   const sel = $('region');

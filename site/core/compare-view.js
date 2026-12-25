@@ -1,6 +1,7 @@
 // Side-by-side comparison of up to four schools.
 
 import { renderComparison, compareSchools, searchOptions, ALL_AREAS } from './comparison.js';
+import { ensureFullInstitutions } from './data.js';
 import { createYearStrip } from './year-strip.js';
 import { findInstitutions, renderTable, setStatus } from './table.js';
 import { $, app, COMPARE_MAX, esc, fmt1, hashInstitutions, hashParams, isPartialYear, writeHash } from './state.js';
@@ -16,14 +17,14 @@ export function readComparisonHash() {
   app.compare.area = app.sel.areas.includes(params.get('compare-area')) ? params.get('compare-area') : null;
 }
 
-function setComparisonMode(mode, onModeChange) {
+function setComparisonMode(mode) {
   if (!app.sel) return;
   if (mode !== 'compare') stopComparisonPlayback();
+  else if (!app.fullInstitutions) void ensureFullInstitutions().catch(() => {});
   app.compare.mode = mode;
   updateComparison();
   if (mode === 'rankings') renderTable();
   writeHash(app.sel);
-  onModeChange();
 }
 
 // Redraw after the chosen schools changed. A year and area need two schools.
@@ -32,6 +33,11 @@ function schoolsChanged() {
     stopComparisonPlayback();
     app.compare.year = null;
     app.compare.area = null;
+  }
+  if (app.result?.fromBootstrap && app.compare.ids.some((id) => !app.bootstrap?.instSet.has(id))) {
+    writeHash(app.sel);
+    app.refresh?.();
+    return;
   }
   renderTable();
   updateComparison();
@@ -81,6 +87,12 @@ function renderComparisonSearchResults(slot, query) {
   const ranked = app.result.rows.map(r => ({ id: r.id, name: r.name }));
   let candidates = findInstitutions(ranked, query || '').slice(0, query?.trim() ? 15 : 10);
   if (query?.trim() && candidates.length < 10) {
+    if (!app.fullInstitutions && app.bootstrap) {
+      ensureFullInstitutions().then(() => {
+        const input = $(`compare-search-${slot}`);
+        if (input && input.value === query) renderComparisonSearchResults(slot, query);
+      }).catch(() => {});
+    }
     // Institutions outside the current selection can still be compared.
     const seen = new Set(ranked.map(r => r.id));
     const rest = Object.entries(app.institutions).filter(([id]) => !seen.has(id)).map(([id, meta]) => ({ id, name: meta.name || id }));
@@ -113,13 +125,13 @@ function schoolSearchKey(e, isInput) {
   e.preventDefault();
 }
 
-export function bindComparisonEvents(onModeChange = () => {}) {
-  $('view-rankings').addEventListener('click', () => setComparisonMode('rankings', onModeChange));
-  $('view-compare').addEventListener('click', () => setComparisonMode('compare', onModeChange));
+export function bindComparisonEvents() {
+  $('view-rankings').addEventListener('click', () => setComparisonMode('rankings'));
+  $('view-compare').addEventListener('click', () => setComparisonMode('compare'));
   $('comparison-tray').addEventListener('click', e => {
     const remove = e.target.closest('[data-remove-school]');
     if (remove) toggleComparisonSchool(remove.dataset.removeSchool);
-    if (e.target.closest('[data-open-comparison]')) setComparisonMode('compare', onModeChange);
+    if (e.target.closest('[data-open-comparison]')) setComparisonMode('compare');
     if (e.target.closest('[data-clear-comparison]')) clearComparison();
   });
   const panel = $('comparison-view');
@@ -259,7 +271,7 @@ export function updateComparison(preserveControls = false) {
   $('comparison-tray').innerHTML = names.map((name, i) => `<span class="compare-chip">${esc(name)}<button type="button" data-remove-school="${esc(app.compare.ids[i])}" aria-label="${th('Remove {name} from comparison', { name })}">×</button></span>`).join('')
     + (names.length ? (names.length >= 2 ? `<button type="button" class="link" data-open-comparison>${th('Compare →')}</button> ` : '') + `<button type="button" class="link" data-clear-comparison>${th('Clear')}</button>` : '');
   const panel = $('comparison-view');
-  if (!app.result || app.result.regional) {
+  if (!app.result) {
     panel.innerHTML = '';
     return;
   }

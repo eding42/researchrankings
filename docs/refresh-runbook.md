@@ -321,9 +321,11 @@ npx wrangler pages deploy dist --project-name ecerankings --branch main
 ```
 
 `prerender_site.mjs` writes the default ranking into `site/index.html`, one page per
-ranked institution under `site/institution/`, and `site/sitemap.xml`; commit the
-result with the data. The packager refuses an `index.html` built from other data.
-Only ECE is prerendered. The ECE package includes the `biology/` and
+ranked institution under `site/institution/`, and `site/sitemap.xml`. It also writes
+a compact copy of each field's default US view (`bootstrap.json` in `site/`,
+`site/biology/` and `site/earth-space/`), so run it after a release in any field and
+commit the result with the data. The packager refuses an `index.html` or
+`bootstrap.json` built from other data. Only ECE has prerendered pages. The ECE package includes the `biology/` and
 `earth-space/` sites. For every field the packager requires a passing release
 manifest whose hashes match each published data file, publishes the same data
 layout (registry, institutions, manifest, per-area and per-venue JSON), excludes

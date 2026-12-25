@@ -7,6 +7,7 @@ import { localizedPage, setupLanguageMenu, sharedPageAsset, uiLocale } from '../
 setupLanguageMenu({ suggest: false });
 initRankingsApp({
   dataPath: sharedPageAsset('data/'),
+  bootstrapPath: sharedPageAsset('bootstrap.json'),
   fieldId: 'earth-space',
   exportPrefix: 'earthspacerankings',
   methodologyHref: uiLocale === 'en' ? 'methodology.html' : localizedPage('/earth-space/methodology.html'),
