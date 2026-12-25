@@ -435,6 +435,7 @@ table.breakdown tr.zero { color: var(--faint); }
   table.breakdown th:nth-child(2) { width: 15%; }
   table.breakdown .num { padding-left: 4px; }
   table.breakdown thead th { white-space: normal; }
+  .breakdown thead abbr[data-metric="adj-count"]:lang(hi) { white-space: normal; }
 
   .site-footer { margin-top: 32px; }
   .site-footer .wrap { padding-bottom: max(24px, env(safe-area-inset-bottom)); }
