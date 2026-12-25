@@ -39,13 +39,32 @@ def name_key(name):
     return re.sub(r'[^a-z0-9]', '', ''.join(c for c in text if not unicodedata.combining(c)).lower())
 
 
+def first_and_family(name):
+    parts = re.findall(r"[^\W\d_]+", ''.join(
+        c for c in unicodedata.normalize('NFKD', name or '') if not unicodedata.combining(c)).lower())
+    return (parts[0], parts[-1]) if len(parts) > 1 else None
+
+
+def same_short_name(a, b):
+    """Same family name, and one given name begins the other: "G. Carraro", "Giovanni Carraro"."""
+    return bool(a and b and a[1] == b[1] and (a[0].startswith(b[0]) or b[0].startswith(a[0])))
+
+
 def publisher_evidence(item, reference):
-    """Attach affiliations only after a unique full-name match at the same slot."""
+    """Attach affiliations only after a unique name match at the same slot.
+
+    Astronomy journals print initials, so "G. Carraro" matches "Giovanni Carraro"
+    when no other author of the paper could be meant.
+    """
     authors = reference.get('author') or []
     i = item['author_index']
-    names = [name_key(' '.join(filter(None, [a.get('given'), a.get('family') or a.get('name')]))) for a in authors]
-    expected = name_key(item['author_name'])
-    if not expected or len(authors) != item['author_count'] or i >= len(authors) or names[i] != expected or names.count(expected) != 1:
+    printed = [' '.join(filter(None, [a.get('given'), a.get('family') or a.get('name')])) for a in authors]
+    names = [name_key(name) for name in printed]
+    expected, short = name_key(item['author_name']), first_and_family(item['author_name'])
+    shorts = [same_short_name(short, first_and_family(name)) for name in printed]
+    same = i < len(authors) and ((names[i] == expected and names.count(expected) == 1)
+                                 or (shorts[i] and shorts.count(True) == 1))
+    if not expected or len(authors) != item['author_count'] or not same:
         return {'status': 'byline_mismatch', 'publisher_names': names}
     raw = [a.get('name') for a in authors[i].get('affiliation') or [] if a.get('name')]
     return {'status': 'evidence' if raw else 'no_affiliations', 'raw_affiliations': raw}
