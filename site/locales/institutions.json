@@ -481,5 +481,26 @@
       "aliases": [],
       "source": "https://bogazici.edu.tr/"
     }
+  },
+  "https://openalex.org/I23946033": {
+    "fa": {
+      "name": "دانشگاه تهران",
+      "aliases": [],
+      "source": "https://ut.ac.ir/fa"
+    }
+  },
+  "https://openalex.org/I158248296": {
+    "fa": {
+      "name": "دانشگاه صنعتی امیرکبیر",
+      "aliases": [],
+      "source": "https://aut.ac.ir/"
+    }
+  },
+  "https://openalex.org/I170013655": {
+    "fa": {
+      "name": "دانشگاه صنعتی اصفهان",
+      "aliases": [],
+      "source": "https://www.iut.ac.ir/fa"
+    }
   }
 }

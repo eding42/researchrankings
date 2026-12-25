@@ -23,7 +23,7 @@ import {
   $, app, CURRENT_YEAR, DEFAULT_CONFIG, esc, fmtInt, hashInstitutions, hashParams, isPartialYear, PAGE_SIZE,
   readHash, writeHash,
 } from './state.js';
-import { th, tr, uiAreas, uiClusters, uiLocale } from './localization.js';
+import { th, tr, uiAreas, uiClusters, formatLocale } from './localization.js';
 
 // ---- Start -----------------------------------------------------------------
 
@@ -98,7 +98,7 @@ function applyManifest(m) {
   const label = $('data-stamp');
   const displayedDate = label.dataset.localizedDate || stamp;
   if (displayedDate && !label.hasAttribute('data-deployed')) {
-    const date = new Date(displayedDate).toLocaleString(uiLocale, {
+    const date = new Date(displayedDate).toLocaleString(formatLocale, {
       month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric',
       timeZoneName: 'short', timeZone: 'America/Los_Angeles',
     });

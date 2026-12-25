@@ -34,7 +34,7 @@ button.inst-compare:disabled { color:var(--faint); }
 .compare-search-results { margin-top:4px; max-height:232px; overflow-y:auto; background:var(--bg); border:1px solid var(--rule); border-radius:3px; padding:2px 0; }
 .compare-add .compare-search-results { display:none; position:absolute; left:0; right:0; z-index:5; box-shadow:0 8px 20px rgb(0 0 0 / .12); }
 .compare-add:focus-within .compare-search-results { display:block; }
-.compare-search-item { display:flex; align-items:baseline; justify-content:space-between; gap:8px; width:100%; padding:6px 10px; border:0; background:none; border-radius:0; text-align:left; font-size:13px; line-height:1.35; }
+.compare-search-item { display:flex; align-items:baseline; justify-content:space-between; gap:8px; width:100%; padding:6px 10px; border:0; background:none; border-radius:0; text-align:start; font-size:13px; line-height:1.35; }
 .compare-search-item:hover:not(:disabled), .compare-search-item:focus { background:var(--hover); outline:none; }
 .compare-search-item.selected { font-weight:600; color:var(--link); }
 .compare-search-name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -46,10 +46,10 @@ button.inst-compare:disabled { color:var(--faint); }
 .compare-time { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; font-size:13px; }
 .compare-time button { font-size:13px; white-space:nowrap; }
 .compare-time .ys { flex:1 1 100%; order:9; margin-top:12px; --ys-height:52px; }
-.compare-time output { min-width:5.5em; margin-left:auto; text-align:right; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; }
+.compare-time output { min-width:5.5em; margin-inline-start:auto; text-align:end; font-size:15px; font-weight:600; font-variant-numeric:tabular-nums; }
 .compare-period { padding:4px 10px; background:none; }
 .compare-period.active { color:var(--link); border-color:var(--link); background:var(--hover); }
-.compare-play { padding:4px 0; background:none!important; border:0; color:var(--muted); min-width:4em; text-align:left; }
+.compare-play { padding:4px 0; background:none!important; border:0; color:var(--muted); min-width:4em; text-align:start; }
 .compare-play:hover:not(:disabled), .compare-play[aria-pressed="true"] { color:var(--link); }
 
 /* Area rows: name | share of combined count | one value per school */
@@ -58,21 +58,21 @@ button.inst-compare:disabled { color:var(--faint); }
 .compare-head { padding:0 10px 6px; border-bottom:1px solid var(--rule); font-size:13px; font-weight:600; color:var(--text-2); }
 .compare-key { display:flex; justify-content:flex-end; }
 .compare-key i { width:16px; height:3px; border-radius:2px; background:var(--series); }
-.compare-area { --row-bg:var(--bg); width:100%; text-align:left; background:var(--row-bg); border:0; border-bottom:1px solid var(--rule); border-radius:0; padding:5px 10px; transition:background-color .15s; }
+.compare-area { --row-bg:var(--bg); width:100%; text-align:start; background:var(--row-bg); border:0; border-bottom:1px solid var(--rule); border-radius:0; padding:5px 10px; transition:background-color .15s; }
 .compare-area:hover:not(:disabled), .compare-area.selected { --row-bg:var(--hover); background:var(--row-bg); }
 .compare-area-name { font-size:14px; line-height:1.4; }
 .compare-area.selected .compare-area-name { font-weight:600; }
-.compare-value { text-align:right; font-size:14px; font-variant-numeric:tabular-nums; }
+.compare-value { text-align:end; font-size:14px; font-variant-numeric:tabular-nums; }
 .compare-value.lead { font-weight:600; }
 .compare-track { position:relative; display:flex; height:8px; border-radius:4px; overflow:hidden; }
 .compare-seg { min-width:0; flex-basis:0; flex-shrink:1; background:var(--series); }
 .compare-seg.zero { display:none; }
-.compare-seg:not(.zero) ~ .compare-seg:not(.zero) { border-left:2px solid var(--row-bg); }
+.compare-seg:not(.zero) ~ .compare-seg:not(.zero) { border-inline-start:2px solid var(--row-bg); }
 .compare-track.pair::after { content:''; position:absolute; left:calc(50% - .5px); top:0; bottom:0; width:1px; background:var(--text); opacity:.5; }
 .compare-track.compare-no-output { height:auto; overflow:visible; justify-content:center; font-size:12px; color:var(--muted); }
 .compare-track.compare-no-output::after { display:none; }
 .compare-show-areas { display:block; margin:10px 10px 0; font-size:13px!important; }
-.compare-show-areas span { margin-left:5px; }
+.compare-show-areas span { margin-inline-start:5px; }
 
 /* Year chart */
 .compare-history { margin-top:28px; }
@@ -107,15 +107,15 @@ button.inst-compare:disabled { color:var(--faint); }
  .compare-school h3 { font-size:15px; }
  .compare-search-item { min-height:44px; }
  .compare-school-edit summary, .compare-remove { display:inline-flex; align-items:center; min-height:44px; }
- .compare-time output { order:-1; flex:1 1 100%; text-align:left; }
- .compare-reset { margin-left:auto; }
+ .compare-time output { order:-1; flex:1 1 100%; text-align:start; }
+ .compare-reset { margin-inline-start:auto; }
  .compare-areas { --value-w:46px; }
  .compare-head, .compare-area { grid-template-columns:minmax(0,1fr) var(--values); column-gap:8px; }
  .compare-head>span:nth-child(2) { display:none; }
- .compare-head, .compare-history h3 { padding-left:0; padding-right:0; }
+ .compare-head, .compare-history h3 { padding-inline-start:0; padding-inline-end:0; }
  .compare-area { row-gap:4px; padding:8px 0; }
  .compare-area-name { grid-column:1/-1; }
- .compare-show-areas { margin-left:0; }
+ .compare-show-areas { margin-inline-start:0; }
 }
 @media(prefers-reduced-motion:no-preference) {
  .compare-panel { animation:compare-reveal .3s ease-out; }
@@ -125,3 +125,9 @@ button.inst-compare:disabled { color:var(--faint); }
 
 /* Total over the selected areas, set apart from the per-area rows. */
 .compare-overall { font-weight:600; border-bottom:1px solid var(--rule-strong); }
+
+/* The date range keeps its chronological reading order. */
+html[dir="rtl"] .compare-time output { direction: ltr; text-align: left; }
+@media (max-width: 600px) {
+ html[dir="rtl"] .compare-time output { text-align: right; }
+}

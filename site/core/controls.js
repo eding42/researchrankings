@@ -1,7 +1,7 @@
 // The filter form: region, years, research areas and their venues.
 
 import { REGIONS, shortVenueName } from './rank.js';
-import { localRegion, preference, showOffer, th, tr, uiLocale, uiRegions } from './localization.js';
+import { localRegion, preference, showOffer, th, tr, uiLocale, uiRegions, nextTriangle } from './localization.js';
 import { $, app, countryName, CURRENT_YEAR, esc, isPartialYear } from './state.js';
 
 export function renderRegionOptions() {
@@ -90,7 +90,7 @@ export function renderAreaGroups() {
         `<label for="area-${esc(a.id)}">${esc(a.name)}</label>` +
         (venues.length ? `<button type="button" class="area-venues-toggle" data-area-toggle="${esc(a.id)}" ` +
           `aria-expanded="${isOpen}" aria-controls="${vListId}" ` +
-          `aria-label="${th('{area} venues', { area: a.name })}">${isOpen ? '▾' : '▸'}</button>` : '') +
+          `aria-label="${th('{area} venues', { area: a.name })}">${isOpen ? '▾' : nextTriangle}</button>` : '') +
         `</div>`;
       // syncControls() sets which boxes are checked.
       if (venues.length && isOpen) {

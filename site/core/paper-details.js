@@ -1,9 +1,9 @@
-import { th, tr, uiLocale } from './localization.js';
+import { th, tr, formatLocale } from './localization.js';
 import { reportUrl } from './rank.js';
 
 const PAGE_SIZE = 50;
-const countFormat = new Intl.NumberFormat(uiLocale);
-const creditFormat = new Intl.NumberFormat(uiLocale, { maximumFractionDigits: 6 });
+const countFormat = new Intl.NumberFormat(formatLocale);
+const creditFormat = new Intl.NumberFormat(formatLocale, { maximumFractionDigits: 6 });
 
 function sourceUrl(identity, source) {
   if (identity.startsWith('doi:')) {
@@ -22,8 +22,8 @@ function paperItem(entry, { name, id, area, year, venueNames, esc }) {
   const report = reportUrl({ name, id, page: location.href, paper: { identity, title, venue, year, area } });
   const item = document.createElement('li');
   item.innerHTML =
-    `<div class="paper-title">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label)}</div>` +
-    `<div class="paper-meta">${esc(venueNames.get(venue) || venue)} · ${th('{credit} credit', { credit: creditFormat.format(credit) })}</div>` +
+    `<div class="paper-title" dir="auto">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label)}</div>` +
+    `<div class="paper-meta"><bdi>${esc(venueNames.get(venue) || venue)}</bdi> · ${th('{credit} credit', { credit: creditFormat.format(credit) })}</div>` +
     (authors.length ? `<div class="paper-authors">${th('Credited authors: {authors}', { authors: authors.join(', ') })}</div>` : '') +
     `<a class="paper-report" href="${esc(report)}" target="_blank" rel="noopener"><span aria-hidden="true">${th('Report a problem')}</span><span class="visually-hidden">${th('Report a problem with {title}', { title: label })}</span></a>`;
   return item;
@@ -42,7 +42,7 @@ export function openPaperDetails(options) {
     <header>
       <h2 id="paper-dialog-title">${th('{area} papers', { area: areaName })}</h2>
       <button type="button" class="paper-close" autofocus>${th('Close')}</button>
-      <p>${esc(displayName)}${rangeSummary}</p>
+      <p><bdi>${esc(displayName)}</bdi>${rangeSummary}</p>
     </header>
     <div class="paper-controls">
       <label>${th('Year')} <select>${years.map(year => `<option>${year}</option>`).join('')}</select></label>
