@@ -45,23 +45,26 @@ jobs:
           node-version: "22"
 
       - name: Package
-        run: python3 pipeline/package_site.py --out "$RUNNER_TEMP/dist"
+        run: python3 pipeline/package_site.py --all-fields --out "$RUNNER_TEMP/dist"
 
-      - name: Deploy to Cloudflare Pages
+      # The ECE site redirects the old /biology/ and /earth-space/ addresses, so
+      # it is deployed only after both of those sites serve this commit.
+      - name: Deploy each site to Cloudflare Pages and confirm it serves this commit
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: >
-          npx --yes wrangler@4.168.0 pages deploy "$RUNNER_TEMP/dist"
-          --project-name ecerankings --branch main
-          --commit-hash "$GITHUB_SHA" --commit-dirty=false
-
-      - name: Confirm the live site serves this commit
         run: |
-          for attempt in 1 2 3 4 5 6; do
-            live=$(curl -fsS "https://ecerankings.eding.dev/version.json?ci=$GITHUB_RUN_ID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["source_revision"])' || true)
-            [ "$live" = "$GITHUB_SHA" ] && { echo "Live at $live"; exit 0; }
-            sleep 10
-          done
-          echo "::error::Live site reports ${live:-nothing}, expected $GITHUB_SHA"
-          exit 1
+          publish() {
+            npx --yes wrangler@4.168.0 pages deploy "$RUNNER_TEMP/dist/$1" \
+              --project-name "$2" --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=false
+            for attempt in 1 2 3 4 5 6; do
+              live=$(curl -fsS "https://$2.eding.dev/version.json?ci=$GITHUB_RUN_ID" | python3 -c 'import json,sys; print(json.load(sys.stdin)["source_revision"])' || true)
+              [ "$live" = "$GITHUB_SHA" ] && { echo "$2 is live at $live"; return; }
+              sleep 10
+            done
+            echo "::error::$2 reports ${live:-nothing}, expected $GITHUB_SHA"
+            exit 1
+          }
+          publish biology biologyrankings
+          publish earth-space earthspacerankings
+          publish ece ecerankings

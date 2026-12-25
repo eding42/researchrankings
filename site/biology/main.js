@@ -2,7 +2,7 @@
 // Boots the shared rankings engine with Biology-specific parameters.
 
 import { initRankingsApp } from '../core/engine.js';
-import { localizedPage, setupLanguageMenu, sharedPageAsset, uiLocale } from '../core/localization.js';
+import { setupLanguageMenu, sharedPageAsset } from '../core/localization.js';
 
 setupLanguageMenu({ suggest: false });
 initRankingsApp({
@@ -11,7 +11,7 @@ initRankingsApp({
   unitNamesPath: sharedPageAsset('unit-names.json'),
   fieldId: 'biology',
   exportPrefix: 'biorankings',
-  methodologyHref: uiLocale === 'en' ? '../methodology.html' : localizedPage('/methodology.html'),
+  methodologyHref: document.querySelector('link[rel="help"]').href,
   hasSectorFilter: false,
   hasPrerenderedTable: false,
 });
