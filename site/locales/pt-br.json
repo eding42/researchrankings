@@ -1,7 +1,7 @@
 {
   "language": "pt-BR",
   "name": "Português (Brasil)",
-  "status": "pilot",
+  "status": "published",
   "localRegion": "BR",
   "messages": {
     "(partial)": "(parcial)",
@@ -71,7 +71,7 @@
     "ECERankings: Electrical & Computer Engineering Rankings": "ECERankings: ranking em engenharia elétrica e de computação",
     "ECERankings: research output of electrical and computer engineering institutions": "ECERankings: produção científica de instituições de engenharia elétrica e de computação",
     "EE/ECE regular and in-residence appointments; courtesy excluded.": "Vínculos docentes regulares e in-residence em engenharia elétrica ou de computação, excluídos os vínculos de cortesia.",
-    "Each paper is worth 1, split evenly among its authors and their institutions.": "Cada artigo vale 1, dividido igualmente entre os autores e distribuído entre suas instituições.",
+    "Each paper is worth 1, split evenly among its authors and their institutions.": "Cada artigo vale 1, dividido igualmente entre os autores e, em partes iguais, entre suas instituições.",
     "Each paper is worth 1, split evenly among its authors. An author's share goes to the institutions they listed on that paper, split evenly if there are several. The sum is an institution's adjusted count. Institutions with an adjusted count below 1 are hidden by default. Ranks still include them.": "Cada artigo vale 1, dividido igualmente entre os autores. A parte de cada autor é atribuída às instituições que ele indicou no artigo, em partes iguais se houver mais de uma. A soma é a contagem ajustada da instituição. Por padrão, instituições com contagem ajustada inferior a 1 ficam ocultas. Elas continuam incluídas no cálculo das posições.",
     "Each year ranked separately using the {scope}.": "Posições calculadas separadamente para cada ano, considerando {scope}.",
     "Earth, Planetary & Space Sciences Rankings": "Ranking em ciências da Terra, planetárias e espaciais",
@@ -249,7 +249,7 @@
     "{heading}, sort by largest gain": "{heading}, ordenar pelos maiores avanços",
     "{name} ECE research ranking{brand}": "{name} no ranking de pesquisa em engenharia elétrica e de computação{brand}",
     "{name} annual ranking, {years}": "{name}: posição anual, {years}",
-    "{name} ranks #{rank} of {count} US institutions in electrical and computer engineering research, {first}–{last}, with its rank in each research area and year.": "{name} ocupa a posição {rank} entre {count} instituições dos EUA em pesquisa em engenharia elétrica e de computação, {first}–{last}, com seu desempenho por área de pesquisa e por ano.",
+    "{name} ranks #{rank} of {count} US institutions in electrical and computer engineering research, {first}–{last}, with its rank in each research area and year.": "{name} ocupa a posição {rank} entre {count} instituições dos EUA em pesquisa em engenharia elétrica e de computação, {first}–{last}, com sua posição por área de pesquisa e por ano.",
     "{name}: US rank by year. {ranks}": "{name}: posição nos EUA por ano. {ranks}",
     "{name}: annual rank, {years}": "{name}: posição anual, {years}",
     "{selected} of {total}": "{selected} de {total}",
@@ -313,8 +313,8 @@
     "Earth & Planetary": "Terra e planetas"
   },
   "regions": {
-    "northern-america": "América do Norte",
-    "latin-america": "América Latina",
+    "northern-america": "América do Norte (EUA e Canadá)",
+    "latin-america": "América Latina e Caribe",
     "europe": "Europa",
     "asia": "Ásia",
     "africa": "África",

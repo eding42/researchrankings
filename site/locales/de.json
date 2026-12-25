@@ -1,7 +1,7 @@
 {
   "language": "de",
   "name": "Deutsch",
-  "status": "pilot",
+  "status": "published",
   "localRegion": "DE",
   "messages": {
     "(partial)": "(unvollständig)",
@@ -313,8 +313,8 @@
     "Earth & Planetary": "Erde und Planeten"
   },
   "regions": {
-    "northern-america": "Nordamerika",
-    "latin-america": "Lateinamerika",
+    "northern-america": "Nordamerika (USA und Kanada)",
+    "latin-america": "Lateinamerika und Karibik",
     "europe": "Europa",
     "asia": "Asien",
     "africa": "Afrika",

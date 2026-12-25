@@ -39,8 +39,10 @@ COUNT = r'[\d,]+'
 DISPLAY_NUMBER = re.compile(r'(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?')
 # Match the display grouping of the supported comma-decimal locales.
 DISPLAY_NUMBER_FORMATS = {
-    'id': ('.', 4), 'it': ('.', 5), 'nl': ('.', 4),
-    'pl': ('\N{NO-BREAK SPACE}', 5), 'uk': ('\N{NO-BREAK SPACE}', 4), 'vi': ('.', 4),
+    **dict.fromkeys(('de', 'id', 'nl', 'pt-BR', 'tr', 'vi'), ('.', 4)),
+    **dict.fromkeys(('es', 'it'), ('.', 5)),
+    **dict.fromkeys(('ru', 'uk'), ('\N{NO-BREAK SPACE}', 4)),
+    'pl': ('\N{NO-BREAK SPACE}', 5), 'fr': ('\N{NARROW NO-BREAK SPACE}', 4),
 }
 PAGE_PATTERNS = (
     (rf'Years covered: {YEAR_RANGE}', 'Years covered: {first}–{last}'),

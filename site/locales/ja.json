@@ -1,7 +1,7 @@
 {
   "language": "ja",
   "name": "日本語",
-  "status": "pilot",
+  "status": "published",
   "localRegion": "JP",
   "messages": {
     "(partial)": "（集計途中）",
@@ -313,8 +313,8 @@
     "Earth & Planetary": "地球・惑星"
   },
   "regions": {
-    "northern-america": "北アメリカ",
-    "latin-america": "ラテンアメリカ",
+    "northern-america": "北アメリカ（米国・カナダ）",
+    "latin-america": "ラテンアメリカ・カリブ海",
     "europe": "ヨーロッパ",
     "asia": "アジア",
     "africa": "アフリカ",
