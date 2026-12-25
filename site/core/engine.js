@@ -77,6 +77,7 @@ export async function init(config = {}) {
   }
   readComparisonHash();
   readOpenHash();
+  $('ranking-body').dataset.initialized = '';
 
   renderRegionOptions();
   offerLocalRegion();
@@ -167,7 +168,9 @@ function toggleVenue(areaId, venueKey, isChecked) {
 }
 
 function bindStaticEvents() {
-  bindComparisonEvents();
+  bindComparisonEvents(() => {
+    if (app.result?.regional && app.compare.mode === 'compare') update();
+  });
   bindHeaderTooltips(app.config.methodologyHref);
   $('ranking-table').addEventListener('click', (e) => {
     if (e.target.closest('button[data-sort="trend"]')) cycleTrendSort();
@@ -268,7 +271,7 @@ function bindStaticEvents() {
       return;
     }
     const b = e.target.closest('button.inst');
-    if (!b) return;
+    if (!b || !app.sel) return;
     const id = b.dataset.id;
     toggleIn(app.expanded, id);
     renderTable();
@@ -304,6 +307,18 @@ function bindStaticEvents() {
 
 // ---- Update cycle ----------------------------------------------------------
 
+async function loadDefaultRanking(sel) {
+  const file = $('ranking-body').dataset.defaultUs;
+  if (!file || sel.region !== 'US' || encodeState(sel, app.defaults) || app.compare.mode === 'compare') return null;
+  try {
+    const { areas, extent } = await fetchJson(app.config.dataPath + file);
+    const data = new Map(sel.areas.map(id => [id, areas[id].map(([i, n, y, p, a]) => ({ i, n, y, p, a }))]));
+    return { data, extent };
+  } catch {
+    return null;
+  }
+}
+
 async function update() {
   document.querySelector('.paper-dialog[open]')?.close();
   stopComparisonPlayback();
@@ -328,27 +343,30 @@ async function update() {
   setBusy(true);
 
   try {
-    const settled = await Promise.allSettled(sel.areas.map((id) => loadAreaData(id, sel)));
+    let regional = await loadDefaultRanking(sel);
+    if (run !== app.runId) return;
+    if (app.compare.mode === 'compare') regional = null;
+    const settled = regional ? [] : await Promise.allSettled(sel.areas.map((id) => loadAreaData(id, sel)));
     // A newer selection owns the busy state from here on.
     if (run !== app.runId) return;
     setBusy(false);
 
-    const failed = sel.areas.filter((id, i) => settled[i].status === 'rejected');
+    const failed = regional ? [] : sel.areas.filter((id, i) => settled[i].status === 'rejected');
     if (failed.length) {
       clearResult();
       showAreaError(failed);
       return;
     }
 
-    const activeData = new Map(sel.areas.map((id, i) => [id, settled[i].value]));
-    const ext = yearExtent(activeData);
+    const activeData = regional?.data ?? new Map(sel.areas.map((id, i) => [id, settled[i].value]));
+    const ext = regional?.extent ?? yearExtent(activeData);
     if (ext && (!app.extent || ext.min !== app.extent.min || ext.max !== app.extent.max)) {
       app.extent = ext;
       renderYearOptions();
     }
 
     const rows = computeRankings(sel, activeData, app.institutions);
-    app.result = { sel, rows, data: activeData, windows: trendWindows(sel, app.latestComplete) };
+    app.result = { sel, rows, data: activeData, regional: Boolean(regional), windows: trendWindows(sel, app.latestComplete) };
     app.shown = PAGE_SIZE;
     if (!app.result.windows && isTrendSort()) app.sort = 'score';
     renderYearStrip(sel, activeData);

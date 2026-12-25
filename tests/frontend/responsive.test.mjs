@@ -197,6 +197,19 @@ for (const name of (process.env.ECE_BROWSERS || 'chromium').split(',')) {
           if (broken && route.request().url().endsWith('/circuits.json')) return route.fulfill({ body: '[null]' });
           return serveSite(route);
         });
+        delay = 800;
+        const earlyErrors = [];
+        slow.on('pageerror', error => earlyErrors.push(error.message));
+        await slow.goto('http://ece.test/');
+        const first = slow.locator('#ranking-body button.inst').first();
+        assert.notEqual(await slow.locator('#ranking-table').getAttribute('aria-busy'), 'false');
+        await first.click();
+        await ready(slow);
+        assert.equal(await first.getAttribute('aria-expanded'), 'true');
+        assert.deepEqual(earlyErrors, []);
+
+        delay = 0;
+        await slow.goto('about:blank');
         await slow.goto('http://ece.test/#areas=circuits&from=1990');
         await ready(slow);
 

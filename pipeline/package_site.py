@@ -81,6 +81,40 @@ def check_asset(source, relative):
         raise ValueError(f'Unmaterialized Git LFS pointer: {relative}')
 
 
+def package_default_ranking(root):
+    """Derive a US-only copy of the default areas from the validated package inputs."""
+    data = root / 'data'
+    registry = json.loads((data / 'areas.json').read_text())
+    institutions = json.loads((data / 'institutions.json').read_text())
+    manifest_hash = hashlib.sha256((data / 'manifest.json').read_bytes()).hexdigest()
+    areas = {}
+    years = set()
+    for area, metadata in registry['areas'].items():
+        if metadata.get('default_on') is not True:
+            continue
+        rows = json.loads((data / f'{area}.json').read_text())
+        years.update(row['y'] for row in rows)
+        areas[area] = [[row['i'], '' if institutions[row['i']].get('name') else row.get('n', ''),
+                        row['y'], row['p'], row['a']]
+                       for row in rows if institutions[row['i']].get('country') == 'US']
+    if not years:
+        return None
+    name = f'default-us-{manifest_hash}.json'
+    path = data / name
+    path.write_text(json.dumps({'areas': areas, 'extent': {'min': min(years), 'max': max(years)}},
+                               ensure_ascii=False, separators=(',', ':')))
+    check_asset(path, name)
+    return f'data/{name}'
+
+
+def attach_default_ranking(page, name):
+    html = page.read_text()
+    if '<tbody id="ranking-body"' not in html:
+        raise ValueError(f'Cannot attach default ranking to {page}')
+    page.write_text(html.replace('<tbody id="ranking-body"',
+                                 f'<tbody id="ranking-body" data-default-us="{name}"', 1))
+
+
 def site_files(root, label):
     """Every file of a sister site: its pages and assets, plus its release data files."""
     if not (root / 'index.html').is_file() or not (root / 'data/manifest.json').is_file():
@@ -198,6 +232,7 @@ def package(site, output, preview_locales=()):
         except (OSError, subprocess.CalledProcessError):
             dirty = None
         built = datetime.datetime.now(datetime.timezone.utc)
+        localized = []
         if (site / 'locales').is_dir():
             html_files = [relative for relative in public if relative.endswith('.html')]
             localized = install_localizations(site, stage, built.isoformat(), preview_locales, html_files=html_files)
@@ -206,6 +241,14 @@ def package(site, output, preview_locales=()):
             public += localized
         elif preview_locales:
             raise ValueError('The source site has no locale catalogs')
+        locale_roots = sorted({relative.split('/')[0] for relative in localized})
+        for prefix in ('', *(name + '/' for name in SISTER_SITES)):
+            derived = package_default_ranking(stage / prefix)
+            if derived:
+                public.append(prefix + derived)
+                name = pathlib.Path(derived).name
+                for root in (stage, *(stage / code for code in locale_roots)):
+                    attach_default_ranking(root / prefix / 'index.html', name)
         stamp_pages(stage, built)
         release = {'schema_version': 1, 'project': 'ecerankings', 'build_time': built.isoformat(), 'source_revision': revision, 'source_tree_dirty': dirty, 'dataset_generated_at': manifest.get('generated_at'), 'dataset_manifest_sha256': hashlib.sha256((site / 'data/manifest.json').read_bytes()).hexdigest(), 'latest_complete_calendar_year': manifest.get('latest_complete_year')}
         (stage / 'version.json').write_text(json.dumps(release, indent=2) + '\n')

@@ -22,6 +22,20 @@
   <link rel="stylesheet" href="core/rank-history.css?v=compare5">
   <link rel="stylesheet" href="core/comparison.css?v=compare5">
   <link rel="stylesheet" href="core/year-strip.css?v=compare5">
+  <script>
+    // Prerendered school buttons can be pressed before the ranking module starts.
+    document.addEventListener('click', event => {
+      const button = event.target.closest('#ranking-body[data-prerender]:not([data-initialized]) button.inst');
+      if (!button) return;
+      const state = new URLSearchParams(location.hash.slice(1));
+      const schools = new Set((state.get('open') || '').split(',').filter(Boolean));
+      const id = button.dataset.id.replace('https://openalex.org/', '');
+      if (!schools.delete(id)) schools.add(id);
+      if (schools.size) state.set('open', [...schools].join(','));
+      else state.delete('open');
+      history.replaceState(null, '', location.pathname + location.search + (state.size ? '#' + state : ''));
+    });
+  </script>
   <script type="module" src="main.js?v=compare5"></script>
 </head>
 <body>
