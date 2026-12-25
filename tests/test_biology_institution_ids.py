@@ -168,8 +168,7 @@ class BiologyCreditTests(unittest.TestCase):
             path.write_text(''.join(json.dumps(w) + '\n' for w in works))
             return aggregate.process_venues(
                 ['venue'], {'venue': ('area', 'Area')}, None, {'Shanghai Medical College': FUDAN_SCHOOL}, cache_dir=tmp,
-                prepared=True, umbrellas=UNITS, corrections=aggregate.type_corrections(),
-                research_filter=aggregate.field_research_filter(BIOLOGY))
+                prepared=True, umbrellas=UNITS, corrections=aggregate.type_corrections())
 
     def test_merged_university_outside_the_us_keeps_its_country_and_type(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -188,7 +187,6 @@ class BiologyCreditTests(unittest.TestCase):
                 'publication_year': 2024, 'authorships': [
                     {'author_id': 'a1', 'author_name': 'A', 'institutions': [institution('I136199984')]}]}
         self.assertEqual(self.aggregate([news])[0], {})
-        self.assertIsNone(aggregate.field_research_filter(get_field('ece')))
 
     def test_paper_counts_once_per_institution(self):
         school, other = institution('I133868755', country='CN'), institution('I136199984')

@@ -40,6 +40,6 @@ Compares a random sample of cached bylines against Crossref's publisher-deposite
 python3.12 pipeline/check_stale_affiliations.py --field <id>
 ```
 
-Measures how many all-empty OpenAlex-native works have since gained affiliations (read-only). To repair, run `python3.12 pipeline/refresh_openalex_affiliations.py --pilot 200`, then `--apply` (accepts updates only when the author list matches position by position), then normalize, adjudicate, and re-verify.
+Measures how many all-empty OpenAlex-native works have since gained affiliations (read-only). To repair, run `python3.12 pipeline/refresh_openalex_affiliations.py --field <id> --pilot 200`, then `--apply` (accepts updates only when the author list matches position by position), then normalize, adjudicate, and re-verify.
 
 `cache/.backfill-negative.txt` records DOIs OpenAlex once lacked so `backfill_openalex.py` skips them. After a new year's proceedings land or when a venue-year's coverage collapses, probe a sample of its negatives and clear stale entries.

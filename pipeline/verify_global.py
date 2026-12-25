@@ -60,6 +60,7 @@ from workkey import work_key, record_key  # noqa: E402
 from affiliation_evidence import country_contradiction, looks_like_company  # noqa: E402,F401
 
 import dropped_credit  # noqa: E402
+from front_matter import is_research  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
@@ -106,7 +107,6 @@ FRONT_MATTER_HIGH = 10
 # G8: a year counts as covered when this share of the default venues has rows.
 SPARSE_YEAR_SHARE = 0.25
 
-NONRESEARCH_TYPES = {"editorial", "erratum", "letter", "book-review", "peer-review", "retraction", "other"}
 
 FRONT_MATTER_RE = re.compile(
     r"^\s*(?:session\b|keynote|plenary|panel\b|tutorial\b|foreword|preface|welcome|message from|"
@@ -161,17 +161,15 @@ def paper_signature(work):
 _SCAN_STATE = {}
 
 
-def _init_scan_worker(affil_map, excluded, research_filter):
+def _init_scan_worker(affil_map, excluded):
     _SCAN_STATE["affil_map"] = affil_map
     _SCAN_STATE["excluded"] = excluded
-    _SCAN_STATE["research_filter"] = research_filter
 
 
 def _scan_venue(args):
     cache_dir, venue = args
     affil_map = _SCAN_STATE["affil_map"]
     excluded = _SCAN_STATE["excluded"]
-    research_filter = _SCAN_STATE["research_filter"]
     stats = {}
     usage = Counter()
     venue_dir = os.path.join(cache_dir, venue)
@@ -194,10 +192,7 @@ def _scan_venue(args):
                 seen.add(identity)
                 if work_key(work, venue, year) in excluded:
                     continue
-                if research_filter is not None:
-                    if not research_filter(work, venue):
-                        continue
-                elif (work.get("type") or "").lower() in NONRESEARCH_TYPES:
+                if not is_research(work, venue):
                     continue
                 authors = work.get("authorships") or []
                 if not authors:
@@ -232,12 +227,12 @@ def _scan_venue(args):
     return stats, dict(usage)
 
 
-def scan_cache(cache_dir, venues, affil_map, excluded, *, research_filter=None, workers=None):
+def scan_cache(cache_dir, venues, affil_map, excluded, *, workers=None):
     """One pass over the cache. Returns per-venue-year stats and map usage."""
     sorted_venues = sorted(venues)
     worker_count = max(1, workers or available_cpus())
     if worker_count <= 1 or len(sorted_venues) <= 2:
-        _init_scan_worker(affil_map, excluded, research_filter)
+        _init_scan_worker(affil_map, excluded)
         results = [_scan_venue((cache_dir, v)) for v in sorted_venues]
     else:
         ctx = multiprocessing.get_context("spawn")
@@ -245,7 +240,7 @@ def scan_cache(cache_dir, venues, affil_map, excluded, *, research_filter=None, 
             max_workers=min(worker_count, len(sorted_venues)),
             mp_context=ctx,
             initializer=_init_scan_worker,
-            initargs=(affil_map, excluded, research_filter),
+            initargs=(affil_map, excluded),
         ) as pool:
             results = list(pool.map(_scan_venue, [(cache_dir, v) for v in sorted_venues]))
     stats = {}
@@ -559,7 +554,7 @@ def check_dropped_credit(flags, result):
     flags["low"].append(f"[drop/summary] dropped credit by reason (default-on areas): {parts}")
 
 
-def run(registry, cache_dir=None, data_dir=None, area=None, *, research_filter=None, workers=None):
+def run(registry, cache_dir=None, data_dir=None, area=None, *, workers=None):
     """Run every global check. Returns the usual {severity: [messages]} flags."""
     cache_dir = cache_dir or CACHE_DIR
     data_dir = data_dir or SITE_DATA
@@ -575,7 +570,7 @@ def run(registry, cache_dir=None, data_dir=None, area=None, *, research_filter=N
             first_years = json.load(handle)
     venues = [v["key"] for a in registry["areas"].values() for v in a["venues"]]
     stats, usage = scan_cache(cache_dir, venues, affil_map, load_exclusions(EXCLUDED_CSV),
-                              research_filter=research_filter, workers=workers)
+                              workers=workers)
 
     print(f"\n── Phase 4: Global audit (window {window[0]}–{window[1]}) ──")
     check_mismapped(flags, affil_map, usage)
@@ -589,7 +584,7 @@ def run(registry, cache_dir=None, data_dir=None, area=None, *, research_filter=N
         affil, types = dropped_credit.load_context()
         check_dropped_credit(flags, dropped_credit.scan(
             cache_dir, registry, affil, types, load_exclusions(EXCLUDED_CSV), dropped_credit.load_negative(),
-            research_filter=research_filter, workers=workers))
+            workers=workers))
     else:
         flags["medium"].append("[drop] data/institutions.json is missing, so dropped credit could not be classified")
     print(f"  {len(flags['critical'])} critical, {len(flags['high'])} high, {len(flags['medium'])} medium")

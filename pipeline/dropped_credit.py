@@ -43,6 +43,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aggregate  # noqa: E402
 from aggregation_runtime import available_cpus  # noqa: E402
+from front_matter import is_research  # noqa: E402
 from workkey import record_key, short_id, work_key  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -75,8 +76,9 @@ def load_excluded(path=EXCLUDED_CSV):
 
 
 def index_types(index):
-    """institution short id -> index type."""
-    return {short_id(iid): inst.get("type") for iid, inst in index.items()}
+    """institution short id -> index type, after the reviewed corrections."""
+    corrections = {short_id(iid): kind for iid, kind in aggregate.type_corrections().items()}
+    return {**{short_id(iid): inst.get("type") for iid, inst in index.items()}, **corrections}
 
 
 def classify_author(author, doi, native, affil_map, types, negative, credit_types):
@@ -115,13 +117,12 @@ def classify_author(author, doi, native, affil_map, types, negative, credit_type
 _SCAN_STATE = {}
 
 
-def _init_worker(affil_map, types, excluded, negative, credit_types, research_filter):
+def _init_worker(affil_map, types, excluded, negative, credit_types):
     _SCAN_STATE["affil_map"] = affil_map
     _SCAN_STATE["types"] = types
     _SCAN_STATE["excluded"] = excluded
     _SCAN_STATE["negative"] = negative
     _SCAN_STATE["credit_types"] = credit_types
-    _SCAN_STATE["research_filter"] = research_filter
 
 
 def _scan_venue(args):
@@ -131,7 +132,6 @@ def _scan_venue(args):
     excluded = _SCAN_STATE["excluded"]
     negative = _SCAN_STATE["negative"]
     credit_types = _SCAN_STATE["credit_types"]
-    research_filter = _SCAN_STATE["research_filter"]
     total = 0.0
     reasons = Counter()
     authors_c = Counter()
@@ -154,10 +154,7 @@ def _scan_venue(args):
                 if identity in seen:
                     continue
                 seen.add(identity)
-                if research_filter is not None:
-                    if not research_filter(work, venue):
-                        continue
-                elif (work.get("type") or "").lower() in aggregate.NONRESEARCH_TYPES:
+                if not is_research(work, venue):
                     continue
                 if work_key(work, venue, year) in excluded:
                     continue
@@ -186,12 +183,8 @@ def _scan_venue(args):
 
 
 def scan(cache_dir, registry, affil_map, types, excluded=frozenset(), negative=frozenset(), all_areas=False,
-         credit_types=None, research_filter=None, workers=None):
-    """Replay the aggregator's per-author decision across the cache.
-
-    research_filter(work, venue), when given, replaces the generic type filter,
-    as it does in the field's aggregator (Biology).
-    """
+         credit_types=None, workers=None):
+    """Replay the aggregator's per-author decision across the cache."""
     credit_types = credit_types or aggregate.CREDIT_TYPES
     venues = {}
     for area_key, area in registry["areas"].items():
@@ -204,7 +197,7 @@ def scan(cache_dir, registry, affil_map, types, excluded=frozenset(), negative=f
     sorted_venues = sorted(venues)
     worker_count = max(1, workers or available_cpus())
     if worker_count <= 1 or len(sorted_venues) <= 2:
-        _init_worker(affil_map, types, excluded, negative, credit_types, research_filter)
+        _init_worker(affil_map, types, excluded, negative, credit_types)
         results = [_scan_venue((cache_dir, v)) for v in sorted_venues]
     else:
         ctx = multiprocessing.get_context("spawn")
@@ -212,7 +205,7 @@ def scan(cache_dir, registry, affil_map, types, excluded=frozenset(), negative=f
             max_workers=min(worker_count, len(sorted_venues)),
             mp_context=ctx,
             initializer=_init_worker,
-            initargs=(affil_map, types, excluded, negative, credit_types, research_filter),
+            initargs=(affil_map, types, excluded, negative, credit_types),
         ) as pool:
             results = list(pool.map(_scan_venue, [(cache_dir, v) for v in sorted_venues]))
     for venue, total, reasons, authors_c, by_venue, institutions, stale_works in results:

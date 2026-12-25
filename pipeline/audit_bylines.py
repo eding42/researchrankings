@@ -43,12 +43,12 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audit_map_sample import wilson  # noqa: E402
+from front_matter import is_research  # noqa: E402
 from fields import add_field_argument, get_field  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORT_DIR = os.path.join(REPO_ROOT, "data", "reports")
 USER_AGENT = "ece-rankings-byline-audit/1.0"
-NONRESEARCH = {"editorial", "erratum", "letter", "book-review", "peer-review", "retraction", "other"}
 BAD = ("reordered", "names_differ", "cache_short", "cache_long", "different")
 MIN_OVERLAP = 0.6
 TRANSLITERATIONS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "æ": "ae", "œ": "oe"})
@@ -161,7 +161,7 @@ def collect(cache_dir, registry, seed, size, all_areas=False):
                 for line in handle:
                     work = json.loads(line)
                     authors = work.get("authorships") or []
-                    if work.get("doi") and authors and (work.get("type") or "").lower() not in NONRESEARCH:
+                    if work.get("doi") and authors and is_research(work, venue):
                         pool.append((venue, int(year), work["doi"].replace("https://doi.org/", ""),
                                      [a.get("author_name") or "" for a in authors]))
     random.Random(seed).shuffle(pool)

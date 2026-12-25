@@ -77,7 +77,6 @@ DEFAULT_FIELDS_DATA = {
         "default_end_year": 2025,
         "capabilities": {
             "has_sector_filter": True,
-            "front_matter_filter": False,
             "strict_manifest_checksums": True,
             "prerender_institutions": True,
         },
@@ -99,7 +98,6 @@ DEFAULT_FIELDS_DATA = {
         "default_end_year": 2025,
         "capabilities": {
             "has_sector_filter": False,
-            "front_matter_filter": True,
             "strict_manifest_checksums": True,
             "prerender_institutions": False,
         },
@@ -120,7 +118,6 @@ DEFAULT_FIELDS_DATA = {
         "default_end_year": 2025,
         "capabilities": {
             "has_sector_filter": True,
-            "front_matter_filter": False,
             "strict_manifest_checksums": True,
             "prerender_institutions": False,
         },

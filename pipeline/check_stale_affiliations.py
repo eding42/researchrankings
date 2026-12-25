@@ -30,11 +30,12 @@ import urllib.request
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aggregate import raw_affiliations  # noqa: E402
+from front_matter import is_research  # noqa: E402
 from fields import add_field_argument, get_field  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USER_AGENT = "ece-rankings-stale-affiliation-check/1.0"
-NONRESEARCH = {"editorial", "erratum", "letter", "book-review", "peer-review", "retraction", "other"}
 
 
 def api_key():
@@ -64,8 +65,8 @@ def stale_candidates(cache_dir, registry):
                     work = json.loads(line)
                     authors = work.get("authorships") or []
                     if (authors and str(work.get("id") or "").startswith("https://openalex.org/W")
-                            and (work.get("type") or "").lower() not in NONRESEARCH
-                            and all(not a.get("institutions") and not a.get("raw_affiliations") for a in authors)):
+                            and is_research(work, venue)
+                            and all(not a.get("institutions") and not raw_affiliations(a) for a in authors)):
                         out.append((venue, int(year), work["id"]))
     return out
 

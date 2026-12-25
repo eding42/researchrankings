@@ -169,22 +169,19 @@ class ScanTests(unittest.TestCase):
             clean, _ = G.scan_cache(tmp, ['icra'], {}, {f'doi:10.2/b{i}' for i in range(25)})
             self.assertEqual(clean[('icra', 2020)]['repeats'], 0)
 
-    def test_biology_global_audit_uses_biology_research_filter(self):
-        from front_matter import is_research_article
-
+    def test_global_audit_uses_the_shared_research_rule(self):
         with tempfile.TemporaryDirectory() as tmp:
             year = Path(tmp) / 'science' / '2020'
             year.mkdir(parents=True)
             papers = [
-                {'doi': '10.1126/science.a', 'title': 'News item', 'type': 'article',
+                {'doi': '10.1126/science.aaa1111', 'title': 'News item', 'type': 'article',
                  'referenced_works_count': 0, 'authorships': [{'institutions': []}]},
-                {'doi': '10.1126/science.b', 'title': 'Research article', 'type': 'article',
+                {'doi': '10.1126/science.aaa2222', 'title': 'Research article', 'type': 'article',
                  'referenced_works_count': 30,
                  'authorships': [{'institutions': [{'type': 'education'}]}]},
             ]
             (year / 'works.jsonl').write_text(''.join(json.dumps(w) + '\n' for w in papers))
-            stats, _ = G.scan_cache(tmp, ['science'], {}, set(),
-                                    research_filter=is_research_article)
+            stats, _ = G.scan_cache(tmp, ['science'], {}, set())
             self.assertEqual(stats[('science', 2020)]['papers'], 1)
             self.assertEqual(stats[('science', 2020)]['credit'], 1.0)
 

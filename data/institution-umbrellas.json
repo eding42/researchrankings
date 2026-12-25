@@ -38792,6 +38792,241 @@
       "evidence_url": "https://www.macdiarmid.ac.nz/our-people/governance-representative-board/",
       "basis": "two-model agreement",
       "note": "The institute is governed by a board drawn largely from its partner institutions, with Victoria as host."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210144801",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I161103922",
+          "name": "Philipps University of Marburg",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.uni-marburg.de/en/synmikro",
+      "basis": "official source 2026-12-25",
+      "note": "A research center of Philipps-Universität Marburg."
+    },
+    {
+      "unit_id": "https://openalex.org/I4405259612",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I8204097",
+          "name": "Ludwig-Maximilians-Universität München",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.isd-research.de/isd-research",
+      "basis": "official source 2026-12-25",
+      "note": "An institute of LMU Munich University Hospital."
+    },
+    {
+      "unit_id": "https://openalex.org/I4405263808",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I241749",
+          "name": "University of Cambridge",
+          "country": "GB"
+        }
+      ],
+      "evidence_url": "https://mrclmb.ac.uk/research-leaders/molecular-immunity-unit/",
+      "basis": "official source 2026-12-25",
+      "note": "A unit of the University of Cambridge Department of Medicine, housed at the MRC Laboratory of Molecular Biology."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210108044",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I15766117",
+          "name": "University of Graz",
+          "country": "AT"
+        },
+        {
+          "id": "https://openalex.org/I4092182",
+          "name": "Graz University of Technology",
+          "country": "AT"
+        }
+      ],
+      "evidence_url": "https://www.nawigraz.at/en/",
+      "basis": "official source 2026-12-25",
+      "note": "A cooperation between the University of Graz and Graz University of Technology in the natural sciences."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210100942",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I83399316",
+          "name": "Rockefeller University",
+          "country": "US"
+        },
+        {
+          "id": "https://openalex.org/I205783295",
+          "name": "Cornell University",
+          "country": "US"
+        },
+        {
+          "id": "https://openalex.org/I1334819555",
+          "name": "Memorial Sloan Kettering Cancer Center",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://chembio.triiprograms.org/",
+      "basis": "official source 2026-12-25",
+      "note": "A PhD program of Rockefeller University, Weill Cornell and Memorial Sloan Kettering."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210142748",
+      "from_year": 2017,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I152269853",
+          "name": "Qilu University of Technology",
+          "country": "CN"
+        }
+      ],
+      "evidence_url": "https://www.qlu.edu.cn/",
+      "basis": "official source 2026-12-25",
+      "note": "The academy merged with the university, which publishes as Qilu University of Technology (Shandong Academy of Sciences)."
+    },
+    {
+      "unit_id": "https://openalex.org/I4388482679",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I1174212",
+          "name": "University of Southern California",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://ict.usc.edu/about-us/",
+      "basis": "official source 2026-12-24",
+      "note": "A University Affiliated Research Center that the Army placed at USC, which runs it."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210145640",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I98358874",
+          "name": "Delft University of Technology",
+          "country": "NL"
+        }
+      ],
+      "evidence_url": "https://qutech.nl/about-us/",
+      "basis": "official source 2026-12-24",
+      "note": "Founded in 2015 by Delft University of Technology and TNO, which is not a university."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210108409",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I66946132",
+          "name": "University of Maryland, College Park",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://quics.umd.edu/about",
+      "basis": "official source 2026-12-24",
+      "note": "A partnership of the University of Maryland and NIST, located at the university."
+    },
+    {
+      "unit_id": "https://openalex.org/I169645620",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I198244214",
+          "name": "Université Clermont Auvergne",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://www.institutpascal.uca.fr/index.php/en/",
+      "basis": "official source 2026-12-24",
+      "note": "Joint research unit UMR 6602 of Université Clermont Auvergne and CNRS."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210120156",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://laboratoire-albert-fert.cnrs-thales.fr/",
+      "basis": "official source 2026-12-24",
+      "note": "Joint research unit of CNRS, Thales and Université Paris-Saclay."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210095736",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I201841394",
+          "name": "Université Côte d'Azur",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://leat.univ-cotedazur.fr/",
+      "basis": "official source 2026-12-24",
+      "note": "Joint research unit of Université Côte d'Azur and CNRS."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210115519",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I70768539",
+          "name": "École Nationale Supérieure des Mines de Paris",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://www.cri.minesparis.psl.eu/",
+      "basis": "official source 2026-12-24",
+      "note": "The computer science research centre of Mines Paris."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210139715",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I106785703",
+          "name": "Institut polytechnique de Grenoble",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I899635006",
+          "name": "Université Grenoble Alpes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I70900168",
+          "name": "Université Savoie Mont Blanc",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://croma.grenoble-inp.fr/",
+      "basis": "official source 2026-12-24",
+      "note": "UMR 5130 (now CROMA) of Grenoble INP, Université Grenoble Alpes, Université Savoie Mont Blanc and CNRS."
     }
   ]
 }

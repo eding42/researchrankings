@@ -1242,11 +1242,9 @@ def main():
     if args.all or args.phase == 4:
         # Corpus-wide findings ranked by the credit they move; see verify_global.py.
         import verify_global
-        from aggregate import field_research_filter
-        research_filter = field_research_filter(field_cfg)
         workers = 1 if args.sequential else (args.workers or available_cpus())
         all_flags["Phase 4: Global Audit"] = verify_global.run(
-            areas, CACHE_DIR, SITE_DATA, args.area, research_filter=research_filter, workers=workers)
+            areas, CACHE_DIR, SITE_DATA, args.area, workers=workers)
     if args.all or args.phase == 5:
         # Author lists: missing, truncated, repeated, group-named, garbled; see verify_authors.py.
         import verify_authors

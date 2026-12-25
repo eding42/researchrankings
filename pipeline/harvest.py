@@ -39,13 +39,14 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from front_matter import length_fields  # noqa: E402
 from source_api import MAILTO, load_env  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
 CACHE_DIR = os.path.join(REPO_ROOT, "cache")
 API = "https://api.openalex.org"
-SELECT_FIELDS = "id,doi,title,publication_year,type,authorships"
+SELECT_FIELDS = "id,doi,title,publication_year,type,authorships,biblio,referenced_works_count"
 PER_PAGE = 200
 
 
@@ -112,6 +113,7 @@ def trim_work(w):
         "title": w.get("title"),
         "publication_year": w.get("publication_year"),
         "type": w.get("type"),
+        **length_fields(w),
         "authorships": authorships,
     }
 

@@ -260,5 +260,248 @@
     "source_url": "https://www.nhm.at/en/research",
     "evidence": "The museum describes itself as a research museum with scientific departments. OpenAlex types it as an archive.",
     "reviewed_on": "2026-12-24"
+  },
+  {
+    "id": "https://openalex.org/I4210111138",
+    "display_name": "Oncode Institute",
+    "country_code": "NL",
+    "type": "nonprofit",
+    "source_url": "https://www.oncodeinstitute.nl/our-organisation",
+    "evidence": "Oncode funds and coordinates cancer researchers who work at Dutch universities and hospitals. It is not a university. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210139738",
+    "display_name": "Center for Excellence in Molecular Plant Sciences",
+    "country_code": "CN",
+    "type": "facility",
+    "source_url": "http://cemps.cas.cn/",
+    "evidence": "An institute of the Chinese Academy of Sciences, like its sister institutes, which OpenAlex types as facilities. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210152908",
+    "display_name": "Chengdu Institute of Biology",
+    "country_code": "CN",
+    "type": "facility",
+    "source_url": "http://english.cib.cas.cn/",
+    "evidence": "An institute of the Chinese Academy of Sciences, like its sister institutes, which OpenAlex types as facilities. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210151023",
+    "display_name": "Quanzhou Institute of Equipment Manufacturing Haixi Institute",
+    "country_code": "CN",
+    "type": "facility",
+    "source_url": "https://www.casqiem.ac.cn/",
+    "evidence": "A center of the Chinese Academy of Sciences' Haixi Institute, like its sister institutes, which OpenAlex types as facilities. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4387154714",
+    "display_name": "Max Planck Institute for Multidisciplinary Sciences",
+    "country_code": "DE",
+    "type": "facility",
+    "source_url": "https://www.mpinat.mpg.de/en",
+    "evidence": "A Max Planck institute, like its sister institutes, which OpenAlex types as facilities. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4405263983",
+    "display_name": "Institute of Computational Biology",
+    "country_code": "DE",
+    "type": "facility",
+    "source_url": "https://www.helmholtz-munich.de/en/icb",
+    "evidence": "An institute of the research center Helmholtz Munich. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4405263978",
+    "display_name": "Institute of Epigenetics and Stem Cells",
+    "country_code": "DE",
+    "type": "facility",
+    "source_url": "https://www.helmholtz-munich.de/en/ies",
+    "evidence": "An institute of the research center Helmholtz Munich. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4405265670",
+    "display_name": "Institute of Functional Epigenetics",
+    "country_code": "DE",
+    "type": "facility",
+    "source_url": "https://www.helmholtz-munich.de/en/ife",
+    "evidence": "An institute of the research center Helmholtz Munich. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I138804964",
+    "display_name": "National Institute for Basic Biology",
+    "country_code": "JP",
+    "type": "facility",
+    "source_url": "https://www.nibb.ac.jp/en/about/",
+    "evidence": "One of the National Institutes of Natural Sciences, an inter-university research corporation. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I200202764",
+    "display_name": "National Institute for Environmental Studies",
+    "country_code": "JP",
+    "type": "facility",
+    "source_url": "https://www.nies.go.jp/en/index.html",
+    "evidence": "Japan's national environmental research institute. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210099586",
+    "display_name": "Shenzhen Research Institute of Big Data",
+    "country_code": "CN",
+    "type": "facility",
+    "source_url": "https://www.sribd.cn/",
+    "evidence": "A research institute that lists The Chinese University of Hong Kong, Shenzhen as a partner organization. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I48057805",
+    "display_name": "Instituto Gulbenkian de Ciência",
+    "country_code": "PT",
+    "type": "nonprofit",
+    "source_url": "https://gimm.pt/gimm/about-gimm/",
+    "evidence": "A Gulbenkian Foundation research institute, since merged into the private research foundation GIMM. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I3130352432",
+    "display_name": "Henry Royce Institute",
+    "country_code": "GB",
+    "type": "facility",
+    "source_url": "https://www.royce.ac.uk/about/",
+    "evidence": "The UK's national institute for advanced materials research, run with partner universities and laboratories. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210103985",
+    "display_name": "Rosalind Franklin Institute",
+    "country_code": "GB",
+    "type": "facility",
+    "source_url": "https://www.rfi.ac.uk/about/",
+    "evidence": "A national technology institute for life science at Harwell. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I2802176441",
+    "display_name": "Basque Center for Applied Mathematics",
+    "country_code": "ES",
+    "type": "facility",
+    "source_url": "https://www.bcamath.org/en",
+    "evidence": "A Basque research center on applied mathematics. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210112085",
+    "display_name": "Navarre Institute of Health Research",
+    "country_code": "ES",
+    "type": "facility",
+    "source_url": "https://www.idisna.es/",
+    "evidence": "A health research institute of the Navarre hospitals, universities and research centers. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4405258907",
+    "display_name": "BC Children's Hospital Research Institute",
+    "country_code": "CA",
+    "type": "facility",
+    "source_url": "https://www.bcchr.ca/about/",
+    "evidence": "The research institute of BC Children's Hospital, which works in partnership with the University of British Columbia. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4405267356",
+    "display_name": "Lady Davis Institute for Medical Research",
+    "country_code": "CA",
+    "type": "facility",
+    "source_url": "https://www.ladydavis.ca/en/about/",
+    "evidence": "The research institute of the Jewish General Hospital in Montréal. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I1319905951",
+    "display_name": "Swedish Institute of Space Physics",
+    "country_code": "SE",
+    "type": "facility",
+    "source_url": "https://www.irf.se/en/",
+    "evidence": "A governmental research institute. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I109144446",
+    "display_name": "Bavarian Academy of Sciences and Humanities",
+    "country_code": "DE",
+    "type": "facility",
+    "source_url": "https://badw.de/en/research",
+    "evidence": "A learned academy that runs research institutes, including the Leibniz Supercomputing Centre and the Walther Meissner Institute. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210099336",
+    "display_name": "Menlo School",
+    "country_code": "US",
+    "type": "other",
+    "source_url": "https://www.menloschool.org/why-menlo/",
+    "evidence": "A school for children. OpenAlex attaches unrelated papers to it because of its name. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210119896",
+    "display_name": "King's College School",
+    "country_code": "GB",
+    "type": "other",
+    "source_url": "https://www.kcs.org.uk/about-kings",
+    "evidence": "A school for children. OpenAlex attaches unrelated papers to it because of its name. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210153792",
+    "display_name": "University School",
+    "country_code": "US",
+    "type": "other",
+    "source_url": "https://www.us.edu/",
+    "evidence": "A school for children. OpenAlex attaches unrelated papers to it because of its name. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I2800565835",
+    "display_name": "Princeton Public Schools",
+    "country_code": "US",
+    "type": "other",
+    "source_url": "https://www.princetonk12.org/",
+    "evidence": "A school for children. OpenAlex attaches unrelated papers to it because of its name. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I2800732243",
+    "display_name": "Lackland Independent School District",
+    "country_code": "US",
+    "type": "other",
+    "source_url": "https://www.lacklandisd.net/",
+    "evidence": "A school for children. OpenAlex attaches unrelated papers to it because of its name. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210149442",
+    "display_name": "Fusion Academy",
+    "country_code": "US",
+    "type": "other",
+    "source_url": "https://www.fusionacademy.com/",
+    "evidence": "A school for children. OpenAlex attaches unrelated papers to it because of its name. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I4210087560",
+    "display_name": "Stony Brook School",
+    "country_code": "US",
+    "type": "other",
+    "source_url": "https://www.stonybrookschool.org/",
+    "evidence": "A school for children. OpenAlex attaches unrelated papers to it because of its name. OpenAlex types it as education.",
+    "reviewed_on": "2026-12-25"
   }
 ]

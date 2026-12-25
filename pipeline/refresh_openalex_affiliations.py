@@ -22,10 +22,14 @@ Anything else is left alone and counted. Reruns skip works already refreshed or
 found empty (`cache/.refresh-negative.txt`) unless --retry.
 
     python3 pipeline/refresh_openalex_affiliations.py --pilot 200
-    python3 pipeline/refresh_openalex_affiliations.py --apply [--exclude-areas a,b] [--venue v]
+    python3 pipeline/refresh_openalex_affiliations.py --field biology --apply [--exclude-areas a,b] [--venue v]
 
 Next: normalize the new raw strings (normalize_semantic.py or
 normalize_affiliations_local.py), adjudicate, then verify.py --all.
+
+--institutions I123,... instead refetches works credited to those IDs, for when
+OpenAlex retires or corrects an ID. It replaces their affiliations, except in
+works corrected against the paper itself.
 
 Network. Sends the API key and work ids only. Stdlib only.
 """
@@ -43,40 +47,47 @@ import urllib.request
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from aggregate import raw_affiliations  # noqa: E402
 from audit_bylines import family_key, name_tokens  # noqa: E402
 from backfill_openalex import load_api_key, merge_work  # noqa: E402
+from fields import add_field_argument, get_field  # noqa: E402
+from front_matter import is_research  # noqa: E402
+from workkey import short_id  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_DIR = os.path.join(REPO_ROOT, "cache")
-AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
-NEGATIVE_TXT = os.path.join(CACHE_DIR, ".refresh-negative.txt")
-CHECKPOINT = os.path.join(CACHE_DIR, ".refresh-checkpoint.jsonl")
+NEGATIVE = ".refresh-negative.txt"
+CHECKPOINT = ".refresh-checkpoint.jsonl"
 API = "https://api.openalex.org/works"
 BATCH = 50
 SLEEP = 0.2
 USER_AGENT = "ece-rankings-refresh/1.0"
-NONRESEARCH = {"editorial", "erratum", "letter", "book-review", "peer-review", "retraction", "other"}
 
 
-def venues_to_refresh(exclude_areas=(), only_venue=None):
-    with open(AREAS_JSON) as handle:
+def venues_to_refresh(areas_file, exclude_areas=(), only_venue=None):
+    with open(areas_file) as handle:
         registry = json.load(handle)
     venues = set()
     for key, area in registry["areas"].items():
-        if key in exclude_areas or not area.get("default_on", True):
+        if key in exclude_areas:
             continue
         venues.update(v["key"] for v in area["venues"])
     return {only_venue} & venues if only_venue else venues
 
 
-def is_candidate(work):
+def is_candidate(work, venue, institutions=frozenset()):
     authors = work.get("authorships") or []
+    if institutions:
+        if any(a.get("affiliation_correction") or a.get("name_correction")
+               or a.get("affiliation_source", "openalex") != "openalex" for a in authors):
+            return False  # corrected against the paper; a refetch would undo it
+        return str(work.get("id") or "").startswith("https://openalex.org/W") and any(
+            short_id(i.get("id")) in institutions for a in authors for i in a.get("institutions") or [])
     return (bool(authors) and str(work.get("id") or "").startswith("https://openalex.org/W")
-            and (work.get("type") or "").lower() not in NONRESEARCH
-            and all(not a.get("institutions") and not a.get("raw_affiliations") for a in authors))
+            and is_research(work, venue)
+            and all(not a.get("institutions") and not raw_affiliations(a) for a in authors))
 
 
-def scan(cache_dir, venues, skip=frozenset()):
+def scan(cache_dir, venues, skip=frozenset(), institutions=frozenset()):
     out, lfs = [], 0
     for venue in sorted(venues):
         for path in sorted(glob.glob(os.path.join(cache_dir, venue, "*", "works.jsonl"))):
@@ -87,7 +98,7 @@ def scan(cache_dir, venues, skip=frozenset()):
             with open(path) as handle:
                 for index, line in enumerate(handle):
                     work = json.loads(line)
-                    if is_candidate(work) and work["id"] not in skip:
+                    if is_candidate(work, venue, institutions) and work["id"] not in skip:
                         out.append({"path": path, "line": index, "id": work["id"], "venue": venue,
                                     "year": os.path.basename(os.path.dirname(path)),
                                     "names": [a.get("author_name") or "" for a in work["authorships"]]})
@@ -127,23 +138,24 @@ def verdict(candidate, fresh):
     return "accept"
 
 
-def load_negative():
-    if not os.path.exists(NEGATIVE_TXT):
+def load_negative(path):
+    if not os.path.exists(path):
         return set()
-    with open(NEGATIVE_TXT) as handle:
+    with open(path) as handle:
         return {line.strip() for line in handle if line.strip()}
 
 
-def run(candidates, api_key, apply):
+def run(candidates, api_key, apply, cache_dir):
+    negative, resume = os.path.join(cache_dir, NEGATIVE), os.path.join(cache_dir, CHECKPOINT)
     fetched, outcomes = {}, Counter()
-    if apply and os.path.exists(CHECKPOINT):
-        with open(CHECKPOINT) as handle:
+    if apply and os.path.exists(resume):
+        with open(resume) as handle:
             for line in handle:
                 rec = json.loads(line)
                 fetched[rec["id"]] = rec.get("work")
         print(f"  resuming: {len(fetched):,} works already fetched")
     todo = [c for c in candidates if c["id"] not in fetched]
-    checkpoint = open(CHECKPOINT, "a") if apply else None
+    checkpoint = open(resume, "a") if apply else None
     for start in range(0, len(todo), BATCH):
         chunk = todo[start:start + BATCH]
         found = fetch([c["id"] for c in chunk], api_key)
@@ -189,11 +201,11 @@ def run(candidates, api_key, apply):
                         rewritten += 1
                 dst.write(line)
         os.replace(tmp, path)
-    with open(NEGATIVE_TXT, "w") as handle:
-        handle.write("\n".join(sorted(load_negative() | empty)) + "\n")
+    with open(negative, "w") as handle:
+        handle.write("\n".join(sorted(load_negative(negative) | empty)) + "\n")
     checkpoint.close()
-    os.remove(CHECKPOINT)
-    print(f"  works rewritten: {rewritten:,} in {len(by_file):,} files; {len(empty):,} found empty -> {NEGATIVE_TXT}")
+    os.remove(resume)
+    print(f"  works rewritten: {rewritten:,} in {len(by_file):,} files; {len(empty):,} found empty -> {negative}")
     print("Next: normalize the new raw strings, adjudicate, then python3 pipeline/verify.py --all")
 
 
@@ -204,18 +216,24 @@ def main():
     mode.add_argument("--apply", action="store_true")
     parser.add_argument("--exclude-areas", default="", help="comma-separated area keys to leave untouched")
     parser.add_argument("--venue")
+    parser.add_argument("--institutions", default="", metavar="I123,I456",
+                        help="instead refetch works credited to these IDs, after OpenAlex retires or corrects them")
     parser.add_argument("--retry", action="store_true", help="include works previously found empty")
-    parser.add_argument("--cache-dir", default=CACHE_DIR)
+    parser.add_argument("--cache-dir")
+    add_field_argument(parser)
     args = parser.parse_args()
+    field = get_field(args.field)
+    args.cache_dir = os.path.realpath(args.cache_dir or os.path.join(REPO_ROOT, field.cache_dir))
     from cache_store import require_current
     require_current(args.cache_dir)
     api_key = load_api_key()
-    venues = venues_to_refresh({a for a in args.exclude_areas.split(",") if a}, args.venue)
-    candidates, lfs = scan(os.path.realpath(args.cache_dir), venues, set() if args.retry else load_negative())
+    venues = venues_to_refresh(os.path.join(REPO_ROOT, field.areas_file), {a for a in args.exclude_areas.split(",") if a}, args.venue)
+    candidates, lfs = scan(args.cache_dir, venues, set() if args.retry or args.institutions else load_negative(os.path.join(args.cache_dir, NEGATIVE)),
+                           {i for i in args.institutions.split(",") if i})
     print(f"{len(venues)} venues, {len(candidates):,} candidate works" + (f" ({lfs} LFS pointer files skipped)" if lfs else ""))
     if args.pilot:
         candidates = random.Random(2026).sample(candidates, min(args.pilot, len(candidates)))
-    run(candidates, api_key, args.apply)
+    run(candidates, api_key, args.apply, args.cache_dir)
 
 
 if __name__ == "__main__":
