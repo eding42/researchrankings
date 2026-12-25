@@ -6,7 +6,7 @@ import { facultyDefinition, renderFacultyCount } from './faculty.js';
 import { ensureManifest, fetchJson } from './data.js';
 import { ensureAnnualRanks } from './trends.js';
 import { app, esc, fmt1, fmtInt } from './state.js';
-import { institutionLabel, sharedPageAsset, th, tr } from './localization.js';
+import { institutionLabel, th, tr } from './localization.js';
 
 const adjusted = (label) => `<abbr data-metric="adj-count" tabindex="0" title="${th('Each paper is worth 1, split evenly among its authors and their institutions.')}">${label}</abbr>`;
 const PAPERS = `<abbr data-metric="papers" tabindex="0" title="${th('Distinct papers with at least one author at this institution.')}">${th('Papers')}</abbr>`;
@@ -23,24 +23,25 @@ function facultyTotal(id) {
   return `<div><dt><abbr data-metric="faculty" tabindex="0" title="${esc(facultyDefinition(app.faculty))}">${th('Faculty')}</abbr></dt><dd>${count}</dd></div>`;
 }
 
-// Fetch the release decisions only when a Biology row is first expanded.
+// Fetch the release decisions only when a row is first expanded.
 let unitIndex;
 export async function showUnits(container, { from, to }) {
   const id = container.dataset.units;
   try {
-    unitIndex ??= Promise.all([fetchJson(sharedPageAsset('data/institution-umbrellas.json')), fetchJson(sharedPageAsset('unit-names.json'))])
-      .then(([{ decisions }, names]) => {
+    unitIndex ??= Promise.all([fetchJson(`${app.config.dataPath}institution-umbrellas.json`), fetchJson(app.config.unitNamesPath)])
+      .then(([{ decisions, to_year: reviewed }, names]) => {
         const index = new Map();
         for (const decision of decisions) {
           for (const target of decision.targets) {
             if (!index.has(target.id)) index.set(target.id, []);
-            index.get(target.id).push({ ...decision, name: names[decision.unit_id] || decision.unit_id });
+            // Ownership that held to the end of the review continues.
+            index.get(target.id).push({ ...decision, ends: decision.to_year === reviewed ? Infinity : decision.to_year, name: names[decision.unit_id] || decision.unit_id });
           }
         }
         return index;
       });
     const index = await unitIndex;
-    const records = (index.get(id) || []).filter(d => d.from_year <= to && d.to_year >= from)
+    const records = (index.get(id) || []).filter(d => d.from_year <= to && d.ends >= from)
       .sort((a, b) => a.name.localeCompare(b.name));
     if (!records.length) return;
     const units = new Map(records.map(d => [d.unit_id, d]));
@@ -102,7 +103,7 @@ export function detailRow(r, did) {
     `<table class="breakdown"><caption>${th('Credit by research area')}</caption>` +
     `<thead><tr><th scope="col">${th('Area')}</th><th scope="col" class="num">${th('Rank')}</th><th scope="col" class="num">${adjusted(th('Adj. count'))}</th><th scope="col" class="num">${PAPERS}</th></tr></thead>` +
     `<tbody>${body}</tbody></table>` +
-    (app.config.fieldId === 'biology' ? `<div data-units="${esc(r.id)}"></div>` : '') +
+    (app.config.unitNamesPath ? `<div data-units="${esc(r.id)}"></div>` : '') +
     `<p class="report"><a href="${esc(reportUrl({ name: r.name, id: r.id, page: typeof location === 'object' ? location.href : '' }))}" target="_blank" rel="noopener">${th('Report a problem')}</a></p></td></tr>`;
 }
 

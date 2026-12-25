@@ -193,12 +193,15 @@ class ParallelReleaseAndVerifyTests(unittest.TestCase):
                 files.append({"venue": v, "year": 2024, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()})
             art = release / "institutions.json"
             art.write_text("{}\n")
+            for folder in (root / "data", release):
+                (folder / "institution-umbrellas.json").write_text("{}\n")
+            digest = hashlib.sha256(art.read_bytes()).hexdigest()
             manifest = {
                 "validation": {"status": "passed"},
                 "field": "ece",
-                "input_hashes": {},
+                "input_hashes": {"institution_umbrellas": digest},
                 "code_hashes": {},
-                "artifacts": {"institutions.json": {"sha256": hashlib.sha256(art.read_bytes()).hexdigest(), "bytes": 3}},
+                "artifacts": {name: {"sha256": digest, "bytes": 3} for name in ("institutions.json", "institution-umbrellas.json")},
                 "refresh": {"files": files},
             }
             (release / "manifest.json").write_text(json.dumps(manifest))

@@ -223,6 +223,8 @@ class RuntimeTests(unittest.TestCase):
         (data / 'institution-aliases.csv').write_text('duplicate_id,canonical_id,canonical_name\n')
         (data / 'excluded-works.csv').write_text('work_key\n')
         (data / 'institution-metadata-corrections.json').write_text('[]')
+        (data / 'institution-umbrellas.json').write_text(json.dumps(
+            {'schema_version': 2, 'from_year': 2016, 'to_year': 2025, 'decisions': []}))
         (data / 'institutions.json').write_text(json.dumps({'by_id': {
             'https://openalex.org/I1': {'display_name': 'University', 'country_code': 'US'}}}))
         manifest = self.path / 'refresh.json'

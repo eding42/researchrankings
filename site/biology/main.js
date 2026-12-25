@@ -8,6 +8,7 @@ setupLanguageMenu({ suggest: false });
 initRankingsApp({
   dataPath: sharedPageAsset('data/'),
   bootstrapPath: sharedPageAsset('bootstrap.json'),
+  unitNamesPath: sharedPageAsset('unit-names.json'),
   fieldId: 'biology',
   exportPrefix: 'biorankings',
   methodologyHref: document.querySelector('link[rel="help"]').href,

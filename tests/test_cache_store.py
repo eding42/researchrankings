@@ -113,11 +113,17 @@ class CacheStoreTests(unittest.TestCase):
         release = self.root / 'release'
         release.mkdir()
         (release / 'jssc.json').write_text('[]')
+        rules = hashlib.sha256(b'{}').hexdigest()
+        (self.root / 'data').mkdir(exist_ok=True)
+        for folder in (self.root / 'data', release):
+            (folder / 'institution-umbrellas.json').write_text('{}')
         (self.root / 'site/data').mkdir(parents=True)
         (self.root / 'README.md').write_text('readme')
         (release / 'manifest.json').write_text(json.dumps({
-            'field': 'ece', 'validation': {'status': 'passed'}, 'input_hashes': {},
-            'artifacts': {'jssc.json': {'sha256': hashlib.sha256(b'[]').hexdigest()}},
+            'field': 'ece', 'validation': {'status': 'passed'},
+            'input_hashes': {'institution_umbrellas': rules},
+            'artifacts': {'jssc.json': {'sha256': hashlib.sha256(b'[]').hexdigest()},
+                          'institution-umbrellas.json': {'sha256': rules}},
             'refresh': {'files': [{'venue': 'jssc', 'year': 2025,
                                    'sha256': hashlib.sha256(candidate.read_bytes()).hexdigest()}]}}))
         argv = ['promote_release.py', '--cache-dir', str(self.root / 'candidate'), '--release', str(release)]

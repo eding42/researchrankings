@@ -13,6 +13,7 @@ from pathlib import Path
 
 ID = re.compile(r'https://openalex\.org/I[0-9]+\Z')
 RELEASE_ARTIFACT = 'institution-umbrellas.json'
+OPEN = 9999
 
 
 @dataclass(frozen=True)
@@ -38,6 +39,11 @@ class Umbrellas:
             raise ValueError('Expected version 2 umbrella decisions')
         self.rules = defaultdict(list)
         self.years = (document['from_year'], document['to_year'])
+        self.predecessors = defaultdict(list)
+        for row in document.get('predecessors', ()):
+            if not (ID.fullmatch(row['university_id']) and ID.fullmatch(row['id']) and row['name'].strip()):
+                raise ValueError(f'Invalid predecessor: {row}')
+            self.predecessors[row['university_id']].append(University(row['id'], row['name'], ''))
         for decision in document['decisions']:
             unit = decision['unit_id']
             start, end = decision['from_year'], decision['to_year']
@@ -52,7 +58,21 @@ class Umbrellas:
                     raise ValueError(f'Invalid umbrella target for {unit}: {target}')
             if any(start <= rule.end and rule.start <= end for rule in self.rules[unit]):
                 raise ValueError(f'Overlapping umbrella intervals for {unit}')
-            self.rules[unit].append(Rule(start, end, targets))
+            # Ownership that held to the end of the review continues until a later review.
+            self.rules[unit].append(Rule(start, end if end < self.years[1] else OPEN, targets))
+
+    def owners(self, unit, year, listed):
+        """Universities credited for a unit: the owners the author lists, or else all of them.
+
+        An author who lists a university under the name it had before a merger
+        or renaming keeps the unit's credit there.
+        """
+        targets = self.targets(unit, year)
+        if not targets:
+            return ()
+        named = [u for target in targets for u in (target, *self.predecessors.get(target.id, ()))
+                 if u.id in listed]
+        return named or targets
 
     def targets(self, unit, year):
         for rule in self.rules.get(unit, ()):

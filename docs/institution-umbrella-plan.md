@@ -1,8 +1,9 @@
 # Institution umbrellas: plan
 
-Status: Biology v7b is ready for release review. The “Includes” display and
-rollups for ECE and Earth & Space are pending. The exploratory measurements
-below are from 2026-12-08.
+Status: Biology and ECE share the rules and the “Included units” list. Earth &
+Space keeps a separate row for each unit, so major labs are ranked by
+themselves (decided 2026-12-24). The exploratory measurements below are from
+2026-12-08.
 
 The December 2026 Biology release reuses the published source cache and applies
 the dated decisions in `data/institution-umbrellas.json`. The lineage

@@ -71,6 +71,7 @@ DEFAULT_FIELDS_DATA = {
         "areas_file": "data/areas.json",
         "cache_dir": "cache",
         "default_credit_types": ["education"],
+        "institution_umbrellas": "data/institution-umbrellas.json",
         "earliest_year": 2016,
         "default_start_year": 2016,
         "default_end_year": 2025,
