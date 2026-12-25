@@ -503,5 +503,32 @@
     "source_url": "https://www.stonybrookschool.org/",
     "evidence": "A school for children. OpenAlex attaches unrelated papers to it because of its name. OpenAlex types it as education.",
     "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I39824353",
+    "display_name": "National Institute of Astrophysics, Optics and Electronics",
+    "country_code": "MX",
+    "type": "education",
+    "source_url": "https://www.inaoep.mx/~jgob/hjg/Facultades/Reestructuracion.pdf",
+    "evidence": "Awards its own degrees: its founding decree lets it \"expedir constancias, certificados de estudio, grados y títulos\". OpenAlex types it as a facility.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I64663401",
+    "display_name": "Centro de Investigación Científica y de Educación Superior de Ensenada",
+    "country_code": "MX",
+    "type": "education",
+    "source_url": "https://www.cuentapublica.hacienda.gob.mx/work/models/CP/2024/tomo/VII/MAT_Print.389ZW.01.INTRO.pdf",
+    "evidence": "Runs 17 of its own master’s and doctoral programmes. OpenAlex types it as a facility.",
+    "reviewed_on": "2026-12-25"
+  },
+  {
+    "id": "https://openalex.org/I147481903",
+    "display_name": "Jawaharlal Nehru Centre for Advanced Scientific Research",
+    "country_code": "IN",
+    "type": "education",
+    "source_url": "https://www.jncasr.ac.in/academics/status-and-accreditation",
+    "evidence": "Has been a Deemed to be University since 2002 and awards its own degrees. OpenAlex types it as a facility.",
+    "reviewed_on": "2026-12-25"
   }
 ]

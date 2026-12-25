@@ -32,7 +32,9 @@ release is in [refresh-runbook.md](refresh-runbook.md).
   separate. Credit follows changes in ownership. A rename or closure within the
   same university preserves its attribution. Individual decisions are recorded
   in `data/institution-umbrellas.json`, and `data/fields.json` lists the fields
-  that use it. The list covers reviewed units. Earth & Space gives units of
+  that use it. The list covers reviewed units. It also redirects an OpenAlex
+  record that is attached to the wrong organisation when at least nine in ten
+  sampled addresses name one university. Earth & Space gives units of
   every credited type their own rows, so labs such as JPL and the Center for
   Astrophysics are ranked by themselves.
 - **Credited institution types** are set per field in `data/fields.json`:

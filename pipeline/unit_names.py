@@ -16,7 +16,7 @@ def unit_names(site):
     snapshot = json.loads((ROOT / 'data/institutions.json').read_text())['by_id']
     with (ROOT / 'data/institution-units.csv').open(newline='') as stream:
         names = {row['unit_id']: row['unit_name'] for row in csv.DictReader(stream)}
-    return {row['unit_id']: names.get(row['unit_id']) or snapshot[row['unit_id']]['display_name']
+    return {row['unit_id']: row.get('shown_as') or names.get(row['unit_id']) or snapshot[row['unit_id']]['display_name']
             for row in decisions if row['targets']}
 
 
