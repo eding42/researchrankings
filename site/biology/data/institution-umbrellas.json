@@ -1,7 +1,121 @@
 {
   "schema_version": 2,
   "from_year": 2005,
-  "to_year": 2026,
+  "to_year": 2025,
+  "predecessors": [
+    {
+      "university_id": "https://openalex.org/I204730241",
+      "university_name": "Université Paris Cité",
+      "id": "https://openalex.org/I4387156284",
+      "name": "Université Paris Descartes",
+      "merged_or_renamed": 2019
+    },
+    {
+      "university_id": "https://openalex.org/I204730241",
+      "university_name": "Université Paris Cité",
+      "id": "https://openalex.org/I4387154366",
+      "name": "Université Paris Diderot",
+      "merged_or_renamed": 2019
+    },
+    {
+      "university_id": "https://openalex.org/I39804081",
+      "university_name": "Sorbonne Université",
+      "id": "https://openalex.org/I4405264447",
+      "name": "Université Pierre-et-Marie-Curie",
+      "merged_or_renamed": 2018
+    },
+    {
+      "university_id": "https://openalex.org/I39804081",
+      "university_name": "Sorbonne Université",
+      "id": "https://openalex.org/I4405264515",
+      "name": "Paris-Sorbonne University",
+      "merged_or_renamed": 2018
+    },
+    {
+      "university_id": "https://openalex.org/I277688954",
+      "university_name": "Université Paris-Saclay",
+      "id": "https://openalex.org/I102197404",
+      "name": "Université Paris-Sud",
+      "merged_or_renamed": 2020
+    },
+    {
+      "university_id": "https://openalex.org/I4405253280",
+      "university_name": "Université Bourgogne Europe",
+      "id": "https://openalex.org/I177064439",
+      "name": "Université de Bourgogne",
+      "merged_or_renamed": 2025
+    },
+    {
+      "university_id": "https://openalex.org/I4405256580",
+      "university_name": "Université Marie et Louis Pasteur",
+      "id": "https://openalex.org/I90843659",
+      "name": "Université de Franche-Comté",
+      "merged_or_renamed": 2025
+    },
+    {
+      "university_id": "https://openalex.org/I4400009020",
+      "university_name": "Institute of Science Tokyo",
+      "id": "https://openalex.org/I114531698",
+      "name": "Tokyo Institute of Technology",
+      "merged_or_renamed": 2024
+    },
+    {
+      "university_id": "https://openalex.org/I4400009020",
+      "university_name": "Institute of Science Tokyo",
+      "id": "https://openalex.org/I125602781",
+      "name": "Tokyo Medical and Dental University",
+      "merged_or_renamed": 2024
+    },
+    {
+      "university_id": "https://openalex.org/I201841394",
+      "university_name": "Université Côte d'Azur",
+      "id": "https://openalex.org/I4387154757",
+      "name": "Université Nice Sophia Antipolis",
+      "merged_or_renamed": 2020
+    },
+    {
+      "university_id": "https://openalex.org/I4210154111",
+      "university_name": "Université Gustave Eiffel",
+      "id": "https://openalex.org/I4387154463",
+      "name": "Université Paris-Est Marne-la-Vallée",
+      "merged_or_renamed": 2020
+    },
+    {
+      "university_id": "https://openalex.org/I70348806",
+      "university_name": "Université Polytechnique Hauts-de-France",
+      "id": "https://openalex.org/I4405259199",
+      "name": "Université de Valenciennes et du Hainaut-Cambrésis",
+      "merged_or_renamed": 2019
+    },
+    {
+      "university_id": "https://openalex.org/I166825849",
+      "university_name": "Tampere University",
+      "id": "https://openalex.org/I4387152565",
+      "name": "Tampere University of Technology",
+      "merged_or_renamed": 2019
+    },
+    {
+      "university_id": "https://openalex.org/I166825849",
+      "university_name": "Tampere University",
+      "id": "https://openalex.org/I4387153886",
+      "name": "University of Tampere",
+      "merged_or_renamed": 2019
+    },
+    {
+      "university_id": "https://openalex.org/I4387152983",
+      "university_name": "Osaka Metropolitan University",
+      "id": "https://openalex.org/I317356780",
+      "name": "Osaka City University",
+      "merged_or_renamed": 2022
+    },
+    {
+      "university_id": "https://openalex.org/I4387152983",
+      "university_name": "Osaka Metropolitan University",
+      "id": "https://openalex.org/I15807432",
+      "name": "Osaka Prefecture University",
+      "merged_or_renamed": 2022
+    }
+  ],
   "decisions": [
     {
       "unit_id": "https://openalex.org/I100063501",
@@ -81,7 +195,7 @@
     {
       "unit_id": "https://openalex.org/I125029298",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I91045830",
@@ -281,7 +395,7 @@
     {
       "unit_id": "https://openalex.org/I133868755",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I24943067",
@@ -776,11 +890,16 @@
           "id": "https://openalex.org/I57201433",
           "name": "Università della Svizzera italiana",
           "country": "CH"
+        },
+        {
+          "id": "https://openalex.org/I15196421",
+          "name": "University of Applied Sciences and Arts of Southern Switzerland",
+          "country": "CH"
         }
       ],
-      "evidence_url": "https://www.supsi.ch/web/idsia",
-      "basis": "held unit released",
-      "note": "IDSIA is a joint institute of USI and SUPSI."
+      "evidence_url": "https://idsia.usi-supsi.ch/",
+      "basis": "owner added 2026-12-24",
+      "note": "IDSIA describes itself as a joint institute of Università della Svizzera italiana and SUPSI."
     },
     {
       "unit_id": "https://openalex.org/I27895137",
@@ -816,6 +935,21 @@
       "evidence_url": "https://lstmed.ac.uk/about-us/our-history/",
       "basis": "reviewed release",
       "note": "All three academic partners receive credit, and the College of Medicine’s departure ended the University of Malawi’s role in 2021."
+    },
+    {
+      "unit_id": "https://openalex.org/I2799503643",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I78577930",
+          "name": "Columbia University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://www.cuimc.columbia.edu/about-us",
+      "basis": "official source 2026-12-24",
+      "note": "The medical center is Columbia University's campus for its medical, dental, nursing and public health schools."
     },
     {
       "unit_id": "https://openalex.org/I2799567181",
@@ -891,6 +1025,21 @@
       "evidence_url": "https://www.korea.ac.kr/en/988/subview.do",
       "basis": "two-model agreement",
       "note": "Korea University lists KUMC's three hospitals as its auxiliary hospitals."
+    },
+    {
+      "unit_id": "https://openalex.org/I2800006345",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I121797337",
+          "name": "Leiden University",
+          "country": "NL"
+        }
+      ],
+      "evidence_url": "https://www.organisatiegids.universiteitleiden.nl/en/faculties-and-institutes/medicine--lumc",
+      "basis": "official source 2026-12-24",
+      "note": "Leiden University lists Medicine-LUMC among its faculties. The medical faculty and the university hospital form the center together."
     },
     {
       "unit_id": "https://openalex.org/I2800091995",
@@ -1073,6 +1222,21 @@
       "note": "Tutelles are CNRS, ENS, Collège de France and Sorbonne; PSL is only a participant and Collège de France awards no degrees."
     },
     {
+      "unit_id": "https://openalex.org/I2801227569",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I32597200",
+          "name": "Ghent University",
+          "country": "BE"
+        }
+      ],
+      "evidence_url": "https://www.uzgent.be/sites/default/files/2021-10/privacy-statement-external-stakeholders.pdf",
+      "basis": "official source 2026-12-24",
+      "note": "The hospital's own statement says it is part of Ghent University."
+    },
+    {
       "unit_id": "https://openalex.org/I2801239119",
       "from_year": 2016,
       "to_year": 2025,
@@ -1135,7 +1299,7 @@
     {
       "unit_id": "https://openalex.org/I2801518522",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I150149174",
@@ -1163,6 +1327,21 @@
       "note": "The Gurdon Institute is embedded within the University of Cambridge."
     },
     {
+      "unit_id": "https://openalex.org/I2801851002",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I136199984",
+          "name": "Harvard University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://www.harvardmagazine.com/2013/02/as-many-books-as-possible-short-of-bankruptcy",
+      "basis": "official source 2026-12-24",
+      "note": "The press is part of Harvard University. OpenAlex attaches this record to research papers whose affiliation text reads only \"Harvard University\"."
+    },
+    {
       "unit_id": "https://openalex.org/I2801935854",
       "from_year": 2016,
       "to_year": 2025,
@@ -1176,6 +1355,21 @@
       "evidence_url": "https://boo.slac.stanford.edu/about/board-charter",
       "basis": "two-model agreement",
       "note": "The federal government owns SLAC facilities and Stanford operates the laboratory for the Department of Energy."
+    },
+    {
+      "unit_id": "https://openalex.org/I2801952686",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I913958620",
+          "name": "Erasmus University Rotterdam",
+          "country": "NL"
+        }
+      ],
+      "evidence_url": "https://www.eur.nl/en/about-university/organisation",
+      "basis": "official source 2026-12-24",
+      "note": "Erasmus University Rotterdam lists Erasmus MC among its faculties and institutes."
     },
     {
       "unit_id": "https://openalex.org/I2801962973",
@@ -1361,11 +1555,16 @@
           "id": "https://openalex.org/I37553959",
           "name": "Université de technologie de belfort-montbéliard",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I53262699",
+          "name": "École Nationale Supérieure de Mécanique et des Microtechniques",
+          "country": "FR"
         }
       ],
-      "evidence_url": "https://www.femto-st.fr/fr/L-institut/Presentation",
-      "basis": "held unit released",
-      "note": "Current co-tutelles are CNRS, UMLP and its component institutions Supmicrotech and UTBM."
+      "evidence_url": "https://www.femto-st.fr/en",
+      "basis": "owner added 2026-12-24",
+      "note": "The national HAL registry lists UMR6174 under Université Marie et Louis Pasteur, SUPMICROTECH-ENSMM, UTBM and CNRS."
     },
     {
       "unit_id": "https://openalex.org/I2802772015",
@@ -1436,6 +1635,21 @@
       "evidence_url": "https://hospitals.aku.edu/pakistan/about-us-subpages/by-the-numbers",
       "basis": "two-model agreement",
       "note": "The hospital's official profile identifies it as part of Aga Khan University."
+    },
+    {
+      "unit_id": "https://openalex.org/I2802934949",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I145872427",
+          "name": "Radboud University Nijmegen",
+          "country": "NL"
+        }
+      ],
+      "evidence_url": "https://www.ru.nl/en/about-us/organisation/faculties",
+      "basis": "official source 2026-12-24",
+      "note": "Radboud University's Faculty of Medical Sciences and the university hospital form Radboudumc."
     },
     {
       "unit_id": "https://openalex.org/I2802946424",
@@ -1568,6 +1782,21 @@
       "note": "Official registry supervisors, read 2026-12-11."
     },
     {
+      "unit_id": "https://openalex.org/I3018483916",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I193662353",
+          "name": "Utrecht University",
+          "country": "NL"
+        }
+      ],
+      "evidence_url": "https://www.uu.nl/en/organisation/strategic-plan-2025/medicine",
+      "basis": "official source 2026-12-24",
+      "note": "Utrecht University's Faculty of Medicine and the university hospital operate together as UMC Utrecht."
+    },
+    {
       "unit_id": "https://openalex.org/I3018756631",
       "from_year": 2016,
       "to_year": 2025,
@@ -1646,6 +1875,21 @@
       "evidence_url": "https://www.hiit.fi/",
       "basis": "two-model agreement",
       "note": "HIIT calls itself a strategic partnership between Aalto and the University of Helsinki."
+    },
+    {
+      "unit_id": "https://openalex.org/I36373038",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I58956616",
+          "name": "Case Western Reserve University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://my.clevelandclinic.org/lerner-college-medicine",
+      "basis": "official source 2026-12-24",
+      "note": "The college is a program of the Case Western Reserve University School of Medicine, which awards its degrees."
     },
     {
       "unit_id": "https://openalex.org/I36672615",
@@ -1761,11 +2005,16 @@
           "id": "https://openalex.org/I4405259976",
           "name": "Université Jean Monnet",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210091746",
+          "name": "Institut d’Optique Graduate School",
+          "country": "FR"
         }
       ],
-      "evidence_url": "https://appliweb.dgri.education.fr/rnsr/PresenteStruct.jsp?PUBLIC=OK&numNatStruct=199511960B",
-      "basis": "recheck only",
-      "note": "The current RNSR names only CNRS and Université Jean Monnet as tutelles; the other schools are participants or partners."
+      "evidence_url": "https://laboratoirehubertcurien.univ-st-etienne.fr/en/index.html",
+      "basis": "owner added 2026-12-24",
+      "note": "The national HAL registry lists UMR5516 under Université Jean Monnet, Institut d'Optique Graduate School and CNRS."
     },
     {
       "unit_id": "https://openalex.org/I4210085939",
@@ -2051,6 +2300,21 @@
       "evidence_url": "https://www.upb.pitt.edu/admissions-aid/international-students",
       "basis": "two-model agreement",
       "note": "Pitt-Bradford is a regional campus and its degrees are conferred by the University of Pittsburgh."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210086933",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I57206974",
+          "name": "New York University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://nyulangone.org/files/2026-annual-report.pdf",
+      "basis": "official source 2026-12-24",
+      "note": "New York University is the sole corporate member of NYU Langone Health System, which comprises the hospitals and works with the university's two medical schools."
     },
     {
       "unit_id": "https://openalex.org/I4210087003",
@@ -2595,7 +2859,7 @@
     {
       "unit_id": "https://openalex.org/I4210089330",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I44265643",
@@ -2698,11 +2962,6 @@
           "country": "DE"
         },
         {
-          "id": "https://openalex.org/I7877124",
-          "name": "Charité – Universitätsmedizin Berlin",
-          "country": "DE"
-        },
-        {
           "id": "https://openalex.org/I75951250",
           "name": "Freie Universität Berlin",
           "country": "DE"
@@ -2720,7 +2979,7 @@
       ],
       "evidence_url": "https://www.digital-future.berlin/",
       "basis": "held unit released",
-      "note": "The center's university partners include TU Berlin, Charité, FU, HU, and UdK."
+      "note": "The center's university partners include TU Berlin, Charité, FU, HU, and UdK. Charité counts for its two parent universities."
     },
     {
       "unit_id": "https://openalex.org/I4210089716",
@@ -4210,11 +4469,16 @@
           "id": "https://openalex.org/I277688954",
           "name": "Université Paris-Saclay",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210107720",
+          "name": "CentraleSupélec",
+          "country": "FR"
         }
       ],
-      "evidence_url": "https://appliweb.dgri.education.fr/rnsr/PresenteStruct.jsp?PUBLIC=OK&numNatStruct=199812842X",
-      "basis": "held unit released",
-      "note": "The current tutelles are CNRS, CentraleSupélec, and Paris-Saclay; CentraleSupélec is a degree-awarding grande école."
+      "evidence_url": "https://l2s.centralesupelec.fr/en/",
+      "basis": "owner added 2026-12-24",
+      "note": "The national HAL registry lists UMR8506 under CentraleSupélec, Université Paris-Saclay (Paris-Sud before 2020) and CNRS."
     },
     {
       "unit_id": "https://openalex.org/I4210097444",
@@ -4842,6 +5106,61 @@
       "note": "The unit lists CNES, CNRS, IRD and Université de Toulouse as tutelles; INRAE is under contract."
     },
     {
+      "unit_id": "https://openalex.org/I4210100151",
+      "from_year": 2016,
+      "to_year": 2021,
+      "targets": [
+        {
+          "id": "https://openalex.org/I56067802",
+          "name": "Université de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I28221208",
+          "name": "Institut National des Sciences Appliquées de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210107720",
+          "name": "CentraleSupélec",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I97188460",
+          "name": "Nantes Université",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://aurehal.archives-ouvertes.fr/structure/read/id/185974",
+      "basis": "official source 2026-12-24",
+      "note": "The national registry lists the joint unit under Rennes, INSA Rennes, CentraleSupélec, Nantes and CNRS until the end of 2021."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210100151",
+      "from_year": 2022,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I56067802",
+          "name": "Université de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I28221208",
+          "name": "Institut National des Sciences Appliquées de Rennes",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210107720",
+          "name": "CentraleSupélec",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://aurehal.archives-ouvertes.fr/structure/read/id/1089025",
+      "basis": "official source 2026-12-24",
+      "note": "The national registry lists the joint unit under Rennes, INSA Rennes, CentraleSupélec and CNRS from 2022."
+    },
+    {
       "unit_id": "https://openalex.org/I4210100268",
       "from_year": 2016,
       "to_year": 2025,
@@ -4980,6 +5299,21 @@
       "evidence_url": "https://appliweb.dgri.education.fr/rnsr/PresenteStruct.jsp?numNatStruct=201220484T&PUBLIC=OK",
       "basis": "two-model agreement",
       "note": "The official research registry lists Aix-Marseille Université and CNRS as tutelles."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210100562",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://aurehal.archives-ouvertes.fr/structure/read/id/1041855",
+      "basis": "official source 2026-12-24",
+      "note": "The national registry lists the joint unit under Université Paris-Saclay and CNRS. Paris-Sud was the listed university before 2020 and is now Paris-Saclay."
     },
     {
       "unit_id": "https://openalex.org/I4210100761",
@@ -5959,7 +6293,7 @@
     {
       "unit_id": "https://openalex.org/I4210106353",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I139290212",
@@ -7557,6 +7891,21 @@
       "note": "RNSR and the university identify LJAD as a UCA–CNRS unit; Inria is a participant, not a tutelle."
     },
     {
+      "unit_id": "https://openalex.org/I4210112966",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I63634437",
+          "name": "Universidad Autónoma de Madrid",
+          "country": "ES"
+        }
+      ],
+      "evidence_url": "https://www.ift.uam-csic.es/en/ift-en/about/",
+      "basis": "official source 2026-12-24",
+      "note": "The institute is a joint center of the university and CSIC."
+    },
+    {
       "unit_id": "https://openalex.org/I4210113008",
       "from_year": 2016,
       "to_year": 2025,
@@ -7665,6 +8014,31 @@
       "evidence_url": "https://www.institut-myologie.org/institut-myologie/gouvernance/",
       "basis": "judged",
       "note": "The association and five public bodies pool resources to operate the institute, including Sorbonne Université."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210113675",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I100066346",
+          "name": "University of Stuttgart",
+          "country": "DE"
+        },
+        {
+          "id": "https://openalex.org/I196349391",
+          "name": "Universität Ulm",
+          "country": "DE"
+        },
+        {
+          "id": "https://openalex.org/I102335020",
+          "name": "Karlsruhe Institute of Technology",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.iqst.org/",
+      "basis": "official source 2026-12-24",
+      "note": "The center's core institutions are the universities of Stuttgart and Ulm, Karlsruhe Institute of Technology and a Max Planck institute."
     },
     {
       "unit_id": "https://openalex.org/I4210113758",
@@ -8250,6 +8624,21 @@
       "evidence_url": "https://www.epi.ims.cam.ac.uk/about-us/history/",
       "basis": "two-model agreement",
       "note": "The Institute of Metabolic Science is jointly run by the NHS, University of Cambridge, and MRC."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210116730",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I74656192",
+          "name": "University of Göttingen",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.uni-goettingen.de/de/11366.html",
+      "basis": "official source 2026-12-24",
+      "note": "The university's governance page describes University Medicine as part of the whole university, under the same public-law foundation."
     },
     {
       "unit_id": "https://openalex.org/I4210116847",
@@ -8982,6 +9371,21 @@
       "note": "EDYSAN is the joint CNRS and UPJV research unit."
     },
     {
+      "unit_id": "https://openalex.org/I4210119991",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I198415970",
+          "name": "Université d'Avignon et des Pays de Vaucluse",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://aurehal.archives-ouvertes.fr/structure/read/id/100376",
+      "basis": "official source 2026-12-24",
+      "note": "The national registry lists the laboratory under Avignon Université."
+    },
+    {
       "unit_id": "https://openalex.org/I4210119998",
       "from_year": 2016,
       "to_year": 2025,
@@ -9059,7 +9463,7 @@
     {
       "unit_id": "https://openalex.org/I4210120522",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I32574673",
@@ -9452,6 +9856,21 @@
       "note": "The institute identifies CNRS and Lyon 1 as its tutelles."
     },
     {
+      "unit_id": "https://openalex.org/I4210122489",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I78650965",
+          "name": "Technische Universität Dresden",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://tu-dresden.de/kooperation/news/20-jahre-namlab-ggmbh-innovatives-mikroelektroniklabor-feiert-mit-team-um-direktor-prof-thomas-mikolajick-runden-geburtstag?set_language=en",
+      "basis": "official source 2026-12-24",
+      "note": "NaMLab has been a wholly owned subsidiary of TU Dresden since 2009."
+    },
+    {
       "unit_id": "https://openalex.org/I4210122511",
       "from_year": 2016,
       "to_year": 2025,
@@ -9597,6 +10016,21 @@
       "note": "The official unit record lists Toulouse III, ENVT, Inserm and INRAE as tutelles."
     },
     {
+      "unit_id": "https://openalex.org/I4210122839",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I94624287",
+          "name": "University of Twente",
+          "country": "NL"
+        }
+      ],
+      "evidence_url": "https://www.utwente.nl/en/max-planck-center/",
+      "basis": "official source 2026-12-24",
+      "note": "The center joins University of Twente groups with groups at two Max Planck institutes."
+    },
+    {
       "unit_id": "https://openalex.org/I4210122940",
       "from_year": 2025,
       "to_year": 2025,
@@ -9687,6 +10121,21 @@
       "note": "BOA's formal tutelles include INRAE, CNRS, Université de Tours and IFCE."
     },
     {
+      "unit_id": "https://openalex.org/I4210123192",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I181369854",
+          "name": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.audiolabs-erlangen.de/about",
+      "basis": "official source 2026-12-24",
+      "note": "AudioLabs is a joint institution of Fraunhofer IIS and Friedrich-Alexander-Universität."
+    },
+    {
       "unit_id": "https://openalex.org/I4210123347",
       "from_year": 2016,
       "to_year": 2025,
@@ -9775,11 +10224,16 @@
           "id": "https://openalex.org/I4405260085",
           "name": "Université de Bretagne Occidentale",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210148559",
+          "name": "École nationale supérieure de techniques avancées Bretagne",
+          "country": "FR"
         }
       ],
-      "evidence_url": "https://rnsr.adc.education.fr/structure/201220091R",
-      "basis": "official registry",
-      "note": "Official registry supervisors, read 2026-12-11."
+      "evidence_url": "https://labsticc.fr/en",
+      "basis": "owner added 2026-12-24",
+      "note": "The national HAL registry lists UMR6285 under Bretagne Sud, Bretagne Occidentale, IMT Atlantique, ENSTA Bretagne, ENIB and CNRS."
     },
     {
       "unit_id": "https://openalex.org/I4210123702",
@@ -9800,11 +10254,16 @@
           "id": "https://openalex.org/I4405260085",
           "name": "Université de Bretagne Occidentale",
           "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I4210148559",
+          "name": "École nationale supérieure de techniques avancées Bretagne",
+          "country": "FR"
         }
       ],
-      "evidence_url": "https://rnsr.adc.education.fr/structure/201220091R",
-      "basis": "official registry",
-      "note": "Official registry supervisors, read 2026-12-11."
+      "evidence_url": "https://labsticc.fr/en",
+      "basis": "owner added 2026-12-24",
+      "note": "The national HAL registry lists UMR6285 under Bretagne Sud, Bretagne Occidentale, IMT Atlantique, ENSTA Bretagne, ENIB and CNRS."
     },
     {
       "unit_id": "https://openalex.org/I4210123714",
@@ -10687,6 +11146,21 @@
       "note": "VCHRI describes ICORD as a joint UBC–VCHRI research centre."
     },
     {
+      "unit_id": "https://openalex.org/I4210128618",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I146416000",
+          "name": "University of Kansas",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://www.kumc.edu/about/leadership.html",
+      "basis": "official source 2026-12-24",
+      "note": "KU Medical Center is the University of Kansas health sciences campus, led by an executive vice chancellor of the university."
+    },
+    {
       "unit_id": "https://openalex.org/I4210128656",
       "from_year": 2016,
       "to_year": 2025,
@@ -10910,11 +11384,31 @@
           "id": "https://openalex.org/I165143802",
           "name": "The University of Queensland",
           "country": "AU"
+        },
+        {
+          "id": "https://openalex.org/I129604602",
+          "name": "The University of Sydney",
+          "country": "AU"
+        },
+        {
+          "id": "https://openalex.org/I99043593",
+          "name": "Macquarie University",
+          "country": "AU"
+        },
+        {
+          "id": "https://openalex.org/I177877127",
+          "name": "The University of Western Australia",
+          "country": "AU"
+        },
+        {
+          "id": "https://openalex.org/I118347636",
+          "name": "Australian National University",
+          "country": "AU"
         }
       ],
-      "evidence_url": "https://equs.org/people/michael-harvey/",
-      "basis": "reviewed release",
-      "note": "The Centre's 2019–2025 manager oversaw its five university nodes; the Centre closed in 2025."
+      "evidence_url": "https://scholarships.uq.edu.au/scholarship/phd-scholarships-arc-centre-excellence-engineered-quantum-systems",
+      "basis": "owner added 2026-12-24",
+      "note": "The University of Queensland names five university nodes: Queensland, Sydney, Macquarie, Western Australia and ANU."
     },
     {
       "unit_id": "https://openalex.org/I4210129763",
@@ -12355,6 +12849,26 @@
       "evidence_url": "https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000044537938",
       "basis": "judged",
       "note": "Institut Agro Dijon became an internal school of the degree-awarding L’Institut Agro in 2022."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210136114",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I4210091746",
+          "name": "Institut d’Optique Graduate School",
+          "country": "FR"
+        },
+        {
+          "id": "https://openalex.org/I277688954",
+          "name": "Université Paris-Saclay",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://aurehal.archives-ouvertes.fr/structure/read/id/1051106",
+      "basis": "official source 2026-12-24",
+      "note": "The national registry lists the joint unit under Institut d'Optique Graduate School, Université Paris-Saclay and CNRS. Paris-Sud was the listed university before 2020 and is now Paris-Saclay."
     },
     {
       "unit_id": "https://openalex.org/I4210136150",
@@ -14249,7 +14763,7 @@
     {
       "unit_id": "https://openalex.org/I4210145292",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I180726961",
@@ -14908,7 +15422,7 @@
     {
       "unit_id": "https://openalex.org/I4210148386",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I3019271933",
@@ -15079,6 +15593,21 @@
       "evidence_url": "https://sccl.ch/governance/",
       "basis": "judged",
       "note": "The SCCL is an alliance of five founding members, and its board is made up of the UNIL and UNIGE rectors, the EPFL president and the CHUV and HUG directors."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210149294",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I201841394",
+          "name": "Université Côte d'Azur",
+          "country": "FR"
+        }
+      ],
+      "evidence_url": "https://aurehal.archives-ouvertes.fr/structure/read/id/497162",
+      "basis": "official source 2026-12-24",
+      "note": "The national registry lists the joint unit under Université Côte d'Azur and CNRS."
     },
     {
       "unit_id": "https://openalex.org/I4210149656",
@@ -15626,6 +16155,21 @@
       "note": "The university lists CIR within its School and Institute of Regeneration and Repair."
     },
     {
+      "unit_id": "https://openalex.org/I4210151733",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I66946132",
+          "name": "University of Maryland, College Park",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://jqi.umd.edu/about",
+      "basis": "official source 2026-12-24",
+      "note": "The institute is run by the University of Maryland with NIST and the Laboratory for Physical Sciences."
+    },
+    {
       "unit_id": "https://openalex.org/I4210151865",
       "from_year": 2016,
       "to_year": 2025,
@@ -15806,14 +16350,14 @@
           "country": "DE"
         },
         {
-          "id": "https://openalex.org/I7877124",
-          "name": "Charité – Universitätsmedizin Berlin",
+          "id": "https://openalex.org/I75951250",
+          "name": "Freie Universität Berlin",
           "country": "DE"
         }
       ],
       "evidence_url": "https://www.bccn-berlin.de/about-us.html",
       "basis": "Luna holdout evidence review",
-      "note": "Since 2016 BCCN Berlin has been a joint research center financially supported by Charité, HU and TU; Charité is the legally distinct joint medical faculty of HU and FU, but the center names Charité itself as a partner, so the direct OpenAlex credit targets are the three documented co-running institutions. Charité issues a PhD for this program and qualifies here as a degree-granting operator."
+      "note": "Since 2016 BCCN Berlin has been a joint research center financially supported by Charité, HU and TU; Charité is the legally distinct joint medical faculty of HU and FU, but the center names Charité itself as a partner, so the direct OpenAlex credit targets are the three documented co-running institutions. Charité issues a PhD for this program and qualifies here as a degree-granting operator. Charité counts for its two parent universities."
     },
     {
       "unit_id": "https://openalex.org/I4210152685",
@@ -17123,6 +17667,26 @@
       "evidence_url": "https://oma.hkust.edu.hk/mainland-platform",
       "basis": "held unit released",
       "note": "HKUST established the Guangzhou institute as its wholly owned subsidiary."
+    },
+    {
+      "unit_id": "https://openalex.org/I4210159271",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I63966007",
+          "name": "Massachusetts Institute of Technology",
+          "country": "US"
+        },
+        {
+          "id": "https://openalex.org/I136199984",
+          "name": "Harvard University",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://cua.mit.edu/",
+      "basis": "official source 2026-12-24",
+      "note": "The center is run jointly by the MIT and Harvard physics departments."
     },
     {
       "unit_id": "https://openalex.org/I4210159340",
@@ -19737,7 +20301,7 @@
     {
       "unit_id": "https://openalex.org/I4387153400",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I164861460",
@@ -19782,7 +20346,7 @@
     {
       "unit_id": "https://openalex.org/I4387153466",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I205783295",
@@ -25397,7 +25961,7 @@
     {
       "unit_id": "https://openalex.org/I4394709130",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I592451",
@@ -26417,7 +26981,7 @@
     {
       "unit_id": "https://openalex.org/I4402554120",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I102322142",
@@ -26597,7 +27161,7 @@
     {
       "unit_id": "https://openalex.org/I4403386600",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I63596082",
@@ -28137,7 +28701,7 @@
     {
       "unit_id": "https://openalex.org/I4405255059",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I169521973",
@@ -29112,7 +29676,7 @@
     {
       "unit_id": "https://openalex.org/I4405257352",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I126744593",
@@ -30072,7 +30636,7 @@
     {
       "unit_id": "https://openalex.org/I4405259572",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I138006243",
@@ -37955,9 +38519,24 @@
       "note": "User decision 2026-12-11: governance sits inside Harvard."
     },
     {
+      "unit_id": "https://openalex.org/I49332381",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I8692664",
+          "name": "University of Oklahoma",
+          "country": "US"
+        }
+      ],
+      "evidence_url": "https://www.ouhsc.edu/about",
+      "basis": "official source 2026-12-24",
+      "note": "The Health Sciences Center in Oklahoma City is one of the University of Oklahoma's campuses."
+    },
+    {
       "unit_id": "https://openalex.org/I51317819",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I91357014",
@@ -38002,7 +38581,7 @@
     {
       "unit_id": "https://openalex.org/I61515104",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I33213144",
@@ -38047,7 +38626,7 @@
     {
       "unit_id": "https://openalex.org/I76414455",
       "from_year": 2005,
-      "to_year": 2026,
+      "to_year": 2025,
       "targets": [
         {
           "id": "https://openalex.org/I164861460",
@@ -38058,6 +38637,26 @@
       "evidence_url": "",
       "basis": "reviewed medical school",
       "note": "Kasturba Medical College, Manipal is the medical school of Manipal Academy of Higher Education, which OpenAlex records separately."
+    },
+    {
+      "unit_id": "https://openalex.org/I7877124",
+      "from_year": 2016,
+      "to_year": 2025,
+      "targets": [
+        {
+          "id": "https://openalex.org/I75951250",
+          "name": "Freie Universität Berlin",
+          "country": "DE"
+        },
+        {
+          "id": "https://openalex.org/I39343248",
+          "name": "Humboldt-Universität zu Berlin",
+          "country": "DE"
+        }
+      ],
+      "evidence_url": "https://www.fu-berlin.de/en/einrichtungen/fachbereiche/fb/medizin",
+      "basis": "official source 2026-12-24",
+      "note": "Charité is a joint corporation of Freie Universität Berlin and Humboldt-Universität zu Berlin."
     },
     {
       "unit_id": "https://openalex.org/I79266365",

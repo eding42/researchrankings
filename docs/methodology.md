@@ -19,23 +19,27 @@ release is in [refresh-runbook.md](refresh-runbook.md).
   default. Ranks, scores and CSV downloads still include them.
 - **Whole institutions**, not departments or faculty rosters. OpenAlex
   institutions are used as reported, with no rollup to a parent, except for the
-  reviewed Biology units below. Duplicate IDs are folded through
+  reviewed units below. Duplicate IDs are folded through
   `data/institution-aliases.csv` only when name and country both match.
-- **Biology labs, institutes and hospitals.** A reviewed unit that a university
+- **Labs, institutes and hospitals (ECE and Biology).** A reviewed unit that a university
   owns or runs counts toward that university, including units it runs jointly
   with an agency or hospital. If several universities run it, they split the
   credit evenly. When an author lists any of those universities directly, only
-  the directly listed ones receive credit for the unit. Independent units,
+  the directly listed ones receive credit for the unit; a university listed
+  under its name before a merger counts as listed. Independent units,
   universities, separately ranked campuses and branch campuses abroad stay
   separate. Hosting, funding or minority membership alone leaves a unit
   separate. Credit follows changes in ownership. A rename or closure within the
   same university preserves its attribution. Individual decisions are recorded
   in `data/institution-umbrellas.json`, and `data/fields.json` lists the fields
-  that use it. The list covers reviewed units.
+  that use it. The list covers reviewed units. Earth & Space gives units of
+  every credited type their own rows, so labs such as JPL and the Center for
+  Astrophysics are ranked by themselves.
 - **Credited institution types** are set per field in `data/fields.json`:
   education only for ECE and Biology; education, facility, government and
   nonprofit for Earth & Space, where national labs and observatories do much of
-  the research.
+  the research. `data/institution-metadata-corrections.json` corrects reviewed
+  institutions that OpenAlex gives the wrong type, in every field.
 - **Default window** 2016–2025. Earlier years are cached for history views.
 - **Non-research items** (editorials, news, commentary, prefaces, tributes,
   translated abstracts) are excluded by type and by `data/excluded-works.csv`.

@@ -248,7 +248,7 @@ def cached_institutions(cache_dir, registry, wanted, workers=None):
     return found
 
 
-def institution_metadata(rows, cache_dir, registry, workers=None, field_id=None, umbrellas=None):
+def institution_metadata(rows, cache_dir, registry, workers=None, umbrellas=None):
     """Name, country and type for every credited institution.
 
     Type follows the credit path: maintainer overrides, evidenced type
@@ -259,7 +259,7 @@ def institution_metadata(rows, cache_dir, registry, workers=None, field_id=None,
     """
     sys.path.insert(0, str(ROOT / 'pipeline'))
     from aggregate import type_corrections
-    corrections = type_corrections(field_id)
+    corrections = type_corrections()
     owners = umbrellas.universities() if umbrellas is not None else {}
     live_path = ROOT / LIVE_RECORDS
     live = json.loads(live_path.read_text())['by_id'] if live_path.exists() else {}
@@ -369,7 +369,7 @@ def main():
                     '--areas', str(ROOT / field.areas_file), '--out', str(output)],
                    cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     metadata = institution_metadata(read_csv(output / 'inst-area-year.csv'), args.cache_dir.resolve(), registry, workers=workers,
-                                    field_id=field.id, umbrellas=Umbrellas(umbrella_path) if umbrella_path else None)
+                                    umbrellas=Umbrellas(umbrella_path) if umbrella_path else None)
     (output / 'institutions.json').write_text(json.dumps(metadata, ensure_ascii=False, separators=(',', ':')) + '\n')
     result = validate(output, registry, workers=workers)
     if field.id in ('ece', 'earth-space'):
