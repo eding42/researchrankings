@@ -21,9 +21,14 @@ Builds complete CSV outputs from the requested scope, never an incremental
 merge. Scoped --venue/--year runs require --out so they cannot overwrite the
 public full-corpus outputs. --cache-dir supports isolated refresh staging.
 
+Every field uses this one credit path. data/fields.json sets what differs:
+credited institution types, reviewed units credited to their university
+(`institution_umbrellas`) and the front-matter filter.
+
 Institution identity: an author's institution is credited AS OpenAlex
-reports it directly (its own id/display_name), with NO lineage rollup to a
-parent institution. See "Known limitation: lineage rollup" below.
+reports it directly (its own id/display_name) unless a reviewed decision
+assigns it to a university. OpenAlex lineage is never used for a rollup.
+See "Known limitation: lineage rollup" below.
 
 Known limitation: lineage rollup
 ---------------------------------
@@ -79,19 +84,21 @@ CREDIT_TYPES = {"education"}
 METADATA_CORRECTIONS = os.path.join(REPO_ROOT, "data", "institution-metadata-corrections.json")
 
 
-@lru_cache(maxsize=1)
-def type_corrections():
+@lru_cache(maxsize=None)
+def type_corrections(field_id=None):
     """Evidenced institution-type fixes for OpenAlex records ({id: type}).
 
     Applied to native and map resolutions alike, so an institution OpenAlex
     mistypes (IIT Palakkad as facility) is credited the same on both paths.
+    A correction that lists `fields` applies only to those fields.
     """
     try:
         with open(METADATA_CORRECTIONS, encoding="utf8") as handle:
             corrections = json.load(handle)
     except FileNotFoundError:
         return {}
-    return {institution_id(c["id"]): c["type"] for c in corrections}
+    return {institution_id(c["id"]): c["type"] for c in corrections
+            if "fields" not in c or field_id in c["fields"]}
 
 
 def institution_id(value):
@@ -298,6 +305,22 @@ def prepare_affiliation_map(mapping):
     return prepared
 
 
+def load_umbrellas(field_cfg, path=None):
+    """The field's reviewed unit decisions, or None when its units keep their own rows."""
+    path = path or (field_cfg.institution_umbrellas and field_cfg.path(field_cfg.institution_umbrellas))
+    if not path:
+        return None
+    from institution_umbrellas import Umbrellas
+    return Umbrellas(path)
+
+
+def field_research_filter(field_cfg):
+    if not field_cfg.has_capability("front_matter_filter"):
+        return None
+    from front_matter import is_research_article
+    return is_research_article
+
+
 def find_cached_years(venue_key, cache_dir=None):
     venue_dir = os.path.join(cache_dir or CACHE_DIR, venue_key)
     if not os.path.isdir(venue_dir):
@@ -309,20 +332,41 @@ def find_cached_years(venue_key, cache_dir=None):
     return years
 
 
-def resolve_authorship(author, affil_map, aliases, credit_types):
+def raw_affiliations(author):
+    """Affiliation text on an authorship. Biology caches keep OpenAlex's own field name."""
+    return author.get("raw_affiliations") or author.get("raw_affiliation_strings") or []
+
+
+def resolve_authorship(author, affil_map, aliases, credit_types, *, umbrellas=None, year=None,
+                       corrections=None):
     """Shared attribution path for production aggregation and audit traces.
 
     aliases must already be canonicalized. Keep native non-credit resolutions:
     a map disagreement is evidence to review, not permission to replace them.
+
+    umbrellas holds reviewed units credited to the universities that own them
+    in the paper's year. A university the author also lists directly takes the
+    unit's credit alone; otherwise its owners split it.
     """
     insts = author.get("institutions") or []
     used_map = not insts
     if used_map:
-        insts = resolve_raw_affiliations(author.get("raw_affiliations") or [], affil_map)
+        insts = resolve_raw_affiliations(raw_affiliations(author), affil_map)
     unique = {}
-    corrections = type_corrections()
+    corrections = type_corrections() if corrections is None else corrections
+    listed = None
     for inst in insts:
         iid = institution_id(inst.get("id"))
+        if umbrellas is not None and iid:
+            unit = aliases[iid][0] if iid in aliases else iid
+            owners = umbrellas.targets(unit, year)
+            if owners:
+                if listed is None:
+                    ids = (institution_id(i.get("id")) for i in insts)
+                    listed = {aliases[i][0] if i in aliases else i for i in ids}
+                for owner in [o for o in owners if o.id in listed] or owners:
+                    unique.setdefault(owner.id, (owner.name, None))
+                continue
         if corrections.get(iid, inst.get("type")) not in credit_types:
             continue
         if not iid:
@@ -335,8 +379,12 @@ def resolve_authorship(author, affil_map, aliases, credit_types):
 
 
 def process_venues(venue_keys, v2a, year_filter, affil_map, excluded=frozenset(),
-                   aliases=None, cache_dir=None, venue_exclusions=None, credit_types=None, *, prepared=False, record_paper=None):
+                   aliases=None, cache_dir=None, venue_exclusions=None, credit_types=None, *, prepared=False, record_paper=None,
+                   umbrellas=None, corrections=None, research_filter=None):
     """Process a list of venue keys and return accumulated results.
+
+    research_filter(work, venue) returns False for front matter that the
+    record's type does not reveal.
 
     Returns: (inst_area_year, inst_venue_year, author_area_year_inst,
               inst_names, author_names, metrics, nested_institutions)
@@ -390,7 +438,8 @@ def process_venues(venue_keys, v2a, year_filter, affil_map, excluded=frozenset()
                     if identity in seen_works:
                         continue
                     seen_works.add(identity)
-                    if (w.get("type") or "").lower() in NONRESEARCH_TYPES:
+                    if (w.get("type") or "").lower() in NONRESEARCH_TYPES or (
+                            research_filter is not None and not research_filter(w, venue_key)):
                         nonresearch_works += 1
                         continue
                     if key in excluded:
@@ -414,7 +463,9 @@ def process_venues(venue_keys, v2a, year_filter, affil_map, excluded=frozenset()
                     paper_credits = {} if record_paper else None
                     for position, a in enumerate(authorships):
                         total_authorship_pairs += 1
-                        unique_insts, used_map = resolve_authorship(a, affil_map, aliases, active_credit_types)
+                        unique_insts, used_map = resolve_authorship(
+                            a, affil_map, aliases, active_credit_types,
+                            umbrellas=umbrellas, year=year, corrections=corrections)
                         if used_map and unique_insts:
                             crossref_resolved += 1
                         if not unique_insts:
@@ -560,7 +611,7 @@ def main():
     parser.add_argument("--credit-types", default=None,
                         help="Comma-separated institution types to credit (default: field-specific credit types)")
     parser.add_argument("--out", default=None, help="Output directory (required unless --in-place is passed)")
-    parser.add_argument("--institution-umbrellas", help="Reviewed decisions for a staged Biology comparison")
+    parser.add_argument("--institution-umbrellas", help="Use these reviewed unit decisions instead of the field's own, for a staged comparison")
     parser.add_argument("--paper-details", action="store_true", help="Export paper evidence with staged aggregates")
     parser.add_argument("--in-place", action="store_true",
                         help="Allow unscoped runs to write into the field's default output directory")
@@ -569,56 +620,19 @@ def main():
         parser.error('--workers must be positive')
 
     field_cfg = get_field(args.field) if args.field else get_field("ece")
-    umbrellas = None
     if args.institution_umbrellas:
         public_path = os.path.realpath(field_cfg.site_data_path)
-        if field_cfg.id != 'biology' or not args.out or os.path.commonpath([public_path, os.path.realpath(args.out)]) == public_path:
-            parser.error('--institution-umbrellas requires a Biology output outside the published data directory')
-        from institution_umbrellas import Umbrellas
-        umbrellas = Umbrellas(args.institution_umbrellas)
+        if not args.out or os.path.commonpath([public_path, os.path.realpath(args.out)]) == public_path:
+            parser.error('--institution-umbrellas requires an output outside the published data directory')
+    umbrellas = load_umbrellas(field_cfg, args.institution_umbrellas)
     cache_dir = args.cache_dir or field_cfg.cache_path
     areas_json = args.areas_json or field_cfg.areas_path
-
-    def require_current_cache():
-        from cache_store import ensure_current
-        try:
-            ensure_current(cache_dir)
-        except ValueError as error:
-            parser.error(str(error))
 
     credit_types_arg = args.credit_types or ",".join(field_cfg.default_credit_types)
 
     parsed_types = set(t.strip() for t in credit_types_arg.split(",") if t.strip())
     CREDIT_TYPES.clear()
     CREDIT_TYPES.update(parsed_types)
-
-    default_bio_out = os.path.join(REPO_ROOT, "data", "biosciences_aggregates")
-    if field_cfg.id == "biology" or field_cfg.has_capability("has_all_insts_mode"):
-        if args.paper_details:
-            parser.error("--paper-details requires ECE or Earth & Space")
-        if (args.venue or args.year is not None) and (
-                args.out is None or os.path.realpath(args.out) == os.path.realpath(default_bio_out)
-                or os.path.realpath(args.out) == os.path.realpath(field_cfg.site_data_path)):
-            parser.error(f"Scoped runs require --out pointing outside {os.path.relpath(default_bio_out, REPO_ROOT)}")
-        if args.out is None and not args.in_place:
-            parser.error(f"Specify --out <dir> (or --in-place to write into {os.path.relpath(default_bio_out, REPO_ROOT)})")
-        target_out = args.out or default_bio_out
-        require_current_cache()
-        import aggregate_biosciences
-        venue_filter = args.venue if args.venue else None
-        year_filter = {int(args.year)} if args.year is not None else None
-        print(f"Aggregating {field_cfg.name} via Biosciences aggregation runtime...")
-        research_works = aggregate_biosciences.run_aggregation(
-            cache_dir, areas_json, target_out, include_non_education=False,
-            venues=venue_filter, years=year_filter, umbrellas=umbrellas,
-        )
-        if umbrellas is None:
-            aggregate_biosciences.run_aggregation(cache_dir, areas_json, target_out, include_non_education=True,
-                                                 venues=venue_filter, years=year_filter)
-        if args.stats:
-            with open(args.stats, 'w', encoding='utf-8') as handle:
-                json.dump({'metrics': {'works': research_works}}, handle)
-        return
 
     default_out_dir = field_cfg.site_data_path
     output_dir = os.path.realpath(args.out or default_out_dir)
@@ -638,7 +652,11 @@ def main():
         except ValueError as error:
             parser.error(str(error))
 
-    require_current_cache()
+    from cache_store import ensure_current
+    try:
+        ensure_current(cache_dir)
+    except ValueError as error:
+        parser.error(str(error))
     registry = load_registry(areas_json)
     v2a = venue_to_area(registry)
 
@@ -670,7 +688,9 @@ def main():
               f"({os.path.relpath(EXCLUDED_CSV, REPO_ROOT)})")
     report = {}
     results = aggregate_venues(venue_keys, v2a, args.year, affil_map, excluded, aliases,
-                              cache_dir, venue_exclusions, credit_types=CREDIT_TYPES, workers=args.workers,
+                              cache_dir, venue_exclusions, credit_types=CREDIT_TYPES, umbrellas=umbrellas,
+                              corrections=type_corrections(field_cfg.id), research_filter=field_research_filter(field_cfg),
+                              workers=args.workers,
                               executor=args.executor, sequential=args.sequential,
                               aggregation_cache_dir=None if args.no_aggregation_cache else args.aggregation_cache_dir,
                               report=report, output=output_dir, paper_details=args.paper_details)

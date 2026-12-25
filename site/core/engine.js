@@ -13,7 +13,7 @@ import {
 import {
   bindComparisonEvents, readComparisonHash, stopComparisonPlayback, toggleComparisonSchool, updateComparison,
 } from './compare-view.js';
-import { fetchJson, loadAreaData, loadManifest } from './data.js';
+import { ensureFullInstitutions, fetchJson, loadAreaData, loadBootstrap, loadManifest } from './data.js';
 import { showPaperDetails, tableColumns } from './details.js';
 import {
   clearTable, cycleFacultySort, cycleTrendSort, filteredRows, isTrendSort, renderTable, setStatus,
@@ -21,7 +21,7 @@ import {
 import { bindHeaderTooltips } from './tooltips.js';
 import {
   $, app, CURRENT_YEAR, DEFAULT_CONFIG, esc, fmtInt, hashInstitutions, hashParams, isPartialYear, PAGE_SIZE,
-  readHash, writeHash,
+  rawHashInstitutions, readHash, writeHash,
 } from './state.js';
 import { th, tr, uiAreas, uiClusters, formatLocale } from './localization.js';
 
@@ -36,20 +36,39 @@ export function initRankingsApp(config = {}) {
 export async function init(config = {}) {
   app.config = { ...DEFAULT_CONFIG, ...config };
   app.faculty = new Map();
+  app.bootstrap = null;
+  app.countries = null;
+  app.paperYears = null;
+  app.fullInstitutions = false;
+  app.fullManifest = false;
+  app.refresh = update;
   void loadFacultyContext(app.config);
   bindStaticEvents();
   let registry;
   try {
-    const { dataPath } = app.config;
-    const [reg, inst, manifest] = await Promise.all([
-      fetchJson(`${dataPath}areas.json`),
-      fetchJson(`${dataPath}institutions.json`),
-      loadManifest(),
-    ]);
-    if (!reg || typeof reg.areas !== 'object') throw new Error(`${dataPath}areas.json: missing "areas"`);
-    registry = reg;
-    app.institutions = inst || {};
-    applyManifest(manifest);
+    const boot = await loadBootstrap();
+    if (boot) {
+      registry = boot.registry;
+      app.bootstrap = boot;
+      app.institutions = boot.institutions;
+      app.countries = boot.countries;
+      app.paperYears = boot.paperYears;
+      app.paperArtifacts = {};
+      applyMetadata(boot.latestComplete, boot.generatedAt);
+    } else {
+      const { dataPath } = app.config;
+      const [reg, inst, manifest] = await Promise.all([
+        fetchJson(`${dataPath}areas.json`),
+        fetchJson(`${dataPath}institutions.json`),
+        loadManifest(),
+      ]);
+      if (!reg || typeof reg.areas !== 'object') throw new Error(`${dataPath}areas.json: missing "areas"`);
+      registry = reg;
+      app.institutions = inst || {};
+      app.fullInstitutions = true;
+      app.fullManifest = Boolean(manifest);
+      applyManifest(manifest);
+    }
   } catch {
     showFatal(tr('Could not load site data.'));
     $('area-groups').innerHTML = '';
@@ -71,12 +90,22 @@ export async function init(config = {}) {
     disabledVenues: [],
   };
   app.sel = readHash();
+  app.query = ($('search')?.value || '').trim().toLowerCase();
   // If prerendered table exists, drop it for any non-default selection.
   if (app.config.hasPrerenderedTable && encodeState(app.sel, app.defaults)) {
     $('ranking-body').innerHTML = '';
+    app.expanded.clear();
   }
+  await ensureHashInstitutions();
+  const earlyOpens = new Set(app.expanded);
   readComparisonHash();
   readOpenHash();
+  for (const id of earlyOpens) {
+    if (Object.hasOwn(app.institutions, id)) app.expanded.add(id);
+  }
+  if (app.compare.mode === 'compare' && !app.fullInstitutions) {
+    void ensureFullInstitutions().catch(() => {});
+  }
 
   renderRegionOptions();
   offerLocalRegion();
@@ -86,23 +115,37 @@ export async function init(config = {}) {
   update();
 }
 
-function applyManifest(m) {
-  app.paperArtifacts = m?.validation?.paper_files > 0 ? m.artifacts || {} : {};
-  if (!m || typeof m !== 'object') return;
-  const y = Number(m.latest_complete_year);
+function applyMetadata(latestYear, stamp) {
+  const y = Number(latestYear);
   if (Number.isInteger(y) && y > 1900 && y <= CURRENT_YEAR) app.latestComplete = y;
-  const stamp = [m.generated_at, m.generated, m.built_at].find(
-    (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(v),
-  );
+  const validStamp = typeof stamp === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(stamp) ? stamp : null;
   // A packaged page is already dated with its deployment.
   const label = $('data-stamp');
-  const displayedDate = label.dataset.localizedDate || stamp;
-  if (displayedDate && !label.hasAttribute('data-deployed')) {
+  const displayedDate = label?.dataset.localizedDate || validStamp;
+  if (label && displayedDate && !label.hasAttribute('data-deployed')) {
     const date = new Date(displayedDate).toLocaleString(formatLocale, {
       month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric',
       timeZoneName: 'short', timeZone: 'America/Los_Angeles',
     });
     label.textContent = tr('Updated {date}', { date });
+  }
+}
+
+function applyManifest(m) {
+  app.paperArtifacts = m?.validation?.paper_files > 0 ? m.artifacts || {} : {};
+  if (!m || typeof m !== 'object') return;
+  const stamp = [m.generated_at, m.generated, m.built_at].find(
+    (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(v),
+  );
+  applyMetadata(m.latest_complete_year, stamp);
+}
+
+async function ensureHashInstitutions() {
+  if (app.fullInstitutions) return;
+  const params = hashParams();
+  const ids = [...rawHashInstitutions(params, 'open'), ...rawHashInstitutions(params, 'compare')];
+  if (ids.some((id) => !Object.hasOwn(app.institutions, id))) {
+    try { await ensureFullInstitutions(); } catch { /* Handled when full area data loads. */ }
   }
 }
 
@@ -167,6 +210,13 @@ function toggleVenue(areaId, venueKey, isChecked) {
 }
 
 function bindStaticEvents() {
+  if (typeof window !== 'undefined') {
+    window.__eceAppBound = true;
+    if (Array.isArray(window.__ecePendingOpens) && window.__ecePendingOpens.length) {
+      for (const id of window.__ecePendingOpens) toggleIn(app.expanded, id);
+      window.__ecePendingOpens.length = 0;
+    }
+  }
   bindComparisonEvents();
   bindHeaderTooltips(app.config.methodologyHref);
   $('ranking-table').addEventListener('click', (e) => {
@@ -271,15 +321,25 @@ function bindStaticEvents() {
     if (!b) return;
     const id = b.dataset.id;
     toggleIn(app.expanded, id);
+    if (!app.result) {
+      const open = app.expanded.has(id);
+      b.setAttribute('aria-expanded', String(open));
+      const tri = b.querySelector('.tri');
+      if (tri) tri.textContent = open ? '▾' : '▸';
+      b.closest('tr')?.classList.toggle('open', open);
+      if (app.sel) writeHash(app.sel);
+      return;
+    }
     renderTable();
     writeHash(app.sel);
     const again = $('ranking-body').querySelector(`button.inst[data-id="${CSS.escape(id)}"]`);
     if (again) again.focus();
   });
 
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', async () => {
     if (!app.defaults || location.hash === app.lastHash) return;
     app.sel = readHash();
+    await ensureHashInstitutions();
     readComparisonHash();
     readOpenHash();
     syncControls();
@@ -304,6 +364,58 @@ function bindStaticEvents() {
 
 // ---- Update cycle ----------------------------------------------------------
 
+function canUseBootstrap(sel) {
+  const b = app.bootstrap;
+  if (!b) return false;
+  if (sel.region !== b.region) return false;
+  if (sel.from < b.from || sel.to > b.to) return false;
+  if (sel.disabledVenues.length > 0) return false;
+  if (sel.areas.length !== b.defaultAreas.length || !sel.areas.every((id) => b.areaSet.has(id))) return false;
+  if (app.compare.ids.some((id) => !b.instSet.has(id))) return false;
+  return true;
+}
+
+function bootstrapExtent(areas) {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const id of areas) {
+    const ext = app.bootstrap?.areaExtents.get(id);
+    if (!ext) continue;
+    if (ext[0] < min) min = ext[0];
+    if (ext[1] > max) max = ext[1];
+  }
+  return Number.isFinite(min) ? { min, max } : null;
+}
+
+function finishUpdate(sel, activeData, ext, fromBootstrap) {
+  if (ext && (!app.extent || ext.min !== app.extent.min || ext.max !== app.extent.max)) {
+    app.extent = ext;
+    renderYearOptions();
+  }
+
+  const rows = computeRankings(sel, activeData, app.institutions);
+  app.result = { sel, rows, data: activeData, windows: trendWindows(sel, app.latestComplete), fromBootstrap };
+  app.shown = PAGE_SIZE;
+  if (!app.result.windows && isTrendSort()) app.sort = 'score';
+  renderYearStrip(sel, activeData);
+  revealOpenRows();
+  renderTable();
+  updateComparison();
+  writeHash(sel);
+  if (app.revealOpen) {
+    app.revealOpen = false;
+    const first = document.querySelector?.('tr.detail');
+    first?.previousElementSibling?.scrollIntoView({ block: 'center' });
+    const area = app.linkedPaperArea;
+    app.linkedPaperArea = null;
+    if (area) {
+      const button = first?.querySelector(`button[data-paper-area="${CSS.escape(area)}"]`);
+      if (button) showPaperDetails(button);
+      writeHash(sel);
+    }
+  }
+}
+
 async function update() {
   document.querySelector('.paper-dialog[open]')?.close();
   stopComparisonPlayback();
@@ -324,14 +436,39 @@ async function update() {
     return;
   }
 
+  if (canUseBootstrap(sel)) {
+    try {
+      const activeData = new Map(sel.areas.map((id) => [id, app.bootstrap.getAreaRows(id)]));
+      setBusy(false);
+      finishUpdate(sel, activeData, bootstrapExtent(sel.areas), true);
+      return;
+    } catch (err) {
+      console.error(err);
+      if (run !== app.runId) return;
+      clearResult();
+      showFatal(tr('Could not show the rankings.'));
+      return;
+    }
+  }
+
   setStatus(tr('Loading…'));
   setBusy(true);
 
   try {
-    const settled = await Promise.allSettled(sel.areas.map((id) => loadAreaData(id, sel)));
+    const instPromise = app.fullInstitutions ? Promise.resolve(app.institutions) : ensureFullInstitutions();
+    const [instSettled, ...settled] = await Promise.allSettled([
+      instPromise,
+      ...sel.areas.map((id) => loadAreaData(id, sel)),
+    ]);
     // A newer selection owns the busy state from here on.
     if (run !== app.runId) return;
     setBusy(false);
+
+    if (instSettled.status === 'rejected') {
+      clearResult();
+      showFatal(tr('Could not load site data.'));
+      return;
+    }
 
     const failed = sel.areas.filter((id, i) => settled[i].status === 'rejected');
     if (failed.length) {
@@ -341,33 +478,7 @@ async function update() {
     }
 
     const activeData = new Map(sel.areas.map((id, i) => [id, settled[i].value]));
-    const ext = yearExtent(activeData);
-    if (ext && (!app.extent || ext.min !== app.extent.min || ext.max !== app.extent.max)) {
-      app.extent = ext;
-      renderYearOptions();
-    }
-
-    const rows = computeRankings(sel, activeData, app.institutions);
-    app.result = { sel, rows, data: activeData, windows: trendWindows(sel, app.latestComplete) };
-    app.shown = PAGE_SIZE;
-    if (!app.result.windows && isTrendSort()) app.sort = 'score';
-    renderYearStrip(sel, activeData);
-    revealOpenRows();
-    renderTable();
-    updateComparison();
-    writeHash(sel);
-    if (app.revealOpen) {
-      app.revealOpen = false;
-      const first = document.querySelector?.('tr.detail');
-      first?.previousElementSibling?.scrollIntoView({ block: 'center' });
-      const area = app.linkedPaperArea;
-      app.linkedPaperArea = null;
-      if (area) {
-        const button = first?.querySelector(`button[data-paper-area="${CSS.escape(area)}"]`);
-        if (button) showPaperDetails(button);
-        writeHash(sel);
-      }
-    }
+    finishUpdate(sel, activeData, yearExtent(activeData), false);
   } catch (err) {
     console.error(err);
     if (run !== app.runId) return;
@@ -387,16 +498,24 @@ function clearResult() {
 function renderYearStrip(sel, data) {
   const root = $('year-strip');
   app.yearStrip ??= createYearStrip(root, { label: tr('Publication years'), onPreview: showYears, onChange: setYears });
-  const inRegion = new Map();
   const totals = new Map();
-  for (const rows of data.values()) {
-    for (const r of rows) {
-      let ok = inRegion.get(r.i);
-      if (ok === undefined) {
-        ok = regionMatches(sel.region, app.institutions[r.i]?.country || '');
-        inRegion.set(r.i, ok);
+  if (app.result?.fromBootstrap && app.bootstrap) {
+    for (const area of sel.areas) {
+      for (const [y, val] of app.bootstrap.yearTotals.get(area) || []) {
+        totals.set(y, (totals.get(y) || 0) + val);
       }
-      if (ok) totals.set(r.y, (totals.get(r.y) || 0) + r.a);
+    }
+  } else {
+    const inRegion = new Map();
+    for (const rows of data.values()) {
+      for (const r of rows) {
+        let ok = inRegion.get(r.i);
+        if (ok === undefined) {
+          ok = regionMatches(sel.region, app.institutions[r.i]?.country || '');
+          inRegion.set(r.i, ok);
+        }
+        if (ok) totals.set(r.y, (totals.get(r.y) || 0) + r.a);
+      }
     }
   }
   const first = denseStart(totals, sel.from);

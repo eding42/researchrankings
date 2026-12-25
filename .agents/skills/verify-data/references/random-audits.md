@@ -29,7 +29,7 @@ The sample is stratified: **credit** (drawn in proportion to the credit a string
 ## Bylines: are authors in the right places?
 
 ```bash
-python3.12 pipeline/audit_bylines.py --seed <seed> --size 200
+python3.12 pipeline/audit_bylines.py --field <id> --seed <seed> --size 200
 ```
 
 Compares a random sample of cached bylines against Crossref's publisher-deposited author list, position by position (`exact`, `reordered`, `names_differ`, `cache_short`, `cache_long`, `different`). Exits `2` when more than 5% mismatch. Inspect examples before acting (Crossref sometimes stores single-letter family names).
@@ -37,7 +37,7 @@ Compares a random sample of cached bylines against Crossref's publisher-deposite
 ## Stale affiliations and negative list
 
 ```bash
-python3.12 pipeline/check_stale_affiliations.py
+python3.12 pipeline/check_stale_affiliations.py --field <id>
 ```
 
 Measures how many all-empty OpenAlex-native works have since gained affiliations (read-only). To repair, run `python3.12 pipeline/refresh_openalex_affiliations.py --pilot 200`, then `--apply` (accepts updates only when the author list matches position by position), then normalize, adjudicate, and re-verify.

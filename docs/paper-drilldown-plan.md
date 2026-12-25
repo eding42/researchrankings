@@ -2,7 +2,7 @@
 
 The release builder exports paper evidence for ECE and Earth & Space. The site
 shows the paper links when the field's manifest includes a validated export.
-Biology needs a separate export from its own aggregator. The ranking credit
+Biology now runs through the same credit engine; its export is not enabled yet. The ranking credit
 rules, areas and venue inclusion stay the same.
 
 ## Goal
@@ -33,8 +33,7 @@ report a wrong affiliation without asking us.
   [pipeline/aggregate.py](../pipeline/aggregate.py): work-level dedupe and exclusions,
   non-research types dropped, `1/N` per author, split across that author's unique
   credited institutions, aliases applied, Crossref free text resolved through the
-  affiliation map. Biology has its own `resolve_authorship()` in `aggregate_biosciences.py`
-  (medical-school rollup).
+  affiliation map. Every field uses it, including Biology.
 - Releases are hash-gated: `build_release.py` hashes every `.csv`/`.json` it writes
   into `manifest.json`; `promote_release.py` copies only manifest artifacts and deletes
   other JSON; `package_site.py` publishes only files named by `data_files()` and checks
@@ -131,8 +130,7 @@ Deterministic, run in `build_release.py` / `verify.py` for every promoted field:
 ## Rollout
 
 1. **ECE and Earth & Space** (shared `aggregate.py` and `cache/`): export, gates, client.
-2. **Biology**: its own aggregator, with the medical-school rollup, so its export and
-   gates are done separately, after phase 1 proves out.
+2. **Biology**: the same engine and gates, enabled after phase 1 proves out.
 
 Each phase lands through a normal release (`build_release.py`, then `promote_release.py`)
 and an approved PR. This work adds no new data collection, so no field is refreshed by it.

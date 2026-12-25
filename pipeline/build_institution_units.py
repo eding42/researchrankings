@@ -22,7 +22,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
-from aggregate_biosciences import ACADEMIC_ALLOWLIST, MEDICAL_SCHOOLS  # noqa: E402
+from aggregate import type_corrections  # noqa: E402
 
 PREFIX = 'https://openalex.org/'
 YEARS = range(2016, 2026)
@@ -108,7 +108,7 @@ def nearest_parents(unit, records):
 
 
 def build(rows, fields, records, existing):
-    reviewed = {full(school): full(university) for university, _, schools in MEDICAL_SCHOOLS for school, _ in schools}
+    corrections = type_corrections('biology')
     table = []
     for unit in sorted(rows, key=lambda i: (-rows[i], i)):
         parents = nearest_parents(unit, records)
@@ -122,11 +122,7 @@ def build(rows, fields, records, existing):
             'fields': '|'.join(sorted(fields[unit])), 'author_rows': rows[unit],
             'action': 'rollup', 'basis': 'rule', 'evidence_url': '', 'reviewed_on': '', 'note': '',
         }
-        if unit in reviewed:
-            row.update(basis='reviewed', parent_ids=reviewed[unit],
-                       parent_names=records.get(reviewed[unit], {}).get('display_name', ''),
-                       note='MEDICAL_SCHOOLS')
-        elif row['unit_type'] == 'education' or unit in ACADEMIC_ALLOWLIST:
+        if corrections.get(unit, row['unit_type']) == 'education':
             row['action'] = 'separate'
         previous = existing.get(unit)
         if previous and previous['basis'] == 'reviewed':

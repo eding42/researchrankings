@@ -68,7 +68,7 @@ export function renderTable() {
   if (isTrendSort() && app.result.trendRanks?.size) {
     status += ' · ' + tr('Trend compares top {count} by score', { count: app.result.trendRanks.size });
   }
-  if (!app.loading) setStatus(status);
+  if (!app.loading && app.compare.mode !== 'compare') setStatus(status);
 
   syncFacultyColumn();
   const hasFaculty = Boolean(facultyDefinition(app.faculty));
