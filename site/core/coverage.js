@@ -7,6 +7,8 @@ export const shortName = (name) => /\(([^()]+)\)\s*$/.exec(name)?.[1] || name;
 
 export function cellState(venue, year) {
   if (venue.years.includes(year)) return { cls: 'cov-ok', label: tr('{year}: in the rankings', { year }) };
+  const counted = venue.counted_in?.[year];
+  if (counted) return { cls: 'cov-none', label: tr('{year}: {reason}', { year, reason: tr('Papers are counted under {venue}.', { venue: counted }) }) };
   if (venue.none[year]) return { cls: 'cov-none', label: tr('{year}: {reason}', { year, reason: tr(venue.none[year]) }) };
   return { cls: 'cov-absent', label: tr('{year}: not in the rankings', { year }) };
 }

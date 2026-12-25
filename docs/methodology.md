@@ -28,8 +28,14 @@ release is in [refresh-runbook.md](refresh-runbook.md).
   the directly listed ones receive credit for the unit; a university listed
   under its name before a merger counts as listed. Independent units,
   universities, separately ranked campuses and branch campuses abroad stay
-  separate. Hosting, funding or minority membership alone leaves a unit
-  separate. Credit follows changes in ownership. A rename or closure within the
+  separate. A hospital named after a university counts for it, even when it is a
+  separate legal body. So does a "University Hospital" named after a city whose
+  one medical university shares the name (University Hospital Zurich). A
+  government laboratory that one university runs, alone or with a
+  non-university partner, counts for that university: Oak Ridge for Tennessee,
+  Brookhaven for Stony Brook. Joint research centres are split evenly between
+  their member universities. Hosting, funding or minority membership alone
+  leaves a unit separate. Credit follows changes in ownership. A rename or closure within the
   same university preserves its attribution. Individual decisions are recorded
   in `data/institution-umbrellas.json`, and `data/fields.json` lists the fields
   that use it. The list covers reviewed units. It also redirects an OpenAlex
@@ -70,8 +76,8 @@ Native OpenAlex institutions on an authorship take precedence; the curated
 `data/affiliation-map.csv` is consulted only when they are empty. Map decisions
 follow the maintainer's rulings (details in the runbook):
 
-- A university's own hospital or medical centre credits the university; an
-  independent medical centre credits nobody.
+- A university's own hospital or medical centre credits the university, and so
+  does a hospital named after it; an independent medical centre credits nobody.
 - A joint institute naming two or more universities credits all of them,
   splitting the author's share evenly. A degree-granting constituent named
   beside its parent (Télécom Paris with IP Paris) is joint as well.
