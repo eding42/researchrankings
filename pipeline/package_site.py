@@ -49,9 +49,56 @@ def data_files(site):
     return registry, public
 
 
+def check_bootstrap(site, registry, institutions, manifest, manifest_bytes):
+    """Require a fresh bootstrap.json matching the field's validated release manifest."""
+    source = site / 'bootstrap.json'
+    if source.is_symlink() or not source.is_file():
+        raise ValueError(f'{site.name}/bootstrap.json is missing; run: node pipeline/prerender_site.mjs')
+    check_asset(source, f'{site.name}/bootstrap.json')
+    payload = json.loads(source.read_text(encoding='utf-8'))
+    expected_sha = hashlib.sha256(manifest_bytes).hexdigest()
+    if payload.get('v') != 1 or payload.get('manifest_sha256') != expected_sha:
+        raise ValueError(f'{site.name}/bootstrap.json is out of date; run: node pipeline/prerender_site.mjs')
+    lcy = manifest.get('latest_complete_year')
+    if payload.get('lcy') != lcy or payload.get('region') != 'US':
+        raise ValueError(f'{site.name}/bootstrap.json metadata mismatches manifest')
+    if isinstance(lcy, int) and (payload.get('from') != lcy - 9 or payload.get('to') != lcy):
+        raise ValueError(f'{site.name}/bootstrap.json year window mismatches manifest')
+    areas_payload = payload.get('areas')
+    if not isinstance(areas_payload, dict) or list(areas_payload.keys()) != list(registry['areas'].keys()):
+        raise ValueError(f'{site.name}/bootstrap.json areas mismatch registry')
+    default_areas = [aid for aid, a in registry['areas'].items() if a.get('default_on') is True]
+    data_payload = payload.get('data')
+    if not isinstance(data_payload, dict) or set(data_payload.keys()) != set(default_areas):
+        raise ValueError(f'{site.name}/bootstrap.json default areas mismatch registry')
+    inst_list = payload.get('inst')
+    if not isinstance(inst_list, list):
+        raise ValueError(f'{site.name}/bootstrap.json institutions list is invalid')
+    for entry in inst_list:
+        if not isinstance(entry, list) or len(entry) not in (2, 3):
+            raise ValueError(f'{site.name}/bootstrap.json institution entry is invalid')
+        iid = entry[0] if entry[0].startswith('http') else f'https://openalex.org/{entry[0]}'
+        meta = institutions.get(iid)
+        if not meta or meta.get('country') != 'US':
+            raise ValueError(f'{site.name}/bootstrap.json references unknown or non-US institution: {iid}')
+    for area, cols in data_payload.items():
+        if not isinstance(cols, list) or len(cols) != 4 or not all(isinstance(c, list) for c in cols):
+            raise ValueError(f'{site.name}/bootstrap.json data columns invalid for {area}')
+        n = len(cols[0])
+        if any(len(c) != n for c in cols[1:]):
+            raise ValueError(f'{site.name}/bootstrap.json column length mismatch for {area}')
+        idx = 0
+        for delta in cols[0]:
+            idx += delta
+            if idx < 0 or idx >= len(inst_list):
+                raise ValueError(f'{site.name}/bootstrap.json institution index out of range in {area}')
+    return payload
+
+
 def check_data(site, registry, public):
     """Require a passing release manifest whose hashes match every published data file."""
-    manifest = json.loads((site / 'data/manifest.json').read_text())
+    manifest_bytes = (site / 'data/manifest.json').read_bytes()
+    manifest = json.loads(manifest_bytes)
     if manifest.get('validation', {}).get('status') != 'passed':
         raise ValueError(f'A validated release manifest is required before packaging: {site}')
     artifacts = manifest.get('artifacts', {})
@@ -69,6 +116,7 @@ def check_data(site, registry, public):
         absent = {row['i'] for row in rows} - institutions.keys()
         if absent:
             raise ValueError(f'Area {area} has {len(absent)} institutions without metadata')
+    check_bootstrap(site, registry, institutions, manifest, manifest_bytes)
     return manifest
 
 
@@ -79,40 +127,6 @@ def check_asset(source, relative):
         raise ValueError(f'Asset exceeds Cloudflare 25 MiB limit: {relative}')
     if source.read_bytes()[:50].startswith(b'version https://git-lfs.github.com/spec/v1'):
         raise ValueError(f'Unmaterialized Git LFS pointer: {relative}')
-
-
-def package_default_ranking(root):
-    """Derive a US-only copy of the default areas from the validated package inputs."""
-    data = root / 'data'
-    registry = json.loads((data / 'areas.json').read_text())
-    institutions = json.loads((data / 'institutions.json').read_text())
-    manifest_hash = hashlib.sha256((data / 'manifest.json').read_bytes()).hexdigest()
-    areas = {}
-    years = set()
-    for area, metadata in registry['areas'].items():
-        if metadata.get('default_on') is not True:
-            continue
-        rows = json.loads((data / f'{area}.json').read_text())
-        years.update(row['y'] for row in rows)
-        areas[area] = [[row['i'], '' if institutions[row['i']].get('name') else row.get('n', ''),
-                        row['y'], row['p'], row['a']]
-                       for row in rows if institutions[row['i']].get('country') == 'US']
-    if not years:
-        return None
-    name = f'default-us-{manifest_hash}.json'
-    path = data / name
-    path.write_text(json.dumps({'areas': areas, 'extent': {'min': min(years), 'max': max(years)}},
-                               ensure_ascii=False, separators=(',', ':')))
-    check_asset(path, name)
-    return f'data/{name}'
-
-
-def attach_default_ranking(page, name):
-    html = page.read_text()
-    if '<tbody id="ranking-body"' not in html:
-        raise ValueError(f'Cannot attach default ranking to {page}')
-    page.write_text(html.replace('<tbody id="ranking-body"',
-                                 f'<tbody id="ranking-body" data-default-us="{name}"', 1))
 
 
 def site_files(root, label):
@@ -198,7 +212,7 @@ def package(site, output, preview_locales=()):
             not output.is_dir() or (any(output.iterdir()) and not (output / PACKAGE_MARKER).is_file()))):
         raise ValueError('Refusing to replace an existing directory not generated by this packager')
     public = ['index.html', '404.html', 'methodology.html', 'coverage.html', 'styles.css', 'main.js',
-              'coverage-data.json', 'favicon.svg', 'apple-touch-icon.png', '_headers', 'robots.txt', 'sitemap.xml']
+              'coverage-data.json', 'bootstrap.json', 'favicon.svg', 'apple-touch-icon.png', '_headers', 'robots.txt', 'sitemap.xml']
     public += CORE_FILES
     registry, data = data_files(site)
     public += data
@@ -232,7 +246,6 @@ def package(site, output, preview_locales=()):
         except (OSError, subprocess.CalledProcessError):
             dirty = None
         built = datetime.datetime.now(datetime.timezone.utc)
-        localized = []
         if (site / 'locales').is_dir():
             html_files = [relative for relative in public if relative.endswith('.html')]
             localized = install_localizations(site, stage, built.isoformat(), preview_locales, html_files=html_files)
@@ -241,14 +254,6 @@ def package(site, output, preview_locales=()):
             public += localized
         elif preview_locales:
             raise ValueError('The source site has no locale catalogs')
-        locale_roots = sorted({relative.split('/')[0] for relative in localized})
-        for prefix in ('', *(name + '/' for name in SISTER_SITES)):
-            derived = package_default_ranking(stage / prefix)
-            if derived:
-                public.append(prefix + derived)
-                name = pathlib.Path(derived).name
-                for root in (stage, *(stage / code for code in locale_roots)):
-                    attach_default_ranking(root / prefix / 'index.html', name)
         stamp_pages(stage, built)
         release = {'schema_version': 1, 'project': 'ecerankings', 'build_time': built.isoformat(), 'source_revision': revision, 'source_tree_dirty': dirty, 'dataset_generated_at': manifest.get('generated_at'), 'dataset_manifest_sha256': hashlib.sha256((site / 'data/manifest.json').read_bytes()).hexdigest(), 'latest_complete_calendar_year': manifest.get('latest_complete_year')}
         (stage / 'version.json').write_text(json.dumps(release, indent=2) + '\n')

@@ -24,6 +24,27 @@ class ReleaseTests(unittest.TestCase):
         self.registry = {'areas': {'a': {'name': 'Area', 'default_on': True,
                                          'venues': [{'key': 'journal'}]}}}
 
+    def write_bootstrap(self, site_dir, manifest_path):
+        digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        manifest = json.loads(manifest_path.read_text())
+        lcy = manifest.get('latest_complete_year')
+        payload = {
+            'v': 1,
+            'manifest_sha256': digest,
+            'lcy': lcy,
+            'gen': '2026-12-24T00:00:00+00:00',
+            'region': 'US',
+            'from': lcy - 9 if isinstance(lcy, int) else None,
+            'to': lcy,
+            'countries': [],
+            'areas': {'a': {'n': 'Area', 'c': 'Other', 'd': 1, 'e': None, 'v': [['journal', 'journal']]}},
+            'paperYears': {},
+            'inst': [],
+            'ys': {'a': []},
+            'data': {'a': [[], [], [], []]},
+        }
+        (site_dir / 'bootstrap.json').write_text(json.dumps(payload))
+
     def add_sister_sites(self, site):
         for name in ('biology', 'earth-space'):
             (site / name / 'data').mkdir(parents=True)
@@ -31,10 +52,13 @@ class ReleaseTests(unittest.TestCase):
             files = {'areas.json': json.dumps(self.registry), 'institutions.json': '{}', 'a.json': '[]'}
             for file, text in files.items():
                 (site / name / 'data' / file).write_text(text)
-            (site / name / 'data/manifest.json').write_text(json.dumps({
+            manifest = site / name / 'data/manifest.json'
+            manifest.write_text(json.dumps({
+                'latest_complete_year': 2025,
                 'validation': {'status': 'passed'},
                 'artifacts': {file: {'sha256': hashlib.sha256(text.encode()).hexdigest()}
                               for file, text in files.items()}}))
+            self.write_bootstrap(site / name, manifest)
         for name in CORE_FILES:
             target = site / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -59,10 +83,10 @@ class ReleaseTests(unittest.TestCase):
         (site / 'data/institutions.json').write_text('{}')
         (site / 'data/a.json').write_text('[]')
         for name in ['index.html', '404.html', 'methodology.html', 'coverage.html', 'styles.css', 'main.js',
-                     'coverage-data.json', 'favicon.svg', 'apple-touch-icon.png', '_headers', 'robots.txt', 'sitemap.xml']:
+                     'coverage-data.json', 'bootstrap.json', 'favicon.svg', 'apple-touch-icon.png', '_headers', 'robots.txt', 'sitemap.xml']:
             (site / name).write_text('fixture')
         self.add_sister_sites(site)
-        (site / 'data/manifest.json').write_text(json.dumps({'validation': {'status': 'passed'}, 'artifacts': {}}))
+        (site / 'data/manifest.json').write_text(json.dumps({'latest_complete_year': 2025, 'validation': {'status': 'passed'}, 'artifacts': {}}))
         out.mkdir()
         (out / PACKAGE_MARKER).write_text('generated')
         (out / 'index.html').write_text('previous release')
@@ -73,10 +97,7 @@ class ReleaseTests(unittest.TestCase):
     def test_packager_refuses_a_ranking_prerendered_from_other_data(self):
         site, out = self.path / 'site', self.path / 'public'
         (site / 'data').mkdir(parents=True)
-        institutions = {'us': {'country': 'US', 'name': 'US University'}, 'ca': {'country': 'CA'}}
-        rows = [{'i': 'ca', 'y': 2012, 'a': 1, 'p': 1}, {'i': 'us', 'y': 2025, 'a': 0.5, 'p': 1}]
-        files = {'areas.json': json.dumps(self.registry), 'institutions.json': json.dumps(institutions),
-                 'a.json': json.dumps(rows), 'a/journal.json': '[]'}
+        files = {'areas.json': json.dumps(self.registry), 'institutions.json': '{}', 'a.json': '[]', 'a/journal.json': '[]'}
         (site / 'data/a').mkdir()
         for name, text in files.items():
             (site / 'data' / name).write_text(text)
@@ -85,23 +106,33 @@ class ReleaseTests(unittest.TestCase):
             (site / name).write_text('fixture')
         self.add_sister_sites(site)
         manifest = site / 'data/manifest.json'
-        manifest.write_text(json.dumps({'validation': {'status': 'passed'}, 'artifacts': {
+        manifest.write_text(json.dumps({'latest_complete_year': 2025, 'validation': {'status': 'passed'}, 'artifacts': {
             name: {'sha256': hashlib.sha256(text.encode()).hexdigest()} for name, text in files.items()}}))
+        digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
+        (site / 'index.html').write_text(f'<tbody id="ranking-body" data-prerender="{digest}">')
+        with self.assertRaisesRegex(ValueError, 'Missing required public asset: bootstrap.json'):
+            package(site, out)
+        (site / 'bootstrap.json').write_text(json.dumps({'v': 1, 'manifest_sha256': '0' * 64}))
+        with self.assertRaisesRegex(ValueError, 'bootstrap.json is out of date'):
+            package(site, out)
+        self.write_bootstrap(site, manifest)
         (site / 'index.html').write_text(f'<tbody id="ranking-body" data-prerender="{"0" * 64}">')
         with self.assertRaisesRegex(ValueError, 'out of date'):
             package(site, out)
-        digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
         (site / 'index.html').write_text(f'<tbody id="ranking-body" data-prerender="{digest}">')
         package(site, out)
         self.assertTrue((out / 'index.html').is_file())
-        default = f'default-us-{digest}.json'
-        self.assertIn(f'data-default-us="{default}"', (out / 'index.html').read_text())
-        self.assertEqual(json.loads((out / 'data' / default).read_text()), {
-            'areas': {'a': [['us', '', 2025, 1, 0.5]]}, 'extent': {'min': 2012, 'max': 2025},
-        })
+        self.assertTrue((out / 'bootstrap.json').is_file())
+        self.assertTrue((out / 'biology/bootstrap.json').is_file())
+        self.assertTrue((out / 'earth-space/bootstrap.json').is_file())
         self.assertTrue((out / 'biology/index.html').is_file())
         self.assertTrue((out / 'institution/example/index.html').is_file())
         self.assertTrue((out / 'earth-space/data/manifest.json').is_file())
+        # Stale sister bootstrap is also rejected.
+        (site / 'biology/bootstrap.json').write_text(json.dumps({'v': 1, 'manifest_sha256': '0' * 64}))
+        with self.assertRaisesRegex(ValueError, 'bootstrap.json is out of date'):
+            package(site, out)
+        self.write_bootstrap(site / 'biology', site / 'biology/data/manifest.json')
         # Release CSVs sit beside the data but are never published.
         (site / 'biology/data/inst-area-year.csv').write_text('x')
         package(site, out)

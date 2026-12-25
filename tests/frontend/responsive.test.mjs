@@ -200,13 +200,17 @@ for (const name of (process.env.ECE_BROWSERS || 'chromium').split(',')) {
         delay = 800;
         const earlyErrors = [];
         slow.on('pageerror', error => earlyErrors.push(error.message));
-        await slow.goto('http://ece.test/');
+        await slow.goto('http://ece.test/', { waitUntil: 'commit' });
         const first = slow.locator('#ranking-body button.inst').first();
         assert.notEqual(await slow.locator('#ranking-table').getAttribute('aria-busy'), 'false');
         await first.click();
         await ready(slow);
         assert.equal(await first.getAttribute('aria-expanded'), 'true');
         assert.deepEqual(earlyErrors, []);
+        await slow.locator('#view-compare').click();
+        await slow.selectOption('#year-from', '2020');
+        await slow.waitForTimeout(1000);
+        assert.equal(await slow.locator('#status').textContent(), '', 'Compare shows no ranking count');
 
         delay = 0;
         await slow.goto('about:blank');

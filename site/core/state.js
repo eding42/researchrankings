@@ -14,6 +14,7 @@ export const DEFAULT_CONFIG = {
   hasSectorFilter: true,
   hasPrerenderedTable: false,
   dataPath: 'data/',
+  bootstrapPath: null,
   facultyDataPath: null,
 };
 
@@ -22,6 +23,12 @@ export const app = {
   areas: [],          // [{id, name, cluster, defaultOn, venues}] in registry order
   areaById: new Map(),
   institutions: {},
+  countries: null,    // distinct country codes for region menu before full institutions load
+  paperYears: null,   // {area: [years]} from bootstrap before manifest loads
+  bootstrap: null,    // hydrated default-view bundle
+  fullInstitutions: false,
+  fullManifest: false,
+  refresh: null,      // callback to trigger an update cycle
   faculty: new Map(), // latest accepted current counts, independent of publication filters
   files: new Map(),   // data file path -> promise of its rows
   defaults: null,     // {from, to, region, areas, disabledVenues}
@@ -72,10 +79,15 @@ export function readHash() {
 
 export const hashParams = () => new URLSearchParams(location.hash.replace(/^#/, ''));
 
+// Raw institution IDs listed in one hash parameter, before validation against app.institutions.
+export function rawHashInstitutions(params, key) {
+  const ids = (params.get(key) || '').split(',').filter(Boolean).map(fullId);
+  return [...new Set(ids)];
+}
+
 // Known institutions listed in one hash parameter.
 export function hashInstitutions(params, key) {
-  const ids = (params.get(key) || '').split(',').filter(Boolean).map(fullId);
-  return [...new Set(ids)].filter((id) => Object.hasOwn(app.institutions, id));
+  return rawHashInstitutions(params, key).filter((id) => Object.hasOwn(app.institutions, id));
 }
 
 export function writeHash(sel) {
