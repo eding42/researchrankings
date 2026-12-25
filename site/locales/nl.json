@@ -1,7 +1,7 @@
 {
   "language": "nl",
   "name": "Nederlands",
-  "status": "pilot",
+  "status": "published",
   "localRegion": "NL",
   "messages": {
     "(partial)": "(onvolledig)",
@@ -206,7 +206,7 @@
     "Trend": "Trend",
     "Trend compares top {count} by score": "De trend vergelijkt de {count} instellingen met de hoogste score",
     "Try again": "Opnieuw proberen",
-    "US": "VS",
+    "US": "US",
     "US rank": "Rang in de VS",
     "US rank by year": "Rang in de VS per jaar",
     "United States": "Verenigde Staten",

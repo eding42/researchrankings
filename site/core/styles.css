@@ -436,8 +436,10 @@ table.breakdown tr.zero { color: var(--faint); }
   table.breakdown th:first-child { width: 38%; }
   table.breakdown th:nth-child(2) { width: 15%; }
   table.breakdown .num { padding-inline-start: 4px; }
-  table.breakdown thead th { white-space: normal; }
-  .breakdown thead abbr[data-metric="adj-count"]:is(:lang(hi), :lang(ru), :lang(fa), :lang(bn), :lang(uk)) { white-space: normal; }
+  table.breakdown thead :is(th, .num, abbr) { white-space: normal; overflow-wrap: anywhere; hyphens: auto; }
+  table.breakdown thead th { font-size: 11px; }
+  table.breakdown th:first-child:is(:lang(id), :lang(it)) { width: 33%; }
+  table.breakdown th:nth-child(2):is(:lang(id), :lang(it)) { width: 23%; }
   .inst-areas:lang(fa) thead th, .inst-areas:lang(fa) thead th abbr { white-space: normal; }
   table.breakdown th:first-child:lang(ru) { width: 35%; }
   .breakdown td:first-child:lang(ru) { hyphens: auto; }

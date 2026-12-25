@@ -1,7 +1,7 @@
 {
   "language": "id",
   "name": "Bahasa Indonesia",
-  "status": "pilot",
+  "status": "published",
   "localRegion": "ID",
   "messages": {
     "(partial)": "(sebagian)",
@@ -206,7 +206,7 @@
     "Trend": "Tren",
     "Trend compares top {count} by score": "Tren membandingkan {count} institusi dengan skor tertinggi",
     "Try again": "Coba lagi",
-    "US": "AS",
+    "US": "US",
     "US rank": "Peringkat di AS",
     "US rank by year": "Peringkat di AS per tahun",
     "United States": "Amerika Serikat",

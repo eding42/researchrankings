@@ -838,8 +838,7 @@
     "nl": {
       "name": "Vrije Universiteit Amsterdam",
       "aliases": [
-        "VU Amsterdam",
-        "VU"
+        "VU Amsterdam"
       ],
       "source": "https://vu.nl/nl/medewerker/beleid-en-organisatie/naamgeving-vrije-universiteit-amsterdam"
     }
@@ -898,9 +897,7 @@
   "https://openalex.org/I29617571": {
     "id": {
       "name": "Universitas Indonesia",
-      "aliases": [
-        "UI"
-      ],
+      "aliases": [],
       "source": "https://humas.ui.ac.id/sites/default/files/ProfilUI_LowRes.pdf#page=4"
     }
   },
@@ -2399,9 +2396,7 @@
   "https://openalex.org/I28022161": {
     "ar": {
       "name": "جامعة الملك سعود",
-      "aliases": [
-        "KSU"
-      ],
+      "aliases": [],
       "source": "https://ksu.edu.sa/"
     }
   },
@@ -2429,8 +2424,7 @@
     "ar": {
       "name": "جامعة الملك عبدالعزيز",
       "aliases": [
-        "جامعة الملك عبد العزيز",
-        "KAU"
+        "جامعة الملك عبد العزيز"
       ],
       "source": "https://www.kau.edu.sa/"
     }
