@@ -2,22 +2,24 @@
   "schema_version": 1,
   "field": "biology",
   "description": "Institutions ranked by peer-reviewed research papers in selective life sciences and biomedical journals.",
-  "generated_at": "2026-12-11T23:46:21.681051+00:00",
-  "source_revision": "c39eafc10f8f9d2e344c5e8a4fe4e91637cf799a",
+  "generated_at": "2026-12-25T04:21:19.451526+00:00",
+  "source_revision": "e38c608d89611c0993d8f3122061d37846146d79",
   "source_tree_dirty": true,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
   "code_hashes": {
-    "pipeline/aggregate.py": "78c3a80e268c86c197b426ced061003adc2f69b1cfb34978d5ef36183a242d97",
-    "pipeline/aggregate_biosciences.py": "469527aba9046b7a0941266d227420b11616493d905f1fa632877e35b6a31499",
-    "pipeline/aggregation_runtime.py": "1beb0f97a825bd06478d84fad6a492f7a73e8706a081c922d0b0c1a918f1b7ed",
-    "pipeline/fields.py": "1ac478b804f7895af0bc3701c8abeafd645b5ee458eea9228d55c55db0ff75f8",
+    "pipeline/aggregate.py": "a0ee6a9ee38219078512f70765d12d575e934b0bdd18c59366a11613803ca89d",
+    "pipeline/aggregate_biosciences.py": "c291548067d80cfb93c95b90b1821bda137ebee90053a17c8939ff07abee6ae8",
+    "pipeline/aggregation_runtime.py": "7f0108eeb3e526e4a7dcf9bf4149d387a62bcc717a392531b004a7b3b6c9052f",
+    "pipeline/fields.py": "f402397b1b9617b3d268c44dadcbef123403b1a66c375188bef1a20fa683bfd4",
     "pipeline/institution_umbrellas.py": "8cef5264ba9050657b70727850427add4217d304bf565d6e28b38b831a2b9d5c",
-    "pipeline/workkey.py": "639e71f64299af09b346e6983a60af2cf928d08732fd851adc8266a5e2cee538",
+    "pipeline/workkey.py": "a6218a5a62d33f198cd398f31468085818ca600d95a86a7bcbf7565b1cb71e78",
+    "pipeline/paper_details.py": "b43e98fb3f0ea9dd4ecad445f576843da8ef6875a681a4b5f0d265ef0dcff4f6",
     "pipeline/split.py": "6ac755d1e23a28ccefff01904b6456914b86ba1d1c96c29c334235654294b8b2",
-    "pipeline/build_release.py": "a82f6934edf5aa8f3a9b3857319ffaf172e05076ea165c1d56473084a44c91f4",
-    "pipeline/verify.py": "7162d71ec965702f08df8943457116830b09707728ed95798c59346006f99fca",
-    "pipeline/promote_release.py": "caf0195118f86747d494c218a9a117a035a666f73b7dc450067e95fbd0c7790f"
+    "pipeline/build_release.py": "1cfc6ef8ed9bb353fe678036d06afad2948a8846faca47c6eab53dfe6a1cf257",
+    "pipeline/verify.py": "0815ce7cd8a6a0c3c14a939d81d4847e69ea099c94489e74433fb47c42df7fed",
+    "pipeline/promote_release.py": "797473b18e7851e82f0155594946ff83e68943efd0d7291d0a790074408a5579",
+    "pipeline/cache_store.py": "cd09d0a5d02fe39dde9086f78f3491ff7768813c5768df1c5d5449e1324afdd3"
   },
   "aggregation": {
     "metrics": {
@@ -46,149 +48,153 @@
       "sha256": "77b375c0dbd333cec09fd3c823544e415acfc8855ce8983f58a26112675a0383",
       "bytes": 17552
     },
+    "author-info.csv": {
+      "sha256": "b81badaa3591527976a350b8ced3d328b52d3853776525c6dc65a8a8fef505b5",
+      "bytes": 238902170
+    },
     "biochem-struct/mol-cell.json": {
-      "sha256": "4c60dca22dfd598ce2cf4066a8af8df6cd100241361bae8e31bef19de5d2a11b",
-      "bytes": 543869
+      "sha256": "d000348730651e8494f777cb718043bd77408219393ec7ff34122f797d79c6bb",
+      "bytes": 542605
     },
     "biochem-struct/nar.json": {
-      "sha256": "0f2ce78ac501079fb2940b09e18726be884a9f69151bf1d35615322f19ade883",
-      "bytes": 1423438
+      "sha256": "932cacf8fec732b5bf26ced775e320d7753976a69bc238e7c225407ab2a7f25a",
+      "bytes": 1418452
     },
     "biochem-struct/nsmb.json": {
-      "sha256": "917f1538781297319890a420a4aa3558c2f8466431b7da1a1aac9cf92f7e2517",
-      "bytes": 360839
+      "sha256": "31c05e2cbe3f36c5002dc788a7e58a74f342cd3449f3671ecc8ff48fc46a17b8",
+      "bytes": 360223
     },
     "biochem-struct/structure.json": {
-      "sha256": "ec8fa752ebf0852748dfb1c4d335f088d5140259fa6130225c5913423a7651dc",
-      "bytes": 396787
+      "sha256": "1e558826091532305418cef3af7d4331c562a0e854121ffc3d8a65d9a799cba0",
+      "bytes": 396246
     },
     "biochem-struct.json": {
-      "sha256": "6d8e99d0ce4dfe9c1ae7fd9a306c863af84c96426696a5878e3ea7c48dab2cc5",
-      "bytes": 1622669
+      "sha256": "e9652ee188e80dd092d681e55c2034d4c216b1772d69c2f85d3334848d2d5003",
+      "bytes": 1617360
     },
     "bioeng-biotech/nat-biomed-eng.json": {
-      "sha256": "0ddb61b13022d83222294d8adaef0967960468dcc42ca3838778b2a63b459dcd",
-      "bytes": 148275
+      "sha256": "3cc8c1f9ba5f8d9a174d73b7007c5d31801033ebf767f5be9af1ed19d82570e3",
+      "bytes": 147917
     },
     "bioeng-biotech/nat-biotech.json": {
-      "sha256": "83d71581b9cf9f41a1f33ad84cc6c3a206acd2c54668e3e8845d2a87da59bcb7",
-      "bytes": 430102
+      "sha256": "81ae68526ba5054d0a299e9ebe15b223645e5d3775d47b10f45a69845c6f6ceb",
+      "bytes": 429453
     },
     "bioeng-biotech.json": {
-      "sha256": "5634084f018ee1a1c7599f7a2f06fa19f3ce64f77d80b976d92d0b152d91844a",
-      "bytes": 505298
+      "sha256": "3452bfea7f6d3e3b5f49ff8f12d60ca53d80eca085ec4761f7ec0024075e2409",
+      "bytes": 504400
     },
     "cancer-transl/cancer-cell.json": {
-      "sha256": "f477a68dbce79a37580abff7a3aeb07f342ca496398b2868cc5312b56516b0fa",
-      "bytes": 352907
+      "sha256": "3f8be3e73bbe5419906a3253c00fee47639e255e2b0375dcf456471dfc78e671",
+      "bytes": 352151
     },
     "cancer-transl/jci.json": {
-      "sha256": "01a69d90ec625755623b10e89082f0be299d6e0c6bc4bd110a911d480d24f43d",
-      "bytes": 781114
+      "sha256": "ab190ca1c84d94681a4097a7be9a3e47ef81c995f78630323ec2c2171e624556",
+      "bytes": 779378
     },
     "cancer-transl/sci-transl-med.json": {
-      "sha256": "26e2bea63cd1a6f7585f664d32cfeeb11618109cac461e6c93a69cb8187b8cd1",
-      "bytes": 485804
+      "sha256": "442f03a6a6cf4d5c374eee9de560f191936e3d58ff6db8445e51c00964cf4b0d",
+      "bytes": 484575
     },
     "cancer-transl.json": {
-      "sha256": "f2a4bcf0f9ec0cd24196ca243719d202a2df5d3aee07c1754c03195d965f5acc",
-      "bytes": 1036273
+      "sha256": "4da9c3e8c34ccfa5e4d1465e8c9fe7f83d30e9e5254be01c43ceb7a277bf4243",
+      "bytes": 1033769
     },
     "comp-bio/bioinformatics.json": {
-      "sha256": "1e52f296f2a6c2b7efacc1754e6b8d90fdbd930e1d64eef175ec267e225191b9",
-      "bytes": 1050771
+      "sha256": "e84be602f04854f49c383372c40ed26adb3bff9388d980bc5dd0835b308852bc",
+      "bytes": 1048306
     },
     "comp-bio/cell-systems.json": {
-      "sha256": "c5cdb6c7008d71fb30ffcdd99685d291b7f356769d46f4f1a7853e2e3346cec3",
-      "bytes": 130375
+      "sha256": "f991efd31dea0004b804459f0d36769c705fb07d5b58bac831204c8fe11bc950",
+      "bytes": 130178
     },
     "comp-bio/plos-comp-bio.json": {
-      "sha256": "ff076028cfa02b064bf38c31321f4dc47449880bd445fd273097b46da9b15b6f",
-      "bytes": 886190
+      "sha256": "0cf3ded96d9e9312b9337aee0d1278b81f7e79f8a63d52f90978f8036fb197e9",
+      "bytes": 884985
     },
     "comp-bio.json": {
-      "sha256": "4e10403149e3bbbf193554fe9a49e98210cdcf16b547cfdf14ec36536d85245f",
-      "bytes": 1465066
+      "sha256": "9b2f9ebd1e6e72245c256e817f5642c1fe022178292cdebcf46e1042ed6714b0",
+      "bytes": 1461865
     },
     "ecology-evol/nat-ecol-evol.json": {
-      "sha256": "c5aa939700dc01f587afb6165ef8dff1cda37be13fe35281866268ffdee5af16",
-      "bytes": 484052
+      "sha256": "6f0ac7d2d05c4158207829cd47a4db327b4c56d7aede0432df1145c90c14993c",
+      "bytes": 483671
     },
     "ecology-evol.json": {
-      "sha256": "c5aa939700dc01f587afb6165ef8dff1cda37be13fe35281866268ffdee5af16",
-      "bytes": 484052
+      "sha256": "6f0ac7d2d05c4158207829cd47a4db327b4c56d7aede0432df1145c90c14993c",
+      "bytes": 483671
     },
     "elite_bio/cell.json": {
-      "sha256": "ac7059b9109a6e48acf1883f1f609d627e50e47708e982b7d45a68c90aaa378d",
-      "bytes": 718852
+      "sha256": "38ee287d0e186a38425312ada1b6a56b8ed8ee0c7e58ed0020f4d958bb17ccde",
+      "bytes": 717442
     },
     "elite_bio/nature.json": {
-      "sha256": "fbe186953b1c158b86f9385aec4c9ff97d8245487f45733253be847e55e3a102",
-      "bytes": 1406622
+      "sha256": "0532cc525540c58c56d640483b2ce3cc99ac7a0a63c41666cc5784c5e71690ca",
+      "bytes": 1403941
     },
     "elite_bio/pnas.json": {
-      "sha256": "00cb207ab74cf1a581775084e976ee39f305ebada2ccd210ed944639c5afc4da",
-      "bytes": 2212064
+      "sha256": "5ac6d40712e28fc0ae91597cb8550f4deb670d69ae8c4844e394e7aa0f3bb1f0",
+      "bytes": 2206937
     },
     "elite_bio/science.json": {
-      "sha256": "f7c3629ce046d991c2a33c37740089c3c6bba008ceeb97fdecaf91ed5dc249f0",
-      "bytes": 1068258
+      "sha256": "f74167cda7e2454d330e5dcfe321ef451762d9cc8173f98504ecc420ae15b558",
+      "bytes": 1065857
     },
     "elite_bio.json": {
-      "sha256": "72cc26f3f4cea1e690262c4076c7916cdaf9a34d1edb6a9f65066b1a9141394d",
-      "bytes": 2883960
+      "sha256": "5fc961ccb4fea9561407f1377385811890b50bba5af3ecf0e6a5c4315a38b3c9",
+      "bytes": 2877730
     },
     "genetics/genome-bio.json": {
-      "sha256": "9784d8b5647d32e7f4181bf9d471a11ddc3da4a5e77b91369515651e7f7c6368",
-      "bytes": 606560
+      "sha256": "7a7bfe7e8722c35b7d87116609beca3287c962ca688dee010a9c221b919c6954",
+      "bytes": 605578
     },
     "genetics/genome-res.json": {
-      "sha256": "10a774d8fb44e74e4c1b39403d1959ae8a0a2852a643941c112914efc4874867",
-      "bytes": 429254
+      "sha256": "c002a3d9b7150ecdd86eafc49380af2aa9eb09be09b5caa03d638bcf43948965",
+      "bytes": 428549
     },
     "genetics/nat-genetics.json": {
-      "sha256": "02491a28c06e8a2512f2fcd8cdfcb0556f36bcfe3d016056c24fd4154c3be1b1",
-      "bytes": 920502
+      "sha256": "f623374a62fb86a0a63243d5e8bec89f09c899278aa5bbf2ff581325504cdbbc",
+      "bytes": 918445
     },
     "genetics.json": {
-      "sha256": "24d6d6ade68b46ca634207cdd1c9e1d3059564e5378b331ddb2300d95f910951",
-      "bytes": 1274276
+      "sha256": "93521ac0dd49fd9d9e0e798327d89ccb139a20cc9c0888c4b4cec99cdea45d0a",
+      "bytes": 1271420
     },
     "immuno-micro/cell-host-microbe.json": {
-      "sha256": "85020ae9ae92b51a381ae67b31b9eaeab03a6489d1e83b50c71350286090213c",
-      "bytes": 341518
+      "sha256": "30e53d5212b732195c02a291fbb91c6955f61f1a3e282c28c8c64044d4782c77",
+      "bytes": 340832
     },
     "immuno-micro/immunity.json": {
-      "sha256": "305b01d79b0879b904ee319156bc7bf6aa400e64db130fc1bae0c2493661ad5b",
-      "bytes": 399721
+      "sha256": "0657f783d911a9cce911d3b89587ee1a87ffce91e6e9f98a80443b972fd2831e",
+      "bytes": 398781
     },
     "immuno-micro/jem.json": {
-      "sha256": "5a18838d4b097d1cbcc48e7c90a34f4522b9177dab2eca4e3e6ddbaf73758a96",
-      "bytes": 508764
+      "sha256": "d541f0b3e597edb458a2d82172509cd82dd3256cb6c9fe96f60a6031c9784e73",
+      "bytes": 507531
     },
     "immuno-micro/nat-immunol.json": {
-      "sha256": "a89dbc046a025e1f43572ba56ff541ec6d6b0e765f55fe0ed50eb87b4d68515a",
-      "bytes": 381213
+      "sha256": "ce7f0325dfd05ee94379cac5254e57c202d18238ec04293d7e361fdf562da73a",
+      "bytes": 380411
     },
     "immuno-micro/nat-microbiol.json": {
-      "sha256": "c643130bf53212b262a2c2a7279cc550cd166c11cbf0ba76927130725da5085e",
-      "bytes": 336095
+      "sha256": "9cbd1ae001f4f18b57d24ae31af1b4ea7debcd7644ebe31a795a6c21ac725865",
+      "bytes": 335498
     },
     "immuno-micro/sci-immunol.json": {
-      "sha256": "a9e61de34b5bea69b792208a8b2d9b517966015863839e0854ba729e3a92fe67",
-      "bytes": 178482
+      "sha256": "67c5da9e6fa6e114e0dec89a848b66f6aa5b1fd405a6caee212246987085c226",
+      "bytes": 178040
     },
     "immuno-micro.json": {
-      "sha256": "f2f37c10afbf2cf5d5df3000fd41fd6a51e3b06c9cfe308fdc49c6900a194953",
-      "bytes": 1059726
+      "sha256": "6fa2ed451f03e55f06b2c5ddd19670bbd883aaa2db2a1b97ebcce73d9ff83ba0",
+      "bytes": 1057174
     },
     "inst-area-year.csv": {
-      "sha256": "f691b812dac72ae07f16f59c0cb13a3b02bb8c0a3bd9afbca29570af6b29d182",
-      "bytes": 13156991
+      "sha256": "2c9c75c2338da922a145444f468823b26e4544d29e4ad4a29eea44751e1f1309",
+      "bytes": 13126279
     },
     "inst-venue-year.csv": {
-      "sha256": "ea51b5b2488cbf97e924bf354c7a0727dc27f375ccac737173857dd4c6e3f43f",
-      "bytes": 23034589
+      "sha256": "a464b427d2747994ec4df9a2d58ebed5852a8c4fc1f395583e75ae8ca2e5ac68",
+      "bytes": 22989464
     },
     "institution-umbrellas.json": {
       "sha256": "8e89380a01fb7b32f34b1ad8a054a7dc5fd514efce175ba7947539316d1b21f2",
@@ -199,60 +205,60 @@
       "bytes": 624141
     },
     "metabolism-physiol/cell-metab.json": {
-      "sha256": "a64c668cce31316c8ca91d6766d39a2fa0f37e11e1628192710a3f287f2d557b",
-      "bytes": 409822
+      "sha256": "da16940414919cdceda733d308b926774fd40052edb53f8ce260f694874477ab",
+      "bytes": 408905
     },
     "metabolism-physiol/nat-metab.json": {
-      "sha256": "3610d10dace571e999cd6939fc5d9e1725a2b03f77c677f2edf1c620dd980e4c",
-      "bytes": 179413
+      "sha256": "c24e7a8929eaf96f792de8f3e9bbe6de450682eaa0628a2919e6fd565f45babc",
+      "bytes": 179037
     },
     "metabolism-physiol.json": {
-      "sha256": "a0d8a4de49f4d727aa26d5e463d7a004f2fb3785f6a19667ef7e056f39bbd447",
-      "bytes": 501963
+      "sha256": "f43f1a165812d70a54db9b451e9c5557067f0e48d867c68c693d84983d167d63",
+      "bytes": 500794
     },
     "mol-cell/dev-cell.json": {
-      "sha256": "942f2a0bff055629d2bc6cbe8915491accfac00774eb710263a39d898ef8aadf",
-      "bytes": 440042
+      "sha256": "15b1d9e2e69e5859670ffe689d9ef972331ad7cee6f2a9acfea1b059899695d8",
+      "bytes": 439141
     },
     "mol-cell/embo-j.json": {
-      "sha256": "e56d4be6cd289f7fd90fd5942ab6fb342a7a3da2331dc1f1136b2f74261c65cc",
-      "bytes": 629539
+      "sha256": "8ab694a8dd895ffbff1575f61c77e38eb080fb1f196f338b59f77774d72ea2c4",
+      "bytes": 628142
     },
     "mol-cell/jcb.json": {
-      "sha256": "44855cdb45e71300d1fc48c9e8e3dd24e842a5dc219aaa1dc1c8cf30468712f4",
-      "bytes": 534392
+      "sha256": "b2faa0e2eb4c2ee25178e5346a043a25e934b5834069f5d0583b5f04558b5669",
+      "bytes": 533323
     },
     "mol-cell/nat-cell-bio.json": {
-      "sha256": "b68eaffc3c9e570b0bc78e116c2a88cb8ef53359611c62865a3dd5ee56f41e44",
-      "bytes": 403051
+      "sha256": "f82376c8f42549bd6018cfbb738353f76368e504fa54c4e5c7054d8c39a77142",
+      "bytes": 402293
     },
     "mol-cell.json": {
-      "sha256": "50df2417a823967f5e51f446e34aa1b08c26a79e75a087501883b9aa368f890b",
-      "bytes": 1085968
+      "sha256": "87408473d5886462166b813318cd077505439a3fa7b94a97e620d55b93206cba",
+      "bytes": 1083212
     },
     "neuro/nat-neurosci.json": {
-      "sha256": "92978cfd7b3a0ca84c26cb34ad170a4930f7058cf3009c53a5d9088b8522f676",
-      "bytes": 483521
+      "sha256": "88e64cc3cca7670abc69dfa31863b8319119f8c4f99e31087897c4bce3c0a660",
+      "bytes": 482628
     },
     "neuro/neuron.json": {
-      "sha256": "25bed509cdbf5f3a824ce6a8bdbc930a435cc68c3db51723666caed61dc91c13",
-      "bytes": 530972
+      "sha256": "308df1d9c246513f62de7e0e27ba7906e89b91bed19c093221490f5cd34ea212",
+      "bytes": 529979
     },
     "neuro.json": {
-      "sha256": "02d36aa2d091855d0bb15606b44c9ded6940d699fa25666bc451952a8b316338",
-      "bytes": 745183
+      "sha256": "e038e056477243aa2708351cc6b8fa53a92753a7dd4cb1fa08d0a3a90a7a110d",
+      "bytes": 743666
     },
     "plant-bio/nat-plants.json": {
-      "sha256": "4bd491d6e4e0ecb6807655fbb363adfa472b918816e407ba4e3d55d9e20c7f8c",
-      "bytes": 294009
+      "sha256": "7c344208b6622ae8c19a96653678b32a3e18d3a738d2cd724142fd577ec3d574",
+      "bytes": 293650
     },
     "plant-bio/plant-cell.json": {
-      "sha256": "951c2c59c8c41fbf0ba9d3d2e1beb07b18d19a3c14383bf7003815312a9d82a4",
-      "bytes": 503187
+      "sha256": "d531af785eef103584834f6fecfa64c204bc32a7f53a283cec6ea8f6799dc1ce",
+      "bytes": 502171
     },
     "plant-bio.json": {
-      "sha256": "b1b258a160bc0779e328802af3e9d9449ccc540203da213a76e0b18fcd0b7822",
-      "bytes": 673811
+      "sha256": "9984fc1cf1108c2025400a5da5fdcd66307c91325d0b0a5bb38744cd039d893f",
+      "bytes": 672472
     }
   },
   "validation": {
@@ -264,6 +270,7 @@
       "venue-to-area credit reconciliation",
       "area and venue JSON-to-CSV equality",
       "complete institution metadata keys",
+      "author-to-area credit reconciliation within declared rounding bound",
       "nonempty default-on areas"
     ],
     "aggregate_rows": 131850,

@@ -253,6 +253,9 @@ def run_aggregation(cache_dir, areas_path, out_dir, include_non_education=False,
                         continue
 
                     share_per_author = 1.0 / num_authors
+                    # pub_count is per paper: an institution with several
+                    # authors on one paper published one paper.
+                    credited_institutions = set()
 
                     for a in authorships:
                         total_authorships += 1
@@ -268,21 +271,25 @@ def run_aggregation(cache_dir, areas_path, out_dir, include_non_education=False,
                         # Split author's share evenly across distinct target institutions
                         split_share = share_per_author / len(valid_targets)
 
+                        credited_institutions.update(valid_targets)
                         for target_id, target_info in valid_targets.items():
                             if target_id not in inst_meta or (inst_meta[target_id]["name"].startswith("http") and not target_info["name"].startswith("http")):
                                 inst_meta[target_id] = target_info
 
                             # Credit each area the venue belongs to
                             for area in assigned_areas:
-                                inst_area_year[(target_id, area, year)]["pub_count"] += 1
                                 inst_area_year[(target_id, area, year)]["adjusted_count"] += split_share
                                 if not include_non_education:
                                     author_id = a.get("author_id") or ""
                                     author_credit[(author_id, area, year, target_id)] += split_share
                                     author_names[author_id] = a.get("author_name") or ""
 
-                            inst_venue_year[(target_id, v, year)]["pub_count"] += 1
                             inst_venue_year[(target_id, v, year)]["adjusted_count"] += split_share
+
+                    for target_id in credited_institutions:
+                        for area in assigned_areas:
+                            inst_area_year[(target_id, area, year)]["pub_count"] += 1
+                        inst_venue_year[(target_id, v, year)]["pub_count"] += 1
 
     suffix = "_all_insts" if include_non_education else "_edu_only"
     out_csv = os.path.join(out_dir, f"inst-area-year{suffix}.csv")
