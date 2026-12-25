@@ -13,8 +13,14 @@ The [institution name registry](../../site/locales/institutions.json) records th
 official sources and aliases against published OpenAlex IDs. Institutions without
 a verified local name display their English name.
 
+## 2026-12-24 review
+
+The user chose Claude Sonnet 5.6 (high effort) to review the GPT-6.2 draft. It read the catalog against the English source and inspected Chromium pages at 320, 390 and 1280 px. This is an AI review; no fluent speaker has read the wording. The corrected text comes from Claude, so a model from another family still has to check it.
+
+Fixed: the Earth & Space rule for multidisciplinary journals was missing a comma, the facility badge read as "infrastructure", the rank-change note lost its comparison, countries were called regions, and two table headings were cut off on phones. Added four university names, each found on the cited official page. MIPT keeps its English name because its site could not be opened.
+
 - [x] Every public page type is translated and catalog validation passes (109 preview pages)
-- [ ] The user chose the review models for this run
+- [x] The user chose the review models for this run
 - [ ] A reviewer from a different model family checked the rendered pages and later changes, and each finding is resolved or recorded
 - [x] Methodology matches the English credit, score, and inclusion rules (draft author's check)
 - [x] Each local university name has an official source; the rest use English

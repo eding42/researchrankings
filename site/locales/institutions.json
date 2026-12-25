@@ -481,5 +481,74 @@
       "aliases": [],
       "source": "https://bogazici.edu.tr/"
     }
+  },
+  "https://openalex.org/I125989756": {
+    "ru": {
+      "name": "Сколковский институт науки и технологий",
+      "aliases": [
+        "Сколтех",
+        "Skoltech"
+      ],
+      "source": "https://www.skoltech.ru/"
+    }
+  },
+  "https://openalex.org/I118501908": {
+    "ru": {
+      "name": "Национальный исследовательский университет «Высшая школа экономики»",
+      "aliases": [
+        "ВШЭ",
+        "НИУ ВШЭ",
+        "HSE"
+      ],
+      "source": "https://www.hse.ru/info"
+    }
+  },
+  "https://openalex.org/I172901346": {
+    "ru": {
+      "name": "Санкт-Петербургский государственный университет",
+      "aliases": [
+        "СПбГУ"
+      ],
+      "source": "https://spbu.ru/"
+    }
+  },
+  "https://openalex.org/I188973947": {
+    "ru": {
+      "name": "Новосибирский государственный университет",
+      "aliases": [
+        "НГУ"
+      ],
+      "source": "https://www.nsu.ru/n/"
+    }
+  },
+  "https://openalex.org/I168864056": {
+    "tr": {
+      "name": "Bilkent Üniversitesi",
+      "aliases": [],
+      "source": "https://w3.bilkent.edu.tr/tr/"
+    }
+  },
+  "https://openalex.org/I134235054": {
+    "tr": {
+      "name": "Sabancı Üniversitesi",
+      "aliases": [],
+      "source": "https://www.sabanciuniv.edu/tr"
+    }
+  },
+  "https://openalex.org/I44925452": {
+    "tr": {
+      "name": "Özyeğin Üniversitesi",
+      "aliases": [],
+      "source": "https://www.ozyegin.edu.tr/tr"
+    }
+  },
+  "https://openalex.org/I4101805": {
+    "tr": {
+      "name": "Yıldız Teknik Üniversitesi",
+      "aliases": [
+        "YTÜ"
+      ],
+      "source": "https://www.yildiz.edu.tr/"
+    }
   }
 }
