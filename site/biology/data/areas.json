@@ -235,17 +235,59 @@
             57,
             122
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S4210232714.",
+          "notes": "Phase 2 core venue. OpenAlex source S4210232714. First papers in 2018; Crossref holds none from an earlier year (checked 2026-12-25).",
           "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2007": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2008": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2009": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2010": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2011": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2012": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2013": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2014": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2015": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
             "2016": {
               "source": "none",
-              "count": 0,
-              "note": "Not a gap: Nature Metabolism launched in January 2019 (first articles online December 2018)."
+              "note": "The journal had not started."
             },
             "2017": {
               "source": "none",
-              "count": 0,
-              "note": "Not a gap: Nature Metabolism launched in January 2019 (first articles online December 2018)."
+              "note": "The journal had not started."
             }
           }
         }
@@ -288,7 +330,7 @@
         },
         {
           "key": "genome-bio",
-          "display": "Genome biology",
+          "display": "Genome Biology",
           "kind": "journal",
           "openalex_ids": [
             "S81160022"
@@ -388,7 +430,53 @@
             71,
             153
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S2764653179."
+          "notes": "Phase 2 core venue. OpenAlex source S2764653179. First papers in 2016; Crossref holds none from an earlier year (checked 2026-12-25).",
+          "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2007": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2008": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2009": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2010": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2011": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2012": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2013": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2014": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2015": {
+              "source": "none",
+              "note": "The journal had not started."
+            }
+          }
         },
         {
           "key": "jem",
@@ -418,7 +506,17 @@
             128,
             274
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S207313999."
+          "notes": "Phase 2 core venue. OpenAlex source S207313999. First papers in 2007; Crossref holds none from an earlier year (checked 2026-12-25).",
+          "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            }
+          }
         },
         {
           "key": "nat-microbiol",
@@ -433,7 +531,53 @@
             128,
             275
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S2764926557."
+          "notes": "Phase 2 core venue. OpenAlex source S2764926557. First papers in 2016; Crossref holds none from an earlier year (checked 2026-12-25).",
+          "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2007": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2008": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2009": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2010": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2011": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2012": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2013": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2014": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2015": {
+              "source": "none",
+              "note": "The journal had not started."
+            }
+          }
         }
       ]
     },
@@ -455,7 +599,53 @@
             132,
             284
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S2764884935."
+          "notes": "Phase 2 core venue. OpenAlex source S2764884935. First papers in 2016; Crossref holds none from an earlier year (checked 2026-12-25).",
+          "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2007": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2008": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2009": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2010": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2011": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2012": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2013": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2014": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2015": {
+              "source": "none",
+              "note": "The journal had not started."
+            }
+          }
         }
       ]
     },
@@ -492,7 +682,49 @@
             120,
             258
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S2764671299."
+          "notes": "Phase 2 core venue. OpenAlex source S2764671299. First papers in 2015; Crossref holds none from an earlier year (checked 2026-12-25).",
+          "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2007": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2008": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2009": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2010": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2011": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2012": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2013": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2014": {
+              "source": "none",
+              "note": "The journal had not started."
+            }
+          }
         }
       ]
     },
@@ -544,7 +776,49 @@
             75,
             160
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S2764739556."
+          "notes": "Phase 2 core venue. OpenAlex source S2764739556. First papers in 2015; Crossref holds none from an earlier year (checked 2026-12-25).",
+          "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2007": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2008": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2009": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2010": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2011": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2012": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2013": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2014": {
+              "source": "none",
+              "note": "The journal had not started."
+            }
+          }
         }
       ]
     },
@@ -581,7 +855,53 @@
             68,
             146
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S2764624792."
+          "notes": "Phase 2 core venue. OpenAlex source S2764624792. First papers in 2016; Crossref holds none from an earlier year (checked 2026-12-25).",
+          "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2007": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2008": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2009": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2010": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2011": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2012": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2013": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2014": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2015": {
+              "source": "none",
+              "note": "The journal had not started."
+            }
+          }
         }
       ]
     },
@@ -618,7 +938,25 @@
             185,
             395
           ],
-          "notes": "Phase 2 core venue. OpenAlex source S24207032."
+          "notes": "Phase 2 core venue. OpenAlex source S24207032. First papers in 2009; Crossref holds none from an earlier year (checked 2026-12-25).",
+          "years": {
+            "2005": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2006": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2007": {
+              "source": "none",
+              "note": "The journal had not started."
+            },
+            "2008": {
+              "source": "none",
+              "note": "The journal had not started."
+            }
+          }
         },
         {
           "key": "jci",

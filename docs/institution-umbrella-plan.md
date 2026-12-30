@@ -71,6 +71,19 @@ Copying every child link is unsafe:
 10. An institution that only takes part in a unit is not an owner. The French
     national register names the owners as "tutelles" and the others as
     "participants".
+11. A hospital named after a university counts for it, even when it is a separate
+    legal body. "University Hospital <city>" counts for the university of that
+    name when it is the city's one medical university. Hospitals that carry the
+    word "university" but another name (Hospital Universitario Ramón y Cajal,
+    Akershus University Hospital) stay separate.
+12. A government laboratory run by one university, alone or with a
+    non-university partner, counts for that university. Laboratories run by a
+    group of universities or by a university system (Fermilab, Los Alamos,
+    Lawrence Berkeley) stay separate. ICFO counts for Universitat
+    Politècnica de Catalunya, which founded it with the Catalan government and
+    sits on its board (maintainer decision, 2026-12-25).
+13. A joint research centre, including each Australian Research Council centre of
+    excellence, is split evenly between its member universities.
 
 An earlier Biology trial rolled up every non-university child, let a listed
 parent take precedence, and merged only the already reviewed university
@@ -161,6 +174,11 @@ live data, then promotion and a PR. Biology and ECE ship separately. Update
 `docs/methodology.md` and the public methodology page in the same PR.
 
 ## Not solved by this
+
+The 2026-12-24 check covered every unit in ECE and Biology with at least one
+paper credit and no decision. Smaller units were added only when the French
+national register or the ROR registry names a university as owner, or when a
+hospital carries a university's name.
 
 Hospitals that OpenAlex only marks `related` (Mass General, Brigham and Women's)
 still give Harvard nothing when listed alone. Counting them needs its own

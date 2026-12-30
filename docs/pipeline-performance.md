@@ -53,6 +53,10 @@ before and after copying. A changed edition misses this complete-export cache
 and reuses only unaffected venue shards; a corrupt export is regenerated.
 Release reconciliation still runs on every restored export.
 
+Workers also write each venue's paper evidence to a temporary directory instead of
+returning it. The per-area paper files are then written in parallel while the
+main process writes the CSV tables, and the release check reads them in parallel.
+
 Workers own their mutable state. Shared resolver tables are read-only. Reduction
 preserves the sequential last-observation name rule and first-observation lineage
 rule. Explicit identity tie breakers make CSV ordering independent of worker
@@ -136,3 +140,10 @@ The independent phase-3 verifier still exits with findings on both the original
 and optimized builds: 7 critical, 644 high, 1 medium, and 2 low. Its findings match
 as a multiset; only tied diagnostic ordering differs. These source/ranking audit
 findings remain open and are not cleared by a successful performance comparison.
+
+By December 2026, with paper evidence added, the ECE build (71 venues, 882,609
+papers) took 127 s with four workers. More workers did not help: one process was
+handling every paper record. Moving that work into the workers brought it to 63 s
+with eight, and that process's peak memory from 2.6 to 1.9 GB.
+All published files were byte-identical. Reusing every venue shard would save only
+about nine seconds more, since loading and merging them is most of the remaining cost.

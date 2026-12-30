@@ -614,7 +614,7 @@ def main():
     if args.paper_details and (not args.out or os.path.commonpath([os.path.realpath(default_out_dir), output_dir]) == os.path.realpath(default_out_dir)):
         parser.error("--paper-details requires a separate output directory")
 
-    from aggregation_runtime import aggregate_venues, select_executor, store_tables
+    from aggregation_runtime import aggregate_venues, available_cpus, select_executor, store_tables
     if not args.sequential:
         try:
             select_executor(args.executor)
@@ -655,6 +655,10 @@ def main():
     if excluded:
         print(f"Exclusion list: {len(excluded)} works will be skipped "
               f"({os.path.relpath(EXCLUDED_CSV, REPO_ROOT)})")
+    papers = None
+    if args.paper_details:
+        from paper_details import PaperExport
+        papers = PaperExport(output_dir, v2a, 1 if args.sequential else args.workers or available_cpus())
     report = {}
     results = aggregate_venues(venue_keys, v2a, args.year, affil_map, excluded, aliases,
                               cache_dir, venue_exclusions, credit_types=CREDIT_TYPES, umbrellas=umbrellas,
@@ -662,11 +666,9 @@ def main():
                               workers=args.workers,
                               executor=args.executor, sequential=args.sequential,
                               aggregation_cache_dir=None if args.no_aggregation_cache else args.aggregation_cache_dir,
-                              report=report, output=output_dir, paper_details=args.paper_details)
-
-    if args.paper_details:
-        from paper_details import with_paper_export
-        results = with_paper_export(results, output_dir, v2a)
+                              report=report, output=output_dir, paper_spool=papers and papers.spool)
+    if papers:
+        results = papers.collect(results)
 
     (inst_area_year, inst_venue_year, author_area_year_inst, inst_names,
      author_names, total_works, total_authorship_pairs, dropped_no_edu_inst,
@@ -706,6 +708,8 @@ def main():
         for (author_id, area, year, inst_id), adj in sorted_credit_rows(author_area_year_inst, author=True):
             # Rows without an author ID combine many people, so no one name fits.
             w.writerow([author_id, author_names[author_id] if author_id else "", inst_id, inst_names[inst_id], area, year, round(adj, 5)])
+    if papers:
+        papers.finish()
     report['metrics'] = dict(works=total_works, authorships=total_authorship_pairs,
                             dropped_no_education=dropped_no_edu_inst, crossref_resolved=crossref_resolved,
                             multi_institution_authors=multi_inst_author_events,

@@ -162,10 +162,12 @@ function yearChart(history, name) {
 
 // Which years each venue has credit for in the published data, for the coverage
 // page. It reads the data files, so it cannot claim a year the rankings lack.
-// A year the registry marks `source: "none"` (no edition, or merged) says why.
+// A year the registry marks `source: "none"` (no edition, or merged) says why;
+// `counted_in` names the venue whose source holds that year's papers.
 export const COVERAGE_FROM = 2005;
 export function coverageSummary(registry, rowsFor, last) {
   const inRange = (y) => y >= COVERAGE_FROM && y <= last;
+  const names = new Map(Object.values(registry.areas).flatMap((area) => area.venues || []).map((v) => [v.key, v.display || v.key]));
   return {
     first: COVERAGE_FROM,
     last,
@@ -176,10 +178,16 @@ export function coverageSummary(registry, rowsFor, last) {
         const years = [...new Set(rowsFor(id, v.key).filter((r) => r.a > 0).map((r) => r.y))]
           .filter(inRange).sort((a, b) => a - b);
         const unborn = (y) => v.kind === 'journal' && y < years[0];
-        const none = Object.fromEntries(Object.entries(v.years || {})
-          .filter(([y, entry]) => entry.source === 'none' && inRange(+y) && !years.includes(+y))
+        const gaps = Object.entries(v.years || {})
+          .filter(([y, entry]) => entry.source === 'none' && inRange(+y) && !years.includes(+y));
+        const elsewhere = gaps.filter(([, entry]) => entry.counted_in).map(([y, entry]) => {
+          if (!names.has(entry.counted_in)) throw new Error(`${v.key} ${y}: counted_in names no venue: ${entry.counted_in}`);
+          return [y, names.get(entry.counted_in)];
+        });
+        const none = Object.fromEntries(gaps.filter(([, entry]) => !entry.counted_in)
           .map(([y, entry]) => [y, unborn(+y) ? 'The journal had not started.' : entry.note || 'No edition']));
-        return { name: v.display || v.key, kind: v.kind, years, none };
+        return { name: v.display || v.key, kind: v.kind, years, none,
+          ...(elsewhere.length && { counted_in: Object.fromEntries(elsewhere) }) };
       }),
     })),
   };

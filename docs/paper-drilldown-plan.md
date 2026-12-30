@@ -1,9 +1,8 @@
 # Paper drill-down plan
 
-The release builder exports paper evidence for ECE and Earth & Space. The site
-shows the paper links when the field's manifest includes a validated export.
-Biology now runs through the same credit engine; its export is not enabled yet. The ranking credit
-rules, areas and venue inclusion stay the same.
+The release builder exports paper evidence for every field. The site shows the
+paper links when the field's manifest includes a validated export. The ranking
+credit rules, areas and venue inclusion stay the same.
 
 ## Goal
 
@@ -130,7 +129,7 @@ Deterministic, run in `build_release.py` / `verify.py` for every promoted field:
 ## Rollout
 
 1. **ECE and Earth & Space** (shared `aggregate.py` and `cache/`): export, gates, client.
-2. **Biology**: the same engine and gates, enabled after phase 1 proves out.
+2. **Biology**: the same engine and gates; paper lists appear with its next release.
 
 Each phase lands through a normal release (`build_release.py`, then `promote_release.py`)
 and an approved PR. This work adds no new data collection, so no field is refreshed by it.

@@ -9,8 +9,8 @@
   <url><loc>https://ecerankings.eding.dev/institution/university-of-illinois-urbana-champaign/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-michigan/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/stanford-university/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/institution/purdue-university-west-lafayette/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-california-berkeley/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/institution/purdue-university-west-lafayette/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-california-san-diego/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/the-university-of-texas-at-austin/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-california-los-angeles/</loc></url>
@@ -55,12 +55,13 @@
   <url><loc>https://ecerankings.eding.dev/institution/university-of-california-riverside/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/iowa-state-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-at-buffalo-state-university-of-new-york/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/institution/stony-brook-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-massachusetts-amherst/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-chicago/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/institution/university-of-tennessee-at-knoxville/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-pittsburgh/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/rensselaer-polytechnic-institute/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-illinois-chicago/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/institution/stony-brook-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/oregon-state-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-delaware/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-arizona/</loc></url>
@@ -68,7 +69,6 @@
   <url><loc>https://ecerankings.eding.dev/institution/university-of-houston/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-connecticut/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-california-santa-cruz/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/institution/university-of-tennessee-at-knoxville/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/lehigh-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/clemson-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-south-florida/</loc></url>
@@ -79,9 +79,9 @@
   <url><loc>https://ecerankings.eding.dev/institution/george-washington-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-rochester/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/washington-state-university/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/institution/vanderbilt-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/george-mason-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/rochester-institute-of-technology/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/institution/vanderbilt-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/worcester-polytechnic-institute/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/binghamton-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/institution/university-of-north-carolina-at-charlotte/</loc></url>
@@ -134,21 +134,21 @@
   <url><loc>https://ecerankings.eding.dev/biology/institution/memorial-sloan-kettering-cancer-center/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-pittsburgh/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/icahn-school-of-medicine-at-mount-sinai/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/princeton-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-california-davis/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/vanderbilt-university/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/princeton-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-minnesota/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/rockefeller-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/emory-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-southern-california/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/the-ohio-state-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-massachusetts-chan-medical-school/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/the-university-of-texas-md-anderson-cancer-center/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-florida/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/the-university-of-texas-at-austin/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/the-ohio-state-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/rutgers-the-state-university-of-new-jersey/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/pennsylvania-state-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-utah/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/vanderbilt-university/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/pennsylvania-state-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-california-irvine/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/california-institute-of-technology/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/boston-university/</loc></url>
@@ -161,28 +161,28 @@
   <url><loc>https://ecerankings.eding.dev/biology/institution/case-western-reserve-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/texas-a-and-m-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/michigan-state-university/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-connecticut/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/brown-university/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-iowa/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-arizona/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-iowa/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-rochester/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/purdue-university-west-lafayette/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-california-riverside/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-colorado-boulder/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-maryland-college-park/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/stony-brook-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/indiana-university/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-illinois-chicago/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-miami/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-illinois-chicago/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-maryland-college-park/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/dartmouth-college/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-georgia/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-maryland-baltimore/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/carnegie-mellon-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/north-carolina-state-university/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-maryland-baltimore/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/the-university-of-texas-health-science-center-at-houston/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-california-santa-cruz/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/the-university-of-texas-health-science-center-at-houston/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/rice-university/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-connecticut/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/georgia-institute-of-technology/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/stony-brook-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-cincinnati/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-alabama-at-birmingham/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/tufts-university/</loc></url>
@@ -194,8 +194,9 @@
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-kentucky/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/iowa-state-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/temple-university/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-kansas/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-oregon/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-kansas/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-tennessee-at-knoxville/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/the-university-of-texas-at-san-antonio-health-science-center/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/northeastern-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/the-university-of-texas-medical-branch-at-galveston/</loc></url>
@@ -205,9 +206,8 @@
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-new-mexico/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/university-of-massachusetts-amherst/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/washington-state-university/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/university-at-buffalo-state-university-of-new-york/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/biology/institution/thomas-jefferson-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/biology/institution/wake-forest-university/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/biology/institution/george-washington-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/methodology</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/coverage</loc></url>
@@ -240,8 +240,8 @@
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/johns-hopkins-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/texas-a-and-m-university/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-chicago/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-california-santa-barbara/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-minnesota/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-california-santa-barbara/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/purdue-university-west-lafayette/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-illinois-urbana-champaign/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/brown-university/</loc></url>
@@ -278,8 +278,8 @@
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-new-hampshire/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-virginia/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-iowa/</loc></url>
-  <url><loc>https://ecerankings.eding.dev/earth-space/institution/carnegie-institution-for-science/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/scripps-institution-of-oceanography/</loc></url>
+  <url><loc>https://ecerankings.eding.dev/earth-space/institution/carnegie-institution-for-science/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-delaware/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/university-of-wyoming/</loc></url>
   <url><loc>https://ecerankings.eding.dev/earth-space/institution/michigan-state-university/</loc></url>

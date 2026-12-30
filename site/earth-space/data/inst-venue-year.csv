@@ -1574,7 +1574,6 @@ https://openalex.org/I139264467,Seoul National University,astronomy,apj,2024,73,
 https://openalex.org/I95457486,"University of California, Berkeley",cryosphere_climate,jgr-atmospheres,2011,88,16.97751
 https://openalex.org/I60134161,Nagoya University,cryosphere_climate,jgr-atmospheres,2011,65,16.9772
 https://openalex.org/I875825670,National Institute for Astrophysics,astronomy,mnras,2025,209,16.96752
-https://openalex.org/I1334627681,Jet Propulsion Laboratory,planetary,icarus,2007,53,16.95307
 https://openalex.org/I66958751,Woods Hole Oceanographic Institution,cryosphere_climate,jgr-oceans,2017,45,16.95142
 https://openalex.org/I59781447,Inter-University Centre for Astronomy and Astrophysics,astronomy,mnras,2020,59,16.95053
 https://openalex.org/I43439940,University of Southampton,astronomy,mnras,2006,34,16.94928
@@ -1685,6 +1684,7 @@ https://openalex.org/I32971472,Yale University,astronomy,apj,2019,73,16.47467
 https://openalex.org/I1334627681,Jet Propulsion Laboratory,astronomy,apj,2007,85,16.47347
 https://openalex.org/I20089843,Princeton University,astronomy,mnras,2022,109,16.46962
 https://openalex.org/I59781447,Inter-University Centre for Astronomy and Astrophysics,astronomy,mnras,2022,65,16.46937
+https://openalex.org/I1334627681,Jet Propulsion Laboratory,planetary,icarus,2007,52,16.45307
 https://openalex.org/I881766915,Nanjing University,astronomy,apj,2012,34,16.44885
 https://openalex.org/I1343871089,Los Alamos National Laboratory,astronomy,apj,2009,50,16.44828
 https://openalex.org/I39804081,Sorbonne Université,astronomy,aa,2024,335,16.44543
@@ -3699,7 +3699,6 @@ https://openalex.org/I4210158571,Max Planck Institute for Radio Astronomy,astron
 https://openalex.org/I185103710,"University of California, Santa Cruz",astronomy,mnras,2022,94,10.5914
 https://openalex.org/I23923803,University of Exeter,astronomy,mnras,2011,31,10.59042
 https://openalex.org/I2800512976,"Czech Academy of Sciences, Astronomical Institute",astronomy,aa,2008,26,10.58905
-https://openalex.org/I122411786,California Institute of Technology,planetary,icarus,2007,36,10.58863
 https://openalex.org/I32021983,Christian-Albrechts-Universität zu Kiel,astronomy,aa,2025,33,10.58789
 https://openalex.org/I74656192,University of Göttingen,astronomy,aa,2019,63,10.58736
 https://openalex.org/I63072094,University of Portsmouth,astronomy,mnras,2023,61,10.58203
@@ -3996,6 +3995,7 @@ https://openalex.org/I124055696,University of Copenhagen,astronomy,mnras,2016,65
 https://openalex.org/I2801766991,Institut d'Astrophysique de Paris,astronomy,mnras,2015,95,10.0916
 https://openalex.org/I16835326,University of St Andrews,astronomy,mnras,2007,36,10.09093
 https://openalex.org/I9360294,University of Bologna,astronomy,mnras,2009,39,10.08914
+https://openalex.org/I122411786,California Institute of Technology,planetary,icarus,2007,35,10.08863
 https://openalex.org/I92446798,Colorado State University,cryosphere_climate,jgr-atmospheres,2007,27,10.08852
 https://openalex.org/I887064364,University of Amsterdam,astronomy,aa,2009,31,10.08748
 https://openalex.org/I27837315,University of Michigan,astronomy,apjl,2012,24,10.08531
@@ -6370,7 +6370,6 @@ https://openalex.org/I157614274,University of Cape Town,astronomy,mnras,2020,48,
 https://openalex.org/I24603500,University of Massachusetts Amherst,astronomy,apj,2023,59,7.52792
 https://openalex.org/I170215575,National University of Defense Technology,cryosphere_climate,jgr-atmospheres,2023,15,7.52738
 https://openalex.org/I8078737,Clemson University,astronomy,apj,2022,23,7.52675
-https://openalex.org/I138006243,University of Arizona,planetary,icarus,2020,24,7.52563
 https://openalex.org/I118347636,Australian National University,cryosphere_climate,jgr-atmospheres,2011,15,7.52423
 https://openalex.org/I16391192,Tel Aviv University,astronomy,apj,2014,32,7.52282
 https://openalex.org/I40036882,Institute for Advanced Study,astronomy,apj,2006,29,7.52256
@@ -7026,6 +7025,7 @@ https://openalex.org/I1302918504,Planetary Science Institute,planetary,icarus,20
 https://openalex.org/I45129253,University College London,astronomy,aa,2019,63,7.02727
 https://openalex.org/I153648349,University of Leicester,astronomy,apj,2006,36,7.02713
 https://openalex.org/I204337017,Aarhus University,astronomy,mnras,2021,40,7.02656
+https://openalex.org/I138006243,University of Arizona,planetary,icarus,2020,23,7.02563
 https://openalex.org/I4210159940,National Astronomical Observatory of Japan,astronomy,mnras,2006,26,7.0246
 https://openalex.org/I124055696,University of Copenhagen,astronomy,apj,2007,31,7.02455
 https://openalex.org/I201537933,Tohoku University,astronomy,apj,2014,22,7.02449
@@ -7250,7 +7250,6 @@ https://openalex.org/I4210105396,Laboratoire d’Etudes du Rayonnement et de la 
 https://openalex.org/I84218800,"University of California, Davis",astronomy,apj,2017,37,6.87005
 https://openalex.org/I2800895607,Space Research Institute,astronomy,mnras,2019,28,6.86991
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,astronomy,aa,2020,39,6.86962
-https://openalex.org/I4210149382,Johnson Space Center,planetary,maps,2015,13,6.86825
 https://openalex.org/I63098007,Liverpool John Moores University,astronomy,mnras,2009,30,6.86705
 https://openalex.org/I161593684,Stockholm University,astronomy,mnras,2025,62,6.86651
 https://openalex.org/I161318765,"University of California, Los Angeles",astronomy,aj,2019,22,6.86619
@@ -7325,7 +7324,6 @@ https://openalex.org/I91136226,University of Sheffield,astronomy,apj,2022,25,6.8
 https://openalex.org/I162148367,Pontificia Universidad Católica de Chile,astronomy,apj,2019,53,6.82569
 https://openalex.org/I185852735,University of Lancashire,astronomy,mnras,2017,33,6.82484
 https://openalex.org/I118118575,New Jersey Institute of Technology,astronomy,apj,2014,18,6.82442
-https://openalex.org/I122411786,California Institute of Technology,planetary,icarus,2020,33,6.82358
 https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,astronomy,apj,2009,22,6.82355
 https://openalex.org/I122411786,California Institute of Technology,astronomy,aa,2020,97,6.82266
 https://openalex.org/I102335020,Karlsruhe Institute of Technology,cryosphere_climate,jgr-atmospheres,2010,17,6.82253
@@ -8056,6 +8054,7 @@ https://openalex.org/I187531555,Lund University,astronomy,aa,2022,50,6.36877
 https://openalex.org/I154099455,Shandong University,astronomy,apj,2015,18,6.36864
 https://openalex.org/I2800313864,Astronomical Observatory of Rome,astronomy,apj,2005,32,6.3684
 https://openalex.org/I129604602,The University of Sydney,astronomy,apj,2016,38,6.36839
+https://openalex.org/I4210149382,Johnson Space Center,planetary,maps,2015,12,6.36825
 https://openalex.org/I126520041,University of Science and Technology of China,cryosphere_climate,jgr-atmospheres,2024,16,6.36806
 https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,astronomy,mnras,2020,50,6.36793
 https://openalex.org/I99065089,Tsinghua University,cryosphere_climate,jgr-atmospheres,2022,19,6.36774
@@ -8150,6 +8149,7 @@ https://openalex.org/I4405258862,Université de Toulouse,astronomy,aa,2025,125,6
 https://openalex.org/I37802460,Northwest University,geosciences,precambrian-res,2020,21,6.32393
 https://openalex.org/I129902397,Dalhousie University,cryosphere_climate,jgr-atmospheres,2010,16,6.32392
 https://openalex.org/I32971472,Yale University,planetary,epsl,2012,10,6.32381
+https://openalex.org/I122411786,California Institute of Technology,planetary,icarus,2020,32,6.32358
 https://openalex.org/I31746571,UNSW Sydney,astronomy,mnras,2017,45,6.32352
 https://openalex.org/I130769515,Pennsylvania State University,astronomy,apjl,2012,19,6.3221
 https://openalex.org/I157773358,Sun Yat-sen University,astronomy,apj,2017,23,6.32208
@@ -10467,7 +10467,6 @@ https://openalex.org/I4210164580,National Astronomical Observatories,astronomy,a
 https://openalex.org/I176453806,University of Potsdam,astronomy,aa,2022,24,5.25982
 https://openalex.org/I74973139,Carnegie Mellon University,cryosphere_climate,jgr-atmospheres,2007,11,5.25981
 https://openalex.org/I126307644,University of Iowa,astronomy,apj,2006,11,5.25952
-https://openalex.org/I1286329397,United States Geological Survey,cryosphere_climate,qsr,2014,12,5.25952
 https://openalex.org/I4210124175,Center for Astrophysics Harvard & Smithsonian,astronomy,aj,2013,25,5.25881
 https://openalex.org/I56007636,Keele University,astronomy,mnras,2021,34,5.25878
 https://openalex.org/I8692664,University of Oklahoma,cryosphere_climate,jgr-atmospheres,2021,15,5.25784
@@ -12283,7 +12282,6 @@ https://openalex.org/I126520041,University of Science and Technology of China,pl
 https://openalex.org/I151746483,University of Waterloo,astronomy,mnras,2024,28,4.65759
 https://openalex.org/I108290504,University of Pisa,astronomy,aa,2024,27,4.65706
 https://openalex.org/I2746051580,Université Paris Sciences et Lettres,astronomy,mnras,2022,113,4.65695
-https://openalex.org/I204465549,Washington University in St. Louis,planetary,maps,2010,9,4.65675
 https://openalex.org/I4210126807,ARC Centre of Excellence for Gravitational Wave Discovery,astronomy,apj,2025,28,4.65648
 https://openalex.org/I119598438,Raman Research Institute,astronomy,apj,2025,12,4.65641
 https://openalex.org/I159948400,Jinan University,cryosphere_climate,jgr-atmospheres,2024,14,4.65635
@@ -13621,6 +13619,7 @@ https://openalex.org/I98677209,University of Edinburgh,astronomy,apj,2025,57,4.2
 https://openalex.org/I184942183,University of Oslo,astronomy,aa,2009,11,4.26071
 https://openalex.org/I96673099,Technical University of Denmark,cryosphere_climate,jgr-atmospheres,2011,12,4.26032
 https://openalex.org/I36258959,University of California San Diego,geosciences,jgr-solid-earth,2016,16,4.25956
+https://openalex.org/I1286329397,United States Geological Survey,cryosphere_climate,qsr,2014,11,4.25952
 https://openalex.org/I205783295,Cornell University,astronomy,mnras,2007,13,4.25944
 https://openalex.org/I2609998029,National Radio Astronomy Observatory,astronomy,apjl,2012,25,4.25936
 https://openalex.org/I172901346,St Petersburg University,astronomy,aa,2009,16,4.25926
@@ -14186,7 +14185,6 @@ https://openalex.org/I166644833,Kavli Institute for the Physics and Mathematics 
 https://openalex.org/I74973139,Carnegie Mellon University,astronomy,apj,2007,13,4.11981
 https://openalex.org/I1308126019,National Oceanic and Atmospheric Administration,cryosphere_climate,jgr-oceans,2019,25,4.11977
 https://openalex.org/I193181351,Universidad de Guadalajara,astronomy,mnras,2022,11,4.11958
-https://openalex.org/I1290463931,Southwest Research Institute,planetary,icarus,2005,11,4.11937
 https://openalex.org/I204722609,Queen's University,astronomy,mnras,2019,12,4.11924
 https://openalex.org/I1334627681,Jet Propulsion Laboratory,astronomy,apjl,2012,30,4.11916
 https://openalex.org/I127251866,Alfred-Wegener-Institut Helmholtz-Zentrum für Polar- und Meeresforschung,cryosphere_climate,jgr-oceans,2019,13,4.11806
@@ -14227,7 +14225,6 @@ https://openalex.org/I201537933,Tohoku University,astronomy,mnras,2011,12,4.1096
 https://openalex.org/I27841520,NOAA Pacific Marine Environmental Laboratory,cryosphere_climate,jgr-atmospheres,2006,11,4.1088
 https://openalex.org/I2802106081,Observatoire astronomique de Strasbourg,astronomy,aa,2020,41,4.10856
 https://openalex.org/I86519309,The University of Texas at Austin,planetary,icarus,2015,9,4.10839
-https://openalex.org/I154425047,University of Alberta,planetary,maps,2022,5,4.10833
 https://openalex.org/I4210162190,"China University of Petroleum, East China",geosciences,jgr-solid-earth,2020,9,4.10833
 https://openalex.org/I201448701,University of Washington,planetary,icarus,2012,12,4.10782
 https://openalex.org/I88761825,Korea University of Science and Technology,astronomy,apj,2023,50,4.10741
@@ -14357,7 +14354,6 @@ https://openalex.org/I95457486,"University of California, Berkeley",planetary,ep
 https://openalex.org/I2898391981,Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR),cryosphere_climate,cryosphere,2021,10,4.07449
 https://openalex.org/I152304114,Lamont-Doherty Earth Observatory,planetary,epsl,2015,18,4.07431
 https://openalex.org/I134235054,Sabancı Üniversitesi,astronomy,apj,2013,10,4.07364
-https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2021,9,4.07361
 https://openalex.org/I114457229,University of Geneva,astronomy,apj,2023,41,4.07303
 https://openalex.org/I1313323035,Russian Academy of Sciences,cryosphere_climate,jgr-atmospheres,2011,24,4.07297
 https://openalex.org/I4210088987,Centre de Recherche Astrophysique de Lyon,astronomy,mnras,2021,45,4.07178
@@ -15129,7 +15125,6 @@ https://openalex.org/I4210135511,AlbaNova,astronomy,mnras,2024,40,3.89656
 https://openalex.org/I861853513,Sapienza University of Rome,astronomy,mnras,2022,33,3.89649
 https://openalex.org/I881766915,Nanjing University,astronomy,aj,2023,8,3.89643
 https://openalex.org/I133731052,University of Helsinki,astronomy,mnras,2024,24,3.89636
-https://openalex.org/I5681781,The University of Adelaide,cryosphere_climate,qsr,2015,12,3.89626
 https://openalex.org/I59553526,Stony Brook University,astronomy,apj,2023,31,3.8961
 https://openalex.org/I185523456,University of Southern Queensland,astronomy,mnras,2024,18,3.89574
 https://openalex.org/I4210140564,"Istituto Nazionale di Fisica Nucleare, Sezione di Milano Bicocca",astronomy,mnras,2022,23,3.89534
@@ -15365,7 +15360,6 @@ https://openalex.org/I184942183,University of Oslo,cryosphere_climate,cryosphere
 https://openalex.org/I1343871089,Los Alamos National Laboratory,astronomy,apjl,2024,13,3.84518
 https://openalex.org/I4210144898,Excellence Cluster Universe,astronomy,mnras,2011,23,3.84501
 https://openalex.org/I4210092024,Institut d'Estudis Espacials de Catalunya,astronomy,mnras,2023,67,3.84381
-https://openalex.org/I184558857,Royal Holloway University of London,cryosphere_climate,qsr,2011,12,3.84369
 https://openalex.org/I4210128565,CEA Paris-Saclay,astronomy,aa,2008,41,3.84357
 https://openalex.org/I1313323035,Russian Academy of Sciences,cryosphere_climate,jgr-atmospheres,2006,15,3.84345
 https://openalex.org/I79576946,University of Pennsylvania,astronomy,apj,2021,20,3.84312
@@ -15670,6 +15664,7 @@ https://openalex.org/I3018690959,Guangzhou Institute of Geochemistry,geosciences
 https://openalex.org/I36258959,University of California San Diego,astronomy,mnras,2018,32,3.78645
 https://openalex.org/I180437899,University of Bremen,cryosphere_climate,qsr,2022,8,3.78613
 https://openalex.org/I200845125,Nanjing University of Information Science and Technology,planetary,ess,2021,10,3.78611
+https://openalex.org/I1290463931,Southwest Research Institute,planetary,icarus,2005,10,3.78604
 https://openalex.org/I31746571,UNSW Sydney,cryosphere_climate,jgr-oceans,2017,11,3.78583
 https://openalex.org/I2802659125,Institut für Sonnenphysik,astronomy,apj,2017,12,3.78576
 https://openalex.org/I201448701,University of Washington,geosciences,jgr-solid-earth,2017,7,3.78571
@@ -15726,6 +15721,7 @@ https://openalex.org/I4210138199,University of Washington Applied Physics Labora
 https://openalex.org/I34403800,GEOMAR Helmholtz Centre for Ocean Research Kiel,planetary,epsl,2016,14,3.77557
 https://openalex.org/I28777354,Sejong University,astronomy,apj,2025,25,3.77553
 https://openalex.org/I75951250,Freie Universität Berlin,cryosphere_climate,jgr-atmospheres,2008,12,3.77531
+https://openalex.org/I154425047,University of Alberta,planetary,maps,2022,4,3.775
 https://openalex.org/I187531555,Lund University,geosciences,precambrian-res,2015,8,3.775
 https://openalex.org/I2802659125,Institut für Sonnenphysik,astronomy,aa,2010,11,3.775
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,astronomy,mnras,2016,27,3.77452
@@ -16045,7 +16041,6 @@ https://openalex.org/I78577930,Columbia University,planetary,epsl,2014,16,3.7146
 https://openalex.org/I197251160,Hebrew University of Jerusalem,astronomy,apj,2005,16,3.7145
 https://openalex.org/I116953780,Tongji University,planetary,icarus,2025,4,3.71429
 https://openalex.org/I1327020802,Geological Survey of Canada,cryosphere_climate,jgr-atmospheres,2006,9,3.71429
-https://openalex.org/I184558857,Royal Holloway University of London,cryosphere_climate,qsr,2008,9,3.71429
 https://openalex.org/I200845125,Nanjing University of Information Science and Technology,cryosphere_climate,jgr-oceans,2017,11,3.71389
 https://openalex.org/I1333651918,Indian Institute of Tropical Meteorology,cryosphere_climate,jgr-atmospheres,2016,8,3.71362
 https://openalex.org/I138211613,Austrian Academy of Sciences,astronomy,aa,2024,47,3.71359
@@ -16123,7 +16118,6 @@ https://openalex.org/I4210128682,HUN-REN Research Centre for Astronomy and Earth
 https://openalex.org/I1331384533,University of Hawaii System,astronomy,mnras,2017,46,3.70031
 https://openalex.org/I9617848,Universitat Politècnica de Catalunya,astronomy,aa,2010,12,3.70021
 https://openalex.org/I121502294,Physical Research Laboratory,planetary,icarus,2025,9,3.7
-https://openalex.org/I161318765,"University of California, Los Angeles",planetary,maps,2007,5,3.7
 https://openalex.org/I170215575,National University of Defense Technology,cryosphere_climate,jgr-atmospheres,2020,4,3.7
 https://openalex.org/I57093077,Swinburne University of Technology,cryosphere_climate,jgr-atmospheres,2012,7,3.7
 https://openalex.org/I66958751,Woods Hole Oceanographic Institution,geosciences,jgr-solid-earth,2018,8,3.7
@@ -16263,6 +16257,7 @@ https://openalex.org/I157725225,University of Illinois Urbana-Champaign,astronom
 https://openalex.org/I27837315,University of Michigan,planetary,icarus,2005,10,3.67386
 https://openalex.org/I155660961,University of Turku,astronomy,mnras,2018,28,3.67377
 https://openalex.org/I875825670,National Institute for Astrophysics,astronomy,aj,2007,17,3.67374
+https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2021,8,3.67361
 https://openalex.org/I69737025,University of Chile,astronomy,aj,2022,11,3.67348
 https://openalex.org/I91045830,Texas A&M University,astronomy,apj,2011,29,3.67305
 https://openalex.org/I173759888,Hunan Normal University,astronomy,apj,2022,7,3.67262
@@ -16350,6 +16345,7 @@ https://openalex.org/I1306266525,Goddard Space Flight Center,astronomy,mnras,200
 https://openalex.org/I922237871,Netherlands Institute for Radio Astronomy,astronomy,mnras,2010,16,3.65849
 https://openalex.org/I135310074,University of Wisconsin–Madison,planetary,epsl,2012,9,3.65833
 https://openalex.org/I4210096876,Institut de Radioastronomie Millimétrique,astronomy,aa,2016,33,3.65681
+https://openalex.org/I204465549,Washington University in St. Louis,planetary,maps,2010,8,3.65675
 https://openalex.org/I15057530,Université de Bordeaux,astronomy,aa,2015,36,3.6566
 https://openalex.org/I872623138,Search for Extraterrestrial Intelligence,astronomy,apj,2014,29,3.65658
 https://openalex.org/I99043593,Macquarie University,planetary,epsl,2007,7,3.65625
@@ -16720,6 +16716,7 @@ https://openalex.org/I161318765,"University of California, Los Angeles",astronom
 https://openalex.org/I121748325,Universidad Complutense de Madrid,astronomy,mnras,2013,14,3.59399
 https://openalex.org/I1302918504,Planetary Science Institute,planetary,icarus,2024,18,3.59385
 https://openalex.org/I181391015,Universidade Estadual de Campinas (UNICAMP),geosciences,precambrian-res,2021,11,3.59375
+https://openalex.org/I184558857,Royal Holloway University of London,cryosphere_climate,qsr,2011,11,3.59369
 https://openalex.org/I98677209,University of Edinburgh,astronomy,aa,2020,57,3.59352
 https://openalex.org/I3125743391,China University of Geosciences (Beijing),planetary,epsl,2023,15,3.59299
 https://openalex.org/I161318765,"University of California, Los Angeles",cryosphere_climate,jgr-atmospheres,2015,18,3.59297
@@ -18170,7 +18167,6 @@ https://openalex.org/I881766915,Nanjing University,cryosphere_climate,jgr-atmosp
 https://openalex.org/I33213144,University of Florida,astronomy,apjl,2025,36,3.34182
 https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,cryosphere_climate,solid-earth,2019,11,3.34177
 https://openalex.org/I4210101167,Institute of Oceanology,cryosphere_climate,jgr-oceans,2020,19,3.34173
-https://openalex.org/I125749732,Western University,planetary,maps,2010,6,3.34167
 https://openalex.org/I204136569,The Open University,astronomy,aa,2006,6,3.34167
 https://openalex.org/I4210097422,Laboratoire d’Astrophysique de Marseille,astronomy,mnras,2014,56,3.34157
 https://openalex.org/I2802106081,Observatoire astronomique de Strasbourg,astronomy,aa,2017,31,3.34127
@@ -18454,7 +18450,6 @@ https://openalex.org/I27837315,University of Michigan,cryosphere_climate,jgr-atm
 https://openalex.org/I4210112515,Joint Space Science Institute,astronomy,apj,2018,30,3.29799
 https://openalex.org/I32597200,Ghent University,astronomy,aa,2014,22,3.29798
 https://openalex.org/I163753206,Chungbuk National University,astronomy,apj,2007,5,3.29762
-https://openalex.org/I184558857,Royal Holloway University of London,cryosphere_climate,qsr,2006,7,3.29762
 https://openalex.org/I204136569,The Open University,astronomy,aa,2011,27,3.29713
 https://openalex.org/I154425047,University of Alberta,geosciences,gsa-bulletin,2025,9,3.29713
 https://openalex.org/I4210115570,National Space Science Center,astronomy,apj,2015,16,3.29646
@@ -18962,6 +18957,7 @@ https://openalex.org/I20231570,Peking University,astronomy,mnras,2011,15,3.21508
 https://openalex.org/I5388228,University of Rochester,planetary,icarus,2022,5,3.215
 https://openalex.org/I132487946,Institute of Space Sciences,astronomy,apj,2016,34,3.21462
 https://openalex.org/I190082696,Durham University,planetary,epsl,2021,15,3.21436
+https://openalex.org/I184558857,Royal Holloway University of London,cryosphere_climate,qsr,2008,8,3.21429
 https://openalex.org/I75093019,National Institute of Oceanography,cryosphere_climate,jgr-atmospheres,2007,5,3.21429
 https://openalex.org/I4210088987,Centre de Recherche Astrophysique de Lyon,astronomy,aa,2023,51,3.21408
 https://openalex.org/I40120149,University of Oxford,astronomy,aa,2017,34,3.21406
@@ -20754,7 +20750,6 @@ https://openalex.org/I29607241,École Normale Supérieure - PSL,astronomy,mnras,
 https://openalex.org/I82497590,Auburn University,planetary,psj,2022,13,2.96082
 https://openalex.org/I162148367,Pontificia Universidad Católica de Chile,astronomy,aj,2006,13,2.96082
 https://openalex.org/I135140700,University of Bonn,astronomy,apj,2019,25,2.96072
-https://openalex.org/I204465549,Washington University in St. Louis,planetary,maps,2006,8,2.96071
 https://openalex.org/I4210113422,Max Planck Institute for Chemistry,cryosphere_climate,jgr-atmospheres,2010,18,2.9607
 https://openalex.org/I130701444,Georgia Institute of Technology,astronomy,apj,2014,27,2.96048
 https://openalex.org/I130828816,University of Leeds,astronomy,apj,2011,21,2.96025
@@ -21230,6 +21225,7 @@ https://openalex.org/I157674565,University of Liège,planetary,icarus,2014,10,2.
 https://openalex.org/I1294671590,Centre National de la Recherche Scientifique,planetary,maps,2021,16,2.8965
 https://openalex.org/I3124059619,China University of Geosciences,geosciences,geology,2023,10,2.89646
 https://openalex.org/I86519309,The University of Texas at Austin,astronomy,apjs,2007,12,2.89632
+https://openalex.org/I5681781,The University of Adelaide,cryosphere_climate,qsr,2015,11,2.89626
 https://openalex.org/I4210165038,University of Chinese Academy of Sciences,planetary,icarus,2025,16,2.89614
 https://openalex.org/I4405264447,Université Pierre-et-Marie-Curie,planetary,epsl,2008,13,2.89607
 https://openalex.org/I4210136331,Main Astronomical Observatory,astronomy,aa,2009,10,2.89603
@@ -22013,6 +22009,7 @@ https://openalex.org/I181565077,Georgia State University,astronomy,aj,2014,11,2.
 https://openalex.org/I121748325,Universidad Complutense de Madrid,astronomy,aa,2009,9,2.79787
 https://openalex.org/I103635307,"University of California, Riverside",astronomy,aj,2021,27,2.7978
 https://openalex.org/I4405286593,The University of Tokyo Institutes for Advanced Study,astronomy,apj,2020,20,2.79768
+https://openalex.org/I184558857,Royal Holloway University of London,cryosphere_climate,qsr,2006,6,2.79762
 https://openalex.org/I4210112595,Research Institute of Petroleum Exploration and Development,geosciences,precambrian-res,2021,6,2.79735
 https://openalex.org/I201448701,University of Washington,astronomy,mnras,2024,22,2.79714
 https://openalex.org/I1338124936,American Museum of Natural History,astronomy,aj,2022,22,2.79683
@@ -22857,6 +22854,7 @@ https://openalex.org/I106118109,Eötvös Loránd University,astronomy,mnras,2007
 https://openalex.org/I125749732,Western University,astronomy,mnras,2007,7,2.7
 https://openalex.org/I155173764,Rochester Institute of Technology,astronomy,mnras,2010,9,2.7
 https://openalex.org/I157725225,University of Illinois Urbana-Champaign,planetary,epsl,2016,6,2.7
+https://openalex.org/I161318765,"University of California, Los Angeles",planetary,maps,2007,4,2.7
 https://openalex.org/I219193219,Purdue University West Lafayette,geosciences,geology,2008,4,2.7
 https://openalex.org/I219193219,Purdue University West Lafayette,planetary,epsl,2015,5,2.7
 https://openalex.org/I3122449915,Universidade Estadual de Santa Cruz,astronomy,aa,2006,4,2.7
@@ -23537,6 +23535,7 @@ https://openalex.org/I107139324,Kagoshima University,astronomy,apj,2022,17,2.628
 https://openalex.org/I4210140583,Cerro Tololo Inter-American Observatory,astronomy,mnras,2020,45,2.62789
 https://openalex.org/I169521973,University of New Mexico,cryosphere_climate,jgr-atmospheres,2011,4,2.62745
 https://openalex.org/I4387152681,Osservatorio di Astrofisica e Scienza dello Spazio,astronomy,apj,2018,23,2.62741
+https://openalex.org/I204465549,Washington University in St. Louis,planetary,maps,2006,7,2.62738
 https://openalex.org/I126520041,University of Science and Technology of China,cryosphere_climate,jgr-atmospheres,2015,6,2.62738
 https://openalex.org/I146655781,University of Liverpool,geosciences,jgr-solid-earth,2019,5,2.62731
 https://openalex.org/I37461747,Wuhan University,cryosphere_climate,jgr-atmospheres,2009,5,2.62727
@@ -23813,7 +23812,6 @@ https://openalex.org/I193619901,Constructor University,astronomy,apj,2005,4,2.6
 https://openalex.org/I4405266797,Indian Institute of Geomagnetism,astronomy,apj,2025,3,2.6
 https://openalex.org/I62318514,University of Duisburg-Essen,astronomy,apj,2019,3,2.6
 https://openalex.org/I121502294,Physical Research Laboratory,astronomy,aj,2018,4,2.6
-https://openalex.org/I1279955124,Natural History Museum Vienna,planetary,maps,2020,9,2.6
 https://openalex.org/I157725225,University of Illinois Urbana-Champaign,geosciences,jgr-solid-earth,2022,4,2.6
 https://openalex.org/I167576493,Colorado School of Mines,geosciences,jgr-solid-earth,2019,5,2.6
 https://openalex.org/I17974374,Universidade de São Paulo,astronomy,apj,2008,5,2.6
@@ -23901,7 +23899,6 @@ https://openalex.org/I66752286,University of Milano-Bicocca,astronomy,aa,2016,15
 https://openalex.org/I4210100742,Institute for Space Astrophysics and Planetology,astronomy,mnras,2020,27,2.59196
 https://openalex.org/I193531525,George Washington University,astronomy,mnras,2021,13,2.59177
 https://openalex.org/I1331384533,University of Hawaii System,astronomy,mnras,2023,40,2.59174
-https://openalex.org/I138006243,University of Arizona,planetary,maps,2006,7,2.59167
 https://openalex.org/I141472210,University of Alaska Fairbanks,geosciences,jgr-solid-earth,2019,7,2.59167
 https://openalex.org/I4387153999,Flatiron Institute,astronomy,apjl,2018,13,2.59167
 https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,astronomy,aa,2009,9,2.59135
@@ -24301,7 +24298,6 @@ https://openalex.org/I34403800,GEOMAR Helmholtz Centre for Ocean Research Kiel,g
 https://openalex.org/I212119943,University of Victoria,astronomy,aj,2021,9,2.55251
 https://openalex.org/I32597200,Ghent University,astronomy,mnras,2017,14,2.55247
 https://openalex.org/I76130692,Zhejiang University,astronomy,mnras,2025,10,2.55238
-https://openalex.org/I58286723,Lunar and Planetary Institute,planetary,icarus,2005,7,2.55238
 https://openalex.org/I66946132,"University of Maryland, College Park",planetary,ssr,2007,14,2.5522
 https://openalex.org/I861853513,Sapienza University of Rome,cryosphere_climate,qsr,2021,7,2.55214
 https://openalex.org/I4210110940,Canadian Institute for Theoretical Astrophysics,astronomy,apjl,2025,18,2.55211
@@ -25250,7 +25246,6 @@ https://openalex.org/I121797337,Leiden University,astronomy,apjl,2013,24,2.46672
 https://openalex.org/I4210152024,Instituto de Física de Cantabria,astronomy,mnras,2010,9,2.46667
 https://openalex.org/I9617848,Universitat Politècnica de Catalunya,astronomy,aa,2016,7,2.46667
 https://openalex.org/I102322142,"Rutgers, The State University of New Jersey",cryosphere_climate,jgr-oceans,2015,5,2.46667
-https://openalex.org/I129774422,University of Vienna,planetary,maps,2020,8,2.46667
 https://openalex.org/I130701444,Georgia Institute of Technology,planetary,epsl,2013,7,2.46667
 https://openalex.org/I153718931,University of Ottawa,astronomy,mnras,2022,4,2.46667
 https://openalex.org/I205349734,Hokkaido University,planetary,maps,2012,4,2.46667
@@ -25369,7 +25364,6 @@ https://openalex.org/I185492890,University of Canterbury,cryosphere_climate,jgr-
 https://openalex.org/I45204951,University of Calabria,astronomy,apj,2008,4,2.45833
 https://openalex.org/I72541430,Lakehead University,geosciences,precambrian-res,2011,4,2.45833
 https://openalex.org/I107766831,NSF National Center for Atmospheric Research,planetary,ssr,2011,5,2.45833
-https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2020,8,2.45833
 https://openalex.org/I200719446,Vanderbilt University,astronomy,apj,2009,7,2.45833
 https://openalex.org/I23923803,University of Exeter,cryosphere_climate,qsr,2015,7,2.45833
 https://openalex.org/I78037679,UiT The Arctic University of Norway,cryosphere_climate,qsr,2011,5,2.45833
@@ -26455,7 +26449,6 @@ https://openalex.org/I126520041,University of Science and Technology of China,as
 https://openalex.org/I4210128565,CEA Paris-Saclay,astronomy,mnras,2015,39,2.36429
 https://openalex.org/I53964585,Weizmann Institute of Science,astronomy,mnras,2012,8,2.36412
 https://openalex.org/I54006703,Institut de Mécanique Céleste et de Calcul des Éphémérides,astronomy,aa,2023,35,2.36411
-https://openalex.org/I138006243,University of Arizona,astronomy,nat-astro,2022,9,2.36411
 https://openalex.org/I137902535,North Carolina State University,astronomy,apj,2008,7,2.3641
 https://openalex.org/I111088046,Boston University,astronomy,apjl,2024,20,2.36403
 https://openalex.org/I36258959,University of California San Diego,astronomy,apjl,2023,31,2.36393
@@ -26491,7 +26484,6 @@ https://openalex.org/I161318765,"University of California, Los Angeles",cryosphe
 https://openalex.org/I204778367,Norwegian University of Science and Technology,cryosphere_climate,jgr-oceans,2019,4,2.36111
 https://openalex.org/I56590836,Monash University,geosciences,geology,2024,5,2.36111
 https://openalex.org/I59270414,Indian Institute of Science Bangalore,cryosphere_climate,jgr-atmospheres,2005,4,2.36111
-https://openalex.org/I40347166,University of Chicago,planetary,maps,2018,7,2.36098
 https://openalex.org/I2802497816,Chinese Academy of Geological Sciences,planetary,epsl,2016,7,2.36086
 https://openalex.org/I158842170,Chongqing University,astronomy,apj,2024,6,2.36064
 https://openalex.org/I165779595,The University of Melbourne,astronomy,apj,2015,23,2.36063
@@ -26700,6 +26692,7 @@ https://openalex.org/I1297127228,Space Telescope Science Institute,astronomy,apj
 https://openalex.org/I204337017,Aarhus University,astronomy,aa,2013,17,2.34226
 https://openalex.org/I4210124388,Carnegie Observatories,astronomy,apjl,2016,14,2.34195
 https://openalex.org/I5681781,The University of Adelaide,astronomy,mnras,2022,10,2.34174
+https://openalex.org/I125749732,Western University,planetary,maps,2010,5,2.34167
 https://openalex.org/I148283060,Lawrence Berkeley National Laboratory,geosciences,jgr-solid-earth,2017,5,2.34167
 https://openalex.org/I187531555,Lund University,astronomy,apj,2014,7,2.34167
 https://openalex.org/I2898391981,Deutsches Zentrum für Luft- und Raumfahrt e. V. (DLR),planetary,jgr-planets,2016,5,2.34167
@@ -27694,6 +27687,7 @@ https://openalex.org/I1287402277,Las Cumbres Observatory Global Telescope Networ
 https://openalex.org/I27837315,University of Michigan,astronomy,aj,2005,14,2.25836
 https://openalex.org/I130769515,Pennsylvania State University,planetary,epsl,2011,7,2.25833
 https://openalex.org/I223532165,University of Utah,cryosphere_climate,jgr-atmospheres,2023,5,2.25833
+https://openalex.org/I138006243,University of Arizona,planetary,maps,2006,6,2.25833
 https://openalex.org/I241749,University of Cambridge,geosciences,geology,2009,5,2.25833
 https://openalex.org/I4210105504,Osservatorio Astrofisico di Torino,astronomy,apj,2019,18,2.25832
 https://openalex.org/I9617848,Universitat Politècnica de Catalunya,astronomy,apj,2025,21,2.2583
@@ -27798,7 +27792,6 @@ https://openalex.org/I107672454,Dartmouth College,astronomy,aj,2009,3,2.25
 https://openalex.org/I107672454,Dartmouth College,geosciences,geology,2022,4,2.25
 https://openalex.org/I114457229,University of Geneva,cryosphere_climate,qsr,2010,3,2.25
 https://openalex.org/I116953780,Tongji University,planetary,ess,2022,4,2.25
-https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2005,5,2.25
 https://openalex.org/I11886867,GNS Science,geosciences,jgr-solid-earth,2015,4,2.25
 https://openalex.org/I126307644,University of Iowa,astronomy,mnras,2019,4,2.25
 https://openalex.org/I126345244,Portland State University,cryosphere_climate,jgr-oceans,2020,3,2.25
@@ -27813,7 +27806,6 @@ https://openalex.org/I139264467,Seoul National University,geosciences,jgr-solid-
 https://openalex.org/I142910587,University of Salento,cryosphere_climate,jgr-atmospheres,2007,3,2.25
 https://openalex.org/I146655781,University of Liverpool,cryosphere_climate,qsr,2006,3,2.25
 https://openalex.org/I16038530,Aberystwyth University,astronomy,apj,2025,3,2.25
-https://openalex.org/I161318765,"University of California, Los Angeles",planetary,maps,2022,3,2.25
 https://openalex.org/I165733156,University of Georgia,astronomy,apj,2022,4,2.25
 https://openalex.org/I165733156,University of Georgia,cryosphere_climate,jgr-atmospheres,2011,3,2.25
 https://openalex.org/I165779595,The University of Melbourne,astronomy,apj,2008,6,2.25
@@ -27915,7 +27907,6 @@ https://openalex.org/I116953780,Tongji University,geosciences,jgr-solid-earth,20
 https://openalex.org/I204465549,Washington University in St. Louis,planetary,jgr-planets,2016,6,2.24306
 https://openalex.org/I4654613,University of Warsaw,astronomy,apj,2005,13,2.243
 https://openalex.org/I137902535,North Carolina State University,astronomy,apj,2015,12,2.24286
-https://openalex.org/I161046081,University of Freiburg,planetary,maps,2023,4,2.24286
 https://openalex.org/I200870766,Brookhaven National Laboratory,cryosphere_climate,jgr-atmospheres,2009,4,2.24286
 https://openalex.org/I32021983,Christian-Albrechts-Universität zu Kiel,astronomy,apj,2015,7,2.24286
 https://openalex.org/I40120149,University of Oxford,planetary,ssr,2007,4,2.24286
@@ -28474,7 +28465,6 @@ https://openalex.org/I1317621060,Indian Institute of Technology Guwahati,astrono
 https://openalex.org/I142263535,University of Nottingham,cryosphere_climate,jgr-atmospheres,2009,3,2.2
 https://openalex.org/I18014758,Simon Fraser University,cryosphere_climate,jglac,2023,3,2.2
 https://openalex.org/I181391015,Universidade Estadual de Campinas (UNICAMP),geosciences,precambrian-res,2015,3,2.2
-https://openalex.org/I22465464,University of Münster,planetary,maps,2023,5,2.2
 https://openalex.org/I5561750,University of Bari Aldo Moro,cryosphere_climate,jgr-atmospheres,2008,4,2.2
 https://openalex.org/I60134161,Nagoya University,geosciences,precambrian-res,2009,4,2.2
 https://openalex.org/I60134161,Nagoya University,planetary,icarus,2016,4,2.2
@@ -29767,6 +29757,7 @@ https://openalex.org/I134820265,Consejo Superior de Investigaciones Científicas
 https://openalex.org/I887064364,University of Amsterdam,astronomy,apjl,2021,23,2.10004
 https://openalex.org/I113428412,École Normale Supérieure de Lyon,astronomy,aa,2005,12,2.1
 https://openalex.org/I122140584,Universidade Federal do Rio de Janeiro,geosciences,precambrian-res,2016,3,2.1
+https://openalex.org/I161046081,University of Freiburg,planetary,maps,2023,3,2.1
 https://openalex.org/I185261750,University of Toronto,planetary,epsl,2015,3,2.1
 https://openalex.org/I192455969,York University,astronomy,apj,2010,5,2.1
 https://openalex.org/I197907453,Akdeniz University,astronomy,mnras,2021,5,2.1
@@ -30378,6 +30369,7 @@ https://openalex.org/I76198965,Friedrich Schiller University Jena,astronomy,apj,
 https://openalex.org/I193775966,Yonsei University,astronomy,apj,2015,8,2.05754
 https://openalex.org/I80849659,Instituto Nacional de Pesquisas Espaciais,astronomy,mnras,2013,6,2.05714
 https://openalex.org/I119003972,Roma Tre University,planetary,jgr-planets,2025,3,2.05714
+https://openalex.org/I22465464,University of Münster,planetary,maps,2023,4,2.05714
 https://openalex.org/I98677209,University of Edinburgh,geosciences,geology,2017,4,2.05714
 https://openalex.org/I145311948,Johns Hopkins University,planetary,epsl,2009,8,2.05696
 https://openalex.org/I1294671590,Centre National de la Recherche Scientifique,geosciences,precambrian-res,2014,11,2.05694
@@ -32205,6 +32197,7 @@ https://openalex.org/I126307644,University of Iowa,cryosphere_climate,jgr-atmosp
 https://openalex.org/I185492890,University of Canterbury,cryosphere_climate,jgr-atmospheres,2007,4,1.95833
 https://openalex.org/I43439940,University of Southampton,cryosphere_climate,jgr-atmospheres,2007,6,1.95833
 https://openalex.org/I904495901,Ruhr University Bochum,astronomy,mnras,2008,4,1.95833
+https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2020,7,1.95833
 https://openalex.org/I159948400,Jinan University,astronomy,aj,2025,3,1.95833
 https://openalex.org/I197251160,Hebrew University of Jerusalem,astronomy,mnras,2005,5,1.95833
 https://openalex.org/I27804330,Brown University,geosciences,geology,2020,6,1.95833
@@ -32568,7 +32561,6 @@ https://openalex.org/I32971472,Yale University,astronomy,aa,2006,12,1.93357
 https://openalex.org/I135140700,University of Bonn,astronomy,apj,2022,16,1.93357
 https://openalex.org/I196817621,Carnegie Institution for Science,planetary,epsl,2012,12,1.93347
 https://openalex.org/I130442723,Universidade Federal do Rio Grande do Sul,geosciences,precambrian-res,2011,4,1.93333
-https://openalex.org/I2802946424,Johns Hopkins University Applied Physics Laboratory,planetary,icarus,2005,7,1.93333
 https://openalex.org/I43406934,Université Laval,astronomy,mnras,2012,7,1.93333
 https://openalex.org/I4577782,Technische Universität Berlin,astronomy,apj,2022,6,1.93333
 https://openalex.org/I84218800,"University of California, Davis",geosciences,geology,2006,4,1.93333
@@ -32585,6 +32577,7 @@ https://openalex.org/I881427289,University of Gothenburg,cryosphere_climate,jgr-
 https://openalex.org/I102322142,"Rutgers, The State University of New Jersey",planetary,epsl,2008,3,1.93333
 https://openalex.org/I104914703,Université du Québec à Chicoutimi,geosciences,precambrian-res,2012,3,1.93333
 https://openalex.org/I121502294,Physical Research Laboratory,astronomy,mnras,2012,4,1.93333
+https://openalex.org/I1279955124,Natural History Museum Vienna,planetary,maps,2020,7,1.93333
 https://openalex.org/I13082067,International Institute of Earthquake Engineering and Seismology,geosciences,jgr-solid-earth,2021,3,1.93333
 https://openalex.org/I151201029,Consejo Nacional de Investigaciones Científicas y Técnicas,astronomy,mnras,2005,7,1.93333
 https://openalex.org/I154130895,University of Auckland,cryosphere_climate,jgr-oceans,2025,3,1.93333
@@ -33747,6 +33740,7 @@ https://openalex.org/I177639307,University of Dundee,astronomy,apj,2018,5,1.8611
 https://openalex.org/I20231570,Peking University,cryosphere_climate,jgr-atmospheres,2006,6,1.86111
 https://openalex.org/I200475212,"The Graduate University for Advanced Studies, SOKENDAI",astronomy,aa,2025,37,1.86107
 https://openalex.org/I2800057969,W.M. Keck Observatory,astronomy,apj,2009,9,1.86102
+https://openalex.org/I40347166,University of Chicago,planetary,maps,2018,6,1.86098
 https://openalex.org/I4405266552,South African Astronomical Observatory,astronomy,apj,2021,17,1.86081
 https://openalex.org/I137902535,North Carolina State University,astronomy,apj,2005,6,1.86071
 https://openalex.org/I4210157076,Laboratório Nacional de Astrofísica,astronomy,aj,2024,7,1.86065
@@ -33920,7 +33914,6 @@ https://openalex.org/I165779595,The University of Melbourne,astronomy,apj,2022,3
 https://openalex.org/I165339363,Universidad de Oviedo,astronomy,aa,2023,3,1.85
 https://openalex.org/I102322142,"Rutgers, The State University of New Jersey",planetary,epsl,2016,5,1.85
 https://openalex.org/I125749732,Western University,geosciences,precambrian-res,2014,4,1.85
-https://openalex.org/I136199984,Harvard University,planetary,maps,2015,4,1.85
 https://openalex.org/I141945490,University of British Columbia,geosciences,jgr-solid-earth,2015,3,1.85
 https://openalex.org/I161318765,"University of California, Los Angeles",geosciences,jgr-solid-earth,2016,7,1.85
 https://openalex.org/I169521973,University of New Mexico,astronomy,mnras,2007,5,1.85
@@ -34806,6 +34799,7 @@ https://openalex.org/I96673099,Technical University of Denmark,cryosphere_climat
 https://openalex.org/I4210136277,Institute of Space and Astronautical Science,astronomy,apjl,2011,19,1.80012
 https://openalex.org/I86519309,The University of Texas at Austin,cryosphere_climate,cryosphere,2017,7,1.8
 https://openalex.org/I80849659,Instituto Nacional de Pesquisas Espaciais,astronomy,aa,2015,4,1.8
+https://openalex.org/I129774422,University of Vienna,planetary,maps,2020,6,1.8
 https://openalex.org/I158842170,Chongqing University,geosciences,geoscience-frontiers,2021,2,1.8
 https://openalex.org/I4210087020,Byurakan Astrophysical Observatory,astronomy,mnras,2020,4,1.8
 https://openalex.org/I4210115176,National Interuniversity Consortium for the Physical Sciences of Matter,astronomy,apj,2011,4,1.8
@@ -35445,11 +35439,11 @@ https://openalex.org/I2800004676,Observatoire de Paris,planetary,icarus,2012,19,
 https://openalex.org/I197251160,Hebrew University of Jerusalem,cryosphere_climate,qsr,2024,7,1.76669
 https://openalex.org/I106959904,Florida Institute of Technology,astronomy,apj,2023,5,1.76667
 https://openalex.org/I22716965,National Geophysical Research Institute,geosciences,jgr-solid-earth,2021,4,1.76667
+https://openalex.org/I2802946424,Johns Hopkins University Applied Physics Laboratory,planetary,icarus,2005,6,1.76667
 https://openalex.org/I33213144,University of Florida,cryosphere_climate,jgr-atmospheres,2019,4,1.76667
 https://openalex.org/I45129253,University College London,planetary,epsl,2005,3,1.76667
 https://openalex.org/I881766915,Nanjing University,astronomy,aj,2006,3,1.76667
 https://openalex.org/I1313606977,Museum für Naturkunde,planetary,maps,2015,4,1.76667
-https://openalex.org/I145311948,Johns Hopkins University,planetary,icarus,2005,6,1.76667
 https://openalex.org/I174183983,Maria Curie-Skłodowska University,astronomy,aa,2015,4,1.76667
 https://openalex.org/I181369854,Friedrich-Alexander-Universität Erlangen-Nürnberg,geosciences,geology,2015,4,1.76667
 https://openalex.org/I4210113422,Max Planck Institute for Chemistry,planetary,ssr,2007,4,1.76667
@@ -36572,7 +36566,6 @@ https://openalex.org/I174306211,Technion – Israel Institute of Technology,astr
 https://openalex.org/I29078338,Istituto Nazionale di Geofisica e Vulcanologia,planetary,ess,2022,4,1.70833
 https://openalex.org/I4405272254,"Institute of Geophysics, China Earthquake Administration",planetary,epsl,2017,4,1.70833
 https://openalex.org/I9224756,Northeastern University,geosciences,precambrian-res,2022,4,1.70833
-https://openalex.org/I1279955124,Natural History Museum Vienna,planetary,maps,2010,6,1.70833
 https://openalex.org/I129774422,University of Vienna,planetary,epsl,2009,4,1.70833
 https://openalex.org/I1306266525,Goddard Space Flight Center,cryosphere_climate,jglac,2005,3,1.70833
 https://openalex.org/I154425047,University of Alberta,cryosphere_climate,cryosphere,2018,2,1.70833
@@ -36815,6 +36808,7 @@ https://openalex.org/I103635307,"University of California, Riverside",geoscience
 https://openalex.org/I1327020802,Geological Survey of Canada,geosciences,gsa-bulletin,2018,4,1.69762
 https://openalex.org/I190082696,Durham University,cryosphere_climate,cryosphere,2023,5,1.69762
 https://openalex.org/I86519309,The University of Texas at Austin,astronomy,aa,2015,19,1.69751
+https://openalex.org/I138006243,University of Arizona,astronomy,nat-astro,2022,8,1.69744
 https://openalex.org/I4210158687,Instituto de Estructura de la Materia,astronomy,aa,2009,6,1.69742
 https://openalex.org/I219193219,Purdue University West Lafayette,astronomy,apj,2014,12,1.69736
 https://openalex.org/I4210094059,Kavli Institute for Particle Astrophysics and Cosmology,astronomy,mnras,2025,34,1.69734
@@ -37412,7 +37406,6 @@ https://openalex.org/I130438778,Memorial University of Newfoundland,cryosphere_c
 https://openalex.org/I1306266525,Goddard Space Flight Center,cryosphere_climate,jglac,2010,4,1.66667
 https://openalex.org/I130701444,Georgia Institute of Technology,planetary,icarus,2005,2,1.66667
 https://openalex.org/I130769515,Pennsylvania State University,planetary,icarus,2020,4,1.66667
-https://openalex.org/I130828816,University of Leeds,cryosphere_climate,qsr,2006,3,1.66667
 https://openalex.org/I1309140791,Royal Netherlands Meteorological Institute,cryosphere_climate,jgr-oceans,2014,3,1.66667
 https://openalex.org/I13134134,Universidad de Cantabria,cryosphere_climate,jgr-atmospheres,2006,2,1.66667
 https://openalex.org/I13134134,Universidad de Cantabria,cryosphere_climate,jgr-oceans,2014,3,1.66667
@@ -38883,6 +38876,7 @@ https://openalex.org/I126345244,Portland State University,cryosphere_climate,jgl
 https://openalex.org/I13134134,Universidad de Cantabria,cryosphere_climate,jgr-atmospheres,2010,3,1.6
 https://openalex.org/I4391767744,State Key Laboratory of Marine Geology,cryosphere_climate,qsr,2020,6,1.6
 https://openalex.org/I1298353152,SRI International,planetary,icarus,2006,2,1.6
+https://openalex.org/I136199984,Harvard University,planetary,maps,2015,3,1.6
 https://openalex.org/I140172145,University of Connecticut,cryosphere_climate,jgr-oceans,2014,2,1.6
 https://openalex.org/I14243506,Hong Kong Polytechnic University,planetary,jgr-planets,2018,2,1.6
 https://openalex.org/I154130895,University of Auckland,cryosphere_climate,jgr-atmospheres,2022,3,1.6
@@ -40003,6 +39997,7 @@ https://openalex.org/I141596103,University of Lisbon,astronomy,aa,2013,5,1.55253
 https://openalex.org/I4210088987,Centre de Recherche Astrophysique de Lyon,astronomy,mnras,2015,26,1.55241
 https://openalex.org/I1292875679,Commonwealth Scientific and Industrial Research Organisation,astronomy,aa,2019,18,1.55238
 https://openalex.org/I16038530,Aberystwyth University,cryosphere_climate,cryosphere,2012,4,1.55238
+https://openalex.org/I58286723,Lunar and Planetary Institute,planetary,icarus,2005,6,1.55238
 https://openalex.org/I8692664,University of Oklahoma,astronomy,mnras,2018,7,1.55238
 https://openalex.org/I60134161,Nagoya University,cryosphere_climate,jgr-atmospheres,2020,7,1.55231
 https://openalex.org/I4210152024,Instituto de Física de Cantabria,astronomy,mnras,2006,8,1.55228
@@ -40542,7 +40537,6 @@ https://openalex.org/I17301866,University of Alabama,astronomy,mnras,2008,3,1.52
 https://openalex.org/I20382870,Missouri University of Science and Technology,planetary,epsl,2024,2,1.52778
 https://openalex.org/I21370196,Aristotle University of Thessaloniki,astronomy,aa,2014,3,1.52778
 https://openalex.org/I4210163131,Max Planck Institute for Meteorology,cryosphere_climate,jgr-oceans,2016,3,1.52778
-https://openalex.org/I55732556,Arizona State University,planetary,maps,2022,4,1.52778
 https://openalex.org/I99464096,KU Leuven,astronomy,apjs,2020,4,1.52778
 https://openalex.org/I4405256944,WSL Institute for Snow and Avalanche Research SLF,cryosphere_climate,jgr-atmospheres,2007,3,1.52778
 https://openalex.org/I4210161253,Crimean Astrophysical Observatory,astronomy,apj,2025,4,1.52778
@@ -41207,7 +41201,6 @@ https://openalex.org/I115566878,Shahid Bahonar University of Kerman,astronomy,mn
 https://openalex.org/I115684694,Universidad Industrial de Santander,astronomy,mnras,2019,2,1.5
 https://openalex.org/I1174212,University of Southern California,cryosphere_climate,jgr-oceans,2024,3,1.5
 https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,geosciences,jgr-solid-earth,2023,3,1.5
-https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2016,2,1.5
 https://openalex.org/I118347636,Australian National University,geosciences,geology,2017,2,1.5
 https://openalex.org/I118564535,University of Bern,astronomy,mnras,2005,2,1.5
 https://openalex.org/I11886867,GNS Science,cryosphere_climate,jgr-atmospheres,2005,4,1.5
@@ -41228,7 +41221,6 @@ https://openalex.org/I127439422,Indian Institute of Science Education and Resear
 https://openalex.org/I12834331,University of Wyoming,cryosphere_climate,qsr,2016,3,1.5
 https://openalex.org/I1289461252,Indian Space Research Organisation,cryosphere_climate,jgr-atmospheres,2014,3,1.5
 https://openalex.org/I1290463931,Southwest Research Institute,planetary,epsl,2025,3,1.5
-https://openalex.org/I1292875679,Commonwealth Scientific and Industrial Research Organisation,planetary,maps,2005,2,1.5
 https://openalex.org/I129604602,The University of Sydney,geosciences,geology,2008,2,1.5
 https://openalex.org/I129774422,University of Vienna,astronomy,aj,2020,2,1.5
 https://openalex.org/I129801699,University of Tasmania,geosciences,geology,2009,2,1.5
@@ -41282,6 +41274,7 @@ https://openalex.org/I159176309,Universität Hamburg,cryosphere_climate,cryosphe
 https://openalex.org/I159948400,Jinan University,astronomy,mnras,2021,2,1.5
 https://openalex.org/I16038530,Aberystwyth University,cryosphere_climate,qsr,2016,2,1.5
 https://openalex.org/I161057412,University of New Hampshire,cryosphere_climate,jgr-oceans,2019,3,1.5
+https://openalex.org/I161318765,"University of California, Los Angeles",planetary,maps,2022,2,1.5
 https://openalex.org/I162577319,The University of Texas at Dallas,geosciences,geoscience-frontiers,2023,2,1.5
 https://openalex.org/I162827531,Indian Institute of Technology Bombay,geosciences,precambrian-res,2015,2,1.5
 https://openalex.org/I163902620,Mount Allison University,astronomy,apj,2022,2,1.5
@@ -41536,7 +41529,6 @@ https://openalex.org/I125749732,Western University,cryosphere_climate,jgr-atmosp
 https://openalex.org/I126520041,University of Science and Technology of China,geosciences,gsa-bulletin,2022,2,1.5
 https://openalex.org/I1282311441,Lawrence Livermore National Laboratory,planetary,epsl,2019,5,1.5
 https://openalex.org/I131249849,Oregon State University,cryosphere_climate,cryosphere,2016,2,1.5
-https://openalex.org/I142263535,University of Nottingham,cryosphere_climate,qsr,2014,2,1.5
 https://openalex.org/I146416000,University of Kansas,cryosphere_climate,jgr-atmospheres,2021,2,1.5
 https://openalex.org/I149768937,University of Namur,astronomy,mnras,2021,2,1.5
 https://openalex.org/I153648349,University of Leicester,geosciences,gsa-bulletin,2017,2,1.5
@@ -43944,7 +43936,6 @@ https://openalex.org/I50441567,Universitat de les Illes Balears,astronomy,aa,201
 https://openalex.org/I52099693,University of York,cryosphere_climate,qsr,2019,4,1.4
 https://openalex.org/I70931966,Université de Montréal,astronomy,mnras,2005,3,1.4
 https://openalex.org/I102461120,Marquette University,astronomy,aa,2024,2,1.4
-https://openalex.org/I103187081,Smithsonian Institution,planetary,maps,2005,3,1.4
 https://openalex.org/I106938459,University of New Brunswick,cryosphere_climate,qsr,2009,2,1.4
 https://openalex.org/I107672454,Dartmouth College,cryosphere_climate,qsr,2015,2,1.4
 https://openalex.org/I107672454,Dartmouth College,planetary,epsl,2025,3,1.4
@@ -44928,7 +44919,6 @@ https://openalex.org/I17626003,University of Rhode Island,planetary,epsl,2015,3,
 https://openalex.org/I192619145,University of the Witwatersrand,planetary,maps,2006,3,1.36667
 https://openalex.org/I212119943,University of Victoria,planetary,epsl,2019,3,1.36667
 https://openalex.org/I21250087,Charles University,astronomy,aj,2010,4,1.36667
-https://openalex.org/I2802946424,Johns Hopkins University Applied Physics Laboratory,planetary,maps,2015,4,1.36667
 https://openalex.org/I34403800,GEOMAR Helmholtz Centre for Ocean Research Kiel,cryosphere_climate,qsr,2012,3,1.36667
 https://openalex.org/I4210099850,"Istituto Nazionale di Fisica Nucleare, Sezione di Torino",astronomy,aa,2010,4,1.36667
 https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,geosciences,precambrian-res,2020,5,1.36667
@@ -44975,7 +44965,6 @@ https://openalex.org/I4391768282,State Key Laboratory of Earthquake Dynamics,geo
 https://openalex.org/I4210124175,Center for Astrophysics Harvard & Smithsonian,planetary,icarus,2007,9,1.36505
 https://openalex.org/I124227911,Ben-Gurion University of the Negev,planetary,epsl,2018,5,1.36488
 https://openalex.org/I4210094059,Kavli Institute for Particle Astrophysics and Cosmology,astronomy,apjl,2012,10,1.36483
-https://openalex.org/I1313606977,Museum für Naturkunde,planetary,maps,2023,6,1.3648
 https://openalex.org/I2802340896,Purple Mountain Observatory,astronomy,aa,2018,14,1.36472
 https://openalex.org/I2800895607,Space Research Institute,planetary,jgr-planets,2021,7,1.3647
 https://openalex.org/I135310074,University of Wisconsin–Madison,planetary,ess,2018,3,1.36458
@@ -45861,7 +45850,6 @@ https://openalex.org/I103635307,"University of California, Riverside",cryosphere
 https://openalex.org/I104588304,University of Szczecin,astronomy,mnras,2017,4,1.33333
 https://openalex.org/I106165777,University of Central Florida,planetary,maps,2011,2,1.33333
 https://openalex.org/I106542073,University of Calcutta,astronomy,mnras,2020,2,1.33333
-https://openalex.org/I106938459,University of New Brunswick,planetary,maps,2022,2,1.33333
 https://openalex.org/I107672454,Dartmouth College,cryosphere_climate,jglac,2005,2,1.33333
 https://openalex.org/I107672454,Dartmouth College,cryosphere_climate,jglac,2008,2,1.33333
 https://openalex.org/I107672454,Dartmouth College,cryosphere_climate,jgr-oceans,2020,2,1.33333
@@ -48047,6 +48035,7 @@ https://openalex.org/I1324989862,Federal Office of Meteorology and Climatology M
 https://openalex.org/I133731052,University of Helsinki,cryosphere_climate,jgr-atmospheres,2013,2,1.26667
 https://openalex.org/I133731052,University of Helsinki,cryosphere_climate,jgr-oceans,2016,3,1.26667
 https://openalex.org/I1343871089,Los Alamos National Laboratory,geosciences,geology,2007,4,1.26667
+https://openalex.org/I145311948,Johns Hopkins University,planetary,icarus,2005,5,1.26667
 https://openalex.org/I146655781,University of Liverpool,cryosphere_climate,jgr-oceans,2014,4,1.26667
 https://openalex.org/I149521062,University of Maryland Center for Environmental Science,cryosphere_climate,jgr-oceans,2024,3,1.26667
 https://openalex.org/I152031979,Nanjing Normal University,cryosphere_climate,qsr,2015,2,1.26667
@@ -48496,6 +48485,7 @@ https://openalex.org/I114832834,Tulane University,cryosphere_climate,jgr-atmosph
 https://openalex.org/I114832834,Tulane University,geosciences,geology,2006,2,1.25
 https://openalex.org/I115953327,Çanakkale Onsekiz Mart Üniversitesi,astronomy,mnras,2009,2,1.25
 https://openalex.org/I116578957,Goddard Institute for Space Studies,astronomy,apj,2012,3,1.25
+https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2005,4,1.25
 https://openalex.org/I118347636,Australian National University,geosciences,geology,2009,3,1.25
 https://openalex.org/I119311299,Kumaun University,astronomy,mnras,2008,2,1.25
 https://openalex.org/I122411786,California Institute of Technology,astronomy,apjl,2009,2,1.25
@@ -48519,7 +48509,6 @@ https://openalex.org/I1289461252,Indian Space Research Organisation,cryosphere_c
 https://openalex.org/I1290463931,Southwest Research Institute,astronomy,mnras,2013,5,1.25
 https://openalex.org/I1290463931,Southwest Research Institute,planetary,maps,2017,3,1.25
 https://openalex.org/I129604602,The University of Sydney,geosciences,precambrian-res,2019,2,1.25
-https://openalex.org/I129774422,University of Vienna,planetary,maps,2010,5,1.25
 https://openalex.org/I129858807,Universidad de Guanajuato,astronomy,aj,2007,2,1.25
 https://openalex.org/I129902397,Dalhousie University,geosciences,geology,2011,2,1.25
 https://openalex.org/I129902397,Dalhousie University,geosciences,gsa-bulletin,2013,2,1.25
@@ -49059,6 +49048,7 @@ https://openalex.org/I4210139239,Helmholtz-Zentrum Hereon,cryosphere_climate,jgr
 https://openalex.org/I4210155633,Astronomical Observatory,astronomy,mnras,2009,4,1.24167
 https://openalex.org/I81365321,Old Dominion University,cryosphere_climate,jgr-oceans,2013,3,1.24167
 https://openalex.org/I2802497816,Chinese Academy of Geological Sciences,geosciences,gsa-bulletin,2015,3,1.24167
+https://openalex.org/I2802946424,Johns Hopkins University Applied Physics Laboratory,planetary,maps,2015,3,1.24167
 https://openalex.org/I97018004,Stanford University,geosciences,geology,2007,4,1.24167
 https://openalex.org/I4210165017,European Space Research Institute,astronomy,aa,2008,6,1.24167
 https://openalex.org/I126520041,University of Science and Technology of China,astronomy,nat-astro,2025,9,1.24159
@@ -49636,7 +49626,6 @@ https://openalex.org/I167576493,Colorado School of Mines,planetary,icarus,2019,3
 https://openalex.org/I169521973,University of New Mexico,cryosphere_climate,qsr,2017,2,1.22222
 https://openalex.org/I201448701,University of Washington,geosciences,geology,2016,3,1.22222
 https://openalex.org/I22265921,National Central University,astronomy,aj,2011,2,1.22222
-https://openalex.org/I223822909,Heidelberg University,planetary,maps,2018,2,1.22222
 https://openalex.org/I27804330,Brown University,planetary,maps,2016,2,1.22222
 https://openalex.org/I3018690959,Guangzhou Institute of Geochemistry,geosciences,precambrian-res,2012,6,1.22222
 https://openalex.org/I35440088,ETH Zurich,cryosphere_climate,qsr,2010,7,1.22222
@@ -50053,6 +50042,7 @@ https://openalex.org/I111088046,Boston University,planetary,icarus,2006,5,1.2083
 https://openalex.org/I114457229,University of Geneva,geosciences,geology,2015,3,1.20833
 https://openalex.org/I114531698,Tokyo Institute of Technology,planetary,epsl,2011,3,1.20833
 https://openalex.org/I119003972,Roma Tre University,planetary,epsl,2022,3,1.20833
+https://openalex.org/I1279955124,Natural History Museum Vienna,planetary,maps,2010,5,1.20833
 https://openalex.org/I129774422,University of Vienna,planetary,maps,2021,4,1.20833
 https://openalex.org/I130438778,Memorial University of Newfoundland,astronomy,apj,2025,2,1.20833
 https://openalex.org/I138689650,University of Padua,geosciences,jgr-solid-earth,2013,3,1.20833
@@ -50670,6 +50660,7 @@ https://openalex.org/I4210112595,Research Institute of Petroleum Exploration and
 https://openalex.org/I4387156041,INGV Osservatorio Vesuviano,planetary,epsl,2008,4,1.19444
 https://openalex.org/I4391768282,State Key Laboratory of Earthquake Dynamics,geosciences,jgr-solid-earth,2019,6,1.19444
 https://openalex.org/I5023651,McGill University,geosciences,geology,2022,4,1.19444
+https://openalex.org/I55732556,Arizona State University,planetary,maps,2022,3,1.19444
 https://openalex.org/I59433898,Brunel University of London,cryosphere_climate,qsr,2016,3,1.19444
 https://openalex.org/I124055696,University of Copenhagen,geosciences,jgr-solid-earth,2017,2,1.19444
 https://openalex.org/I12449238,Université d'Orléans,cryosphere_climate,jgr-atmospheres,2007,8,1.19444
@@ -55096,6 +55087,7 @@ https://openalex.org/I1286329397,United States Geological Survey,planetary,maps,
 https://openalex.org/I1290463931,Southwest Research Institute,geosciences,nat-geo,2015,4,1.08333
 https://openalex.org/I1290463931,Southwest Research Institute,planetary,maps,2011,3,1.08333
 https://openalex.org/I129604602,The University of Sydney,geosciences,geology,2009,2,1.08333
+https://openalex.org/I129774422,University of Vienna,planetary,maps,2010,4,1.08333
 https://openalex.org/I129858807,Universidad de Guanajuato,astronomy,aj,2015,2,1.08333
 https://openalex.org/I129902397,Dalhousie University,planetary,epsl,2018,2,1.08333
 https://openalex.org/I130238516,University of Minnesota,cryosphere_climate,jglac,2016,2,1.08333
@@ -55417,6 +55409,7 @@ https://openalex.org/I54006703,Institut de Mécanique Céleste et de Calcul des 
 https://openalex.org/I9360294,University of Bologna,geosciences,gsa-bulletin,2023,3,1.07917
 https://openalex.org/I4210094059,Kavli Institute for Particle Astrophysics and Cosmology,astronomy,aj,2019,17,1.07915
 https://openalex.org/I86519309,The University of Texas at Austin,planetary,psj,2025,8,1.07912
+https://openalex.org/I1313606977,Museum für Naturkunde,planetary,maps,2023,5,1.07908
 https://openalex.org/I1298453700,Space Science Institute,cryosphere_climate,jgr-atmospheres,2011,8,1.07906
 https://openalex.org/I134113660,"University of Nevada, Reno",planetary,epsl,2024,4,1.079
 https://openalex.org/I2801360556,CEA Paris-Saclay - Etablissement de Saclay,astronomy,aa,2005,7,1.07894
@@ -58306,7 +58299,6 @@ https://openalex.org/I130823665,Ural Federal University,astronomy,apjl,2025,2,1.
 https://openalex.org/I40036882,Institute for Advanced Study,astronomy,aj,2018,4,1.00847
 https://openalex.org/I188538660,University of Colorado Boulder,astronomy,aa,2012,9,1.00839
 https://openalex.org/I1289461252,Indian Space Research Organisation,astronomy,mnras,2025,5,1.00833
-https://openalex.org/I102322142,"Rutgers, The State University of New Jersey",planetary,maps,2018,3,1.00833
 https://openalex.org/I114395901,University of Nebraska–Lincoln,astronomy,apj,2015,3,1.00833
 https://openalex.org/I121980950,Utah State University,cryosphere_climate,jgr-atmospheres,2018,2,1.00833
 https://openalex.org/I1343871089,Los Alamos National Laboratory,cryosphere_climate,cryosphere,2013,4,1.00833
@@ -58698,6 +58690,7 @@ https://openalex.org/I106814784,National Centre for Polar and Ocean Research,geo
 https://openalex.org/I106938459,University of New Brunswick,geosciences,geoscience-frontiers,2024,1,1.0
 https://openalex.org/I106938459,University of New Brunswick,planetary,epsl,2011,1,1.0
 https://openalex.org/I106938459,University of New Brunswick,planetary,maps,2008,1,1.0
+https://openalex.org/I106938459,University of New Brunswick,planetary,maps,2022,1,1.0
 https://openalex.org/I106959904,Florida Institute of Technology,astronomy,apjl,2022,3,1.0
 https://openalex.org/I106959904,Florida Institute of Technology,astronomy,mnras,2024,1,1.0
 https://openalex.org/I106959904,Florida Institute of Technology,geosciences,geology,2014,1,1.0
@@ -60172,7 +60165,6 @@ https://openalex.org/I180910786,Universidad de la República de Uruguay,planetar
 https://openalex.org/I180910786,Universidad de la República de Uruguay,planetary,icarus,2022,1,1.0
 https://openalex.org/I180923762,University of Cologne,cryosphere_climate,solid-earth,2020,1,1.0
 https://openalex.org/I180923762,University of Cologne,planetary,icarus,2022,1,1.0
-https://openalex.org/I180923762,University of Cologne,planetary,maps,2016,1,1.0
 https://openalex.org/I180941496,University of Hyogo,cryosphere_climate,qsr,2020,1,1.0
 https://openalex.org/I181233156,University of Oregon,astronomy,aj,2006,1,1.0
 https://openalex.org/I181233156,University of Oregon,cryosphere_climate,cryosphere,2007,1,1.0
@@ -60657,7 +60649,6 @@ https://openalex.org/I205274468,Trinity College Dublin,astronomy,aa,2010,1,1.0
 https://openalex.org/I205274468,Trinity College Dublin,geosciences,gsa-bulletin,2016,1,1.0
 https://openalex.org/I205274468,Trinity College Dublin,geosciences,precambrian-res,2014,1,1.0
 https://openalex.org/I205274468,Trinity College Dublin,planetary,maps,2006,1,1.0
-https://openalex.org/I205274468,Trinity College Dublin,planetary,maps,2024,1,1.0
 https://openalex.org/I205274468,Trinity College Dublin,planetary,ssr,2010,1,1.0
 https://openalex.org/I205349734,Hokkaido University,geosciences,jgr-solid-earth,2024,1,1.0
 https://openalex.org/I205349734,Hokkaido University,planetary,epsl,2008,1,1.0
@@ -61132,7 +61123,6 @@ https://openalex.org/I36234482,University of Bristol,planetary,jgr-planets,2013,
 https://openalex.org/I36243813,Universidad Nacional de Colombia,cryosphere_climate,jgr-atmospheres,2023,1,1.0
 https://openalex.org/I36258959,University of California San Diego,geosciences,geology,2009,4,1.0
 https://openalex.org/I36258959,University of California San Diego,planetary,maps,2011,1,1.0
-https://openalex.org/I36258959,University of California San Diego,planetary,maps,2012,1,1.0
 https://openalex.org/I36258959,University of California San Diego,planetary,ssr,2009,1,1.0
 https://openalex.org/I36486460,University of Nebraska at Kearney,astronomy,aj,2017,3,1.0
 https://openalex.org/I368840534,University of Mississippi,astronomy,mnras,2019,1,1.0
@@ -64935,7 +64925,6 @@ https://openalex.org/I99043593,Macquarie University,geosciences,jgr-solid-earth,
 https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,geosciences,geology,2011,4,0.94762
 https://openalex.org/I53964585,Weizmann Institute of Science,astronomy,aj,2017,3,0.94762
 https://openalex.org/I1280414376,United States Air Force Research Laboratory,astronomy,apj,2020,6,0.94744
-https://openalex.org/I150729083,Universidade de Brasília,planetary,maps,2023,4,0.9474
 https://openalex.org/I4210145100,Las Campanas Observatory,astronomy,aa,2019,17,0.94736
 https://openalex.org/I190249584,Universität Innsbruck,astronomy,mnras,2025,7,0.94731
 https://openalex.org/I107672454,Dartmouth College,astronomy,apjl,2018,4,0.94722
@@ -72603,6 +72592,7 @@ https://openalex.org/I4210114102,Institut Pierre-Simon Laplace,cryosphere_climat
 https://openalex.org/I4388482645,Naval Research Laboratory Space Science Division,astronomy,apjl,2012,7,0.80461
 https://openalex.org/I66752286,University of Milano-Bicocca,astronomy,apj,2020,8,0.80455
 https://openalex.org/I2746051580,Université Paris Sciences et Lettres,planetary,jgr-planets,2025,14,0.80455
+https://openalex.org/I150729083,Universidade de Brasília,planetary,maps,2023,3,0.80455
 https://openalex.org/I146416000,University of Kansas,cryosphere_climate,jglac,2014,3,0.80455
 https://openalex.org/I4210144928,Center for Remote Sensing and Integrated Systems,cryosphere_climate,jglac,2014,3,0.80455
 https://openalex.org/I4210113427,Lagrange Laboratory,planetary,icarus,2013,8,0.80451
@@ -75391,7 +75381,6 @@ https://openalex.org/I138689650,University of Padua,planetary,ssr,2018,2,0.75735
 https://openalex.org/I1311060795,U.S. National Science Foundation,astronomy,apj,2020,5,0.75726
 https://openalex.org/I79619799,University of Birmingham,astronomy,apjl,2011,7,0.75718
 https://openalex.org/I4210108497,SKA Observatory,astronomy,apj,2015,8,0.75714
-https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2022,5,0.75714
 https://openalex.org/I157773358,Sun Yat-sen University,astronomy,apjl,2023,4,0.75714
 https://openalex.org/I25217355,University of Pavia,planetary,epsl,2023,2,0.75714
 https://openalex.org/I58956616,Case Western Reserve University,astronomy,mnras,2010,4,0.75714
@@ -78507,6 +78496,7 @@ https://openalex.org/I190632392,Luleå University of Technology,planetary,icarus
 https://openalex.org/I197251160,Hebrew University of Jerusalem,geosciences,gsa-bulletin,2024,2,0.72222
 https://openalex.org/I200202764,National Institute for Environmental Studies,planetary,jgr-planets,2017,2,0.72222
 https://openalex.org/I20231570,Peking University,planetary,epsl,2008,2,0.72222
+https://openalex.org/I223822909,Heidelberg University,planetary,maps,2018,1,0.72222
 https://openalex.org/I2800512976,"Czech Academy of Sciences, Astronomical Institute",cryosphere_climate,jgr-atmospheres,2008,3,0.72222
 https://openalex.org/I2801798921,Helmholtz-Zentrum Dresden-Rossendorf,cryosphere_climate,solid-earth,2025,2,0.72222
 https://openalex.org/I32625721,University of Saskatchewan,planetary,epsl,2022,4,0.72222
@@ -80030,7 +80020,6 @@ https://openalex.org/I204291657,Hosei University,astronomy,apjl,2010,3,0.7
 https://openalex.org/I204465549,Washington University in St. Louis,geosciences,nat-geo,2012,2,0.7
 https://openalex.org/I204722609,Queen's University,geosciences,gsa-bulletin,2024,2,0.7
 https://openalex.org/I205274468,Trinity College Dublin,planetary,epsl,2022,2,0.7
-https://openalex.org/I205274468,Trinity College Dublin,planetary,maps,2021,2,0.7
 https://openalex.org/I205612303,Chinese Culture University,cryosphere_climate,jgr-atmospheres,2007,2,0.7
 https://openalex.org/I205783295,Cornell University,cryosphere_climate,cryosphere,2025,2,0.7
 https://openalex.org/I205783295,Cornell University,planetary,epsl,2013,2,0.7
@@ -80706,7 +80695,6 @@ https://openalex.org/I155093810,University of Idaho,planetary,icarus,2018,5,0.69
 https://openalex.org/I194450716,Jilin University,astronomy,aa,2006,2,0.69048
 https://openalex.org/I204593131,College of Charleston,astronomy,apj,2022,3,0.69048
 https://openalex.org/I2802487185,Université du littoral côte d'opale,cryosphere_climate,jgr-atmospheres,2006,3,0.69048
-https://openalex.org/I2802565870,Senckenberg Research Institute and Natural History Museum Frankfurt/M,planetary,maps,2010,3,0.69048
 https://openalex.org/I4210136192,Institute of Volcanology and Seismology,cryosphere_climate,qsr,2017,2,0.69048
 https://openalex.org/I4210144897,Northwest Research Associates,astronomy,apj,2010,2,0.69048
 https://openalex.org/I4210150903,International Research School of Planetary Sciences,planetary,jgr-planets,2019,3,0.69048
@@ -82315,6 +82303,7 @@ https://openalex.org/I130769515,Pennsylvania State University,cryosphere_climate
 https://openalex.org/I130769515,Pennsylvania State University,geosciences,precambrian-res,2016,2,0.66667
 https://openalex.org/I130769515,Pennsylvania State University,planetary,jgr-planets,2019,1,0.66667
 https://openalex.org/I130823665,Ural Federal University,astronomy,apj,2014,2,0.66667
+https://openalex.org/I130828816,University of Leeds,cryosphere_climate,qsr,2006,2,0.66667
 https://openalex.org/I130828816,University of Leeds,planetary,ssr,2009,1,0.66667
 https://openalex.org/I1309140791,Royal Netherlands Meteorological Institute,cryosphere_climate,cryosphere,2020,1,0.66667
 https://openalex.org/I130929987,University of Mons,astronomy,aa,2007,1,0.66667
@@ -83542,7 +83531,6 @@ https://openalex.org/I58028834,Universidade da Madeira,astronomy,mnras,2016,1,0.
 https://openalex.org/I5847235,University of Petroleum and Energy Studies,planetary,ess,2024,1,0.66667
 https://openalex.org/I58610484,Seattle University,astronomy,aj,2008,1,0.66667
 https://openalex.org/I58956616,Case Western Reserve University,astronomy,mnras,2020,1,0.66667
-https://openalex.org/I58956616,Case Western Reserve University,planetary,maps,2020,1,0.66667
 https://openalex.org/I59028903,Ocean University of China,geosciences,nat-geo,2011,2,0.66667
 https://openalex.org/I59028903,Ocean University of China,planetary,ess,2021,1,0.66667
 https://openalex.org/I592451,Indiana University,astronomy,mnras,2005,2,0.66667
@@ -85954,7 +85942,6 @@ https://openalex.org/I4210126061,Institute of Geology and Geophysics,geosciences
 https://openalex.org/I4210127387,Siberian Branch of the Russian Academy of Sciences,planetary,epsl,2016,4,0.63333
 https://openalex.org/I4210152616,Schmidt Institute of Physics of the Earth,planetary,epsl,2012,3,0.63333
 https://openalex.org/I4210158090,Vatican Observatory,astronomy,aa,2006,2,0.63333
-https://openalex.org/I4210158090,Vatican Observatory,planetary,maps,2006,2,0.63333
 https://openalex.org/I4210159940,National Astronomical Observatory of Japan,cryosphere_climate,jgr-atmospheres,2010,2,0.63333
 https://openalex.org/I4210161746,Geological Survey of Israel,geosciences,geology,2006,2,0.63333
 https://openalex.org/I4210163131,Max Planck Institute for Meteorology,cryosphere_climate,cryosphere,2014,2,0.63333
@@ -92567,7 +92554,6 @@ https://openalex.org/I4210103685,South China Sea Institute Of Oceanology,geoscie
 https://openalex.org/I52357470,The Ohio State University,cryosphere_climate,cryosphere,2019,4,0.56275
 https://openalex.org/I122411786,California Institute of Technology,astronomy,science-astro,2014,5,0.56272
 https://openalex.org/I154130895,University of Auckland,astronomy,apj,2017,6,0.5627
-https://openalex.org/I76198965,Friedrich Schiller University Jena,planetary,maps,2023,5,0.56268
 https://openalex.org/I118517470,P.N. Lebedev Physical Institute of the Russian Academy of Sciences,astronomy,mnras,2011,5,0.56268
 https://openalex.org/I4210110940,Canadian Institute for Theoretical Astrophysics,astronomy,aj,2020,6,0.56268
 https://openalex.org/I188760350,Ollscoil na Gaillimhe – University of Galway,astronomy,mnras,2020,5,0.56259
@@ -95002,7 +94988,6 @@ https://openalex.org/I132053463,Université Libre de Bruxelles,cryosphere_climat
 https://openalex.org/I4401200309,Laoshan Laboratory,geosciences,nat-geo,2025,3,0.53462
 https://openalex.org/I45129253,University College London,astronomy,aj,2016,6,0.53459
 https://openalex.org/I76903346,University of Coimbra,astronomy,aa,2012,4,0.53458
-https://openalex.org/I1302918504,Planetary Science Institute,planetary,maps,2023,4,0.53452
 https://openalex.org/I39481719,Institut National de la Recherche Scientifique,cryosphere_climate,jgr-atmospheres,2008,4,0.53452
 https://openalex.org/I4388482645,Naval Research Laboratory Space Science Division,astronomy,mnras,2017,7,0.53452
 https://openalex.org/I71030271,Heidelberg Institute for Theoretical Studies,astronomy,apj,2017,6,0.53452
@@ -97263,6 +97248,7 @@ https://openalex.org/I141472210,University of Alaska Fairbanks,cryosphere_climat
 https://openalex.org/I2800512976,"Czech Academy of Sciences, Astronomical Institute",astronomy,apjl,2023,14,0.5072
 https://openalex.org/I4210126807,ARC Centre of Excellence for Gravitational Wave Discovery,astronomy,apjs,2022,4,0.50719
 https://openalex.org/I4210089019,Max Planck Institute for Physics,astronomy,apj,2010,4,0.50714
+https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2022,4,0.50714
 https://openalex.org/I127251866,Alfred-Wegener-Institut Helmholtz-Zentrum für Polar- und Meeresforschung,geosciences,nat-geo,2010,4,0.50714
 https://openalex.org/I142476485,École Polytechnique,cryosphere_climate,jgr-atmospheres,2022,4,0.50714
 https://openalex.org/I4210159790,Institute of Earth Environment,geosciences,geology,2015,3,0.50714
@@ -98038,6 +98024,7 @@ https://openalex.org/I1174212,University of Southern California,geosciences,prec
 https://openalex.org/I1174212,University of Southern California,planetary,icarus,2011,1,0.5
 https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,cryosphere_climate,qsr,2015,1,0.5
 https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,jgr-planets,2018,4,0.5
+https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,maps,2016,1,0.5
 https://openalex.org/I117965899,University of Hawaiʻi at Mānoa,planetary,ssr,2008,1,0.5
 https://openalex.org/I117979880,Rhodes College,astronomy,apjl,2011,1,0.5
 https://openalex.org/I117979880,Rhodes College,astronomy,apjl,2013,1,0.5
@@ -98411,6 +98398,7 @@ https://openalex.org/I1291137007,American Astronomical Society,astronomy,apj,200
 https://openalex.org/I129192303,Universidade Federal do Recôncavo da Bahia,astronomy,mnras,2024,1,0.5
 https://openalex.org/I129192303,Universidade Federal do Recôncavo da Bahia,astronomy,mnras,2025,1,0.5
 https://openalex.org/I1292875679,Commonwealth Scientific and Industrial Research Organisation,geosciences,precambrian-res,2012,1,0.5
+https://openalex.org/I1292875679,Commonwealth Scientific and Industrial Research Organisation,planetary,maps,2005,1,0.5
 https://openalex.org/I1293035123,Met Office,cryosphere_climate,jgr-oceans,2024,1,0.5
 https://openalex.org/I1293035123,Met Office,geosciences,jgr-solid-earth,2018,1,0.5
 https://openalex.org/I1293035123,Met Office,planetary,ess,2020,2,0.5
@@ -98944,6 +98932,7 @@ https://openalex.org/I141945490,University of British Columbia,geosciences,geosc
 https://openalex.org/I141988945,Western Colorado University,geosciences,gsa-bulletin,2006,1,0.5
 https://openalex.org/I142263535,University of Nottingham,cryosphere_climate,jgr-atmospheres,2005,1,0.5
 https://openalex.org/I142263535,University of Nottingham,cryosphere_climate,jgr-atmospheres,2008,1,0.5
+https://openalex.org/I142263535,University of Nottingham,cryosphere_climate,qsr,2014,1,0.5
 https://openalex.org/I142263535,University of Nottingham,planetary,epsl,2019,1,0.5
 https://openalex.org/I142270456,Technische Hochschule Augsburg,astronomy,mnras,2008,1,0.5
 https://openalex.org/I14243506,Hong Kong Polytechnic University,astronomy,mnras,2010,2,0.5
@@ -99228,7 +99217,6 @@ https://openalex.org/I154570441,"University of California, Santa Barbara",geosci
 https://openalex.org/I154570441,"University of California, Santa Barbara",geosciences,gsa-bulletin,2011,1,0.5
 https://openalex.org/I154570441,"University of California, Santa Barbara",geosciences,gsa-bulletin,2025,1,0.5
 https://openalex.org/I154570441,"University of California, Santa Barbara",geosciences,precambrian-res,2013,1,0.5
-https://openalex.org/I154570441,"University of California, Santa Barbara",planetary,maps,2021,1,0.5
 https://openalex.org/I154799132,Université de Moncton,astronomy,mnras,2012,1,0.5
 https://openalex.org/I154799132,Université de Moncton,astronomy,mnras,2024,1,0.5
 https://openalex.org/I154851008,Indian Institute of Technology Roorkee,cryosphere_climate,cryosphere,2021,1,0.5
@@ -100379,7 +100367,6 @@ https://openalex.org/I202126657,Qufu Normal University,astronomy,mnras,2016,2,0.
 https://openalex.org/I202126657,Qufu Normal University,astronomy,mnras,2019,1,0.5
 https://openalex.org/I20230540,University of Miskolc,planetary,epsl,2012,1,0.5
 https://openalex.org/I20231570,Peking University,cryosphere_climate,cryosphere,2022,1,0.5
-https://openalex.org/I20231570,Peking University,cryosphere_climate,qsr,2008,1,0.5
 https://openalex.org/I20231570,Peking University,geosciences,gsa-bulletin,2013,1,0.5
 https://openalex.org/I20231570,Peking University,geosciences,precambrian-res,2010,1,0.5
 https://openalex.org/I20231570,Peking University,planetary,ess,2025,2,0.5
@@ -100495,6 +100482,7 @@ https://openalex.org/I205274468,Trinity College Dublin,geosciences,geology,2019,
 https://openalex.org/I205274468,Trinity College Dublin,planetary,epsl,2006,1,0.5
 https://openalex.org/I205274468,Trinity College Dublin,planetary,epsl,2020,1,0.5
 https://openalex.org/I205274468,Trinity College Dublin,planetary,maps,2012,1,0.5
+https://openalex.org/I205274468,Trinity College Dublin,planetary,maps,2021,1,0.5
 https://openalex.org/I20529979,University of Electro-Communications,astronomy,apj,2008,1,0.5
 https://openalex.org/I20529979,University of Electro-Communications,astronomy,apj,2010,1,0.5
 https://openalex.org/I205349734,Hokkaido University,astronomy,science-astro,2015,1,0.5
@@ -102526,7 +102514,6 @@ https://openalex.org/I4405258035,Biogéochimie des écosystèmes forestiers,plan
 https://openalex.org/I4405258546,Third Institute of Oceanography,planetary,ess,2022,1,0.5
 https://openalex.org/I4405259248,Israel Meteorological Service,cryosphere_climate,jgr-atmospheres,2010,2,0.5
 https://openalex.org/I4405259333,Yerkes Observatory,astronomy,mnras,2005,1,0.5
-https://openalex.org/I4405259675,Wessex Archaeology,cryosphere_climate,qsr,2006,1,0.5
 https://openalex.org/I4405259921,IHCantabria - Instituto de Hidráulica Ambiental de la Universidad de Cantabria,cryosphere_climate,jgr-atmospheres,2007,1,0.5
 https://openalex.org/I4405259921,IHCantabria - Instituto de Hidráulica Ambiental de la Universidad de Cantabria,cryosphere_climate,jgr-oceans,2016,2,0.5
 https://openalex.org/I4405259921,IHCantabria - Instituto de Hidráulica Ambiental de la Universidad de Cantabria,cryosphere_climate,jgr-oceans,2018,1,0.5
@@ -103102,7 +103089,6 @@ https://openalex.org/I59553526,Stony Brook University,geosciences,jgr-solid-eart
 https://openalex.org/I59553526,Stony Brook University,geosciences,nat-geo,2022,1,0.5
 https://openalex.org/I59553526,Stony Brook University,planetary,epsl,2021,1,0.5
 https://openalex.org/I59553526,Stony Brook University,planetary,ess,2023,1,0.5
-https://openalex.org/I59553526,Stony Brook University,planetary,maps,2021,1,0.5
 https://openalex.org/I59606676,Universidade Federal do Pará,astronomy,apjl,2014,1,0.5
 https://openalex.org/I59606676,Universidade Federal do Pará,astronomy,mnras,2020,1,0.5
 https://openalex.org/I59606676,Universidade Federal do Pará,astronomy,nat-astro,2020,1,0.5
@@ -105669,7 +105655,6 @@ https://openalex.org/I4210134832,Laboratoire de Physique des 2 Infinis Irène Jo
 https://openalex.org/I141584323,University of Hertfordshire,astronomy,apjl,2015,7,0.47993
 https://openalex.org/I1287402277,Las Cumbres Observatory Global Telescope Network,astronomy,apj,2008,6,0.47987
 https://openalex.org/I123387679,Uppsala University,cryosphere_climate,jgr-atmospheres,2014,2,0.4798
-https://openalex.org/I196817621,Carnegie Institution for Science,planetary,maps,2020,4,0.4798
 https://openalex.org/I197854408,University of Malta,astronomy,mnras,2020,2,0.4798
 https://openalex.org/I4210154146,Bureau of Geology and Mineral Exploration and Development of Guizhou Province,geosciences,precambrian-res,2020,2,0.4798
 https://openalex.org/I60134161,Nagoya University,cryosphere_climate,jgr-atmospheres,2023,5,0.47976
@@ -107024,7 +107009,6 @@ https://openalex.org/I4403928371,Bureau of Economic Geology,geosciences,geology,
 https://openalex.org/I64663401,Centro de Investigación Científica y de Educación Superior de Ensenada,geosciences,precambrian-res,2017,2,0.46591
 https://openalex.org/I79510175,Cardiff University,geosciences,nat-geo,2018,3,0.46591
 https://openalex.org/I90023481,National Institute of Information and Communications Technology,astronomy,apj,2012,2,0.46591
-https://openalex.org/I4387155102,Earth and Planets Laboratory,planetary,maps,2020,3,0.46591
 https://openalex.org/I154338468,University of Fribourg,cryosphere_climate,cryosphere,2020,6,0.4659
 https://openalex.org/I129739261,Universidad de Antofagasta,astronomy,mnras,2017,4,0.46581
 https://openalex.org/I118517470,P.N. Lebedev Physical Institute of the Russian Academy of Sciences,astronomy,apj,2011,8,0.4658
@@ -108650,7 +108634,6 @@ https://openalex.org/I63135867,University of Cincinnati,geosciences,gsa-bulletin
 https://openalex.org/I63190737,"University at Buffalo, State University of New York",cryosphere_climate,qsr,2014,2,0.45
 https://openalex.org/I65837984,Kobe University,planetary,ess,2020,2,0.45
 https://openalex.org/I66752286,University of Milano-Bicocca,cryosphere_climate,qsr,2019,2,0.45
-https://openalex.org/I66752286,University of Milano-Bicocca,geosciences,geoscience-frontiers,2024,2,0.45
 https://openalex.org/I66752286,University of Milano-Bicocca,planetary,epsl,2017,2,0.45
 https://openalex.org/I66760702,Council of Scientific and Industrial Research,geosciences,precambrian-res,2011,2,0.45
 https://openalex.org/I66809481,Southern Cross University,planetary,epsl,2008,2,0.45
@@ -111939,6 +111922,7 @@ https://openalex.org/I85156444,National Astronomical Research Institute of Thail
 https://openalex.org/I2799356940,University Corporation for Atmospheric Research,cryosphere_climate,jgr-atmospheres,2025,4,0.41989
 https://openalex.org/I98957242,Kitami Institute of Technology,astronomy,apj,2019,5,0.41986
 https://openalex.org/I90843659,Université de Franche-Comté,astronomy,apj,2009,5,0.41984
+https://openalex.org/I76198965,Friedrich Schiller University Jena,planetary,maps,2023,4,0.41983
 https://openalex.org/I151746483,University of Waterloo,cryosphere_climate,cryosphere,2020,3,0.41978
 https://openalex.org/I184558857,Royal Holloway University of London,planetary,ssr,2023,5,0.41978
 https://openalex.org/I4210129022,Centro de Astrobiología,astronomy,aj,2017,5,0.41978
@@ -114348,6 +114332,7 @@ https://openalex.org/I103163165,Florida State University,planetary,icarus,2012,1
 https://openalex.org/I103187081,Smithsonian Institution,geosciences,gsa-bulletin,2009,1,0.4
 https://openalex.org/I103187081,Smithsonian Institution,geosciences,nat-geo,2012,1,0.4
 https://openalex.org/I103187081,Smithsonian Institution,planetary,epsl,2014,3,0.4
+https://openalex.org/I103187081,Smithsonian Institution,planetary,maps,2005,2,0.4
 https://openalex.org/I103320735,Università Cattolica del Sacro Cuore,cryosphere_climate,solid-earth,2015,1,0.4
 https://openalex.org/I103531236,Boston College,astronomy,apjs,2010,1,0.4
 https://openalex.org/I103531236,Boston College,cryosphere_climate,cryosphere,2025,1,0.4
@@ -114571,7 +114556,6 @@ https://openalex.org/I1328951515,Oregon Department of Geology and Mineral Indust
 https://openalex.org/I1329621470,Bhabha Atomic Research Centre,astronomy,apj,2018,1,0.4
 https://openalex.org/I1329879541,Avrasya University,astronomy,mnras,2023,2,0.4
 https://openalex.org/I1331384533,University of Hawaii System,geosciences,geology,2011,2,0.4
-https://openalex.org/I1331384533,University of Hawaii System,planetary,maps,2021,1,0.4
 https://openalex.org/I1331816111,Geoscience Australia,astronomy,aj,2011,2,0.4
 https://openalex.org/I1331816111,Geoscience Australia,geosciences,geology,2015,1,0.4
 https://openalex.org/I1333622710,Geological Survey of Finland,cryosphere_climate,qsr,2017,1,0.4
@@ -116696,6 +116680,7 @@ https://openalex.org/I120825670,Yunnan Normal University,astronomy,apjl,2025,2,0
 https://openalex.org/I1281735042,Natural Resources Canada,geosciences,precambrian-res,2024,3,0.39167
 https://openalex.org/I12834331,University of Wyoming,cryosphere_climate,jgr-atmospheres,2021,3,0.39167
 https://openalex.org/I1285790362,Finnish Meteorological Institute,astronomy,aa,2016,3,0.39167
+https://openalex.org/I1302918504,Planetary Science Institute,planetary,maps,2023,3,0.39167
 https://openalex.org/I1319328641,British Antarctic Survey,geosciences,nat-geo,2022,3,0.39167
 https://openalex.org/I141595442,University of Bucharest,geosciences,geology,2020,3,0.39167
 https://openalex.org/I150406212,University of Khartoum,planetary,maps,2011,3,0.39167
@@ -121635,6 +121620,7 @@ https://openalex.org/I2801153214,Fesenkov Astrophysical Institute,astronomy,apj,
 https://openalex.org/I2801798921,Helmholtz-Zentrum Dresden-Rossendorf,geosciences,jgr-solid-earth,2022,1,0.35714
 https://openalex.org/I2801954024,Astronomical Observatory of Capodimonte,astronomy,apjl,2011,4,0.35714
 https://openalex.org/I2802497816,Chinese Academy of Geological Sciences,geosciences,jgr-solid-earth,2016,1,0.35714
+https://openalex.org/I2802565870,Senckenberg Research Institute and Natural History Museum Frankfurt/M,planetary,maps,2010,2,0.35714
 https://openalex.org/I2802584641,Leshan Normal University,astronomy,apjl,2025,1,0.35714
 https://openalex.org/I28407311,University of Manchester,cryosphere_climate,cryosphere,2018,1,0.35714
 https://openalex.org/I29406707,Pontificia Universidad Católica Argentina,cryosphere_climate,jgr-atmospheres,2008,2,0.35714
@@ -121884,7 +121870,6 @@ https://openalex.org/I133731052,University of Helsinki,planetary,maps,2025,4,0.3
 https://openalex.org/I189731429,Wellesley College,astronomy,apj,2023,3,0.35513
 https://openalex.org/I103163165,Florida State University,astronomy,apjl,2015,3,0.35513
 https://openalex.org/I40347166,University of Chicago,planetary,psj,2020,2,0.35507
-https://openalex.org/I5388228,University of Rochester,astronomy,nat-astro,2022,2,0.35507
 https://openalex.org/I75951250,Freie Universität Berlin,cryosphere_climate,jgr-oceans,2021,2,0.35507
 https://openalex.org/I4210155236,National Research Council,cryosphere_climate,qsr,2019,7,0.35504
 https://openalex.org/I2799486974,China Geological Survey,cryosphere_climate,qsr,2019,2,0.35504
@@ -122866,7 +122851,6 @@ https://openalex.org/I24603500,University of Massachusetts Amherst,planetary,eps
 https://openalex.org/I2800235667,Kurchatov Institute,astronomy,mnras,2015,3,0.34722
 https://openalex.org/I2801144803,Pulkovo Observatory,astronomy,apjl,2015,3,0.34722
 https://openalex.org/I2801798921,Helmholtz-Zentrum Dresden-Rossendorf,planetary,epsl,2022,2,0.34722
-https://openalex.org/I2802565870,Senckenberg Research Institute and Natural History Museum Frankfurt/M,planetary,maps,2019,2,0.34722
 https://openalex.org/I28407311,University of Manchester,geosciences,jgr-solid-earth,2016,3,0.34722
 https://openalex.org/I3124059619,China University of Geosciences,cryosphere_climate,jgr-oceans,2017,1,0.34722
 https://openalex.org/I35440088,ETH Zurich,cryosphere_climate,jgr-oceans,2013,2,0.34722
@@ -134972,6 +134956,7 @@ https://openalex.org/I4210155633,Astronomical Observatory,astronomy,apj,2005,1,0
 https://openalex.org/I4210155787,CTA Observatory,astronomy,apjl,2020,2,0.3
 https://openalex.org/I4210155906,National Institute of Meteorological Sciences,cryosphere_climate,jgr-atmospheres,2020,1,0.3
 https://openalex.org/I4210156485,Isaac Newton Group,astronomy,apjl,2013,2,0.3
+https://openalex.org/I4210158090,Vatican Observatory,planetary,maps,2006,1,0.3
 https://openalex.org/I4210158687,Instituto de Estructura de la Materia,astronomy,apjl,2016,1,0.3
 https://openalex.org/I4210158783,Alaska Volcano Observatory,planetary,ess,2021,1,0.3
 https://openalex.org/I4210159146,Instituto de Astrofísica de Andalucía,planetary,jgr-planets,2016,2,0.3
@@ -143974,7 +143959,6 @@ https://openalex.org/I124227911,Ben-Gurion University of the Negev,cryosphere_cl
 https://openalex.org/I124227911,Ben-Gurion University of the Negev,geosciences,jgr-solid-earth,2013,1,0.25
 https://openalex.org/I124246371,York St John University,geosciences,geology,2018,1,0.25
 https://openalex.org/I124357947,University of London,astronomy,nat-astro,2023,2,0.25
-https://openalex.org/I124357947,University of London,cryosphere_climate,qsr,2011,1,0.25
 https://openalex.org/I12449238,Université d'Orléans,astronomy,aa,2007,1,0.25
 https://openalex.org/I12449238,Université d'Orléans,geosciences,geology,2006,2,0.25
 https://openalex.org/I124601658,University of Parma,cryosphere_climate,qsr,2014,1,0.25
@@ -148933,7 +148917,6 @@ https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,astronomy,
 https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,cryosphere_climate,cryosphere,2019,1,0.25
 https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,cryosphere_climate,jglac,2008,1,0.25
 https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,geosciences,geoscience-frontiers,2019,1,0.25
-https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,geosciences,geoscience-frontiers,2024,1,0.25
 https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,geosciences,gsa-bulletin,2011,1,0.25
 https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,geosciences,precambrian-res,2014,1,0.25
 https://openalex.org/I4210152878,GFZ Helmholtz Centre for Geosciences,planetary,jgr-planets,2016,1,0.25
@@ -150233,7 +150216,6 @@ https://openalex.org/I54009628,University of Bayreuth,planetary,maps,2010,1,0.25
 https://openalex.org/I54009628,University of Bayreuth,planetary,ssr,2025,1,0.25
 https://openalex.org/I54108979,Norwegian University of Life Sciences,cryosphere_climate,jglac,2017,1,0.25
 https://openalex.org/I54108979,Norwegian University of Life Sciences,cryosphere_climate,qsr,2016,1,0.25
-https://openalex.org/I54108979,Norwegian University of Life Sciences,geosciences,geoscience-frontiers,2024,1,0.25
 https://openalex.org/I54166199,University of the Incarnate Word,geosciences,jgr-solid-earth,2025,1,0.25
 https://openalex.org/I5444425,Macalester College,astronomy,mnras,2022,1,0.25
 https://openalex.org/I5444425,Macalester College,geosciences,precambrian-res,2018,1,0.25
@@ -150772,7 +150754,6 @@ https://openalex.org/I74413500,University of Windsor,planetary,epsl,2018,1,0.25
 https://openalex.org/I74485261,Shandong Agricultural University,astronomy,apj,2024,1,0.25
 https://openalex.org/I74656192,University of Göttingen,astronomy,aj,2017,1,0.25
 https://openalex.org/I74656192,University of Göttingen,geosciences,geology,2024,1,0.25
-https://openalex.org/I74656192,University of Göttingen,geosciences,geoscience-frontiers,2024,1,0.25
 https://openalex.org/I74656192,University of Göttingen,geosciences,jgr-solid-earth,2014,1,0.25
 https://openalex.org/I74656192,University of Göttingen,planetary,jgr-planets,2022,1,0.25
 https://openalex.org/I74775410,Rice University,astronomy,aj,2015,1,0.25
@@ -154400,6 +154381,7 @@ https://openalex.org/I1292875679,Commonwealth Scientific and Industrial Research
 https://openalex.org/I185492890,University of Canterbury,planetary,psj,2022,3,0.2298
 https://openalex.org/I119004910,Silesian University of Technology,astronomy,mnras,2019,3,0.2298
 https://openalex.org/I191240316,University of Hull,geosciences,nat-geo,2020,3,0.2298
+https://openalex.org/I196817621,Carnegie Institution for Science,planetary,maps,2020,3,0.2298
 https://openalex.org/I4210127387,Siberian Branch of the Russian Academy of Sciences,cryosphere_climate,qsr,2018,3,0.2298
 https://openalex.org/I20382870,Missouri University of Science and Technology,astronomy,apj,2022,5,0.22977
 https://openalex.org/I99043593,Macquarie University,astronomy,apjl,2025,4,0.22975
@@ -157415,6 +157397,7 @@ https://openalex.org/I96673099,Technical University of Denmark,cryosphere_climat
 https://openalex.org/I181369854,Friedrich-Alexander-Universität Erlangen-Nürnberg,astronomy,apjl,2024,2,0.21591
 https://openalex.org/I4210096172,Institute of Environmental Geology and Geoengineering,cryosphere_climate,qsr,2020,2,0.21591
 https://openalex.org/I4210147535,Thüringer Landessternwarte Tautenburg,astronomy,apj,2011,2,0.21591
+https://openalex.org/I4387155102,Earth and Planets Laboratory,planetary,maps,2020,2,0.21591
 https://openalex.org/I4391768013,State Key Laboratory of Water Resources and Hydropower Engineering Science,cryosphere_climate,jgr-atmospheres,2018,2,0.21591
 https://openalex.org/I79510175,Cardiff University,astronomy,apjl,2020,7,0.2159
 https://openalex.org/I162608824,University of Sussex,astronomy,aj,2013,2,0.21587
@@ -165128,6 +165111,7 @@ https://openalex.org/I66514158,Hacettepe University,cryosphere_climate,qsr,2017,
 https://openalex.org/I66514158,Hacettepe University,planetary,epsl,2025,1,0.2
 https://openalex.org/I66752286,University of Milano-Bicocca,cryosphere_climate,qsr,2010,1,0.2
 https://openalex.org/I66752286,University of Milano-Bicocca,geosciences,geology,2025,1,0.2
+https://openalex.org/I66752286,University of Milano-Bicocca,geosciences,geoscience-frontiers,2024,1,0.2
 https://openalex.org/I66752286,University of Milano-Bicocca,planetary,ess,2025,1,0.2
 https://openalex.org/I66760702,Council of Scientific and Industrial Research,planetary,maps,2015,1,0.2
 https://openalex.org/I66862912,Chalmers University of Technology,astronomy,apjl,2010,1,0.2
@@ -170679,6 +170663,7 @@ https://openalex.org/I4387154757,Université Nice Sophia Antipolis,astronomy,aj,
 https://openalex.org/I4405264447,Université Pierre-et-Marie-Curie,astronomy,science-astro,2009,2,0.175
 https://openalex.org/I10108838,National University of Salta,planetary,epsl,2017,2,0.175
 https://openalex.org/I102197404,Université Paris-Sud,geosciences,precambrian-res,2013,1,0.175
+https://openalex.org/I102322142,"Rutgers, The State University of New Jersey",planetary,maps,2018,2,0.175
 https://openalex.org/I108714496,Tunis University,astronomy,aa,2022,1,0.175
 https://openalex.org/I116953780,Tongji University,cryosphere_climate,jgr-oceans,2025,2,0.175
 https://openalex.org/I118347636,Australian National University,geosciences,gsa-bulletin,2021,2,0.175
@@ -175582,7 +175567,6 @@ https://openalex.org/I23923803,University of Exeter,cryosphere_climate,cryospher
 https://openalex.org/I23923803,University of Exeter,geosciences,gsa-bulletin,2020,1,0.16667
 https://openalex.org/I23925101,Universidade Federal de Alfenas,planetary,epsl,2010,1,0.16667
 https://openalex.org/I23944027,Kingsborough Community College,geosciences,jgr-solid-earth,2018,1,0.16667
-https://openalex.org/I23944027,Kingsborough Community College,planetary,maps,2018,1,0.16667
 https://openalex.org/I23946033,University of Tehran,geosciences,geology,2010,1,0.16667
 https://openalex.org/I23946033,University of Tehran,geosciences,gsa-bulletin,2006,1,0.16667
 https://openalex.org/I23946033,University of Tehran,geosciences,gsa-bulletin,2007,1,0.16667
@@ -193590,7 +193574,6 @@ https://openalex.org/I145311948,Johns Hopkins University,astronomy,science-astro
 https://openalex.org/I145311948,Johns Hopkins University,geosciences,gsa-bulletin,2024,1,0.125
 https://openalex.org/I145311948,Johns Hopkins University,geosciences,nat-geo,2011,1,0.125
 https://openalex.org/I145311948,Johns Hopkins University,geosciences,nat-geo,2018,1,0.125
-https://openalex.org/I145311948,Johns Hopkins University,planetary,maps,2015,1,0.125
 https://openalex.org/I145402516,Hope College,geosciences,geology,2024,1,0.125
 https://openalex.org/I145487455,Cairo University,astronomy,aa,2012,1,0.125
 https://openalex.org/I145487455,Cairo University,astronomy,aa,2013,1,0.125
@@ -215221,7 +215204,6 @@ https://openalex.org/I3018134672,Helmholtz Munich,planetary,psj,2020,1,0.09091
 https://openalex.org/I3018325552,"Instituto Federal de Educação, Ciência e Tecnologia do Ceará",astronomy,apj,2025,1,0.09091
 https://openalex.org/I3019271933,Nicolaus Copernicus University,planetary,maps,2015,1,0.09091
 https://openalex.org/I30338065,Universidade de Caxias do Sul,astronomy,aa,2006,1,0.09091
-https://openalex.org/I31176605,Environmental Protection Administration,cryosphere_climate,jgr-atmospheres,2017,1,0.09091
 https://openalex.org/I3122449915,Universidade Estadual de Santa Cruz,astronomy,aa,2024,1,0.09091
 https://openalex.org/I3123212020,Universidad Politécnica de Cartagena,cryosphere_climate,qsr,2020,1,0.09091
 https://openalex.org/I3125347698,Babeș-Bolyai University,cryosphere_climate,qsr,2017,1,0.09091
@@ -215879,7 +215861,6 @@ https://openalex.org/I91136226,University of Sheffield,cryosphere_climate,jgr-at
 https://openalex.org/I91136226,University of Sheffield,geosciences,nat-geo,2018,1,0.09091
 https://openalex.org/I911713783,Universidad Diego Portales,astronomy,aj,2021,1,0.09091
 https://openalex.org/I911713783,Universidad Diego Portales,planetary,ssr,2025,1,0.09091
-https://openalex.org/I91279580,Chung Shan Medical University,cryosphere_climate,jgr-atmospheres,2017,1,0.09091
 https://openalex.org/I916559398,Kindai University,planetary,ssr,2011,1,0.09091
 https://openalex.org/I91764395,Hokkai Gakuen University,astronomy,aa,2014,1,0.09091
 https://openalex.org/I91935597,University of South China,geosciences,gsa-bulletin,2022,1,0.09091
@@ -235946,6 +235927,7 @@ https://openalex.org/I2799535048,Centre National d'Études Spatiales,astronomy,a
 https://openalex.org/I2800713631,NASA Research Park,astronomy,mnras,2019,1,0.06061
 https://openalex.org/I29607241,École Normale Supérieure - PSL,planetary,maps,2011,1,0.06061
 https://openalex.org/I3019667749,Laboratoire HydroSciences Montpellier,cryosphere_climate,cryosphere,2014,1,0.06061
+https://openalex.org/I31176605,Environmental Protection Administration,cryosphere_climate,jgr-atmospheres,2017,1,0.06061
 https://openalex.org/I33501960,Universidade Federal de Santa Maria,astronomy,nat-astro,2022,1,0.06061
 https://openalex.org/I4210087047,Centro Nacional de Monitoramento e Alertas de Desastres Naturais,geosciences,nat-geo,2021,1,0.06061
 https://openalex.org/I4210087306,Laboratoire de Météorologie Dynamique,astronomy,apj,2016,1,0.06061
@@ -235996,11 +235978,13 @@ https://openalex.org/I4405266552,South African Astronomical Observatory,astronom
 https://openalex.org/I51158804,Massey University,astronomy,mnras,2015,1,0.06061
 https://openalex.org/I57206974,New York University,planetary,jgr-planets,2022,1,0.06061
 https://openalex.org/I59781447,Inter-University Centre for Astronomy and Astrophysics,astronomy,nat-astro,2019,1,0.06061
+https://openalex.org/I68171755,National Defense Medical Center,cryosphere_climate,jgr-atmospheres,2017,1,0.06061
 https://openalex.org/I70764802,National Polytechnic School,geosciences,jgr-solid-earth,2023,1,0.06061
 https://openalex.org/I80043,Institut Curie,astronomy,aa,2019,1,0.06061
 https://openalex.org/I82880672,Beihang University,astronomy,apjl,2017,1,0.06061
 https://openalex.org/I8692664,University of Oklahoma,astronomy,nat-astro,2022,1,0.06061
 https://openalex.org/I889458895,University of Hong Kong,cryosphere_climate,jgr-atmospheres,2022,1,0.06061
+https://openalex.org/I91279580,Chung Shan Medical University,cryosphere_climate,jgr-atmospheres,2017,1,0.06061
 https://openalex.org/I113306721,Hiroshima University,astronomy,nat-astro,2019,2,0.06061
 https://openalex.org/I4210107545,Division Technique de I'INSU,astronomy,aa,2006,5,0.06059
 https://openalex.org/I132053463,Université Libre de Bruxelles,astronomy,apjl,2010,2,0.06057
@@ -254721,6 +254705,7 @@ https://openalex.org/I4388482745,U.S. Air Force Research Laboratory Directed Ene
 https://openalex.org/I4400573172,Bengbu University,astronomy,apjs,2018,1,0.03448
 https://openalex.org/I4405256261,Instituto de Ciencias de la Atmósfera y Cambio Climático,planetary,ess,2023,1,0.03448
 https://openalex.org/I4405257829,Tokyo Metropolitan College of Industrial Technology,astronomy,apj,2016,1,0.03448
+https://openalex.org/I4405260259,Albany Medical College,planetary,maps,2020,1,0.03448
 https://openalex.org/I4405273668,NOAA Meteorological Development Laboratory,cryosphere_climate,jgr-oceans,2013,1,0.03448
 https://openalex.org/I4405276391,Centre de Recherche en Psychologie et Neurosciences,astronomy,aj,2015,1,0.03448
 https://openalex.org/I45084792,University of Florence,cryosphere_climate,cryosphere,2015,1,0.03448
@@ -264614,6 +264599,7 @@ https://openalex.org/I49206369,Space Research Organisation Netherlands,astronomy
 https://openalex.org/I49611733,UK Astronomy Technology Centre,planetary,ssr,2006,1,0.02174
 https://openalex.org/I51601045,University of Bath,astronomy,apjl,2024,1,0.02174
 https://openalex.org/I52418104,Universidade Federal do Paraná,astronomy,mnras,2020,1,0.02174
+https://openalex.org/I5388228,University of Rochester,astronomy,nat-astro,2022,1,0.02174
 https://openalex.org/I54006703,Institut de Mécanique Céleste et de Calcul des Éphémérides,planetary,ssr,2023,1,0.02174
 https://openalex.org/I59411706,Adam Mickiewicz University in Poznań,geosciences,nat-geo,2012,1,0.02174
 https://openalex.org/I59433898,Brunel University of London,astronomy,aa,2008,1,0.02174
@@ -270644,6 +270630,7 @@ https://openalex.org/I2801360556,CEA Paris-Saclay - Etablissement de Saclay,geos
 https://openalex.org/I2801706460,The Ohio State University at Lima,astronomy,apj,2008,1,0.01389
 https://openalex.org/I2801909468,Pawsey Supercomputing Research Centre,astronomy,apjs,2021,1,0.01389
 https://openalex.org/I2802129078,Konkoly Observatory,planetary,ssr,2019,1,0.01389
+https://openalex.org/I2802565870,Senckenberg Research Institute and Natural History Museum Frankfurt/M,planetary,maps,2019,1,0.01389
 https://openalex.org/I2803209242,University of California System,astronomy,mnras,2020,1,0.01389
 https://openalex.org/I29894533,Charles Darwin University,geosciences,nat-geo,2020,1,0.01389
 https://openalex.org/I3170133708,Laboratoire National des Champs Magnétiques Intenses,astronomy,aa,2020,1,0.01389

@@ -148,15 +148,15 @@ def _atomic_json(path, value):
 
 
 def _process(task):
-    venue, fingerprint, sources, destination, persistent, paper_details = task
+    venue, fingerprint, sources, destination, persistent, paper_spool = task
     path = Path(destination)
     if persistent:
         try:
-            return True, _read(task)
+            return True, _spooled(_read(task), paper_spool)
         except (OSError, ValueError, KeyError, TypeError, OverflowError):
             pass
     papers = None
-    if paper_details:
+    if paper_spool:
         from paper_details import PaperCollector
         papers = PaperCollector()
     result = _state.kernel([venue], *_state.arguments, prepared=True, record_paper=papers, **_state.rules)
@@ -168,7 +168,15 @@ def _process(task):
                             'result': _encode(result), 'papers': evidence})
         _atomic_json(path.with_suffix('.meta'), {'schema_version': SCHEMA_VERSION,
                                                'fingerprint': fingerprint, 'sha256': digest(path)})
-    return False, (*result, venue, evidence) if paper_details else result
+    return False, _spooled((*result, venue, evidence) if paper_spool else result, paper_spool)
+
+
+def _spooled(result, paper_spool):
+    """Leave paper evidence on disk: sending it to the reducer costs more than counting it."""
+    if not paper_spool:
+        return result
+    from paper_details import spool_papers
+    return (*result[:-1], spool_papers(paper_spool, *result[-2:]))
 
 
 def _read(task):
@@ -242,7 +250,7 @@ def store_tables(cache, fingerprint, output, metrics):
 
 def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cache_dir,
                      venue_exclusions, credit_types=None, *, workers=None, executor='auto', sequential=False,
-                     aggregation_cache_dir=None, report=None, output=None, paper_details=False,
+                     aggregation_cache_dir=None, report=None, output=None, paper_spool=None,
                      umbrellas=None, corrections=None):
     """Yield one verified venue result at a time, in canonical reduction order."""
     start = time.perf_counter()
@@ -269,7 +277,7 @@ def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cach
     dependencies = digest_files([ROOT / p for p in DEPENDENCIES], n_workers)
     config = _fingerprint({'schema_version': SCHEMA_VERSION,
                            'dependencies': {str(p.relative_to(ROOT)): h for p, h in dependencies.items()},
-                           'runtime': sys.version, 'year': year, 'v2a': v2a, 'paper_details': paper_details,
+                           'runtime': sys.version, 'year': year, 'v2a': v2a, 'paper_details': bool(paper_spool),
                            'affiliation_map': affiliation_map, 'aliases': aliases,
                            'excluded': sorted(excluded),
                            'credit_types': sorted(credit_types or []),
@@ -288,11 +296,11 @@ def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cach
             fingerprint = _fingerprint([config, venue, [(str(p.relative_to(cache_dir)), hashes[p])
                                                         for p in sources[venue]]])
             tasks.append((venue, fingerprint, [(str(p), hashes[p]) for p in sources[venue]],
-                          str(destination / (fingerprint + '.json')), bool(aggregation_cache_dir), paper_details))
+                          str(destination / (fingerprint + '.json')), bool(aggregation_cache_dir), paper_spool))
         report['fingerprint'] = _fingerprint([SCHEMA_VERSION, [task[1] for task in tasks], config])
         report['table_cache_hit'] = False
         cached_metrics = (restore_tables(destination, report['fingerprint'], output)
-                          if aggregation_cache_dir and output is not None and not paper_details else None)
+                          if aggregation_cache_dir and output is not None and not paper_spool else None)
         if cached_metrics is not None:
             report.update(table_cache_hit=True, cache_hits=len(tasks), metrics=cached_metrics)
             report['venues'] = [{'venue': task[0], 'fingerprint': task[1], 'cache_hit': True} for task in tasks]
