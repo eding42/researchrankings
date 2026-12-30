@@ -232,18 +232,20 @@ class RuntimeTests(unittest.TestCase):
             {'venue': p.parts[-3], 'year': int(p.parts[-2]), 'sha256': runtime.digest(p)}
             for p in self.raw.glob('*/*/works.jsonl')]}))
         releases = []
-        for name in ['cold', 'warm']:
+        for name, options in [('cold', ()), ('warm', ()), ('sequential', ('--sequential', '--no-aggregation-cache'))]:
             output = self.path / name
             execution = subprocess.run([sys.executable, str(fixture / 'pipeline/build_release.py'),
                             '--cache-dir', str(self.raw), '--out', str(output),
                             '--refresh-manifest', str(manifest), '--workers', '2',
-                            '--executor', 'processes'], capture_output=True, text=True,
+                            '--executor', 'processes', *options], capture_output=True, text=True,
                            timeout=30)
             self.assertEqual(execution.returncode, 0, execution.stderr + execution.stdout)
             releases.append(json.loads((output / 'manifest.json').read_text()))
         self.assertEqual(releases[0]['aggregation']['cache_misses'], 2)
         self.assertEqual(releases[1]['aggregation']['cache_hits'], 2)
-        self.assertEqual(releases[0]['artifacts'], releases[1]['artifacts'])
+        self.assertTrue(any(name.startswith('papers/') for name in releases[0]['artifacts']))
+        for release in releases[1:]:
+            self.assertEqual(releases[0]['artifacts'], release['artifacts'])
         import promote_release
         with patch.object(promote_release, 'ROOT', fixture):
             promote_release.validate_candidate(self.raw, self.path / 'warm')

@@ -70,6 +70,23 @@ class ReleaseValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'does not cover'):
             validate_papers(out, self.registry)
 
+    def test_parallel_paper_validation_reports_a_bad_file(self):
+        out = self.path / 'papers-only'
+        rows = {2024: .5, 2025: .5}
+        (out / 'papers/a').mkdir(parents=True)
+        (out / 'inst-area-year.csv').write_text('institution_id,area,year,pub_count,adjusted_count\n' + ''.join(
+            f'I1,a,{year},1,{credit}\n' for year, credit in rows.items()))
+        (out / 'inst-venue-year.csv').write_text('institution_id,area,venue,year,pub_count,adjusted_count\n' + ''.join(
+            f'I1,a,journal,{year},1,{credit}\n' for year, credit in rows.items()))
+        for year, credit in rows.items():
+            (out / f'papers/a/{year}.json').write_text(json.dumps(
+                {'p': [['doi:10.1000/example', 'Example', 'journal', ['Author'], None]], 'i': {'I1': [[0, credit, [0]]]}}))
+        self.assertEqual(validate_papers(out, self.registry, workers=2), 2)
+        bad = out / 'papers/a/2025.json'
+        bad.write_text(bad.read_text().replace('0.5', '0.4'))
+        with self.assertRaisesRegex(ValueError, 'credit disagree.*2025'):
+            validate_papers(out, self.registry, workers=2)
+
     def test_author_credit_must_reconcile(self):
         out = self.candidate()
         (out / 'author-info.csv').write_text('author_id,institution_id,area,year,adjusted_count\nA1,I1,a,2025,0.9\n')
