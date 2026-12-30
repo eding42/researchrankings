@@ -157,6 +157,7 @@
     "Ranking filters": "순위 필터",
     "Rankings": "순위",
     "Rankings cover whole institutions. ECERankings and BiologyRankings credit reviewed labs, institutes and hospitals to the universities that own or run them at the time of publication. Joint units split credit among their universities, with priority for those the author lists directly. Independent units and separately ranked campuses keep their own rows if eligible.": "순위는 기관 전체를 기준으로 산정합니다. ECERankings와 BiologyRankings는 검토를 마친 연구실·연구소·병원의 기여분을 논문 발표 당시 해당 기관을 소유하거나 운영한 대학에 배분합니다. 공동 운영 기관의 기여분은 운영 대학에 나누어 배분하되, 저자가 소속으로 직접 기재한 운영 대학이 있으면 그 대학들에만 배분합니다. 독립 기관과 별도 순위를 매기는 캠퍼스는 집계 요건을 충족하면 순위표에 따로 표시합니다.",
+    "On both sites, a hospital named after a university counts for that university, even if it is legally separate.": "두 사이트 모두에서 대학 이름이 붙은 병원은 법적으로 분리되어 있더라도 해당 대학의 실적으로 집계합니다.",
     "Read methodology →": "산정 방법 보기 →",
     "Regions": "지역",
     "Reload": "새로고침",

@@ -215221,7 +215221,6 @@ https://openalex.org/I3018134672,Helmholtz Munich,planetary,psj,2020,1,0.09091
 https://openalex.org/I3018325552,"Instituto Federal de Educação, Ciência e Tecnologia do Ceará",astronomy,apj,2025,1,0.09091
 https://openalex.org/I3019271933,Nicolaus Copernicus University,planetary,maps,2015,1,0.09091
 https://openalex.org/I30338065,Universidade de Caxias do Sul,astronomy,aa,2006,1,0.09091
-https://openalex.org/I31176605,Environmental Protection Administration,cryosphere_climate,jgr-atmospheres,2017,1,0.09091
 https://openalex.org/I3122449915,Universidade Estadual de Santa Cruz,astronomy,aa,2024,1,0.09091
 https://openalex.org/I3123212020,Universidad Politécnica de Cartagena,cryosphere_climate,qsr,2020,1,0.09091
 https://openalex.org/I3125347698,Babeș-Bolyai University,cryosphere_climate,qsr,2017,1,0.09091
@@ -215879,7 +215878,6 @@ https://openalex.org/I91136226,University of Sheffield,cryosphere_climate,jgr-at
 https://openalex.org/I91136226,University of Sheffield,geosciences,nat-geo,2018,1,0.09091
 https://openalex.org/I911713783,Universidad Diego Portales,astronomy,aj,2021,1,0.09091
 https://openalex.org/I911713783,Universidad Diego Portales,planetary,ssr,2025,1,0.09091
-https://openalex.org/I91279580,Chung Shan Medical University,cryosphere_climate,jgr-atmospheres,2017,1,0.09091
 https://openalex.org/I916559398,Kindai University,planetary,ssr,2011,1,0.09091
 https://openalex.org/I91764395,Hokkai Gakuen University,astronomy,aa,2014,1,0.09091
 https://openalex.org/I91935597,University of South China,geosciences,gsa-bulletin,2022,1,0.09091
@@ -235946,6 +235944,7 @@ https://openalex.org/I2799535048,Centre National d'Études Spatiales,astronomy,a
 https://openalex.org/I2800713631,NASA Research Park,astronomy,mnras,2019,1,0.06061
 https://openalex.org/I29607241,École Normale Supérieure - PSL,planetary,maps,2011,1,0.06061
 https://openalex.org/I3019667749,Laboratoire HydroSciences Montpellier,cryosphere_climate,cryosphere,2014,1,0.06061
+https://openalex.org/I31176605,Environmental Protection Administration,cryosphere_climate,jgr-atmospheres,2017,1,0.06061
 https://openalex.org/I33501960,Universidade Federal de Santa Maria,astronomy,nat-astro,2022,1,0.06061
 https://openalex.org/I4210087047,Centro Nacional de Monitoramento e Alertas de Desastres Naturais,geosciences,nat-geo,2021,1,0.06061
 https://openalex.org/I4210087306,Laboratoire de Météorologie Dynamique,astronomy,apj,2016,1,0.06061
@@ -235996,11 +235995,13 @@ https://openalex.org/I4405266552,South African Astronomical Observatory,astronom
 https://openalex.org/I51158804,Massey University,astronomy,mnras,2015,1,0.06061
 https://openalex.org/I57206974,New York University,planetary,jgr-planets,2022,1,0.06061
 https://openalex.org/I59781447,Inter-University Centre for Astronomy and Astrophysics,astronomy,nat-astro,2019,1,0.06061
+https://openalex.org/I68171755,National Defense Medical Center,cryosphere_climate,jgr-atmospheres,2017,1,0.06061
 https://openalex.org/I70764802,National Polytechnic School,geosciences,jgr-solid-earth,2023,1,0.06061
 https://openalex.org/I80043,Institut Curie,astronomy,aa,2019,1,0.06061
 https://openalex.org/I82880672,Beihang University,astronomy,apjl,2017,1,0.06061
 https://openalex.org/I8692664,University of Oklahoma,astronomy,nat-astro,2022,1,0.06061
 https://openalex.org/I889458895,University of Hong Kong,cryosphere_climate,jgr-atmospheres,2022,1,0.06061
+https://openalex.org/I91279580,Chung Shan Medical University,cryosphere_climate,jgr-atmospheres,2017,1,0.06061
 https://openalex.org/I113306721,Hiroshima University,astronomy,nat-astro,2019,2,0.06061
 https://openalex.org/I4210107545,Division Technique de I'INSU,astronomy,aa,2006,5,0.06059
 https://openalex.org/I132053463,Université Libre de Bruxelles,astronomy,apjl,2010,2,0.06057
@@ -254721,6 +254722,7 @@ https://openalex.org/I4388482745,U.S. Air Force Research Laboratory Directed Ene
 https://openalex.org/I4400573172,Bengbu University,astronomy,apjs,2018,1,0.03448
 https://openalex.org/I4405256261,Instituto de Ciencias de la Atmósfera y Cambio Climático,planetary,ess,2023,1,0.03448
 https://openalex.org/I4405257829,Tokyo Metropolitan College of Industrial Technology,astronomy,apj,2016,1,0.03448
+https://openalex.org/I4405260259,Albany Medical College,planetary,maps,2020,1,0.03448
 https://openalex.org/I4405273668,NOAA Meteorological Development Laboratory,cryosphere_climate,jgr-oceans,2013,1,0.03448
 https://openalex.org/I4405276391,Centre de Recherche en Psychologie et Neurosciences,astronomy,aj,2015,1,0.03448
 https://openalex.org/I45084792,University of Florence,cryosphere_climate,cryosphere,2015,1,0.03448

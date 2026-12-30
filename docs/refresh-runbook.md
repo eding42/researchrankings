@@ -143,8 +143,10 @@ the local index can be added to `institution-metadata-overrides.json`, which is
 hashed by the release builder and also supplements adjudication's local index.
 
 Affiliation credit policy (user rulings, 2026-11-23):
-- A university's own hospital or medical centre credits the university; an
-  independent medical centre with no university named credits nobody.
+- A university's own hospital or medical centre credits the university, and so
+  does a hospital named after it even when it is legally separate (ruling
+  2026-12-24); an independent medical centre with no university named credits
+  nobody.
 - A string naming one university credits that university; companies, hospitals
   and non-university bodies named beside it are ignored.
 - A string naming two or more universities (a joint institute) is a `joint`

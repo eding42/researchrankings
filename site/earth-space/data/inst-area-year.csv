@@ -109569,7 +109569,6 @@ https://openalex.org/I3018134672,Helmholtz Munich,planetary,2023,1,0.09091
 https://openalex.org/I3018325552,"Instituto Federal de Educação, Ciência e Tecnologia do Ceará",astronomy,2025,1,0.09091
 https://openalex.org/I3019271933,Nicolaus Copernicus University,planetary,2015,1,0.09091
 https://openalex.org/I30338065,Universidade de Caxias do Sul,astronomy,2006,1,0.09091
-https://openalex.org/I31176605,Environmental Protection Administration,cryosphere_climate,2017,1,0.09091
 https://openalex.org/I3123212020,Universidad Politécnica de Cartagena,cryosphere_climate,2020,1,0.09091
 https://openalex.org/I3129293551,Tarim University,cryosphere_climate,2025,1,0.09091
 https://openalex.org/I3129508524,Universidade Federal do Sul e Sudeste do Pará,astronomy,2018,1,0.09091
@@ -109855,7 +109854,6 @@ https://openalex.org/I90923520,University of Yangon,geosciences,2024,1,0.09091
 https://openalex.org/I91044093,Zayed University,cryosphere_climate,2020,1,0.09091
 https://openalex.org/I910829146,European X-Ray Free-Electron Laser,planetary,2018,1,0.09091
 https://openalex.org/I91123046,University of Latvia,astronomy,2020,1,0.09091
-https://openalex.org/I91279580,Chung Shan Medical University,cryosphere_climate,2017,1,0.09091
 https://openalex.org/I916559398,Kindai University,planetary,2011,1,0.09091
 https://openalex.org/I91935597,University of South China,geosciences,2022,1,0.09091
 https://openalex.org/I921990950,University of Colorado Denver,planetary,2005,1,0.09091
@@ -117789,6 +117787,7 @@ https://openalex.org/I172901346,St Petersburg University,planetary,2008,1,0.0606
 https://openalex.org/I188529364,Russian-Armenian University,cryosphere_climate,2019,1,0.06061
 https://openalex.org/I197681013,Université Paris-Est Créteil,planetary,2008,1,0.06061
 https://openalex.org/I25112270,Universidade Federal de Pernambuco,planetary,2019,1,0.06061
+https://openalex.org/I31176605,Environmental Protection Administration,cryosphere_climate,2017,1,0.06061
 https://openalex.org/I4210087047,Centro Nacional de Monitoramento e Alertas de Desastres Naturais,geosciences,2021,1,0.06061
 https://openalex.org/I4210091658,Institute of Experimental Physics of the Slovak Academy of Sciences,astronomy,2012,1,0.06061
 https://openalex.org/I4210119369,Ural Branch of the Russian Academy of Sciences,planetary,2020,1,0.06061
@@ -117805,7 +117804,9 @@ https://openalex.org/I4387155127,Centre de recherche en paléontologie - Paris,p
 https://openalex.org/I4400600958,École Supérieure des Géomètres et Topographes,geosciences,2015,1,0.06061
 https://openalex.org/I4405255231,North-East Interdisciplinary Scientific Research Institute,cryosphere_climate,2021,1,0.06061
 https://openalex.org/I4405260085,Université de Bretagne Occidentale,astronomy,2022,1,0.06061
+https://openalex.org/I68171755,National Defense Medical Center,cryosphere_climate,2017,1,0.06061
 https://openalex.org/I80043,Institut Curie,astronomy,2019,1,0.06061
+https://openalex.org/I91279580,Chung Shan Medical University,cryosphere_climate,2017,1,0.06061
 https://openalex.org/I4210118221,Federal Agency for Cartography and Geodesy,astronomy,2010,2,0.06061
 https://openalex.org/I4210107545,Division Technique de I'INSU,astronomy,2006,5,0.06059
 https://openalex.org/I4210113668,Direction de la Recherche Fondamentale,astronomy,2016,2,0.06053
@@ -124558,6 +124559,7 @@ https://openalex.org/I4387153312,INGV Sezione di Roma 1,cryosphere_climate,2019,
 https://openalex.org/I4388482745,U.S. Air Force Research Laboratory Directed Energy Directorate,astronomy,2025,1,0.03448
 https://openalex.org/I4400573172,Bengbu University,astronomy,2018,1,0.03448
 https://openalex.org/I4405256261,Instituto de Ciencias de la Atmósfera y Cambio Climático,planetary,2023,1,0.03448
+https://openalex.org/I4405260259,Albany Medical College,planetary,2020,1,0.03448
 https://openalex.org/I4405276391,Centre de Recherche en Psychologie et Neurosciences,astronomy,2015,1,0.03448
 https://openalex.org/I45644089,Albion College,planetary,2021,1,0.03448
 https://openalex.org/I51803142,Daido University,astronomy,2019,1,0.03448
