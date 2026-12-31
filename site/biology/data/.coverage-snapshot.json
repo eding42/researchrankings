@@ -2974,7 +2974,7 @@
     "nature/2026": {
       "coverage_pct": 98.34,
       "purity_pct": 60.29,
-      "resolution_pct": 0.51
+      "resolution_pct": 0.61
     },
     "neuron/2005": {
       "coverage_pct": 99.6,

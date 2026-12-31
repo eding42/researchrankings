@@ -168,7 +168,8 @@ def stage_membership(ed, include_no_doi=False):
         if not page["doi"] and (not include_no_doi or p["key"] in keynotes):
             excluded.append({"key": p["key"], "title": p["title"], "authors": p["authors"], "reason": "no DOI on archive page (keynote, session introduction or Show & Tell abstract)"})
             continue
-        authors = page["authors"] or p["authors"]
+        # BibTeX braces keep a compound surname together ("Jonathan {Le Roux}"); they are not part of the name.
+        authors = [re.sub(r"[{}]", "", a) for a in page["authors"] or p["authors"]]
         members.append({"key": p["key"], "doi": page["doi"], "title": p["title"],
                         "authors": authors, "index_authors": p["authors"],
                         "pdf_url": f"{ed.url}/{p['key']}.pdf"})
