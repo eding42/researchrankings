@@ -117,5 +117,117 @@
     "https://openalex.org/I95457486",
     "https://openalex.org/I130701444",
     "https://openalex.org/I161318765"
+  ],
+  "elite_bio": [
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I97018004",
+    "https://openalex.org/I63966007",
+    "https://openalex.org/I180670191",
+    "https://openalex.org/I241749"
+  ],
+  "mol-cell": [
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I180670191",
+    "https://openalex.org/I241749",
+    "https://openalex.org/I95457486",
+    "https://openalex.org/I83399316"
+  ],
+  "biochem-struct": [
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I241749",
+    "https://openalex.org/I180670191",
+    "https://openalex.org/I95457486",
+    "https://openalex.org/I97018004"
+  ],
+  "metabolism-physiol": [
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I32971472",
+    "https://openalex.org/I241749",
+    "https://openalex.org/I79576946",
+    "https://openalex.org/I204465549"
+  ],
+  "genetics": [
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I63966007",
+    "https://openalex.org/I97018004",
+    "https://openalex.org/I201448701",
+    "https://openalex.org/I241749"
+  ],
+  "neuro": [
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I97018004",
+    "https://openalex.org/I180670191",
+    "https://openalex.org/I45129253",
+    "https://openalex.org/I63966007"
+  ],
+  "immuno-micro": [
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I204465549",
+    "https://openalex.org/I180670191",
+    "https://openalex.org/I32971472",
+    "https://openalex.org/I83399316"
+  ],
+  "ecology-evol": [
+    "https://openalex.org/I40120149",
+    "https://openalex.org/I202697423",
+    "https://openalex.org/I84218800",
+    "https://openalex.org/I241749",
+    "https://openalex.org/I205783295"
+  ],
+  "plant-bio": [
+    "https://openalex.org/I205783295",
+    "https://openalex.org/I84218800",
+    "https://openalex.org/I913481162",
+    "https://openalex.org/I35440088",
+    "https://openalex.org/I95457486"
+  ],
+  "comp-bio": [
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I63966007",
+    "https://openalex.org/I97018004",
+    "https://openalex.org/I40120149",
+    "https://openalex.org/I35440088"
+  ],
+  "bioeng-biotech": [
+    "https://openalex.org/I63966007",
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I97018004",
+    "https://openalex.org/I95457486",
+    "https://openalex.org/I170897317"
+  ],
+  "cancer-transl": [
+    "https://openalex.org/I1343551460",
+    "https://openalex.org/I1334819555",
+    "https://openalex.org/I136199984",
+    "https://openalex.org/I145311948",
+    "https://openalex.org/I180670191"
+  ],
+  "astronomy": [
+    "https://openalex.org/I4210124175",
+    "https://openalex.org/I122411786",
+    "https://openalex.org/I241749",
+    "https://openalex.org/I138006243",
+    "https://openalex.org/I4210109156"
+  ],
+  "planetary": [
+    "https://openalex.org/I1334627681",
+    "https://openalex.org/I138006243",
+    "https://openalex.org/I122411786",
+    "https://openalex.org/I27804330",
+    "https://openalex.org/I118564535"
+  ],
+  "geosciences": [
+    "https://openalex.org/I122411786",
+    "https://openalex.org/I63966007",
+    "https://openalex.org/I35440088",
+    "https://openalex.org/I40120149",
+    "https://openalex.org/I97018004"
+  ],
+  "cryosphere_climate": [
+    "https://openalex.org/I107766831",
+    "https://openalex.org/I188538660",
+    "https://openalex.org/I201448701",
+    "https://openalex.org/I78577930",
+    "https://openalex.org/I118564535"
   ]
 }

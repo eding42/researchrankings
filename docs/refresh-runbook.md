@@ -133,10 +133,10 @@ raw affiliation strings and publication evidence explaining why credit is
 unsupported. The decision preserves the byline and records the original
 affiliation strings for review.
 
-`audit_credit_paths.py --cache-dir <candidate-cache> --seed <seed> --out <new-dir>`
+`audit_credit_paths.py --field <id> --cache-dir <candidate-cache> --seed <seed> --out <new-dir>`
 samples the production resolver's credited authorships. Its blind file contains
-publisher-deposited affiliations only when the full name uniquely matches at
-the same position in a complete byline. The sealed file records the credited
+publisher-deposited affiliations only when the full name, or printed initials
+that fit no other author, matches at the same position in a complete byline. The sealed file records the credited
 targets. Judge the blind file first, then compare; report missing source
 evidence separately. Curated, evidenced records for institutions missing from
 the local index can be added to `institution-metadata-overrides.json`, which is
@@ -221,14 +221,14 @@ that cannot be promoted.
 ## 3. Verify before promotion
 
 ```sh
-cp <site-data>/.coverage-snapshot.json <site-data>/.ranking-snapshot.json .tmp/release-<field>/
 python3 pipeline/verify.py --field <field> --all --cache-dir <candidate-cache> \
   --data-dir .tmp/release-<field>
 python3 pipeline/compare_aggregates.py --reference <site-data> --candidate .tmp/release-<field> \
   --report .tmp/release-diff-<field>.json
 ```
 
-Copy the snapshots only where the field has them (ECE today).
+The verifier compares the candidate with the snapshots beside the field's
+published data.
 
 Review finding changes against the baseline and explain intended credit changes.
 Stop for any critical finding, an unexplained high finding that the same checks
@@ -239,9 +239,7 @@ reaches zero, or default-on top-20 membership changes by more than 10% without
 a documented cause. Missing source metadata is not evidence of zero papers.
 
 Do not edit `known-strong.json`, methodology, area defaults, or gate thresholds
-to clear a failure. Never advance snapshots to hide findings. Accept snapshots
-with `--update-snapshots` only after the candidate has been reviewed and the
-verifier reports no critical/high findings.
+to clear a failure. Never advance snapshots to hide findings.
 
 ## 4. Promote, commit, and publish
 
@@ -258,9 +256,20 @@ Promotion refuses a candidate built for another field, checks all source, input
 and artifact hashes again, copies the candidate cache into the field's cache and
 compresses it, removes data JSON for venues or areas the
 release no longer has, updates the README dataset table, and writes the release
-manifest last. Copy accepted coverage/ranking snapshots from the candidate to
-`site/data` separately; they are not promotion artifacts. Keep the previous
-release until verification and publication finish.
+manifest last. Keep the previous release until verification and publication
+finish.
+
+Then record the promoted data as the field's new baseline, so the next release
+is compared with this one:
+
+```sh
+python3 pipeline/verify.py --field <field> --all --update-snapshots --accept-high
+```
+
+`--accept-high` states that you reviewed the high findings and that they are
+known gaps. A critical finding always blocks the update. The command prints
+`Baseline written` when it saves, and still exits 2 while high findings remain.
+Commit the two `.*-snapshot.json` files with the release.
 
 With commit approval, create a review branch and stage only reviewed paths:
 

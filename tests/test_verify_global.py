@@ -9,7 +9,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
 
+import aggregate
 import verify_global as G
+from credit_rules import CreditRules
 
 
 def education(name, cc):
@@ -143,7 +145,7 @@ class CheckTests(unittest.TestCase):
                                          front_matter_credit=6.0)}
         flags = G.empty_flags()
         G.check_nonresearch(flags, self.registry(), stats, (2016, 2025))
-        self.assertTrue(any('22% of university credit' in f for f in flags['critical']))
+        self.assertTrue(any('22% of credit' in f for f in flags['critical']))
         self.assertTrue(any('12 front-matter records' in f for f in flags['high']))
 
 
@@ -159,14 +161,14 @@ class ScanTests(unittest.TestCase):
             works = [paper(i, f'10.1/a{i}') for i in range(30)] + [paper(i, f'10.2/b{i}') for i in range(25)]
             works.append(paper(1, '10.3/c1', authors=('Grace Hopper',)))  # same title, other authors
             (year / 'works.jsonl').write_text(''.join(json.dumps(w) + '\n' for w in works))
-            stats, _ = G.scan_cache(tmp, ['icra'], {}, set())
+            stats, _ = G.scan_cache(tmp, ['icra'], CreditRules(), set())
             self.assertEqual(stats[('icra', 2020)]['repeats'], 25)
             registry = {'areas': {'robotics': {'default_on': True, 'venues': [{'key': 'icra'}]}}}
             flags = G.empty_flags()
             G.check_repeated_papers(flags, registry, stats, (2016, 2025))
             self.assertEqual(len(flags['high']), 1)
             self.assertIn('25 of 56', flags['high'][0])
-            clean, _ = G.scan_cache(tmp, ['icra'], {}, {f'doi:10.2/b{i}' for i in range(25)})
+            clean, _ = G.scan_cache(tmp, ['icra'], CreditRules(), {f'doi:10.2/b{i}' for i in range(25)})
             self.assertEqual(clean[('icra', 2020)]['repeats'], 0)
 
     def test_global_audit_uses_the_shared_research_rule(self):
@@ -178,10 +180,10 @@ class ScanTests(unittest.TestCase):
                  'referenced_works_count': 0, 'authorships': [{'institutions': []}]},
                 {'doi': '10.1126/science.aaa2222', 'title': 'Research article', 'type': 'article',
                  'referenced_works_count': 30,
-                 'authorships': [{'institutions': [{'type': 'education'}]}]},
+                 'authorships': [{'institutions': [{'id': 'https://openalex.org/I1', 'display_name': 'U', 'type': 'education'}]}]},
             ]
             (year / 'works.jsonl').write_text(''.join(json.dumps(w) + '\n' for w in papers))
-            stats, _ = G.scan_cache(tmp, ['science'], {}, set())
+            stats, _ = G.scan_cache(tmp, ['science'], CreditRules(), set())
             self.assertEqual(stats[('science', 2020)]['papers'], 1)
             self.assertEqual(stats[('science', 2020)]['credit'], 1.0)
 
@@ -191,17 +193,17 @@ class ScanTests(unittest.TestCase):
             (tmp / 'cache/icra/2020').mkdir(parents=True)
             works = [
                 {'doi': '10.1/a', 'title': 'A paper', 'type': 'article', 'authorships': [
-                    {'institutions': [{'type': 'education'}]}, {'institutions': [{'type': 'company'}]}]},
+                    {'institutions': [{'id': 'https://openalex.org/I1', 'display_name': 'U', 'type': 'education'}]}, {'institutions': [{'type': 'company'}]}]},
                 {'doi': '10.1/a', 'title': 'A paper', 'type': 'article', 'authorships': [
-                    {'institutions': [{'type': 'education'}]}]},                      # duplicate DOI
+                    {'institutions': [{'id': 'https://openalex.org/I1', 'display_name': 'U', 'type': 'education'}]}]},                      # duplicate DOI
                 {'doi': '10.1/b', 'title': 'Session 3 overview', 'type': 'article', 'authorships': [
                     {'institutions': [], 'raw_affiliations': ['Southeast University, China']}]},
                 {'doi': '10.1/c', 'title': 'Editorial', 'type': 'editorial', 'authorships': [
-                    {'institutions': [{'type': 'education'}]}]},
+                    {'institutions': [{'id': 'https://openalex.org/I1', 'display_name': 'U', 'type': 'education'}]}]},
             ]
             (tmp / 'cache/icra/2020/works.jsonl').write_text(''.join(json.dumps(w) + '\n' for w in works))
             amap = {'Southeast University, China': education('Southeast University', 'BD')}
-            stats, usage = G.scan_cache(str(tmp / 'cache'), ['icra'], amap, set())
+            stats, usage = G.scan_cache(str(tmp / 'cache'), ['icra'], CreditRules(aggregate.prepare_affiliation_map(amap)), set())
             c = stats[('icra', 2020)]
             self.assertEqual(c['papers'], 2)
             self.assertAlmostEqual(c['credit'], 1.5)

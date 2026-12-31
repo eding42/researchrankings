@@ -53,11 +53,12 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from credit_rules import load_rules  # noqa: E402
+from fields import add_field_argument, get_field  # noqa: E402
 from front_matter import NONRESEARCH_TYPES  # noqa: E402
 from workkey import work_key  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_DIR = os.path.join(REPO_ROOT, "cache")
 OUT_CSV = os.path.join(REPO_ROOT, "data", "editorial-candidates.csv")
 EXCLUDED_CSV = os.path.join(REPO_ROOT, "data", "excluded-works.csv")
 MODEL_NAME = "all-MiniLM-L6-v2"      # same model as normalize_semantic.py
@@ -117,11 +118,10 @@ def strip_markup(title):
     return re.sub(r"<[^>]+>", "", title or "").strip()
 
 
-def collect_candidates(venue_filter):
+def collect_candidates(cache_dir, venues, rules):
     """Prefilter to works plausibly non-research. Returns list of dicts."""
     out = []
-    pattern = os.path.join(CACHE_DIR, venue_filter or "*", "*", "works.jsonl")
-    for path in sorted(glob.glob(pattern)):
+    for path in sorted(p for v in venues for p in glob.glob(os.path.join(cache_dir, v, "*", "works.jsonl"))):
         parts = path.split(os.sep)
         venue, year = parts[-3], parts[-2]
         with open(path) as fh:
@@ -141,10 +141,7 @@ def collect_candidates(venue_filter):
                         or TITLE_HINTS.search(title)):
                     continue
                 # only worth proposing if it would actually earn credit
-                credited = any(i.get("type") == "education"
-                               for a in authorships
-                               for i in (a.get("institutions") or []))
-                if not credited:
+                if not any(rules.credited(a, int(year)) for a in authorships):
                     continue
                 out.append({
                     "work_key": work_key(w, venue, year),
@@ -165,9 +162,13 @@ def main():
                     help="minimum editorial-minus-research margin to report (default 0.0)")
     ap.add_argument("--limit", type=int, default=1000,
                     help="max rows to write (default 1000)")
+    add_field_argument(ap, default="ece")
     args = ap.parse_args()
+    field = get_field(args.field)
     from cache_store import require_current
-    require_current(CACHE_DIR)
+    require_current(field.cache_path)
+    with open(field.areas_path) as fh:
+        venues = [v["key"] for a in json.load(fh)["areas"].values() for v in a["venues"] if args.venue in (None, v["key"])]
 
     try:
         from sentence_transformers import SentenceTransformer
@@ -177,7 +178,7 @@ def main():
                  "(see AGENTS.md: .venv is reserved for the semantic scripts).")
 
     print("Scanning cache for candidate non-research works...")
-    cands = collect_candidates(args.venue)
+    cands = collect_candidates(field.cache_path, venues, load_rules(field))
     print(f"  {len(cands):,} candidates passed the prefilter")
     if not cands:
         return

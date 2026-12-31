@@ -28,7 +28,7 @@ dropped author under one reason:
 Only default-on areas are counted, because those drive the default ranking.
 Read-only. Stdlib only. Used by verify_global.py (Phase 4); also runnable:
 
-    python3 pipeline/dropped_credit.py [--all-areas] [--top 12]
+    python3 pipeline/dropped_credit.py --field biology [--all-areas] [--top 12]
 """
 
 import argparse
@@ -43,16 +43,14 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aggregate  # noqa: E402
 from aggregation_runtime import available_cpus  # noqa: E402
+from credit_rules import load_rules  # noqa: E402
+from fields import add_field_argument, get_field  # noqa: E402
 from front_matter import is_research  # noqa: E402
 from workkey import record_key, short_id, work_key  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_DIR = os.path.join(REPO_ROOT, "cache")
-AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
 INDEX_JSON = os.path.join(REPO_ROOT, "data", "institutions.json")
-MAP_CSV = os.path.join(REPO_ROOT, "data", "affiliation-map.csv")
 EXCLUDED_CSV = os.path.join(REPO_ROOT, "data", "excluded-works.csv")
-NEGATIVE_TXT = os.path.join(CACHE_DIR, ".backfill-negative.txt")
 
 BUGS = ("untyped_institution", "retyped_row")
 
@@ -61,7 +59,8 @@ def normalize_doi(value):
     return (value or "").lower().replace("https://doi.org/", "").strip()
 
 
-def load_negative(path=NEGATIVE_TXT):
+def load_negative(cache_dir):
+    path = os.path.join(cache_dir, ".backfill-negative.txt")
     if not os.path.exists(path):
         return set()
     with open(path) as handle:
@@ -81,27 +80,19 @@ def index_types(index):
     return {**{short_id(iid): inst.get("type") for iid, inst in index.items()}, **corrections}
 
 
-def classify_author(author, doi, native, affil_map, types, negative, credit_types):
+def classify_author(author, year, doi, native, rules, types, negative):
     """Return (reason, institution_name). reason is None when credited."""
-    institutions = author.get("institutions") or []
-    corrections = aggregate.type_corrections()
-
-    def credited(inst):
-        return corrections.get(aggregate.institution_id(inst.get("id")), inst.get("type")) in credit_types
-    if [i for i in institutions if credited(i)]:
+    if rules.credited(author, year):
         return None, ""
-    # Biology records keep OpenAlex's field name, raw_affiliation_strings.
-    raw = author.get("raw_affiliations") or author.get("raw_affiliation_strings") or []
+    institutions, raw = author.get("institutions") or [], aggregate.raw_affiliations(author)
     if institutions:
         for inst in institutions:
-            if not inst.get("type") and types.get(short_id(inst.get("id"))) in credit_types:
+            if not inst.get("type") and types.get(short_id(inst.get("id"))) in rules.credit_types:
                 return "untyped_institution", inst.get("display_name") or ""
         return "openalex_noncredit", ""
-    resolved = aggregate.resolve_raw_affiliations(raw, affil_map)
-    if [i for i in resolved if credited(i)]:
-        return None, ""
+    resolved = aggregate.resolve_raw_affiliations(raw, rules.affil_map)
     for inst in resolved:
-        if types.get(short_id(inst.get("id"))) in credit_types:
+        if types.get(short_id(inst.get("id"))) in rules.credit_types:
             return "retyped_row", inst.get("display_name") or ""
     if resolved:
         return "raw_noncredit", ""
@@ -117,21 +108,19 @@ def classify_author(author, doi, native, affil_map, types, negative, credit_type
 _SCAN_STATE = {}
 
 
-def _init_worker(affil_map, types, excluded, negative, credit_types):
-    _SCAN_STATE["affil_map"] = affil_map
+def _init_worker(rules, types, excluded, negative):
+    _SCAN_STATE["rules"] = rules
     _SCAN_STATE["types"] = types
     _SCAN_STATE["excluded"] = excluded
     _SCAN_STATE["negative"] = negative
-    _SCAN_STATE["credit_types"] = credit_types
 
 
 def _scan_venue(args):
     cache_dir, venue = args
-    affil_map = _SCAN_STATE["affil_map"]
+    rules = _SCAN_STATE["rules"]
     types = _SCAN_STATE["types"]
     excluded = _SCAN_STATE["excluded"]
     negative = _SCAN_STATE["negative"]
-    credit_types = _SCAN_STATE["credit_types"]
     total = 0.0
     reasons = Counter()
     authors_c = Counter()
@@ -168,7 +157,7 @@ def _scan_venue(args):
                 for author in authors:
                     total += weight
                     by_venue["total"] += weight
-                    reason, name = classify_author(author, doi, native, affil_map, types, negative, credit_types)
+                    reason, name = classify_author(author, year, doi, native, rules, types, negative)
                     if reason is None:
                         continue
                     reasons[reason] += weight
@@ -182,10 +171,9 @@ def _scan_venue(args):
     return venue, total, reasons, authors_c, by_venue, dict(institutions), stale_works
 
 
-def scan(cache_dir, registry, affil_map, types, excluded=frozenset(), negative=frozenset(), all_areas=False,
-         credit_types=None, workers=None):
+def scan(cache_dir, registry, rules, types, excluded=frozenset(), negative=frozenset(), all_areas=False,
+         workers=None):
     """Replay the aggregator's per-author decision across the cache."""
-    credit_types = credit_types or aggregate.CREDIT_TYPES
     venues = {}
     for area_key, area in registry["areas"].items():
         if all_areas or area.get("default_on", True):
@@ -197,7 +185,7 @@ def scan(cache_dir, registry, affil_map, types, excluded=frozenset(), negative=f
     sorted_venues = sorted(venues)
     worker_count = max(1, workers or available_cpus())
     if worker_count <= 1 or len(sorted_venues) <= 2:
-        _init_worker(affil_map, types, excluded, negative, credit_types)
+        _init_worker(rules, types, excluded, negative)
         results = [_scan_venue((cache_dir, v)) for v in sorted_venues]
     else:
         ctx = multiprocessing.get_context("spawn")
@@ -205,7 +193,7 @@ def scan(cache_dir, registry, affil_map, types, excluded=frozenset(), negative=f
             max_workers=min(worker_count, len(sorted_venues)),
             mp_context=ctx,
             initializer=_init_worker,
-            initargs=(affil_map, types, excluded, negative, credit_types),
+            initargs=(rules, types, excluded, negative),
         ) as pool:
             results = list(pool.map(_scan_venue, [(cache_dir, v) for v in sorted_venues]))
     for venue, total, reasons, authors_c, by_venue, institutions, stale_works in results:
@@ -240,30 +228,26 @@ def render(result, top=12):
     return "\n".join(lines)
 
 
-def load_context(map_csv=MAP_CSV, index_json=INDEX_JSON):
-    with open(map_csv, newline="") as handle:
-        affil_map = aggregate.prepare_affiliation_map({r["raw_affiliation"]: r for r in csv.DictReader(handle)})
+def load_types(index_json=INDEX_JSON):
     with open(index_json) as handle:
-        types = index_types(json.load(handle)["by_id"])
-    return affil_map, types
+        return index_types(json.load(handle)["by_id"])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--cache-dir", default=CACHE_DIR)
-    parser.add_argument("--areas-json", default=AREAS_JSON, help="Path to areas registry (default: data/areas.json)")
-    parser.add_argument("--credit-types", default=None, help="Comma-separated institution types to credit")
+    add_field_argument(parser, default="ece")
+    parser.add_argument("--cache-dir")
     parser.add_argument("--all-areas", action="store_true", help="include areas that are off by default")
     parser.add_argument("--top", type=int, default=12)
     args = parser.parse_args()
     from cache_store import require_current
-    require_current(args.cache_dir)
-    with open(args.areas_json) as handle:
+    field = get_field(args.field)
+    cache_dir = os.path.realpath(args.cache_dir or field.cache_path)
+    require_current(cache_dir)
+    with open(field.areas_path) as handle:
         registry = json.load(handle)
-    credit_types = set(t.strip() for t in args.credit_types.split(",") if t.strip()) if args.credit_types else None
-    affil_map, types = load_context()
-    result = scan(os.path.realpath(args.cache_dir), registry, affil_map, types, load_excluded(), load_negative(),
-                  all_areas=args.all_areas, credit_types=credit_types)
+    result = scan(cache_dir, registry, load_rules(field), load_types(), load_excluded(), load_negative(cache_dir),
+                  all_areas=args.all_areas)
     print(render(result, args.top))
 
 

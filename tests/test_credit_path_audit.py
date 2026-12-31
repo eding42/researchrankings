@@ -11,6 +11,15 @@ class CreditPathEvidenceTest(unittest.TestCase):
         for altered in [authors[::-1], authors[:1], [authors[0], authors[0]]]:
             self.assertEqual(publisher_evidence(item, {'author': altered})['status'], 'byline_mismatch')
 
+    def test_printed_initials_match_one_author_only(self):
+        item = {'author_index': 0, 'author_count': 2, 'author_name': 'Giovanni Carraro'}
+        printed = {'given': 'G.', 'family': 'Carraro', 'affiliation': [{'name': 'Example University'}]}
+        other = {'given': 'B.', 'family': 'Smith'}
+        self.assertEqual(publisher_evidence(item, {'author': [printed, other]})['status'], 'evidence')
+        self.assertEqual(publisher_evidence(item, {'author': [printed, {**other, 'family': 'Carraro', 'given': 'Giovanni'}]})['status'],
+                         'byline_mismatch')
+        self.assertEqual(publisher_evidence(item, {'author': [{**printed, 'given': 'Gina'}, other]})['status'], 'byline_mismatch')
+
     def test_missing_affiliations_are_not_evidence_of_no_affiliation(self):
         item = {'author_index': 0, 'author_count': 1, 'author_name': 'Alice Jones'}
         self.assertEqual(publisher_evidence(item, {'author': [{'given': 'Alice', 'family': 'Jones'}]})['status'], 'no_affiliations')

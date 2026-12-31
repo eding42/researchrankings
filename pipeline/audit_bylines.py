@@ -51,7 +51,7 @@ REPORT_DIR = os.path.join(REPO_ROOT, "data", "reports")
 USER_AGENT = "ece-rankings-byline-audit/1.0"
 BAD = ("reordered", "names_differ", "cache_short", "cache_long", "different")
 MIN_OVERLAP = 0.6
-TRANSLITERATIONS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "æ": "ae", "œ": "oe"})
+TRANSLITERATIONS = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "æ": "ae", "œ": "oe", "ı": "i", "ß": "ss"})
 GERMAN_DIGRAPHS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue"})
 
 # Reviewed short publication names are pinned to a DOI and one-based author
@@ -68,8 +68,8 @@ REVIEWED_VARIANTS = {
 
 def family_key(name):
     """Last token of a name, ASCII-folded. 'Hector J. Sussmann' -> 'sussmann'."""
-    name = re.sub("[\u2010-\u2015\u2212]", "-", name or "")
-    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    name = re.sub("[\u2010-\u2015\u2212]", "-", name or "").casefold().translate(TRANSLITERATIONS)
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
     name = re.sub(r"\b(jr|sr|ii|iii|phd|sj)\b\.?", "", name)
     parts = re.findall(r"[a-z]+", name)
     return parts[-1] if parts else ""
@@ -82,9 +82,16 @@ def name_tokens(name):
     return sorted(re.findall(r"[a-z]+", name))
 
 
-def crossref_names(message):
+def crossref_names(message, people_only=False):
+    """Crossref files a consortium as an author with a `name` and no family name."""
     return [" ".join(filter(None, [a.get("given"), a.get("family") or a.get("name")]))
-            for a in message.get("author") or []]
+            for a in message.get("author") or [] if a.get("family") or not people_only]
+
+
+def reference_names(message, cached):
+    """Crossref's byline, without the consortium when only the people match in number."""
+    names, people = crossref_names(message), crossref_names(message, people_only=True)
+    return people if len(names) != len(cached) == len(people) else names
 
 
 def compare(cached, reference):
@@ -131,18 +138,32 @@ def compare_bylines(doi, cached, reference):
     if outcome in ("exact", "reordered"):
         return outcome
 
-    for i, (old, new) in enumerate(zip(cached, reference)):
-        if cached_keys[i] == reference_keys[i]:
-            continue
-        if cached_names[i] and cached_names[i] == reference_names[i]:
-            continue
-        old_digraphs = variant_tokens(old, digraphs=True)
-        if old_digraphs and old_digraphs == variant_tokens(new, digraphs=True):
-            continue
-        if REVIEWED_VARIANTS.get((doi.lower(), i + 1)) == (old, new):
-            continue
-        return outcome
-    return "name_variant"
+    return outcome if wrong_authors(doi, cached, reference) else "name_variant"
+
+
+def same_author(doi, position, old, new):
+    """Whether two names at one position are the same name, spelling aside."""
+    if family_key(old) == family_key(new):
+        return True
+    names = variant_tokens(old)
+    if names and names == variant_tokens(new):
+        return True
+    digraphs = variant_tokens(old, digraphs=True)
+    if digraphs and digraphs == variant_tokens(new, digraphs=True):
+        return True
+    return REVIEWED_VARIANTS.get((doi.lower(), position)) == (old, new)
+
+
+def wrong_authors(doi, cached, reference):
+    """How many authors differ. One missing author does not count against everyone after them.
+
+    A paper-level rate grows with the length of the byline, so fields with
+    long bylines need this to be compared with the others.
+    """
+    if len(cached) == len(reference):
+        return sum(not same_author(doi, i + 1, old, new) for i, (old, new) in enumerate(zip(cached, reference)))
+    ours, theirs = (Counter(map(family_key, names)) for names in (cached, reference))
+    return max(sum((ours - theirs).values()), sum((theirs - ours).values()))
 
 
 def collect(cache_dir, registry, seed, size, all_areas=False):
@@ -200,10 +221,14 @@ def main():
         registry = json.load(handle)
     sample, pool_size = collect(os.path.realpath(cache_dir), registry, args.seed, args.size, args.all_areas)
     results, by_venue, examples = Counter(), defaultdict(Counter), defaultdict(list)
+    authors = wrong = 0
     for venue, year, doi, cached in sample:
         message = fetch(doi)
-        reference = crossref_names(message) if message else []
+        reference = reference_names(message, cached) if message else []
         outcome = compare_bylines(doi, cached, reference)
+        if reference:
+            authors += len(reference)
+            wrong += wrong_authors(doi, cached, reference)
         results[outcome] += 1
         by_venue[venue][outcome] += 1
         if (outcome in BAD or outcome == "name_variant") and len(examples[outcome]) < 6:
@@ -217,7 +242,8 @@ def main():
              f"{len(sample)} works sampled from {pool_size:,}; {judged} had a Crossref author list.", "",
              "Recognized name variants count as matches. Author positions and byline length still matter.", "",
              "| outcome | works |", "|---|---|"] + [f"| {k} | {v} |" for k, v in results.most_common()]
-    lines += ["", f"**Mismatched bylines: {p:.1%} (95% interval {low:.1%} to {high:.1%}).**", ""]
+    lines += ["", f"**Mismatched bylines: {p:.1%} (95% interval {low:.1%} to {high:.1%}).**", "",
+              f"Authors that differ: {wrong} of {authors:,} ({wrong / max(authors, 1):.2%}).", ""]
     for outcome, rows in examples.items():
         lines += [f"## {outcome}"] + [f"- {r}" for r in rows] + [""]
     worst = sorted(((sum(c[k] for k in BAD) / max(sum(v for kk, v in c.items() if kk != 'no_reference'), 1), v, sum(c.values()))

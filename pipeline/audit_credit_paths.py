@@ -22,10 +22,14 @@ from source_api import MAILTO  # noqa: E402
 
 try:
     from . import aggregate
+    from .credit_rules import load_rules
+    from .fields import add_field_argument, get_field
     from .front_matter import is_research
     from .workkey import work_key, record_key, norm_doi
 except ImportError:
     import aggregate
+    from credit_rules import load_rules
+    from fields import add_field_argument, get_field
     from front_matter import is_research
     from workkey import work_key, record_key, norm_doi
 
@@ -35,21 +39,38 @@ def name_key(name):
     return re.sub(r'[^a-z0-9]', '', ''.join(c for c in text if not unicodedata.combining(c)).lower())
 
 
+def first_and_family(name):
+    parts = re.findall(r"[^\W\d_]+", ''.join(
+        c for c in unicodedata.normalize('NFKD', name or '') if not unicodedata.combining(c)).lower())
+    return (parts[0], parts[-1]) if len(parts) > 1 else None
+
+
+def same_short_name(a, b):
+    """Same family name, and one given name begins the other: "G. Carraro", "Giovanni Carraro"."""
+    return bool(a and b and a[1] == b[1] and (a[0].startswith(b[0]) or b[0].startswith(a[0])))
+
+
 def publisher_evidence(item, reference):
-    """Attach affiliations only after a unique full-name match at the same slot."""
+    """Attach affiliations only after a unique name match at the same slot.
+
+    Astronomy journals print initials, so "G. Carraro" matches "Giovanni Carraro"
+    when no other author of the paper could be meant.
+    """
     authors = reference.get('author') or []
     i = item['author_index']
-    names = [name_key(' '.join(filter(None, [a.get('given'), a.get('family') or a.get('name')]))) for a in authors]
-    expected = name_key(item['author_name'])
-    if not expected or len(authors) != item['author_count'] or i >= len(authors) or names[i] != expected or names.count(expected) != 1:
+    printed = [' '.join(filter(None, [a.get('given'), a.get('family') or a.get('name')])) for a in authors]
+    names = [name_key(name) for name in printed]
+    expected, short = name_key(item['author_name']), first_and_family(item['author_name'])
+    shorts = [same_short_name(short, first_and_family(name)) for name in printed]
+    same = i < len(authors) and ((names[i] == expected and names.count(expected) == 1)
+                                 or (shorts[i] and shorts.count(True) == 1))
+    if not expected or len(authors) != item['author_count'] or not same:
         return {'status': 'byline_mismatch', 'publisher_names': names}
     raw = [a.get('name') for a in authors[i].get('affiliation') or [] if a.get('name')]
     return {'status': 'evidence' if raw else 'no_affiliations', 'raw_affiliations': raw}
 
 
-def draw(cache, registry, seed, size):
-    mapping = aggregate.prepare_affiliation_map(aggregate.load_affiliation_map())
-    aliases = aggregate.canonical_aliases(aggregate.load_aliases())
+def draw(cache, registry, rules, seed, size):
     excluded = aggregate.load_exclusions()
     selected = []
     counter = 0
@@ -69,7 +90,7 @@ def draw(cache, registry, seed, size):
                         continue
                     authors = work.get('authorships') or []
                     for i, author in enumerate(authors):
-                        targets, used_map = aggregate.resolve_authorship(author, mapping, aliases, {'education'})
+                        targets = rules.credited(author, year)
                         if not targets:
                             continue
                         identity = f'{venue["key"]}|{year}|{key}|{i}'
@@ -77,7 +98,7 @@ def draw(cache, registry, seed, size):
                         item = {'key': identity, 'venue': venue['key'], 'year': year, 'doi': work['doi'],
                                 'title': work.get('title'), 'author_index': i, 'author_count': len(authors),
                                 'author_name': author.get('author_name'), 'cached_author': author,
-                                'resolution_path': 'map' if used_map else 'native',
+                                'resolution_path': 'native' if author.get('institutions') else 'map',
                                 'credited_targets': sorted(targets), 'credit_per_target': 1 / len(authors) / len(targets)}
                         counter += 1
                         if len(selected) < size:
@@ -101,20 +122,23 @@ def fetch(item):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--cache-dir', type=Path, required=True)
+    add_field_argument(parser, default='ece')
+    parser.add_argument('--cache-dir', type=Path)
     parser.add_argument('--seed', type=int, required=True)
     parser.add_argument('--size', type=int, default=50)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--retry-errors', action='store_true', help='retry failed publisher requests from this saved draw')
     args = parser.parse_args()
+    field = get_field(args.field)
+    args.cache_dir = args.cache_dir or Path(field.cache_path)
     from cache_store import require_current
     require_current(args.cache_dir)
     if (args.out.exists() and not args.retry_errors) or args.size < 1:
         parser.error('output must be new; size must be positive')
-    inputs = [aggregate.AREAS_JSON, aggregate.MAP_CSV, aggregate.EXCLUDED_CSV,
+    inputs = [field.areas_path, *([field.path(field.institution_umbrellas)] if field.institution_umbrellas else []), aggregate.MAP_CSV, aggregate.EXCLUDED_CSV,
               aggregate.METADATA_CORRECTIONS, str(Path(aggregate.REPO_ROOT) / 'data/institution-aliases.csv')]
     hashes = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in inputs}
-    registry = json.loads(Path(aggregate.AREAS_JSON).read_text())
+    registry = json.loads(Path(field.areas_path).read_text())
     if args.retry_errors:
         saved = json.loads((args.out / 'draw.json').read_text())
         if saved['input_hashes'] != hashes or saved['seed'] != args.seed:
@@ -128,7 +152,7 @@ def main():
             rows[i] = fetch(item)
             (args.out / 'sealed.json').write_text(json.dumps(rows, indent=2) + '\n')
     else:
-        sample, population = draw(args.cache_dir, registry, args.seed, args.size)
+        sample, population = draw(args.cache_dir, registry, load_rules(field), args.seed, args.size)
         args.out.mkdir(parents=True)
         (args.out / 'draw.json').write_text(json.dumps({'seed': args.seed, 'input_hashes': hashes, 'population_authorships': population, 'sample': sample}, indent=2) + '\n')
         # Use Crossref's polite pool sequentially; a burst can produce 429s.

@@ -35,7 +35,7 @@ live in the published data while phases 1-3 either missed them or buried them:
       authors carry no affiliation, and works nothing ever retried.
 
 Run through verify.py (`--all` or `--phase 4`), or directly:
-    python3 pipeline/verify_global.py [--cache-dir DIR] [--data-dir DIR]
+    python3 pipeline/verify_global.py [--field biology] [--cache-dir DIR] [--data-dir DIR]
 
 Read-only. Python stdlib only.
 """
@@ -60,12 +60,12 @@ from workkey import work_key, record_key  # noqa: E402
 from affiliation_evidence import country_contradiction, looks_like_company  # noqa: E402,F401
 
 import dropped_credit  # noqa: E402
+from aggregate import raw_affiliations  # noqa: E402
+from credit_rules import load_rules  # noqa: E402
+from fields import add_field_argument, get_field  # noqa: E402
 from front_matter import is_research  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AREAS_JSON = os.path.join(REPO_ROOT, "data", "areas.json")
-CACHE_DIR = os.path.join(REPO_ROOT, "cache")
-SITE_DATA = os.path.join(REPO_ROOT, "site", "data")
 MAP_CSV = os.path.join(REPO_ROOT, "data", "affiliation-map.csv")
 KNOWN_JSON = os.path.join(REPO_ROOT, "data", "known-strong.json")
 TRAPS_CSV = os.path.join(REPO_ROOT, "data", "adjudication-traps.csv")
@@ -143,9 +143,8 @@ def latest_complete_year(data_dir):
     return date.today().year - 1
 
 
-def accepted_education(row):
-    return bool(row) and row.get("status") in ("auto", "manual", "joint") and row.get("institution_type") == "education" \
-        and bool(row.get("institution_id"))
+def accepted(row):
+    return bool(row) and row.get("status") in ("auto", "manual", "joint") and bool(row.get("institution_id"))
 
 
 def paper_signature(work):
@@ -161,14 +160,14 @@ def paper_signature(work):
 _SCAN_STATE = {}
 
 
-def _init_scan_worker(affil_map, excluded):
-    _SCAN_STATE["affil_map"] = affil_map
+def _init_scan_worker(rules, excluded):
+    _SCAN_STATE["rules"] = rules
     _SCAN_STATE["excluded"] = excluded
 
 
 def _scan_venue(args):
     cache_dir, venue = args
-    affil_map = _SCAN_STATE["affil_map"]
+    rules = _SCAN_STATE["rules"]
     excluded = _SCAN_STATE["excluded"]
     stats = {}
     usage = Counter()
@@ -205,15 +204,13 @@ def _scan_venue(args):
                 weight = 1.0 / len(authors)
                 credited = 0.0
                 for author in authors:
-                    institutions = author.get("institutions") or []
-                    if institutions:
-                        if any(i.get("type") == "education" for i in institutions):
-                            credited += weight
+                    if not rules.credited(author, year):
                         continue
-                    hits = [raw for raw in author.get("raw_affiliations") or []
-                            if accepted_education(affil_map.get(raw))]
-                    if hits:
-                        credited += weight
+                    credited += weight
+                    if not author.get("institutions"):
+                        # A company beside the university earned none of this.
+                        hits = [raw for raw in raw_affiliations(author)
+                                if rules.credited({"raw_affiliations": [raw]}, year)]
                         for raw in hits:
                             usage[raw] += weight / len(hits)
                 c["credit"] += credited
@@ -227,12 +224,12 @@ def _scan_venue(args):
     return stats, dict(usage)
 
 
-def scan_cache(cache_dir, venues, affil_map, excluded, *, workers=None):
+def scan_cache(cache_dir, venues, rules, excluded, *, workers=None):
     """One pass over the cache. Returns per-venue-year stats and map usage."""
     sorted_venues = sorted(venues)
     worker_count = max(1, workers or available_cpus())
     if worker_count <= 1 or len(sorted_venues) <= 2:
-        _init_scan_worker(affil_map, excluded)
+        _init_scan_worker(rules, excluded)
         results = [_scan_venue((cache_dir, v)) for v in sorted_venues]
     else:
         ctx = multiprocessing.get_context("spawn")
@@ -240,7 +237,7 @@ def scan_cache(cache_dir, venues, affil_map, excluded, *, workers=None):
             max_workers=min(worker_count, len(sorted_venues)),
             mp_context=ctx,
             initializer=_init_scan_worker,
-            initargs=(affil_map, excluded),
+            initargs=(rules, excluded),
         ) as pool:
             results = list(pool.map(_scan_venue, [(cache_dir, v) for v in sorted_venues]))
     stats = {}
@@ -255,13 +252,14 @@ def grade(amount, critical, high):
     return "critical" if amount >= critical else "high" if amount >= high else None
 
 
-def check_mismapped(flags, affil_map, usage):
-    """G1 and G2: accepted education rows the raw string itself contradicts."""
+def check_mismapped(flags, affil_map, usage, credit_types=frozenset({"education"})):
+    """G1 and G2: accepted rows the raw string itself contradicts."""
     for label, test in (("country", lambda raw, row: country_contradiction(raw, row.get("country_code"))),
                         ("company", lambda raw, row: looks_like_company(raw))):
         by_target = defaultdict(lambda: [0.0, 0, "", 0.0])   # credit, rows, example, example credit
         for raw, row in affil_map.items():
-            if not accepted_education(row):
+            # A unit credited to its university earns credit whatever its own type is.
+            if not accepted(row) or not (row.get("institution_type") in credit_types or raw in usage):
                 continue
             evidence = test(raw, row)
             if not evidence:
@@ -280,7 +278,7 @@ def check_mismapped(flags, affil_map, usage):
                 tail_rows += rows
                 continue
             what = ("raw strings name another country" if label == "country"
-                    else "company strings credited to this university")
+                    else "company strings credited to this institution")
             flags[severity].append(
                 f"[map/{label}] {name} ({cc or '??'}): ~{credit:.0f} credits from {rows} rows where {what}"
                 f" — e.g. {example[:90]!r}")
@@ -388,7 +386,7 @@ def check_venue_years(flags, registry, stats, window):
                             else "high" if ratio < COVERAGE_HIGH_RATIO else None)
                 if severity:
                     flags[severity if visible else "medium"].append(
-                        f"[{venue}/{y}] {shares[y]:.0f}% of paper credit reaches a university;"
+                        f"[{venue}/{y}] {shares[y]:.0f}% of paper credit reaches an institution;"
                         f" this venue's median is {norm:.0f}% ({years[y]['papers']} papers)")
             near = sorted((abs(o - y), o) for o in ordered if o != y and o <= end)[:2 * COUNT_NEIGHBOURS]
             near = [o for _, o in near if abs(o - y) <= 2 * COUNT_NEIGHBOURS]
@@ -439,7 +437,7 @@ def check_nonresearch(flags, registry, stats, window):
                             else "high" if share >= SOLO_CREDIT_HIGH else None)
                 if severity:
                     flags[severity if default_on else "medium"].append(
-                        f"[{area_key}/{key}] {share:.0f}% of university credit ({total['solo_credit']:.0f} of"
+                        f"[{area_key}/{key}] {share:.0f}% of credit ({total['solo_credit']:.0f} of"
                         f" {total['credit']:.0f}) comes from {total['solo']} single-author items;"
                         f" check for News & Views, columns and commentary")
             if total["front_matter"] >= FRONT_MATTER_HIGH:
@@ -494,6 +492,10 @@ def check_reference_lists(flags, data_dir, area_keys=None):
             known = json.load(handle)
         if area_keys is not None:
             known = {ak: values for ak, values in known.items() if ak in area_keys}
+        bare = sorted((area_keys or set()) - {ak for ak, values in known.items() if values})
+        if bare and any(known.values()):
+            flags["medium"].append(
+                f"[known-strong] no reference institutions for {', '.join(bare)}; these areas have no zero-count tripwire")
         if not any(known.values()):
             flags["high"].append("[known-strong] no reference institutions configured for this registry; zero-count tripwires remain unassessed")
         ids = sorted({i for values in known.values() if isinstance(values, list) for i in values
@@ -529,8 +531,8 @@ def check_dropped_credit(flags, result):
         for name, credit in result["institutions"][reason].most_common():
             severity = grade(credit, DROP_BUG_CRITICAL, DROP_BUG_HIGH) or ("medium" if credit >= 1.0 else None)
             if severity:
-                what = ("its map rows are typed as a non-credit type but the index says education"
-                        if reason == "retyped_row" else "OpenAlex gives it no type but the index says education")
+                what = ("its map rows are typed as a non-credit type but the index says otherwise"
+                        if reason == "retyped_row" else "OpenAlex gives it no type but the index gives a credited one")
                 flags[severity].append(f"[drop/{reason.split('_')[0]}] {name}: ~{credit:.0f} credits dropped; {what}")
     for venue, counts in sorted(result["by_venue"].items(), key=lambda kv: -sum(
             v for k, v in kv[1].items() if k.startswith("no_affiliation"))):
@@ -554,10 +556,11 @@ def check_dropped_credit(flags, result):
     flags["low"].append(f"[drop/summary] dropped credit by reason (default-on areas): {parts}")
 
 
-def run(registry, cache_dir=None, data_dir=None, area=None, *, workers=None):
-    """Run every global check. Returns the usual {severity: [messages]} flags."""
-    cache_dir = cache_dir or CACHE_DIR
-    data_dir = data_dir or SITE_DATA
+def run(registry, field, cache_dir=None, data_dir=None, area=None, *, workers=None):
+    """Run every global check for one field. Returns the usual {severity: [messages]} flags."""
+    cache_dir = cache_dir or field.cache_path
+    data_dir = data_dir or field.site_data_path
+    rules = load_rules(field)
     if area and area != "all":
         registry = {**registry, "areas": {area: registry["areas"][area]}}
     flags = empty_flags()
@@ -569,11 +572,11 @@ def run(registry, cache_dir=None, data_dir=None, area=None, *, workers=None):
         with open(FIRST_YEARS_JSON) as handle:
             first_years = json.load(handle)
     venues = [v["key"] for a in registry["areas"].values() for v in a["venues"]]
-    stats, usage = scan_cache(cache_dir, venues, affil_map, load_exclusions(EXCLUDED_CSV),
+    stats, usage = scan_cache(cache_dir, venues, rules, load_exclusions(EXCLUDED_CSV),
                               workers=workers)
 
     print(f"\n── Phase 4: Global audit (window {window[0]}–{window[1]}) ──")
-    check_mismapped(flags, affil_map, usage)
+    check_mismapped(flags, affil_map, usage, rules.credit_types)
     check_missing_years(flags, registry, stats, window, first_years)
     check_repeated_papers(flags, registry, stats, window)
     check_venue_years(flags, registry, stats, window)
@@ -581,9 +584,9 @@ def run(registry, cache_dir=None, data_dir=None, area=None, *, workers=None):
     check_aggregate_years(flags, registry, data_dir, window)
     check_reference_lists(flags, data_dir, set(registry["areas"]))
     if os.path.exists(dropped_credit.INDEX_JSON):
-        affil, types = dropped_credit.load_context()
         check_dropped_credit(flags, dropped_credit.scan(
-            cache_dir, registry, affil, types, load_exclusions(EXCLUDED_CSV), dropped_credit.load_negative(),
+            cache_dir, registry, rules, dropped_credit.load_types(), load_exclusions(EXCLUDED_CSV),
+            dropped_credit.load_negative(cache_dir),
             workers=workers))
     else:
         flags["medium"].append("[drop] data/institutions.json is missing, so dropped credit could not be classified")
@@ -593,16 +596,18 @@ def run(registry, cache_dir=None, data_dir=None, area=None, *, workers=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Global audit of the ECERankings corpus.")
-    parser.add_argument("--cache-dir", default=CACHE_DIR)
-    parser.add_argument("--data-dir", default=SITE_DATA)
-    parser.add_argument("--areas-json", default=AREAS_JSON, help="Path to areas registry (default: data/areas.json)")
+    add_field_argument(parser, default="ece")
+    parser.add_argument("--cache-dir")
+    parser.add_argument("--data-dir")
     parser.add_argument("--area", default=None)
     args = parser.parse_args()
+    field = get_field(args.field)
+    cache_dir = os.path.realpath(args.cache_dir or field.cache_path)
     from cache_store import require_current
-    require_current(args.cache_dir)
-    with open(args.areas_json) as handle:
+    require_current(cache_dir)
+    with open(field.areas_path) as handle:
         registry = json.load(handle)
-    flags = run(registry, os.path.realpath(args.cache_dir), os.path.realpath(args.data_dir), args.area)
+    flags = run(registry, field, cache_dir, os.path.realpath(args.data_dir or field.site_data_path), args.area)
     for severity, icon in (("critical", "🔴"), ("high", "🟠"), ("medium", "🟡")):
         if flags[severity]:
             print(f"\n{icon} {severity.upper()}:")
