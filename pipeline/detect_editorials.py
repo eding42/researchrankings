@@ -104,7 +104,11 @@ RESEARCH_EXEMPLARS = [
 # majority are unambiguous research papers; these are the shapes worth scoring.
 TITLE_HINTS = re.compile(
     r"\b(editorial|erratum|corrigendum|correction|obituary|in memoriam|book review|"
-    r"news and views|in this issue|reply|comment on|tribute|interview|retraction)\b",
+    r"news and views|in this issue|reply|comment on|tribute|interview|retraction|"
+    r"remembering|in memory of|in appreciation of)\b"
+    # Life dates, as in "Walter Kohn (1923-2016)". Climate records look the same,
+    # so these are read by a person and never excluded by rule.
+    r"|\b1[89]\d\d\s?[-\u2010-\u2015\u2212]\s?(?:19|20)\d\d\b",
     re.I,
 )
 
