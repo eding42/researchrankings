@@ -44,4 +44,6 @@ python3.12 pipeline/check_stale_affiliations.py --field <id>
 
 Measures how many all-empty OpenAlex-native works have since gained affiliations (read-only). To repair, run `python3.12 pipeline/refresh_openalex_affiliations.py --field <id> --pilot 200`, then `--apply` (accepts updates only when the author list matches position by position), then normalize, adjudicate, and re-verify.
 
+Stored matches also age: OpenAlex corrects some and breaks others. `python3.12 pipeline/refresh_matches.py --cache-dir <cache> --snapshot <dir>` compares them with a newer copy and accepts a change only where the printed address supports it. Copying OpenAlex wholesale would lose correct matches such as "Cavendish Laboratory, Cambridge". Read a sample of the added, removed and replaced schools and the largest losers before `--apply`.
+
 `.backfill-negative.txt` in the cache records DOIs OpenAlex once lacked so `backfill_openalex.py` skips them. After a new year's proceedings land or when a venue-year's coverage collapses, probe a sample of its negatives and clear stale entries.
