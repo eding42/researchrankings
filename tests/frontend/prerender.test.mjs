@@ -7,10 +7,11 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { build, FIELDS, slugOf, staleFolders } from '../../pipeline/prerender_site.mjs';
+import { build, FIELDS, PAGE_LIST, pageSlugs, slugOf, staleFolders } from '../../pipeline/prerender_site.mjs';
 
 const siteDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'site');
 const files = await build(siteDir);
+const recorded = JSON.parse(readFileSync(PAGE_LIST, 'utf8'));
 const fix = 'Run: node pipeline/prerender_site.mjs';
 
 test('generated files match the checked-in data', () => {
@@ -22,8 +23,8 @@ test('every field gets the same kinds of page', () => {
   const kinds = FIELDS.map(({ dir }) => [...files.keys()]
     .filter((rel) => rel.startsWith(dir) && !FIELDS.some((other) => other.dir.length > dir.length && rel.startsWith(other.dir)))
     .map((rel) => rel.slice(dir.length).replace(/^institution\/[^/]+\/index/, 'institution/*/index'))
-    .filter((rel) => rel !== 'sitemap.xml').sort());
-  for (const list of kinds) assert.deepEqual(list, kinds[0]);
+    .filter((rel) => rel !== 'sitemap.xml' && !rel.startsWith('..')).sort());
+  for (const list of kinds) assert.deepEqual([...new Set(list)], [...new Set(kinds[0])]);
 });
 
 for (const { id, dir, subject } of FIELDS) {
@@ -40,9 +41,16 @@ for (const { id, dir, subject } of FIELDS) {
     assert.ok(ld['@graph'].every((node) => node['@id'].startsWith(origin)));
   });
 
+  test(`${id}: every school that has had a page still has one, at the same address`, () => {
+    const missing = Object.values(recorded[id]).filter((slug) => !files.has(`${dir}institution/${slug}/index.html`));
+    assert.deepEqual(missing, []);
+  });
+
   test(`${id}: each institution has a page with the rank shown in the table, linked from the index and the sitemap`, () => {
     const pages = [...files.keys()].filter((rel) => rel.startsWith(`${dir}institution/`) && rel !== `${dir}institution/index.html`);
-    assert.equal(pages.length, 100);
+    assert.equal(pages.length, Object.keys(recorded[id]).length);
+    const index = files.get(`${dir}institution/index.html`);
+    assert.equal((index.match(/<li><span class="n">/g) || []).length, 100);
     const first = /<tr class="inst-row"><td class="num rank">(?:<span[^>]*>)?(\d+).*?<\/span>([^<]+)<\/button>.*?<td class="num score">([\d.,]+)</.exec(html);
     const slug = slugOf(first[2].replace(/&amp;/g, '&'));
     const page = files.get(`${dir}institution/${slug}/index.html`);
@@ -52,7 +60,8 @@ for (const { id, dir, subject } of FIELDS) {
     assert.ok(page.includes(`, ${origin}institution/${slug}/</cite>`));
     for (const rel of pages) {
       const route = rel.replace(/index\.html$/, '');
-      assert.ok(files.get(`${dir}institution/index.html`).includes(`href="/${route}"`), `${route} missing from the index`);
+      const rank = Number(/<dt>US rank<\/dt><dd>#(\d+)/.exec(files.get(rel))[1]);
+      if (rank < 100) assert.ok(index.includes(`href="/${route}"`), `${route} missing from the index`);
       assert.ok(files.get('sitemap.xml').includes(`<loc>https://ecerankings.eding.dev/${route}</loc>`), `${route} missing from the sitemap`);
       JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(files.get(rel))[1]);
     }
@@ -67,6 +76,13 @@ for (const { id, dir, subject } of FIELDS) {
     assert.ok(cta(files.get(`${first[1]}index.html`)).startsWith(`/${dir}#open=`));
   });
 }
+
+test('a page keeps its address when the school leaves the top 100 or is renamed', () => {
+  const row = (id, name) => ({ id: `https://openalex.org/${id}`, name });
+  const slugs = pageSlugs({ I1: 'old-name', I2: 'left-the-list' }, [row('I1', 'New Name'), row('I3', 'Just Arrived')]);
+  assert.deepEqual([...slugs], [['I1', 'old-name'], ['I2', 'left-the-list'], ['I3', 'just-arrived']]);
+  assert.throws(() => pageSlugs({ I1: 'same' }, [row('I2', 'Same')]), /not unique/);
+});
 
 test('slugs are plain ASCII', () => {
   assert.equal(slugOf('Texas A&M University'), 'texas-a-and-m-university');
