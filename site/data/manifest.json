@@ -2,394 +2,395 @@
   "schema_version": 1,
   "field": "ece",
   "description": "Institutions ranked by peer-reviewed research papers in selective Electrical and Computer Engineering conferences and journals.",
-  "generated_at": "2026-12-31T04:24:48.837911+00:00",
-  "source_revision": "02a89c364fdd9c4ddbede99195159938a90524b4",
+  "generated_at": "2026-12-31T08:26:21.842639+00:00",
+  "source_revision": "2bd3bea510e2976ecdbd9a79f3b8e0792b4c791d",
   "source_tree_dirty": true,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
   "code_hashes": {
-    "pipeline/aggregate.py": "c0fcc1f4be34be83f8628217f3d66b1c147bbdeb404894b6f04fae94eac9a68b",
+    "pipeline/aggregate.py": "14bc2ca85a6e0f56378e9addbccebd9404898724828905ddc6280c7ad7492783",
     "pipeline/front_matter.py": "6229350f0714bc90ce401e7034a00dadac34cd474db33af18e602d69c1b1971e",
-    "pipeline/aggregation_runtime.py": "bc2406b1d8f4da82e11806fb908e9b4c87222e252c46bd6300ed0ea8684c860b",
+    "pipeline/aggregation_runtime.py": "d527678192d4c6267698b748107ad86b39f43f266d1e3fae21c42b40eaab18f1",
     "pipeline/fields.py": "7563a047d56d47792ff6a4a95bb6f5b758b8276b209dc4c6b2463ff90ccfbdcd",
     "pipeline/institution_umbrellas.py": "2b0c9619885876a1495845443b65862c6ea1c25c6df1bc4baf9898803ab06ad9",
     "pipeline/workkey.py": "a6218a5a62d33f198cd398f31468085818ca600d95a86a7bcbf7565b1cb71e78",
-    "pipeline/paper_details.py": "b497c2a134d9f0fa5a6c4d8ee6f67b7af851b14d49ed683b4c19fea79a0c728d",
+    "pipeline/paper_details.py": "8eb7ea9c14afc4cb0e04cba25403f5d7fb95732ae92790c7b03d11bf7f7013d2",
+    "pipeline/author_table.py": "06bf169891fd5b729375cb635eaa9d1db7fb804c996cbc6c84bbcb79b03ec9fd",
     "pipeline/split.py": "6ac755d1e23a28ccefff01904b6456914b86ba1d1c96c29c334235654294b8b2",
-    "pipeline/build_release.py": "325d2649195c52371a4646fd6971f850a6f6231121a5269b6c91dacc7920c7ee",
-    "pipeline/verify.py": "cee7afb37a82b0c976f277c59d18e3e5cfb5b4453b6179e5974d1009df3a147f",
-    "pipeline/promote_release.py": "6d6e1fcc0c5350e8e2563e79ec60d159424cca861f6524d93329b6fe8045049e",
+    "pipeline/build_release.py": "0354b69373120f61d1285e0d1ed83a5f599f5479f37e059e1ff4b811fe93eaa1",
+    "pipeline/verify.py": "928c79109d267623ff3790e006915aff821047e877a2a0c144eb2a560ab72037",
+    "pipeline/promote_release.py": "c720e2bc2d1c4c580aeff1b5791054ae6aff45513905224e0f2b924d501d0f91",
     "pipeline/cache_store.py": "cd09d0a5d02fe39dde9086f78f3491ff7768813c5768df1c5d5449e1324afdd3"
   },
   "aggregation": {
     "executor": "processes",
-    "workers": 8,
-    "cache_hits": 71,
-    "cache_misses": 0,
+    "workers": 16,
+    "cache_hits": 0,
+    "cache_misses": 71,
     "venues": [
       {
         "venue": "asplos",
-        "fingerprint": "d0c909d5c758237f67cc32f9dce0dff39af9020e8865ee27f69f8a2998a2bfb7",
-        "cache_hit": true
+        "fingerprint": "0592efac8c48172c96ac8f9746110497763c2247b02273111ac6221161c752a7",
+        "cache_hit": false
       },
       {
         "venue": "automatica",
-        "fingerprint": "c6e261c2bac7ae39c2b9ab9c557349807d22ef389ab0f5d866e16887dd4a917a",
-        "cache_hit": true
+        "fingerprint": "8f1d833896d039cb426bcd14e6158723a548f05dfc6bfe7e8beaa6d7ee2e2a2a",
+        "cache_hit": false
       },
       {
         "venue": "cdc",
-        "fingerprint": "44d84d7f70c347bb79e41e1b63f7317d7b676e3c23916d534fd29540a02938c0",
-        "cache_hit": true
+        "fingerprint": "d8b6a04040ab4377c65c5013062f1a4d5779652ebc141d499695f06549280774",
+        "cache_hit": false
       },
       {
         "venue": "cleo",
-        "fingerprint": "85307227017cb757a8b08cca1155050f6d5106d6acdb27c22763126e5fbdcb0d",
-        "cache_hit": true
+        "fingerprint": "69bc6a7706549f4e4bbb46d19dcdda4062b2183fac3af58a7dccc0830325cd63",
+        "cache_hit": false
       },
       {
         "venue": "cvpr",
-        "fingerprint": "e6427c89f2098e7da48afb26167a98523ff63744b9c711000f846f96d04de269",
-        "cache_hit": true
+        "fingerprint": "2edcd228ee453029b6c47cab07c2f355a83fc3971d1e6dccce12fe2fec51d280",
+        "cache_hit": false
       },
       {
         "venue": "dac",
-        "fingerprint": "ce1f2a70ad36b1ebdd6e18eb5c760b5f6e49bf6382e8e3f2e6b1b4d8d372596a",
-        "cache_hit": true
+        "fingerprint": "949a32f1885aa73ae1ab2ad25bae2b6ea0634e968a21002f972514c57447ff8d",
+        "cache_hit": false
       },
       {
         "venue": "ecce",
-        "fingerprint": "17cecd1f0c5efe28855cd8c5704d40065ce687f4e0d98309291862fdd04824b6",
-        "cache_hit": true
+        "fingerprint": "961c725ff39367d3c8c90eb27f0f686dffe3c85a002ccb6c85b4866cd1950f26",
+        "cache_hit": false
       },
       {
         "venue": "edl",
-        "fingerprint": "fa59786980180524ec0d2ab71042ea9f0f74e9438629f63d3e3b00866154f3c5",
-        "cache_hit": true
+        "fingerprint": "bc8602aa253b558d576ba9b753c3048c867c138c52ff7eb14eeec9859a609eb6",
+        "cache_hit": false
       },
       {
         "venue": "emsoft",
-        "fingerprint": "a203ecf7667b26ef19565dc67c76a41bebbd8ec0d6155d1adbb76b4c488930b1",
-        "cache_hit": true
+        "fingerprint": "1e6f7df782fdacc0657f851256a24e5c0f531c790f6b9d8e5dbb8319f67f2c62",
+        "cache_hit": false
       },
       {
         "venue": "hpca",
-        "fingerprint": "53f6429aa7add432ec08c0bc8c4e4b363ee5bc544dcfba46f3434277b443f637",
-        "cache_hit": true
+        "fingerprint": "2a322a04d7fe9eb7d284e4649e0d169bbcaa7e37f76b4d57ed84a7f1606338be",
+        "cache_hit": false
       },
       {
         "venue": "icassp",
-        "fingerprint": "640fef19c8496f244da3363fb9ef48c192ee0d81fff8d8950b2b8efe9b434882",
-        "cache_hit": true
+        "fingerprint": "2637a1a0f2a68cc40d6ddbe9ce1a664a01b654cc3522438440509e80a7cec4da",
+        "cache_hit": false
       },
       {
         "venue": "iccad",
-        "fingerprint": "b90062bfc9df71a270637f8f0a3704d4da06b72ecfe70fbcdf95533595d7d087",
-        "cache_hit": true
+        "fingerprint": "ad3f3c14ad801da7792569a6bc935b65a0cdedd209db3dee66e08511c9ee58fe",
+        "cache_hit": false
       },
       {
         "venue": "iccv",
-        "fingerprint": "e8cd163e1b7a8d66fd6785bbef451f40d1804e6eeaaff9fe95e743a767aea432",
-        "cache_hit": true
+        "fingerprint": "feadb5b9cb1d4266b7b44c3e65c396b2021aa68d9232f386c2737f48686f5468",
+        "cache_hit": false
       },
       {
         "venue": "iclr",
-        "fingerprint": "20f1d48c0d2b3f47f159ef9da1e8e106df3c7d58420e9a7dd0459cf71ba499a1",
-        "cache_hit": true
+        "fingerprint": "aac8d1e80259db5cdfd36716da8c861598ef63ca50631c8c6cf4d3157c716fa3",
+        "cache_hit": false
       },
       {
         "venue": "icml",
-        "fingerprint": "8102275974631b13375c8e5f19df1241de639ee991713a43a93562075f1596ed",
-        "cache_hit": true
+        "fingerprint": "5fb25ea9b183a888d671004fa8e5729577d04d342185f429668132d9e455644a",
+        "cache_hit": false
       },
       {
         "venue": "icra",
-        "fingerprint": "e7d7dc8e37eb8c0df7f29ce8e15a6db6db3a39d2f60d8c0e15941319d8b22f81",
-        "cache_hit": true
+        "fingerprint": "2c946b434aba7bd12e7a7535a08bbdb66c3cf24467b938b51705babaf401a98d",
+        "cache_hit": false
       },
       {
         "venue": "iedm",
-        "fingerprint": "95acb3069248eb7776ada0b667354dbcb81fa5267151cc92566a539b130fffcd",
-        "cache_hit": true
+        "fingerprint": "6bb6746454c7d3eafbeebfce234b7118031bf759170975c6640cfab749f99a8f",
+        "cache_hit": false
       },
       {
         "venue": "ieeemems",
-        "fingerprint": "612ee4dcbf210cffd0aac6ff6a8c9958618b5b2022917ea428ae46b3fc421426",
-        "cache_hit": true
+        "fingerprint": "b187d678ddd7bbd5cf54179ca5d07f0c463abc971fecdf65d6520e351498722e",
+        "cache_hit": false
       },
       {
         "venue": "ims",
-        "fingerprint": "5dc3158f2c80dd15405f4b94b8e932da64a90b6916cd0127df0550c36a4d6351",
-        "cache_hit": true
+        "fingerprint": "ae13db0b4d48a01ac133392152017f1190a7696982364978244ed8968d165406",
+        "cache_hit": false
       },
       {
         "venue": "infocom",
-        "fingerprint": "f44ae381a3efce531a9096efad670b95aef8a8a059289ccdfac28156e445cd9b",
-        "cache_hit": true
+        "fingerprint": "5ff8af324d9f753254709d0bb4895f74eff8438b1e65642f677bb5038bd5f5bd",
+        "cache_hit": false
       },
       {
         "venue": "interspeech",
-        "fingerprint": "ebb5f03aff33cca04c43c88dfe1d202463f411eec01658b0c09cafeceb9352f7",
-        "cache_hit": true
+        "fingerprint": "3b8f7fbb0825269dcde1e6fb48d8253b5b64ddb1624fa504e8a7a6f7b8e7bf11",
+        "cache_hit": false
       },
       {
         "venue": "isca",
-        "fingerprint": "d1efc9bf066a580b562723c08e12ad068dfa8754d2642cf89a8f6ec218fe59b8",
-        "cache_hit": true
+        "fingerprint": "ee174ee1067bbd061fd4713f6c630e30d844a54eccd79e91a2980ef443ee073c",
+        "cache_hit": false
       },
       {
         "venue": "isit",
-        "fingerprint": "b1db8b2aa8c6ca6e5f34f7f027972f11024dbc84d500fd698b28264d162d4dbc",
-        "cache_hit": true
+        "fingerprint": "020443de19ba94c7369213cda2f36049509f9e773fef14aa25c5550b204f29ae",
+        "cache_hit": false
       },
       {
         "venue": "isscc",
-        "fingerprint": "a48daca057d5f56bf9407884d138e1cf6a8b1e44eca899174d1bf671faec88b1",
-        "cache_hit": true
+        "fingerprint": "7b792f7b11de9cc51bc438a9424497714d23337e30c8f7567c8d452384b9c9f9",
+        "cache_hit": false
       },
       {
         "venue": "jlt",
-        "fingerprint": "2fcf64cfc3ae94e9d9694dec83f982f41172794e493d77ff0680dbad6a9fe1d1",
-        "cache_hit": true
+        "fingerprint": "326496feab098a4853382f4b4b43556024732e585e6b5e6278d60657e62bbf07",
+        "cache_hit": false
       },
       {
         "venue": "jsac",
-        "fingerprint": "a7a2cc3785d10b0977acc1e65cb209b8f71ab764bae27a6e4654ceae9d74bbef",
-        "cache_hit": true
+        "fingerprint": "2a1645f932fbe80dd599d5eb583338fe3b7e57f7b4bf3bf07ca3b188fb1fdb15",
+        "cache_hit": false
       },
       {
         "venue": "jssc",
-        "fingerprint": "e741ab4c70a960fb2bd6c599a08a0b3fcd561d1b86c0ac91421e56ad5fd718a6",
-        "cache_hit": true
+        "fingerprint": "da5314355831c1982da2ebd7eb4eef8ad675c387c31d1b279d4ea6d4779b15cb",
+        "cache_hit": false
       },
       {
         "venue": "jstsp",
-        "fingerprint": "cc1bb00390b78baa97da5a7c77c915501d2cfdc5dd5d06a9da1f84c08edf4571",
-        "cache_hit": true
+        "fingerprint": "c66e45d83a6af005ece53961722f8517c64bc3b5e7e4f06c86acfa8f749030ba",
+        "cache_hit": false
       },
       {
         "venue": "light-sa",
-        "fingerprint": "890972356b15b8ae1111905e01c85a9a9bf4e127d7bec2553bd6df65bf1602c2",
-        "cache_hit": true
+        "fingerprint": "e5bdad1d558222d1195c2f5ec9b0830e48923cdd9acba5c46f94f4b61af396bb",
+        "cache_hit": false
       },
       {
         "venue": "miccai",
-        "fingerprint": "82ed405bc1dae39a909827d500a7f31c875e2e02f98c14ea4c3f8ed5cbba57b5",
-        "cache_hit": true
+        "fingerprint": "cd4e6a7f129c42034477246fa92cdbd8838d7f03fe78528d4bf537b73313548d",
+        "cache_hit": false
       },
       {
         "venue": "micro",
-        "fingerprint": "66d3649a00b64b0eddc264cd4b9e775238106480abce2663db21eee41d2169ca",
-        "cache_hit": true
+        "fingerprint": "4606564a81dfdd7f19769ef5945e7f5c9f42977d8fcc2cb64187facd8c6ad3d6",
+        "cache_hit": false
       },
       {
         "venue": "mobicom",
-        "fingerprint": "dce1dee5e2b138eb74bc69d148f2b51d403e8036e008fc100ec2f88904a132d9",
-        "cache_hit": true
+        "fingerprint": "4a3be739cad14cb399fb25f5c57a239ae9f3476b1d7d767f5d567122aff514f8",
+        "cache_hit": false
       },
       {
         "venue": "nat-comms",
-        "fingerprint": "7a129e0eee09826f9b7c006d3f7bd488d6f19771afdd7984ca1750cbf14c8fd1",
-        "cache_hit": true
+        "fingerprint": "e463d302baae8359651cf459371b8a00a860cfed0b535a59ad5bbdc8afd67323",
+        "cache_hit": false
       },
       {
         "venue": "nat-electronics",
-        "fingerprint": "5c663cfc2879ec16ae17f232b0649c0e99ab4d39e8b673c20414f9f84e1fbed3",
-        "cache_hit": true
+        "fingerprint": "064eea4b3c5c8fb9971f3a9268f5963b40b986ca75b062864426f5b5cd7a88be",
+        "cache_hit": false
       },
       {
         "venue": "nat-photonics",
-        "fingerprint": "cfc455adcd81a3630a7eae928c66b59bc90db9201d244fb435e740e713efb5f8",
-        "cache_hit": true
+        "fingerprint": "425cdf3207591e891b2a3d18f711e52ff1e7850537cecdb5a0a4df0ff9d41e86",
+        "cache_hit": false
       },
       {
         "venue": "nat-phys",
-        "fingerprint": "595519d9dbbc912572884a03303fd64b85d00d0a1e5d2e58a5f5bbd00a3c41e6",
-        "cache_hit": true
+        "fingerprint": "31bd250080319672d2a99761d9967bc4c1a5549c75b0e982504e2952d6e57105",
+        "cache_hit": false
       },
       {
         "venue": "nature",
-        "fingerprint": "513f5620a03556ba95f8e6ead822a598c6224f4eb4830e96f21723b17bbb22c8",
-        "cache_hit": true
+        "fingerprint": "ac937a339d575bd21604b7514e53ae11c80943055da0bdfebc2b014d502d7057",
+        "cache_hit": false
       },
       {
         "venue": "neurips",
-        "fingerprint": "6169457f718ae6af6c17a661e12992bfee49495f3b85c421d79efd87c6bef043",
-        "cache_hit": true
+        "fingerprint": "bc1cc865243c654e00f900a2ef283c40a4a433ac50ff0c93bf20054a71d7a818",
+        "cache_hit": false
       },
       {
         "venue": "npjqi",
-        "fingerprint": "5d90cbfed73c5961352d27a083fe19ad86d91ee1b0f1c24b613dbb81c8a001a1",
-        "cache_hit": true
+        "fingerprint": "74df2566722cb7772b10143ca7101fc1b83116bed445e1a439629dcff1fe64a2",
+        "cache_hit": false
       },
       {
         "venue": "optica",
-        "fingerprint": "ff525ad97b9bb3a99507ed016535d812671d55dffc0abf645f0073ae2f9c941f",
-        "cache_hit": true
+        "fingerprint": "b370268136c05c7c980f3dd943ff31f5d2eb2448d6e155b9812f58e003571d1b",
+        "cache_hit": false
       },
       {
         "venue": "pnas",
-        "fingerprint": "fd82b71bc0362a06f87a3cbc38925cf4e3225d69949656abfa500aa171e01304",
-        "cache_hit": true
+        "fingerprint": "e6391e4dc54425de8a17be267676981e20619682ee65439fc28a646b26eb2c7e",
+        "cache_hit": false
       },
       {
         "venue": "prl",
-        "fingerprint": "f2bd9d5c1163f5ff3bf558e390779aba09371f282d53c4c1482f1c85cb2eb4cc",
-        "cache_hit": true
+        "fingerprint": "c46509a22e0ee7422f101c9db0e70e8b787904d031bedcc3fcde34a20e64bcc1",
+        "cache_hit": false
       },
       {
         "venue": "prx",
-        "fingerprint": "a72ea3510515bea6a7ccf2e1e05a820541e357835a3e85bad81ad2f2389ce8b4",
-        "cache_hit": true
+        "fingerprint": "c983a68f707074594edad1feea06ef2761695895db61c3833c8492242a034616",
+        "cache_hit": false
       },
       {
         "venue": "prxquantum",
-        "fingerprint": "9e5751d413b4d7e01d4ba1188daf94b8ffd5480e07b1b1a1a09acc9f4973f798",
-        "cache_hit": true
+        "fingerprint": "7db87dfceeccd690ee69c4ebc3bb1bd8717cede8dd802c2b45a920a99b0639d3",
+        "cache_hit": false
       },
       {
         "venue": "qst",
-        "fingerprint": "558c9719f7c4c37f8a9118ca51f1f1c208530a7cf23e721044158a52f125f463",
-        "cache_hit": true
+        "fingerprint": "c936ddccc3cb6d57c3163acb9d5888ee65d13ae4d1ec6981306c8bf0bfe34455",
+        "cache_hit": false
       },
       {
         "venue": "ral",
-        "fingerprint": "8e00962b99cbc490a51202c80a561824ce20c97d6eff430b34861a53a5eac562",
-        "cache_hit": true
+        "fingerprint": "d2fba27b0a3bbc9d65ed47bf724d741066d084490654a208c2ed664b57d1454a",
+        "cache_hit": false
       },
       {
         "venue": "rtas",
-        "fingerprint": "5ee4300976545ecf9fef0b987c33cdf58e9408c9505f5c5bf7dd0f5d9563c967",
-        "cache_hit": true
+        "fingerprint": "7a5929b957a18459013a41c8d32d97ac1611247dfdf389c2623d19e298c03dca",
+        "cache_hit": false
       },
       {
         "venue": "rtss",
-        "fingerprint": "583e950517ad9c9db3be30f901fa4f7bbbae2c27199f5257709d0e9a5d6ad45a",
-        "cache_hit": true
+        "fingerprint": "dbab820bf07bcf0ff8419d1553e380c9485ac37a640683c4a0c5c448ae0d36ad",
+        "cache_hit": false
       },
       {
         "venue": "sci-adv",
-        "fingerprint": "a5659c5e12413c2c12ab4a1d02d674fa39696910748a33514fead7198e9a1dee",
-        "cache_hit": true
+        "fingerprint": "46e3e77e67d9cd5cf49a015b862ba8b6c34207e0abc038873982f73f9dac4b11",
+        "cache_hit": false
       },
       {
         "venue": "science",
-        "fingerprint": "b73a584b13933db78d80eb0889c5afde3938e3d0cb60ee01c98468fcb3a2a3f3",
-        "cache_hit": true
+        "fingerprint": "04f351b53812227eb2ed68113e818314e6654d61ffdae27633bb38dd08745f6c",
+        "cache_hit": false
       },
       {
         "venue": "scirobotics",
-        "fingerprint": "18db155040ec917c9ebad37825ab03319d02e8d8832444d1d4c84dd798d0a889",
-        "cache_hit": true
+        "fingerprint": "fe01d15520b366891bcf6f7855c050b05ce65de1c32668aed426a19bce4e9ed2",
+        "cache_hit": false
       },
       {
         "venue": "sigcomm",
-        "fingerprint": "15223604b43a39bf37ede8628ec970c79fcefc8e5af5a430175a5c0e4c2be18a",
-        "cache_hit": true
+        "fingerprint": "16dda01e4312b21dfcd5232a60fb114689d64a663b307603badd86bd4f6b0ef3",
+        "cache_hit": false
       },
       {
         "venue": "tac",
-        "fingerprint": "aa08fa7e8381d02e8b13bae80afb61b31d34b1c19b4737b39ea3a5809bc027ae",
-        "cache_hit": true
+        "fingerprint": "9fe86dc793e97b732115ebb1f23a36276e347c19d0eb93cb7730c839ffac4aa3",
+        "cache_hit": false
       },
       {
         "venue": "tap",
-        "fingerprint": "97d5a2c7532412b9883a75915c854ef6b928d8c1c5a5dee4d5f06c6d8a7b1c88",
-        "cache_hit": true
+        "fingerprint": "ad5eeca3627fc6b8e2be1c15e92e951668bacd68354eb3dc4236bd46d5981d4c",
+        "cache_hit": false
       },
       {
         "venue": "tbme",
-        "fingerprint": "a1f6538876cfe90d4a17ec02927c30be06fb9781807e630d846dde2f93ed6ee0",
-        "cache_hit": true
+        "fingerprint": "5a21af66da82790e97d8b6c1c69118b740027e653115d9cf3ccd32fcf483ad0a",
+        "cache_hit": false
       },
       {
         "venue": "tcad",
-        "fingerprint": "29b1df47426c683b13a34a7f20ca8e499f97fdb122a76498c925848859004faf",
-        "cache_hit": true
+        "fingerprint": "e5946c9d333b2a84dea3aa50a5b6829ba95a22978315db39e2262be46eadd586",
+        "cache_hit": false
       },
       {
         "venue": "tcom",
-        "fingerprint": "00cb788d6ffd477178860b2383179326a0fd300d251651378822a03f3c4fa999",
-        "cache_hit": true
+        "fingerprint": "dccc54567a72e7195e7517a9c7d32756343b17af9c4908fd86cb536fd69f5326",
+        "cache_hit": false
       },
       {
         "venue": "tecs",
-        "fingerprint": "12c9f7bc8f4e666e622068fe170c917602fcaad69606c81008b8eb11083ca5e9",
-        "cache_hit": true
+        "fingerprint": "698ab6696abebc46b37ed77147b46536444237f011521ecd8ef9620cad29103c",
+        "cache_hit": false
       },
       {
         "venue": "ted",
-        "fingerprint": "5e72d975249458f56111be87c2639c0161aa3959cedba88b3b82b7d7078176c2",
-        "cache_hit": true
+        "fingerprint": "b73d53f085cea78f7de0c3c1f14e2aba5533196b4d96a6bc7f673139467b2c33",
+        "cache_hit": false
       },
       {
         "venue": "tip",
-        "fingerprint": "bf9a385a72544ef3a74c8fd9a2c0eb1029b547a86b94ebe2e03f67d223d6f76d",
-        "cache_hit": true
+        "fingerprint": "a0728d07723aaadc8d4a5a1501d42b3d8863bc7da1b993028681b9c1c401675b",
+        "cache_hit": false
       },
       {
         "venue": "tit",
-        "fingerprint": "53df892387fe6855d3860b5daed63b3ee67fb457c33633da05660fc01756b9ae",
-        "cache_hit": true
+        "fingerprint": "c2215c9a8468d5600a4e43843b39a6cdbf6a7fb8d7afe92a3bd3e4896cc0bb21",
+        "cache_hit": false
       },
       {
         "venue": "tmtt",
-        "fingerprint": "a6d58b6bf64642089c204ffb3dc25f2c621b8f59f1a3ba3b8e48b1392f852339",
-        "cache_hit": true
+        "fingerprint": "39fa2c345331b18e649c5f036ebf0b1b60b724928b3fcd353f59a1aada428ab3",
+        "cache_hit": false
       },
       {
         "venue": "ton",
-        "fingerprint": "6a7b874c7b9c78ea884bfb6cae81b633dc7122f2eea33f90e5d675c88d4ae1f8",
-        "cache_hit": true
+        "fingerprint": "70b7c6f4de6b291fefc072a6c64d6491508b3b8c03dabf0c8bdbcc39f68c37a4",
+        "cache_hit": false
       },
       {
         "venue": "tpami",
-        "fingerprint": "c734645c6cdac2cc5add135d739e60aca865da2769c91659b9f15ff2bfda8394",
-        "cache_hit": true
+        "fingerprint": "916f89a2c78b872d7374e919dbc7c7070f77444abe690f1c29775feb54e441b6",
+        "cache_hit": false
       },
       {
         "venue": "tpel",
-        "fingerprint": "16770fe3b67d148f5da7062484acfe984968e798aafbb06a5432e2ee16c78407",
-        "cache_hit": true
+        "fingerprint": "9d10264a63adef8c1602a18ff5a6a7167de7b6ed22e67aa4ac8c83f336383f0f",
+        "cache_hit": false
       },
       {
         "venue": "tpwrs",
-        "fingerprint": "7ed7da87a904442872de22142b24058120e6d12c3d48641ff6adf1aedc19399d",
-        "cache_hit": true
+        "fingerprint": "599d2cf8f09e5f665e28a571f137671da6a673979badeaab6b0bcea0627cae55",
+        "cache_hit": false
       },
       {
         "venue": "transducers",
-        "fingerprint": "abcdca41e1b3a69d512cc92e414edfd18cde7d309aeb4a1b9c95014b3998f56c",
-        "cache_hit": true
+        "fingerprint": "4bae2ad094418de86f5e802a80db703d0bbbebc8df1f2090a1a630b7e0f70c33",
+        "cache_hit": false
       },
       {
         "venue": "tro",
-        "fingerprint": "674d2da068a3eb7b486b5a2663890208b65f8a5dc5b8970442446f84b8bb7cd4",
-        "cache_hit": true
+        "fingerprint": "36803b2a4d257441bde0c4301cafe493f5ec2cfa369f0dcabb808803b3698dd6",
+        "cache_hit": false
       },
       {
         "venue": "tsp",
-        "fingerprint": "21bcf1f2c97ecc6037fef5fcf27367382c5b634b4fe0c45ff76ffae59f00452e",
-        "cache_hit": true
+        "fingerprint": "5c184f8e40df0932c89aa4ca4a395a683c034e049071e384fa8fecc34da63ca7",
+        "cache_hit": false
       },
       {
         "venue": "twc",
-        "fingerprint": "687bc692f81462739e0b8bcee23bf0f018382142545c8665b004e90cbe2fd3d9",
-        "cache_hit": true
+        "fingerprint": "402d510058137bcbeee6297a2e19e57daac7f5b8d2419d3d412975b37345a405",
+        "cache_hit": false
       },
       {
         "venue": "vlsi-circuits",
-        "fingerprint": "c59cecced25cbca818c20fba3e03bc5bf4212877eae7d5bcb4404d6d9ae6e502",
-        "cache_hit": true
+        "fingerprint": "8924dc8c1fff01e146664a7a1843dcb1f09393f0d5ddcd126b08ec6e97fd2dd4",
+        "cache_hit": false
       }
     ],
     "runtime": {
       "version": "3.12.16 (main, Dec 15 2026, 20:41:48) [Clang 23.1.3 ]",
       "gil_disabled": false
     },
-    "fingerprint": "e103bcbf7268802497a999735eafe65c145c4ae4b489c4b7519e9627d4690b67",
+    "fingerprint": "28d92e0a7481ac61869629ac4ad98831f4adcc65f3722d781c693f840f53812c",
     "table_cache_hit": false,
-    "aggregation_seconds": 12.474900700035505,
+    "aggregation_seconds": 31.214167656027712,
     "metrics": {
       "works": 882515,
       "authorships": 5354527,
@@ -401,15 +402,15 @@
     }
   },
   "latest_complete_year": 2025,
-  "latest_complete_year_meaning": "Last completed calendar year; publisher coverage may still be incomplete.",
+  "latest_complete_year_meaning": "Last year of the default window; later years are partial. Publisher coverage may still be incomplete.",
   "default_start_year": 2016,
   "default_end_year": 2025,
   "methodology": "Equal 1/N author credit, split between the unique credited institutions (education) each author lists; geometric mean of 1+area counts minus 1. Reviewed umbrella decisions apply within their dated intervals.",
   "input_hashes": {
     "registry": "105438d816d62b32dc70a78cf55a0ac7dc15f590d0594717894ca28a696c7a0f",
-    "affiliation_map": "72c3106acb59cf884da2cb64b5700f5ea4f265ffa52bfb702bcff1bd95cfef30",
+    "affiliation_map": "22b3a1c03d5b0068f507e6e409067989702df23643e9537d9db3140c291ec27a",
     "institution_aliases": "0af04d0b782c479ddb6f6fe8ede7034ec077945c987ada72062069c1e5072421",
-    "excluded_works": "6a4deb96e7c769a6a23a0f77ed0b8c9ef619b9d0e459d84f2e86e21bb96a11fd",
+    "excluded_works": "e13c905b8e56c935a6538bb64cac7938c6cd232110b605a478c62dd531b5db00",
     "institution_metadata_overrides": "c5c8f89738490e009000621fc0071e0e2f5d95d868ae83435b86862351847aaa",
     "institution_metadata_corrections": "d4f001906f1fbf4ad2a4399a17a165ba2024b752a64679182ac06c29303ebb50",
     "institution_metadata_snapshot": "31eb5f1a179964306ab85233df1e59f49c62b795cec9b30a1de7c01c8cc4edb3",
@@ -2777,6 +2778,12 @@
         "sha256": "ed533e43c5fadd0bcc8c934bb9b283e9020c04cea2096949899bc40ed6b7cd93"
       },
       {
+        "venue": "aa",
+        "year": "2026",
+        "bytes": 48902454,
+        "sha256": "aecbc9f11e6617686749789d19fae158a3c7decc137383462a823a23e7f55e65"
+      },
+      {
         "venue": "aj",
         "year": "2005",
         "bytes": 1067398,
@@ -2901,6 +2908,12 @@
         "year": "2025",
         "bytes": 3537137,
         "sha256": "81e21cb2db5002a0fdf9259e6f7a7b52138a37acfa2f037ac54d7a2b61ba21f5"
+      },
+      {
+        "venue": "aj",
+        "year": "2026",
+        "bytes": 4823743,
+        "sha256": "70fb5cd8fcc24e7e843e075577120c780885f9ff3b354a51fa2659e32e8ead5a"
       },
       {
         "venue": "apj",
@@ -3029,6 +3042,12 @@
         "sha256": "b499fad28a880c623a448d716e0dc5b482db4c1fd69ef74b2a72d920e57c3f9a"
       },
       {
+        "venue": "apj",
+        "year": "2026",
+        "bytes": 29809857,
+        "sha256": "86f093e5570b6799ce48d6fcda6f18e5424ae11fd2476199983500802e3e31f8"
+      },
+      {
         "venue": "apjl",
         "year": "2005",
         "bytes": 0,
@@ -3155,6 +3174,12 @@
         "sha256": "e0149e1355a823230bbb2f32c0e3e276e27126b2d0a41b63412d92f0343de0c4"
       },
       {
+        "venue": "apjl",
+        "year": "2026",
+        "bytes": 12209883,
+        "sha256": "1c0ba0419bf2b744a0117e484d2b38e7ce27768d45fa4182efc52a8d269e1e77"
+      },
+      {
         "venue": "apjs",
         "year": "2005",
         "bytes": 323007,
@@ -3279,6 +3304,12 @@
         "year": "2025",
         "bytes": 2091969,
         "sha256": "5c33727bfad1a003d1124168b198b5a28ed8a6aadf25a76335ca073ae6002ee4"
+      },
+      {
+        "venue": "apjs",
+        "year": "2026",
+        "bytes": 3412029,
+        "sha256": "8552a2087b1cbed485ab3086c5cd368cf31ad4fd240aac29a25360b219f966ad"
       },
       {
         "venue": "areps",
@@ -4035,6 +4066,12 @@
         "year": "2025",
         "bytes": 983383,
         "sha256": "16746f8f5bdcd11ddee768f1e1d65e7191b848dd3b4e7b73db188105aeeafce0"
+      },
+      {
+        "venue": "cryosphere",
+        "year": "2026",
+        "bytes": 1642580,
+        "sha256": "dc38c939715899eeff21825ea0da6cf872d0ba48997a6ed0e68611a4753c5e63"
       },
       {
         "venue": "cvpr",
@@ -4805,6 +4842,12 @@
         "sha256": "8cb94c5d126bc7d0bf0b3c7000dc29e128ed8dc657ff595acddf40087a6e1ed8"
       },
       {
+        "venue": "epsl",
+        "year": "2026",
+        "bytes": 2394684,
+        "sha256": "ffb56323bb36485ef966ce0e261855fcf94a848f60f5218aa4156d0b7a48c2da"
+      },
+      {
         "venue": "esr",
         "year": "2005",
         "bytes": 57237,
@@ -5003,6 +5046,12 @@
         "sha256": "bd6d14d97e1f21689e617d18d422c75bb218104a86a1e32c4ca0c1d0fc77f822"
       },
       {
+        "venue": "ess",
+        "year": "2026",
+        "bytes": 1207483,
+        "sha256": "6ceaf83b1dff3bc079f78f8dcc6b499cb5c57980ec0fe5e3584534da242e3d17"
+      },
+      {
         "venue": "geology",
         "year": "2005",
         "bytes": 440025,
@@ -5129,6 +5178,12 @@
         "sha256": "4477b142e7715824bcca643fbe608189766013d08e3aa3cec3f9ed8d19816faa"
       },
       {
+        "venue": "geology",
+        "year": "2026",
+        "bytes": 1058507,
+        "sha256": "691467fd9db9b46533f19e584ce7990e71d66ecf0012df90104dc3d0e7108711"
+      },
+      {
         "venue": "geoscience-frontiers",
         "year": "2010",
         "bytes": 31268,
@@ -5223,6 +5278,12 @@
         "year": "2025",
         "bytes": 462708,
         "sha256": "562dd288452db4b4daa73f2b5cc4ea1262d56aae230271e98d6cd79a2177cfaf"
+      },
+      {
+        "venue": "geoscience-frontiers",
+        "year": "2026",
+        "bytes": 969147,
+        "sha256": "9bed86184c8eea678370175089d12526b198382c0857b3ad7aa8952080630ba8"
       },
       {
         "venue": "gsa-bulletin",
@@ -5349,6 +5410,12 @@
         "year": "2025",
         "bytes": 908139,
         "sha256": "c3f2231e403ab5f072ec95d7df91e0dfa95c6dc30e19d357cf0912543d70459f"
+      },
+      {
+        "venue": "gsa-bulletin",
+        "year": "2026",
+        "bytes": 1869757,
+        "sha256": "06690913255f9c83bd88ba37f24194887e655521344c9e35c84ae810e0c2e8b6"
       },
       {
         "venue": "hpca",
@@ -5607,6 +5674,12 @@
         "year": "2025",
         "bytes": 881219,
         "sha256": "bf74525f6acd61b8df04c2b8496ac9964537858635ce19d37aebfc98b7de943d"
+      },
+      {
+        "venue": "icarus",
+        "year": "2026",
+        "bytes": 1550117,
+        "sha256": "fc97a29600ea459ff2331b03348fe786c0225e0fbd80c9a6c4fade37fa59f4bc"
       },
       {
         "venue": "icassp",
@@ -7625,6 +7698,12 @@
         "sha256": "f88bdce11488df15197673df756cc8ff704c9ad2063fcafed2238bb585f3929c"
       },
       {
+        "venue": "jglac",
+        "year": "2026",
+        "bytes": 402479,
+        "sha256": "0e26ae34f821668f71c4b870c2068959d98bf64056f811461428690713c9fd71"
+      },
+      {
         "venue": "jgr-atmospheres",
         "year": "2005",
         "bytes": 3668217,
@@ -7749,6 +7828,12 @@
         "year": "2025",
         "bytes": 2893783,
         "sha256": "656712fdf4d5bc8e8161344935f30c7f8a79057547cf3c824482b6bea4a4435c"
+      },
+      {
+        "venue": "jgr-atmospheres",
+        "year": "2026",
+        "bytes": 5070899,
+        "sha256": "70153a3f99868b02d8d3fa89da67a633aacb5d490ee9b9b905cbad8dc6fb3db7"
       },
       {
         "venue": "jgr-oceans",
@@ -7877,6 +7962,12 @@
         "sha256": "2cd74443606f1d577e35d55b8807072b2b416ac13058209b6e5c719980d512c9"
       },
       {
+        "venue": "jgr-oceans",
+        "year": "2026",
+        "bytes": 2204752,
+        "sha256": "2b8775ac1caf2615e5fb1654e7e1ec3ed148ffd3199a0352ebeebc32acaad4ec"
+      },
+      {
         "venue": "jgr-planets",
         "year": "2005",
         "bytes": 0,
@@ -8003,6 +8094,12 @@
         "sha256": "2ce38f390929cd63559a7d633ed9ff38517724357920e591edc8653973dcdd43"
       },
       {
+        "venue": "jgr-planets",
+        "year": "2026",
+        "bytes": 1952929,
+        "sha256": "a78a9c83b86f6391aa076cac770375ddaa74db16311485ffea0b89f6e5242bb8"
+      },
+      {
         "venue": "jgr-solid-earth",
         "year": "2005",
         "bytes": 0,
@@ -8127,6 +8224,12 @@
         "year": "2025",
         "bytes": 1526833,
         "sha256": "66d71e80ef30dc75a44c8a2e1010ff0210dcbe8ef286af962738737587bb1daf"
+      },
+      {
+        "venue": "jgr-solid-earth",
+        "year": "2026",
+        "bytes": 2261549,
+        "sha256": "e192309796250b1688f682ee7f5cc570cf7c2fd46ac838c9a5816544dc0928a2"
       },
       {
         "venue": "jlt",
@@ -8855,6 +8958,12 @@
         "sha256": "988580839990ede2510dcd371ccc7a4781dc315f0084af478fc083e2e86bdf59"
       },
       {
+        "venue": "maps",
+        "year": "2026",
+        "bytes": 750912,
+        "sha256": "7b55981c955bc18d6cee718aef2e6c8b92757ffde41e27ac17ab8d61fa231739"
+      },
+      {
         "venue": "miccai",
         "year": "2005",
         "bytes": 648134,
@@ -9233,6 +9342,12 @@
         "sha256": "75e81882cfef99957c9204fce338ceb5b09059ec94618bd66a86bada6861d7c6"
       },
       {
+        "venue": "mnras",
+        "year": "2026",
+        "bytes": 13075493,
+        "sha256": "67d98f76b8a66122e5b935cbd74c9c12ddec061d502d736348981ceba9733fbb"
+      },
+      {
         "venue": "mobicom",
         "year": "2005",
         "bytes": 18744,
@@ -9411,6 +9526,12 @@
         "year": "2025",
         "bytes": 1550427,
         "sha256": "c7f7f184da7081776fae506f6e55334133e94b59fd6a16ba6c715b0349e7cc45"
+      },
+      {
+        "venue": "nat-astro",
+        "year": "2026",
+        "bytes": 2177073,
+        "sha256": "f7f9b069f0eb4435d1bc083c17bd0ba119b720a03a04c02270fdbd8f3d3fdd13"
       },
       {
         "venue": "nat-comms",
@@ -9681,6 +9802,12 @@
         "year": "2025",
         "bytes": 828142,
         "sha256": "9ecc5fdf02cc7d9dab177135cdc3fedc694da4586d4df59c186d366d81155c8f"
+      },
+      {
+        "venue": "nat-geo",
+        "year": "2026",
+        "bytes": 1377185,
+        "sha256": "a7a7e07630e1fc8b96f8012bfcaba099f8b9bff4f8c06dcaa1f745fb9e89d8d0"
       },
       {
         "venue": "nat-photonics",
@@ -10697,6 +10824,12 @@
         "sha256": "f7072ab5f58fbc74a6766d6bee5e73998706dd1e1b41c4466de32ea44e45c18e"
       },
       {
+        "venue": "precambrian-res",
+        "year": "2026",
+        "bytes": 990558,
+        "sha256": "8af2800ed601451a6317425ad839140dca1bd81d8aa36482fea085969d67e051"
+      },
+      {
         "venue": "prl",
         "year": "2005",
         "bytes": 16629941,
@@ -11015,6 +11148,12 @@
         "sha256": "4c728643be41c473c392804a35f57906a407e3e8d5d41e319e5aa7891e58776e"
       },
       {
+        "venue": "psj",
+        "year": "2026",
+        "bytes": 1079228,
+        "sha256": "84303474653797b3e0536da092c5fc65963c86dde86f50a0431bf2659fe38942"
+      },
+      {
         "venue": "qsr",
         "year": "2005",
         "bytes": 310391,
@@ -11139,6 +11278,12 @@
         "year": "2025",
         "bytes": 1520900,
         "sha256": "24cd8405f757296a3eebdec02988599464016fdb8be266a39af00eb3c7857ab9"
+      },
+      {
+        "venue": "qsr",
+        "year": "2026",
+        "bytes": 2401863,
+        "sha256": "9aa9af84f439a7cec53d88e0701445b99b40b55c86a0a1c1749961a2a403a821"
       },
       {
         "venue": "qst",
@@ -11855,6 +12000,12 @@
         "sha256": "9e50c5a72a87cde5266a3ca1d83e4de506f65fdefbed1aac40dc5d9404f39504"
       },
       {
+        "venue": "science-astro",
+        "year": "2026",
+        "bytes": 292928,
+        "sha256": "4c2f9664f2328903974d5d0792bb5f3e2aaec6755a9606b5f7a3f369607ae172"
+      },
+      {
         "venue": "scirobotics",
         "year": "2016",
         "bytes": 14220,
@@ -12149,6 +12300,12 @@
         "sha256": "64a586bd190dffa3fde6513894935c4cb5808397f199bf7c4b986607f18f9e3b"
       },
       {
+        "venue": "solid-earth",
+        "year": "2026",
+        "bytes": 270467,
+        "sha256": "2633b1c5ae2ae5a917702d3cb5c70c249e2a2e815ff1243a5289952c7b8b4f0d"
+      },
+      {
         "venue": "ssr",
         "year": "2005",
         "bytes": 200082,
@@ -12273,6 +12430,12 @@
         "year": "2025",
         "bytes": 878143,
         "sha256": "62402617556979b8cef5f06ed6f9f4743b7a89975eabb63a512dfa7350cf5699"
+      },
+      {
+        "venue": "ssr",
+        "year": "2026",
+        "bytes": 1041250,
+        "sha256": "3161a8d0dcff2cd470112db09d3febedf8d1358feb98810745588686b22a30aa"
       },
       {
         "venue": "tac",

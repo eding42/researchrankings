@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "global": {
-    "coverage_pct": 94.88,
-    "purity_pct": 56.18,
-    "resolution_pct": 0.0
+    "coverage_pct": 95.03,
+    "purity_pct": 56.51,
+    "resolution_pct": 0.09
   },
   "venue_years": {
     "bioinformatics/2005": {
@@ -111,6 +111,11 @@
       "purity_pct": 52.5,
       "resolution_pct": 0.0
     },
+    "bioinformatics/2026": {
+      "coverage_pct": 88.07,
+      "purity_pct": 64.02,
+      "resolution_pct": 0.94
+    },
     "cancer-cell/2005": {
       "coverage_pct": 99.89,
       "purity_pct": 64.79,
@@ -214,6 +219,11 @@
     "cancer-cell/2025": {
       "coverage_pct": 63.2,
       "purity_pct": 39.69,
+      "resolution_pct": 0.0
+    },
+    "cancer-cell/2026": {
+      "coverage_pct": 93.44,
+      "purity_pct": 52.49,
       "resolution_pct": 0.0
     },
     "cell/2005": {
@@ -321,6 +331,11 @@
       "purity_pct": 52.05,
       "resolution_pct": 0.0
     },
+    "cell/2026": {
+      "coverage_pct": 90.79,
+      "purity_pct": 56.04,
+      "resolution_pct": 1.67
+    },
     "cell-host-microbe/2005": {
       "coverage_pct": 0.0,
       "purity_pct": null,
@@ -425,6 +440,11 @@
       "coverage_pct": 87.69,
       "purity_pct": 62.53,
       "resolution_pct": 0.0
+    },
+    "cell-host-microbe/2026": {
+      "coverage_pct": 97.96,
+      "purity_pct": 65.77,
+      "resolution_pct": 7.69
     },
     "cell-metab/2005": {
       "coverage_pct": 99.83,
@@ -531,6 +551,11 @@
       "purity_pct": 58.25,
       "resolution_pct": 0.0
     },
+    "cell-metab/2026": {
+      "coverage_pct": 95.96,
+      "purity_pct": 60.85,
+      "resolution_pct": 2.22
+    },
     "cell-systems/2005": {
       "coverage_pct": 0.0,
       "purity_pct": null,
@@ -634,6 +659,11 @@
     "cell-systems/2025": {
       "coverage_pct": 95.66,
       "purity_pct": 60.2,
+      "resolution_pct": 0.0
+    },
+    "cell-systems/2026": {
+      "coverage_pct": 95.47,
+      "purity_pct": 61.33,
       "resolution_pct": 0.0
     },
     "dev-cell/2005": {
@@ -741,6 +771,11 @@
       "purity_pct": 56.22,
       "resolution_pct": 0.0
     },
+    "dev-cell/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 60.44,
+      "resolution_pct": 0.0
+    },
     "embo-j/2005": {
       "coverage_pct": 99.33,
       "purity_pct": 61.56,
@@ -844,6 +879,11 @@
     "embo-j/2025": {
       "coverage_pct": 100.0,
       "purity_pct": 66.71,
+      "resolution_pct": 0.0
+    },
+    "embo-j/2026": {
+      "coverage_pct": 99.72,
+      "purity_pct": 57.46,
       "resolution_pct": 0.0
     },
     "genome-bio/2005": {
@@ -951,6 +991,11 @@
       "purity_pct": 55.65,
       "resolution_pct": 0.0
     },
+    "genome-bio/2026": {
+      "coverage_pct": 91.25,
+      "purity_pct": 59.08,
+      "resolution_pct": 0.0
+    },
     "genome-res/2005": {
       "coverage_pct": 91.31,
       "purity_pct": 52.63,
@@ -1054,6 +1099,11 @@
     "genome-res/2025": {
       "coverage_pct": 95.75,
       "purity_pct": 67.37,
+      "resolution_pct": 0.0
+    },
+    "genome-res/2026": {
+      "coverage_pct": 97.39,
+      "purity_pct": 69.96,
       "resolution_pct": 0.0
     },
     "immunity/2005": {
@@ -1161,6 +1211,11 @@
       "purity_pct": 55.3,
       "resolution_pct": 0.0
     },
+    "immunity/2026": {
+      "coverage_pct": 94.06,
+      "purity_pct": 56.99,
+      "resolution_pct": 0.0
+    },
     "jcb/2005": {
       "coverage_pct": 99.26,
       "purity_pct": 56.04,
@@ -1265,6 +1320,11 @@
       "coverage_pct": 99.95,
       "purity_pct": 67.87,
       "resolution_pct": 0.0
+    },
+    "jcb/2026": {
+      "coverage_pct": 99.87,
+      "purity_pct": 61.3,
+      "resolution_pct": 25.0
     },
     "jci/2005": {
       "coverage_pct": 70.65,
@@ -1371,6 +1431,11 @@
       "purity_pct": 59.79,
       "resolution_pct": 0.0
     },
+    "jci/2026": {
+      "coverage_pct": 98.1,
+      "purity_pct": 53.55,
+      "resolution_pct": 1.65
+    },
     "jem/2005": {
       "coverage_pct": 98.74,
       "purity_pct": 57.74,
@@ -1474,6 +1539,11 @@
     "jem/2025": {
       "coverage_pct": 93.25,
       "purity_pct": 56.24,
+      "resolution_pct": 0.0
+    },
+    "jem/2026": {
+      "coverage_pct": 98.48,
+      "purity_pct": 54.59,
       "resolution_pct": 0.0
     },
     "mol-cell/2005": {
@@ -1581,6 +1651,11 @@
       "purity_pct": 60.39,
       "resolution_pct": 0.0
     },
+    "mol-cell/2026": {
+      "coverage_pct": 98.57,
+      "purity_pct": 63.92,
+      "resolution_pct": 13.33
+    },
     "nar/2005": {
       "coverage_pct": 36.52,
       "purity_pct": 22.81,
@@ -1684,6 +1759,11 @@
     "nar/2025": {
       "coverage_pct": 96.74,
       "purity_pct": 62.4,
+      "resolution_pct": 0.0
+    },
+    "nar/2026": {
+      "coverage_pct": 96.26,
+      "purity_pct": 62.64,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2005": {
@@ -1791,6 +1871,11 @@
       "purity_pct": 59.66,
       "resolution_pct": 0.0
     },
+    "nat-biomed-eng/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 67.15,
+      "resolution_pct": 0.0
+    },
     "nat-biotech/2005": {
       "coverage_pct": 99.08,
       "purity_pct": 52.92,
@@ -1896,6 +1981,11 @@
       "purity_pct": 56.8,
       "resolution_pct": 0.0
     },
+    "nat-biotech/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 59.49,
+      "resolution_pct": 1.09
+    },
     "nat-cell-bio/2005": {
       "coverage_pct": 97.63,
       "purity_pct": 58.88,
@@ -1999,6 +2089,11 @@
     "nat-cell-bio/2025": {
       "coverage_pct": 99.91,
       "purity_pct": 56.99,
+      "resolution_pct": 0.0
+    },
+    "nat-cell-bio/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 60.13,
       "resolution_pct": 0.0
     },
     "nat-ecol-evol/2005": {
@@ -2106,6 +2201,11 @@
       "purity_pct": 65.58,
       "resolution_pct": 0.0
     },
+    "nat-ecol-evol/2026": {
+      "coverage_pct": 99.91,
+      "purity_pct": 65.4,
+      "resolution_pct": 0.0
+    },
     "nat-genetics/2005": {
       "coverage_pct": 98.03,
       "purity_pct": 59.87,
@@ -2209,6 +2309,11 @@
     "nat-genetics/2025": {
       "coverage_pct": 99.46,
       "purity_pct": 53.69,
+      "resolution_pct": 0.0
+    },
+    "nat-genetics/2026": {
+      "coverage_pct": 99.89,
+      "purity_pct": 55.79,
       "resolution_pct": 0.0
     },
     "nat-immunol/2005": {
@@ -2316,6 +2421,11 @@
       "purity_pct": 50.5,
       "resolution_pct": 0.0
     },
+    "nat-immunol/2026": {
+      "coverage_pct": 99.81,
+      "purity_pct": 57.62,
+      "resolution_pct": 6.48
+    },
     "nat-metab/2005": {
       "coverage_pct": 0.0,
       "purity_pct": null,
@@ -2419,6 +2529,11 @@
     "nat-metab/2025": {
       "coverage_pct": 99.96,
       "purity_pct": 60.94,
+      "resolution_pct": 0.0
+    },
+    "nat-metab/2026": {
+      "coverage_pct": 99.78,
+      "purity_pct": 63.91,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2005": {
@@ -2526,6 +2641,11 @@
       "purity_pct": 63.18,
       "resolution_pct": 0.0
     },
+    "nat-microbiol/2026": {
+      "coverage_pct": 99.94,
+      "purity_pct": 50.63,
+      "resolution_pct": 0.0
+    },
     "nat-neurosci/2005": {
       "coverage_pct": 99.31,
       "purity_pct": 64.49,
@@ -2631,6 +2751,11 @@
       "purity_pct": 61.84,
       "resolution_pct": 0.0
     },
+    "nat-neurosci/2026": {
+      "coverage_pct": 99.91,
+      "purity_pct": 61.62,
+      "resolution_pct": 11.11
+    },
     "nat-plants/2005": {
       "coverage_pct": 0.0,
       "purity_pct": null,
@@ -2734,6 +2859,11 @@
     "nat-plants/2025": {
       "coverage_pct": 99.44,
       "purity_pct": 59.38,
+      "resolution_pct": 0.0
+    },
+    "nat-plants/2026": {
+      "coverage_pct": 99.38,
+      "purity_pct": 60.69,
       "resolution_pct": 0.0
     },
     "nature/2005": {
@@ -2841,6 +2971,11 @@
       "purity_pct": 56.6,
       "resolution_pct": 0.0
     },
+    "nature/2026": {
+      "coverage_pct": 98.34,
+      "purity_pct": 60.29,
+      "resolution_pct": 0.51
+    },
     "neuron/2005": {
       "coverage_pct": 99.6,
       "purity_pct": 74.06,
@@ -2946,6 +3081,11 @@
       "purity_pct": 50.69,
       "resolution_pct": 0.0
     },
+    "neuron/2026": {
+      "coverage_pct": 99.2,
+      "purity_pct": 62.62,
+      "resolution_pct": 2.63
+    },
     "nsmb/2005": {
       "coverage_pct": 98.24,
       "purity_pct": 63.92,
@@ -3049,6 +3189,11 @@
     "nsmb/2025": {
       "coverage_pct": 99.9,
       "purity_pct": 61.36,
+      "resolution_pct": 0.0
+    },
+    "nsmb/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 60.35,
       "resolution_pct": 0.0
     },
     "plant-cell/2005": {
@@ -3156,6 +3301,11 @@
       "purity_pct": 70.1,
       "resolution_pct": 0.0
     },
+    "plant-cell/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 66.94,
+      "resolution_pct": 0.0
+    },
     "plos-comp-bio/2005": {
       "coverage_pct": 84.72,
       "purity_pct": 60.36,
@@ -3259,6 +3409,11 @@
     "plos-comp-bio/2025": {
       "coverage_pct": 99.74,
       "purity_pct": 70.39,
+      "resolution_pct": 0.0
+    },
+    "plos-comp-bio/2026": {
+      "coverage_pct": 99.9,
+      "purity_pct": 73.07,
       "resolution_pct": 0.0
     },
     "pnas/2005": {
@@ -3366,6 +3521,11 @@
       "purity_pct": 62.67,
       "resolution_pct": 0.34
     },
+    "pnas/2026": {
+      "coverage_pct": 98.46,
+      "purity_pct": 65.97,
+      "resolution_pct": 1.37
+    },
     "sci-immunol/2005": {
       "coverage_pct": 0.0,
       "purity_pct": null,
@@ -3469,6 +3629,11 @@
     "sci-immunol/2025": {
       "coverage_pct": 98.12,
       "purity_pct": 59.97,
+      "resolution_pct": 0.0
+    },
+    "sci-immunol/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 61.06,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2005": {
@@ -3576,6 +3741,11 @@
       "purity_pct": 58.31,
       "resolution_pct": 0.0
     },
+    "sci-transl-med/2026": {
+      "coverage_pct": 85.74,
+      "purity_pct": 51.7,
+      "resolution_pct": 2.0
+    },
     "science/2005": {
       "coverage_pct": 92.65,
       "purity_pct": 38.32,
@@ -3681,6 +3851,11 @@
       "purity_pct": 60.55,
       "resolution_pct": 0.0
     },
+    "science/2026": {
+      "coverage_pct": 97.91,
+      "purity_pct": 64.01,
+      "resolution_pct": 0.97
+    },
     "structure/2005": {
       "coverage_pct": 98.24,
       "purity_pct": 64.54,
@@ -3785,6 +3960,11 @@
       "coverage_pct": 96.51,
       "purity_pct": 63.57,
       "resolution_pct": 0.0
+    },
+    "structure/2026": {
+      "coverage_pct": 96.93,
+      "purity_pct": 61.39,
+      "resolution_pct": 21.43
     }
   }
 }

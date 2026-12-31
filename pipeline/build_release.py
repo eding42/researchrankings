@@ -282,6 +282,12 @@ def institution_metadata(rows, cache_dir, registry, workers=None, umbrellas=None
     return dict(sorted(metadata.items()))
 
 
+def latest_complete_year(field, today):
+    """The last year the site ranks by default. A new calendar year does not move it: the
+    papers of the old one are still being indexed, so data/fields.json decides when it does."""
+    return min(today.year - 1, field.default_end_year)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     add_field_argument(parser, default='ece')
@@ -411,8 +417,8 @@ def main():
                 'source_revision_meaning': 'Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.',
                 'code_hashes': code_hashes,
                 'aggregation': json.loads(stats_path.read_text()) if stats_path.exists() else None,
-                'latest_complete_year': datetime.date.today().year - 1,
-                'latest_complete_year_meaning': 'Last completed calendar year; publisher coverage may still be incomplete.',
+                'latest_complete_year': latest_complete_year(field, datetime.date.today()),
+                'latest_complete_year_meaning': 'Last year of the default window; later years are partial. Publisher coverage may still be incomplete.',
                 'default_start_year': field.default_start_year,
                 'default_end_year': field.default_end_year,
                 'methodology': f'Equal 1/N author credit, split between the unique credited institutions ({credited}) each author lists; geometric mean of 1+area counts minus 1.',
