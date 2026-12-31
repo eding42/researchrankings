@@ -35,25 +35,25 @@
     "rank": 9,
     "name": "University of Oxford"
   },
-  "https://openalex.org/I241749": {
-    "rank": 10,
-    "name": "University of Cambridge"
-  },
   "https://openalex.org/I78577930": {
-    "rank": 11,
+    "rank": 10,
     "name": "Columbia University"
   },
   "https://openalex.org/I204465549": {
-    "rank": 12,
+    "rank": 11,
     "name": "Washington University in St. Louis"
   },
-  "https://openalex.org/I201448701": {
-    "rank": 13,
-    "name": "University of Washington"
+  "https://openalex.org/I241749": {
+    "rank": 12,
+    "name": "University of Cambridge"
   },
   "https://openalex.org/I95457486": {
-    "rank": 14,
+    "rank": 13,
     "name": "University of California, Berkeley"
+  },
+  "https://openalex.org/I201448701": {
+    "rank": 14,
+    "name": "University of Washington"
   },
   "https://openalex.org/I161318765": {
     "rank": 15,

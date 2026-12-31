@@ -170,6 +170,10 @@ Affiliation credit policy (user rulings, 2026-11-23):
 - A university system or federation named beside a member (CUNY, University of
   California, Université de Lyon, Université de Toulouse, HESAM, Paris-Est Sup)
   credits the member only; named alone, it credits the system's own record.
+- The Jet Propulsion Laboratory prints "California Institute of Technology" as
+  part of its own address. In Earth & Space that address credits JPL only;
+  Caltech is credited too when a separate address names it (user decision,
+  2026-12-30). In ECE and Biology JPL counts for Caltech.
 - A CUHK unit placed in Shenzhen (School of Data Science, School of Science and
   Engineering, SRIBD, AIRS, FNii, "(Shenzhen)") credits CUHK-Shenzhen; CUHK's
   own Shenzhen Research Institute credits CUHK. (Agent defaults, 2026-11-24.)

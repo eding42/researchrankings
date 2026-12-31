@@ -31,29 +31,29 @@
     "rank": 8,
     "name": "University of California San Diego"
   },
-  "https://openalex.org/I157725225": {
-    "rank": 9,
-    "name": "University of Illinois Urbana-Champaign"
-  },
   "https://openalex.org/I20231570": {
-    "rank": 10,
+    "rank": 9,
     "name": "Peking University"
   },
   "https://openalex.org/I76130692": {
-    "rank": 11,
+    "rank": 10,
     "name": "Zhejiang University"
+  },
+  "https://openalex.org/I157725225": {
+    "rank": 11,
+    "name": "University of Illinois Urbana-Champaign"
   },
   "https://openalex.org/I27837315": {
     "rank": 12,
     "name": "University of Michigan"
   },
-  "https://openalex.org/I130701444": {
-    "rank": 13,
-    "name": "Georgia Institute of Technology"
-  },
   "https://openalex.org/I74801974": {
-    "rank": 14,
+    "rank": 13,
     "name": "The University of Tokyo"
+  },
+  "https://openalex.org/I130701444": {
+    "rank": 14,
+    "name": "Georgia Institute of Technology"
   },
   "https://openalex.org/I161318765": {
     "rank": 15,
@@ -83,45 +83,45 @@
     "rank": 21,
     "name": "University of Science and Technology of China"
   },
-  "https://openalex.org/I20089843": {
+  "https://openalex.org/I241749": {
     "rank": 22,
+    "name": "University of Cambridge"
+  },
+  "https://openalex.org/I20089843": {
+    "rank": 23,
     "name": "Princeton University"
   },
   "https://openalex.org/I185261750": {
-    "rank": 23,
-    "name": "University of Toronto"
-  },
-  "https://openalex.org/I241749": {
     "rank": 24,
-    "name": "University of Cambridge"
+    "name": "University of Toronto"
   },
   "https://openalex.org/I40120149": {
     "rank": 25,
     "name": "University of Oxford"
   },
-  "https://openalex.org/I205783295": {
+  "https://openalex.org/I4210165038": {
     "rank": 26,
+    "name": "University of Chinese Academy of Sciences"
+  },
+  "https://openalex.org/I205783295": {
+    "rank": 27,
     "name": "Cornell University"
   },
   "https://openalex.org/I86519309": {
-    "rank": 27,
+    "rank": 28,
     "name": "The University of Texas at Austin"
   },
   "https://openalex.org/I122411786": {
-    "rank": 28,
+    "rank": 29,
     "name": "California Institute of Technology"
   },
   "https://openalex.org/I47508984": {
-    "rank": 29,
+    "rank": 30,
     "name": "Imperial College London"
   },
   "https://openalex.org/I150229711": {
-    "rank": 30,
-    "name": "University of Electronic Science and Technology of China"
-  },
-  "https://openalex.org/I4210165038": {
     "rank": 31,
-    "name": "University of Chinese Academy of Sciences"
+    "name": "University of Electronic Science and Technology of China"
   },
   "https://openalex.org/I78577930": {
     "rank": 32,
@@ -131,13 +131,13 @@
     "rank": 33,
     "name": "Purdue University West Lafayette"
   },
-  "https://openalex.org/I66946132": {
-    "rank": 34,
-    "name": "University of Maryland, College Park"
-  },
   "https://openalex.org/I79576946": {
-    "rank": 35,
+    "rank": 34,
     "name": "University of Pennsylvania"
+  },
+  "https://openalex.org/I66946132": {
+    "rank": 35,
+    "name": "University of Maryland, College Park"
   },
   "https://openalex.org/I47720641": {
     "rank": 36,
@@ -147,25 +147,25 @@
     "rank": 37,
     "name": "University of Southern California"
   },
-  "https://openalex.org/I201448701": {
-    "rank": 38,
-    "name": "University of Washington"
-  },
-  "https://openalex.org/I145311948": {
-    "rank": 39,
-    "name": "Johns Hopkins University"
-  },
   "https://openalex.org/I139264467": {
-    "rank": 40,
+    "rank": 38,
     "name": "Seoul National University"
   },
-  "https://openalex.org/I177725633": {
-    "rank": 41,
-    "name": "Chinese University of Hong Kong"
+  "https://openalex.org/I201448701": {
+    "rank": 39,
+    "name": "University of Washington"
   },
   "https://openalex.org/I62916508": {
-    "rank": 42,
+    "rank": 40,
     "name": "Technical University of Munich"
+  },
+  "https://openalex.org/I145311948": {
+    "rank": 41,
+    "name": "Johns Hopkins University"
+  },
+  "https://openalex.org/I177725633": {
+    "rank": 42,
+    "name": "Chinese University of Hong Kong"
   },
   "https://openalex.org/I76569877": {
     "rank": 43,
@@ -179,13 +179,13 @@
     "rank": 45,
     "name": "Yale University"
   },
-  "https://openalex.org/I16733864": {
-    "rank": 46,
-    "name": "National Taiwan University"
-  },
   "https://openalex.org/I174306211": {
-    "rank": 47,
+    "rank": 46,
     "name": "Technion \u2013 Israel Institute of Technology"
+  },
+  "https://openalex.org/I16733864": {
+    "rank": 47,
+    "name": "National Taiwan University"
   },
   "https://openalex.org/I135310074": {
     "rank": 48,

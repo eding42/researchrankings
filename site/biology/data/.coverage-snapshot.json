@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-30",
   "global": {
-    "coverage_pct": 94.86,
-    "purity_pct": 55.83,
+    "coverage_pct": 94.88,
+    "purity_pct": 56.18,
     "resolution_pct": 0.0
   },
   "venue_years": {
@@ -63,52 +63,52 @@
     },
     "bioinformatics/2016": {
       "coverage_pct": 95.95,
-      "purity_pct": 63.46,
+      "purity_pct": 63.72,
       "resolution_pct": 0.0
     },
     "bioinformatics/2017": {
       "coverage_pct": 94.47,
-      "purity_pct": 61.32,
+      "purity_pct": 61.48,
       "resolution_pct": 0.0
     },
     "bioinformatics/2018": {
       "coverage_pct": 97.9,
-      "purity_pct": 63.46,
+      "purity_pct": 63.59,
       "resolution_pct": 0.0
     },
     "bioinformatics/2019": {
       "coverage_pct": 96.7,
-      "purity_pct": 61.56,
+      "purity_pct": 61.77,
       "resolution_pct": 0.0
     },
     "bioinformatics/2020": {
-      "coverage_pct": 97.55,
-      "purity_pct": 61.81,
+      "coverage_pct": 97.61,
+      "purity_pct": 61.99,
       "resolution_pct": 0.0
     },
     "bioinformatics/2021": {
       "coverage_pct": 98.51,
-      "purity_pct": 68.32,
+      "purity_pct": 68.44,
       "resolution_pct": 0.0
     },
     "bioinformatics/2022": {
       "coverage_pct": 97.47,
-      "purity_pct": 66.12,
+      "purity_pct": 66.21,
       "resolution_pct": 0.0
     },
     "bioinformatics/2023": {
-      "coverage_pct": 99.92,
-      "purity_pct": 69.27,
+      "coverage_pct": 99.95,
+      "purity_pct": 69.58,
       "resolution_pct": 0.0
     },
     "bioinformatics/2024": {
       "coverage_pct": 93.5,
-      "purity_pct": 64.34,
+      "purity_pct": 64.45,
       "resolution_pct": 0.0
     },
     "bioinformatics/2025": {
       "coverage_pct": 75.43,
-      "purity_pct": 52.3,
+      "purity_pct": 52.5,
       "resolution_pct": 0.0
     },
     "cancer-cell/2005": {
@@ -168,52 +168,52 @@
     },
     "cancer-cell/2016": {
       "coverage_pct": 77.11,
-      "purity_pct": 43.59,
+      "purity_pct": 43.96,
       "resolution_pct": 0.0
     },
     "cancer-cell/2017": {
       "coverage_pct": 74.52,
-      "purity_pct": 40.85,
+      "purity_pct": 41.18,
       "resolution_pct": 0.0
     },
     "cancer-cell/2018": {
       "coverage_pct": 44.25,
-      "purity_pct": 27.45,
+      "purity_pct": 28.22,
       "resolution_pct": 0.0
     },
     "cancer-cell/2019": {
       "coverage_pct": 86.62,
-      "purity_pct": 46.87,
+      "purity_pct": 47.39,
       "resolution_pct": 0.0
     },
     "cancer-cell/2020": {
-      "coverage_pct": 80.49,
-      "purity_pct": 43.85,
+      "coverage_pct": 80.6,
+      "purity_pct": 44.85,
       "resolution_pct": 0.0
     },
     "cancer-cell/2021": {
       "coverage_pct": 81.74,
-      "purity_pct": 39.19,
+      "purity_pct": 40.4,
       "resolution_pct": 0.0
     },
     "cancer-cell/2022": {
       "coverage_pct": 93.1,
-      "purity_pct": 46.13,
+      "purity_pct": 48.05,
       "resolution_pct": 0.0
     },
     "cancer-cell/2023": {
       "coverage_pct": 91.32,
-      "purity_pct": 57.19,
+      "purity_pct": 58.76,
       "resolution_pct": 0.0
     },
     "cancer-cell/2024": {
       "coverage_pct": 88.81,
-      "purity_pct": 44.31,
+      "purity_pct": 44.65,
       "resolution_pct": 0.0
     },
     "cancer-cell/2025": {
       "coverage_pct": 63.2,
-      "purity_pct": 39.45,
+      "purity_pct": 39.69,
       "resolution_pct": 0.0
     },
     "cell/2005": {
@@ -272,53 +272,53 @@
       "resolution_pct": 0.0
     },
     "cell/2016": {
-      "coverage_pct": 62.4,
-      "purity_pct": 37.34,
+      "coverage_pct": 62.46,
+      "purity_pct": 38.13,
       "resolution_pct": 0.0
     },
     "cell/2017": {
       "coverage_pct": 75.32,
-      "purity_pct": 41.98,
+      "purity_pct": 42.24,
       "resolution_pct": 0.0
     },
     "cell/2018": {
-      "coverage_pct": 49.69,
-      "purity_pct": 31.04,
+      "coverage_pct": 50.34,
+      "purity_pct": 32.03,
       "resolution_pct": 0.0
     },
     "cell/2019": {
-      "coverage_pct": 81.76,
-      "purity_pct": 43.29,
+      "coverage_pct": 83.3,
+      "purity_pct": 44.71,
       "resolution_pct": 0.0
     },
     "cell/2020": {
-      "coverage_pct": 79.35,
-      "purity_pct": 45.4,
+      "coverage_pct": 79.39,
+      "purity_pct": 46.02,
       "resolution_pct": 0.0
     },
     "cell/2021": {
-      "coverage_pct": 82.99,
-      "purity_pct": 45.7,
+      "coverage_pct": 83.01,
+      "purity_pct": 46.75,
       "resolution_pct": 0.0
     },
     "cell/2022": {
-      "coverage_pct": 87.29,
-      "purity_pct": 50.71,
+      "coverage_pct": 90.44,
+      "purity_pct": 55.86,
       "resolution_pct": 0.0
     },
     "cell/2023": {
-      "coverage_pct": 94.34,
-      "purity_pct": 56.22,
+      "coverage_pct": 94.47,
+      "purity_pct": 57.46,
       "resolution_pct": 0.0
     },
     "cell/2024": {
-      "coverage_pct": 89.87,
-      "purity_pct": 53.33,
+      "coverage_pct": 90.14,
+      "purity_pct": 54.37,
       "resolution_pct": 0.0
     },
     "cell/2025": {
       "coverage_pct": 92.46,
-      "purity_pct": 51.36,
+      "purity_pct": 52.05,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2005": {
@@ -378,52 +378,52 @@
     },
     "cell-host-microbe/2016": {
       "coverage_pct": 96.28,
-      "purity_pct": 63.11,
+      "purity_pct": 63.4,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2017": {
       "coverage_pct": 95.68,
-      "purity_pct": 59.51,
+      "purity_pct": 60.19,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2018": {
       "coverage_pct": 97.28,
-      "purity_pct": 61.81,
+      "purity_pct": 62.66,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2019": {
       "coverage_pct": 95.51,
-      "purity_pct": 63.3,
+      "purity_pct": 64.94,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2020": {
       "coverage_pct": 96.95,
-      "purity_pct": 58.64,
+      "purity_pct": 60.6,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2021": {
       "coverage_pct": 97.7,
-      "purity_pct": 54.9,
+      "purity_pct": 55.59,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2022": {
       "coverage_pct": 99.61,
-      "purity_pct": 60.66,
+      "purity_pct": 60.77,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2023": {
       "coverage_pct": 97.61,
-      "purity_pct": 58.71,
+      "purity_pct": 59.2,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2024": {
       "coverage_pct": 98.55,
-      "purity_pct": 64.3,
+      "purity_pct": 65.58,
       "resolution_pct": 0.0
     },
     "cell-host-microbe/2025": {
       "coverage_pct": 87.69,
-      "purity_pct": 62.63,
+      "purity_pct": 62.53,
       "resolution_pct": 0.0
     },
     "cell-metab/2005": {
@@ -483,52 +483,52 @@
     },
     "cell-metab/2016": {
       "coverage_pct": 92.57,
-      "purity_pct": 58.22,
+      "purity_pct": 59.1,
       "resolution_pct": 0.0
     },
     "cell-metab/2017": {
       "coverage_pct": 91.72,
-      "purity_pct": 54.14,
+      "purity_pct": 54.79,
       "resolution_pct": 0.0
     },
     "cell-metab/2018": {
       "coverage_pct": 94.43,
-      "purity_pct": 53.81,
+      "purity_pct": 54.2,
       "resolution_pct": 0.0
     },
     "cell-metab/2019": {
       "coverage_pct": 92.07,
-      "purity_pct": 49.01,
+      "purity_pct": 49.81,
       "resolution_pct": 0.0
     },
     "cell-metab/2020": {
       "coverage_pct": 89.57,
-      "purity_pct": 53.68,
+      "purity_pct": 54.27,
       "resolution_pct": 0.0
     },
     "cell-metab/2021": {
       "coverage_pct": 90.13,
-      "purity_pct": 56.02,
+      "purity_pct": 56.39,
       "resolution_pct": 0.0
     },
     "cell-metab/2022": {
       "coverage_pct": 91.7,
-      "purity_pct": 56.72,
+      "purity_pct": 57.46,
       "resolution_pct": 0.0
     },
     "cell-metab/2023": {
       "coverage_pct": 95.05,
-      "purity_pct": 62.64,
+      "purity_pct": 62.1,
       "resolution_pct": 0.0
     },
     "cell-metab/2024": {
       "coverage_pct": 92.55,
-      "purity_pct": 63.45,
+      "purity_pct": 64.32,
       "resolution_pct": 0.0
     },
     "cell-metab/2025": {
       "coverage_pct": 86.87,
-      "purity_pct": 56.98,
+      "purity_pct": 58.25,
       "resolution_pct": 0.0
     },
     "cell-systems/2005": {
@@ -588,7 +588,7 @@
     },
     "cell-systems/2016": {
       "coverage_pct": 96.14,
-      "purity_pct": 59.33,
+      "purity_pct": 59.45,
       "resolution_pct": 0.0
     },
     "cell-systems/2017": {
@@ -598,32 +598,32 @@
     },
     "cell-systems/2018": {
       "coverage_pct": 37.28,
-      "purity_pct": 23.27,
+      "purity_pct": 23.42,
       "resolution_pct": 0.0
     },
     "cell-systems/2019": {
       "coverage_pct": 91.49,
-      "purity_pct": 58.04,
+      "purity_pct": 59.32,
       "resolution_pct": 0.0
     },
     "cell-systems/2020": {
-      "coverage_pct": 87.45,
-      "purity_pct": 53.94,
+      "coverage_pct": 87.55,
+      "purity_pct": 53.83,
       "resolution_pct": 0.0
     },
     "cell-systems/2021": {
       "coverage_pct": 90.69,
-      "purity_pct": 60.71,
+      "purity_pct": 61.35,
       "resolution_pct": 0.0
     },
     "cell-systems/2022": {
       "coverage_pct": 88.78,
-      "purity_pct": 54.34,
+      "purity_pct": 55.77,
       "resolution_pct": 0.0
     },
     "cell-systems/2023": {
-      "coverage_pct": 87.08,
-      "purity_pct": 50.77,
+      "coverage_pct": 87.23,
+      "purity_pct": 51.54,
       "resolution_pct": 0.0
     },
     "cell-systems/2024": {
@@ -633,7 +633,7 @@
     },
     "cell-systems/2025": {
       "coverage_pct": 95.66,
-      "purity_pct": 60.3,
+      "purity_pct": 60.2,
       "resolution_pct": 0.0
     },
     "dev-cell/2005": {
@@ -693,52 +693,52 @@
     },
     "dev-cell/2016": {
       "coverage_pct": 98.33,
-      "purity_pct": 56.13,
+      "purity_pct": 56.81,
       "resolution_pct": 0.0
     },
     "dev-cell/2017": {
       "coverage_pct": 96.98,
-      "purity_pct": 58.08,
+      "purity_pct": 58.35,
       "resolution_pct": 0.0
     },
     "dev-cell/2018": {
       "coverage_pct": 95.41,
-      "purity_pct": 56.79,
+      "purity_pct": 56.66,
       "resolution_pct": 0.0
     },
     "dev-cell/2019": {
       "coverage_pct": 97.9,
-      "purity_pct": 56.86,
+      "purity_pct": 57.67,
       "resolution_pct": 0.0
     },
     "dev-cell/2020": {
       "coverage_pct": 92.31,
-      "purity_pct": 55.25,
+      "purity_pct": 55.97,
       "resolution_pct": 0.0
     },
     "dev-cell/2021": {
       "coverage_pct": 98.04,
-      "purity_pct": 59.28,
+      "purity_pct": 59.68,
       "resolution_pct": 0.0
     },
     "dev-cell/2022": {
       "coverage_pct": 97.91,
-      "purity_pct": 59.33,
+      "purity_pct": 60.33,
       "resolution_pct": 0.0
     },
     "dev-cell/2023": {
       "coverage_pct": 99.37,
-      "purity_pct": 55.92,
+      "purity_pct": 57.35,
       "resolution_pct": 0.0
     },
     "dev-cell/2024": {
       "coverage_pct": 99.14,
-      "purity_pct": 60.97,
+      "purity_pct": 62.29,
       "resolution_pct": 0.0
     },
     "dev-cell/2025": {
       "coverage_pct": 92.77,
-      "purity_pct": 55.7,
+      "purity_pct": 56.22,
       "resolution_pct": 0.0
     },
     "embo-j/2005": {
@@ -798,52 +798,52 @@
     },
     "embo-j/2016": {
       "coverage_pct": 100.0,
-      "purity_pct": 56.52,
+      "purity_pct": 56.59,
       "resolution_pct": 0.0
     },
     "embo-j/2017": {
       "coverage_pct": 100.0,
-      "purity_pct": 51.92,
+      "purity_pct": 52.52,
       "resolution_pct": 0.0
     },
     "embo-j/2018": {
       "coverage_pct": 96.22,
-      "purity_pct": 50.69,
+      "purity_pct": 50.73,
       "resolution_pct": 0.0
     },
     "embo-j/2019": {
       "coverage_pct": 98.15,
-      "purity_pct": 54.64,
+      "purity_pct": 55.46,
       "resolution_pct": 0.0
     },
     "embo-j/2020": {
       "coverage_pct": 96.57,
-      "purity_pct": 51.02,
+      "purity_pct": 51.67,
       "resolution_pct": 0.0
     },
     "embo-j/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 58.53,
+      "purity_pct": 59.11,
       "resolution_pct": 0.0
     },
     "embo-j/2022": {
       "coverage_pct": 100.0,
-      "purity_pct": 59.05,
+      "purity_pct": 59.55,
       "resolution_pct": 0.0
     },
     "embo-j/2023": {
       "coverage_pct": 99.79,
-      "purity_pct": 57.41,
+      "purity_pct": 57.62,
       "resolution_pct": 0.0
     },
     "embo-j/2024": {
       "coverage_pct": 99.94,
-      "purity_pct": 57.87,
+      "purity_pct": 58.09,
       "resolution_pct": 0.0
     },
     "embo-j/2025": {
       "coverage_pct": 100.0,
-      "purity_pct": 66.19,
+      "purity_pct": 66.71,
       "resolution_pct": 0.0
     },
     "genome-bio/2005": {
@@ -903,52 +903,52 @@
     },
     "genome-bio/2016": {
       "coverage_pct": 98.26,
-      "purity_pct": 57.52,
+      "purity_pct": 57.91,
       "resolution_pct": 0.0
     },
     "genome-bio/2017": {
       "coverage_pct": 100.0,
-      "purity_pct": 52.68,
+      "purity_pct": 53.11,
       "resolution_pct": 0.0
     },
     "genome-bio/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 57.53,
+      "purity_pct": 57.97,
       "resolution_pct": 0.0
     },
     "genome-bio/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 56.6,
+      "purity_pct": 56.99,
       "resolution_pct": 0.0
     },
     "genome-bio/2020": {
       "coverage_pct": 93.51,
-      "purity_pct": 54.45,
+      "purity_pct": 54.65,
       "resolution_pct": 0.0
     },
     "genome-bio/2021": {
       "coverage_pct": 97.65,
-      "purity_pct": 57.71,
+      "purity_pct": 58.2,
       "resolution_pct": 0.0
     },
     "genome-bio/2022": {
-      "coverage_pct": 98.69,
-      "purity_pct": 59.87,
+      "coverage_pct": 98.72,
+      "purity_pct": 60.18,
       "resolution_pct": 0.0
     },
     "genome-bio/2023": {
       "coverage_pct": 87.4,
-      "purity_pct": 49.72,
+      "purity_pct": 49.48,
       "resolution_pct": 0.0
     },
     "genome-bio/2024": {
       "coverage_pct": 100.0,
-      "purity_pct": 52.95,
+      "purity_pct": 53.67,
       "resolution_pct": 0.0
     },
     "genome-bio/2025": {
       "coverage_pct": 87.64,
-      "purity_pct": 55.67,
+      "purity_pct": 55.65,
       "resolution_pct": 0.0
     },
     "genome-res/2005": {
@@ -1013,47 +1013,47 @@
     },
     "genome-res/2017": {
       "coverage_pct": 95.88,
-      "purity_pct": 55.08,
+      "purity_pct": 55.14,
       "resolution_pct": 0.0
     },
     "genome-res/2018": {
       "coverage_pct": 93.63,
-      "purity_pct": 52.5,
+      "purity_pct": 53.26,
       "resolution_pct": 0.0
     },
     "genome-res/2019": {
-      "coverage_pct": 95.43,
-      "purity_pct": 60.07,
+      "coverage_pct": 95.49,
+      "purity_pct": 60.61,
       "resolution_pct": 0.0
     },
     "genome-res/2020": {
       "coverage_pct": 91.32,
-      "purity_pct": 53.77,
+      "purity_pct": 53.88,
       "resolution_pct": 0.0
     },
     "genome-res/2021": {
       "coverage_pct": 98.54,
-      "purity_pct": 60.18,
+      "purity_pct": 60.55,
       "resolution_pct": 0.0
     },
     "genome-res/2022": {
       "coverage_pct": 95.57,
-      "purity_pct": 59.31,
+      "purity_pct": 59.47,
       "resolution_pct": 0.0
     },
     "genome-res/2023": {
       "coverage_pct": 99.67,
-      "purity_pct": 70.07,
+      "purity_pct": 70.82,
       "resolution_pct": 0.0
     },
     "genome-res/2024": {
       "coverage_pct": 98.47,
-      "purity_pct": 67.3,
+      "purity_pct": 67.41,
       "resolution_pct": 0.0
     },
     "genome-res/2025": {
       "coverage_pct": 95.75,
-      "purity_pct": 66.25,
+      "purity_pct": 67.37,
       "resolution_pct": 0.0
     },
     "immunity/2005": {
@@ -1113,52 +1113,52 @@
     },
     "immunity/2016": {
       "coverage_pct": 95.35,
-      "purity_pct": 51.62,
+      "purity_pct": 51.96,
       "resolution_pct": 0.0
     },
     "immunity/2017": {
       "coverage_pct": 88.89,
-      "purity_pct": 50.95,
+      "purity_pct": 51.13,
       "resolution_pct": 0.0
     },
     "immunity/2018": {
       "coverage_pct": 76.47,
-      "purity_pct": 45.45,
+      "purity_pct": 45.29,
       "resolution_pct": 0.0
     },
     "immunity/2019": {
       "coverage_pct": 78.68,
-      "purity_pct": 43.48,
+      "purity_pct": 43.65,
       "resolution_pct": 0.0
     },
     "immunity/2020": {
       "coverage_pct": 92.22,
-      "purity_pct": 52.06,
+      "purity_pct": 52.71,
       "resolution_pct": 0.0
     },
     "immunity/2021": {
       "coverage_pct": 93.42,
-      "purity_pct": 49.86,
+      "purity_pct": 50.38,
       "resolution_pct": 0.0
     },
     "immunity/2022": {
       "coverage_pct": 91.61,
-      "purity_pct": 53.3,
+      "purity_pct": 53.9,
       "resolution_pct": 0.0
     },
     "immunity/2023": {
       "coverage_pct": 97.29,
-      "purity_pct": 61.26,
+      "purity_pct": 61.3,
       "resolution_pct": 0.0
     },
     "immunity/2024": {
       "coverage_pct": 95.93,
-      "purity_pct": 54.09,
+      "purity_pct": 55.0,
       "resolution_pct": 0.0
     },
     "immunity/2025": {
       "coverage_pct": 92.96,
-      "purity_pct": 55.04,
+      "purity_pct": 55.3,
       "resolution_pct": 0.0
     },
     "jcb/2005": {
@@ -1218,12 +1218,12 @@
     },
     "jcb/2016": {
       "coverage_pct": 90.56,
-      "purity_pct": 51.52,
+      "purity_pct": 51.61,
       "resolution_pct": 0.0
     },
     "jcb/2017": {
       "coverage_pct": 99.95,
-      "purity_pct": 60.61,
+      "purity_pct": 61.15,
       "resolution_pct": 0.0
     },
     "jcb/2018": {
@@ -1233,37 +1233,37 @@
     },
     "jcb/2019": {
       "coverage_pct": 99.95,
-      "purity_pct": 65.4,
+      "purity_pct": 65.45,
       "resolution_pct": 0.0
     },
     "jcb/2020": {
       "coverage_pct": 99.27,
-      "purity_pct": 59.72,
+      "purity_pct": 59.93,
       "resolution_pct": 0.0
     },
     "jcb/2021": {
       "coverage_pct": 99.15,
-      "purity_pct": 58.09,
+      "purity_pct": 58.29,
       "resolution_pct": 0.0
     },
     "jcb/2022": {
       "coverage_pct": 100.0,
-      "purity_pct": 57.21,
+      "purity_pct": 57.44,
       "resolution_pct": 0.0
     },
     "jcb/2023": {
       "coverage_pct": 99.89,
-      "purity_pct": 67.93,
+      "purity_pct": 68.1,
       "resolution_pct": 0.0
     },
     "jcb/2024": {
       "coverage_pct": 100.0,
-      "purity_pct": 66.98,
+      "purity_pct": 67.41,
       "resolution_pct": 0.0
     },
     "jcb/2025": {
-      "coverage_pct": 99.9,
-      "purity_pct": 67.15,
+      "coverage_pct": 99.95,
+      "purity_pct": 67.87,
       "resolution_pct": 0.0
     },
     "jci/2005": {
@@ -1322,53 +1322,53 @@
       "resolution_pct": 0.0
     },
     "jci/2016": {
-      "coverage_pct": 90.31,
-      "purity_pct": 46.61,
+      "coverage_pct": 90.43,
+      "purity_pct": 46.96,
       "resolution_pct": 0.0
     },
     "jci/2017": {
-      "coverage_pct": 96.18,
-      "purity_pct": 50.4,
+      "coverage_pct": 96.2,
+      "purity_pct": 51.14,
       "resolution_pct": 0.0
     },
     "jci/2018": {
-      "coverage_pct": 97.18,
-      "purity_pct": 52.04,
+      "coverage_pct": 97.2,
+      "purity_pct": 52.5,
       "resolution_pct": 0.0
     },
     "jci/2019": {
-      "coverage_pct": 95.0,
-      "purity_pct": 50.3,
+      "coverage_pct": 95.05,
+      "purity_pct": 50.9,
       "resolution_pct": 0.0
     },
     "jci/2020": {
       "coverage_pct": 98.54,
-      "purity_pct": 48.38,
+      "purity_pct": 48.25,
       "resolution_pct": 0.0
     },
     "jci/2021": {
-      "coverage_pct": 96.45,
-      "purity_pct": 50.05,
+      "coverage_pct": 96.56,
+      "purity_pct": 50.85,
       "resolution_pct": 0.0
     },
     "jci/2022": {
       "coverage_pct": 96.29,
-      "purity_pct": 48.19,
+      "purity_pct": 48.8,
       "resolution_pct": 0.0
     },
     "jci/2023": {
       "coverage_pct": 96.25,
-      "purity_pct": 55.69,
+      "purity_pct": 56.41,
       "resolution_pct": 0.0
     },
     "jci/2024": {
-      "coverage_pct": 94.19,
-      "purity_pct": 54.71,
+      "coverage_pct": 94.22,
+      "purity_pct": 55.28,
       "resolution_pct": 0.0
     },
     "jci/2025": {
       "coverage_pct": 96.54,
-      "purity_pct": 59.42,
+      "purity_pct": 59.79,
       "resolution_pct": 0.0
     },
     "jem/2005": {
@@ -1428,52 +1428,52 @@
     },
     "jem/2016": {
       "coverage_pct": 96.7,
-      "purity_pct": 53.74,
+      "purity_pct": 53.81,
       "resolution_pct": 0.0
     },
     "jem/2017": {
       "coverage_pct": 100.0,
-      "purity_pct": 57.22,
+      "purity_pct": 57.49,
       "resolution_pct": 0.0
     },
     "jem/2018": {
       "coverage_pct": 99.96,
-      "purity_pct": 56.92,
+      "purity_pct": 57.59,
       "resolution_pct": 0.0
     },
     "jem/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 57.0,
+      "purity_pct": 57.29,
       "resolution_pct": 0.0
     },
     "jem/2020": {
       "coverage_pct": 99.23,
-      "purity_pct": 59.39,
+      "purity_pct": 60.1,
       "resolution_pct": 0.0
     },
     "jem/2021": {
-      "coverage_pct": 95.51,
-      "purity_pct": 52.09,
+      "coverage_pct": 95.72,
+      "purity_pct": 52.77,
       "resolution_pct": 0.0
     },
     "jem/2022": {
       "coverage_pct": 93.06,
-      "purity_pct": 52.17,
+      "purity_pct": 52.66,
       "resolution_pct": 0.0
     },
     "jem/2023": {
       "coverage_pct": 91.64,
-      "purity_pct": 52.95,
+      "purity_pct": 53.37,
       "resolution_pct": 0.0
     },
     "jem/2024": {
       "coverage_pct": 75.28,
-      "purity_pct": 44.41,
+      "purity_pct": 44.69,
       "resolution_pct": 0.0
     },
     "jem/2025": {
       "coverage_pct": 93.25,
-      "purity_pct": 55.92,
+      "purity_pct": 56.24,
       "resolution_pct": 0.0
     },
     "mol-cell/2005": {
@@ -1533,52 +1533,52 @@
     },
     "mol-cell/2016": {
       "coverage_pct": 92.64,
-      "purity_pct": 57.5,
+      "purity_pct": 58.06,
       "resolution_pct": 0.0
     },
     "mol-cell/2017": {
       "coverage_pct": 99.32,
-      "purity_pct": 58.09,
+      "purity_pct": 58.53,
       "resolution_pct": 0.0
     },
     "mol-cell/2018": {
       "coverage_pct": 95.18,
-      "purity_pct": 56.85,
+      "purity_pct": 57.79,
       "resolution_pct": 0.0
     },
     "mol-cell/2019": {
       "coverage_pct": 98.96,
-      "purity_pct": 55.72,
+      "purity_pct": 56.08,
       "resolution_pct": 0.0
     },
     "mol-cell/2020": {
       "coverage_pct": 95.44,
-      "purity_pct": 60.87,
+      "purity_pct": 61.9,
       "resolution_pct": 0.0
     },
     "mol-cell/2021": {
-      "coverage_pct": 92.9,
-      "purity_pct": 57.4,
+      "coverage_pct": 93.04,
+      "purity_pct": 57.93,
       "resolution_pct": 0.0
     },
     "mol-cell/2022": {
       "coverage_pct": 98.07,
-      "purity_pct": 58.04,
+      "purity_pct": 58.58,
       "resolution_pct": 0.0
     },
     "mol-cell/2023": {
       "coverage_pct": 97.2,
-      "purity_pct": 61.29,
+      "purity_pct": 62.71,
       "resolution_pct": 0.0
     },
     "mol-cell/2024": {
-      "coverage_pct": 96.96,
-      "purity_pct": 58.74,
+      "coverage_pct": 97.02,
+      "purity_pct": 59.33,
       "resolution_pct": 0.0
     },
     "mol-cell/2025": {
       "coverage_pct": 94.93,
-      "purity_pct": 59.62,
+      "purity_pct": 60.39,
       "resolution_pct": 0.0
     },
     "nar/2005": {
@@ -1637,53 +1637,53 @@
       "resolution_pct": 0.0
     },
     "nar/2016": {
-      "coverage_pct": 99.76,
-      "purity_pct": 59.21,
+      "coverage_pct": 99.95,
+      "purity_pct": 59.38,
       "resolution_pct": 0.0
     },
     "nar/2017": {
-      "coverage_pct": 98.51,
-      "purity_pct": 59.8,
+      "coverage_pct": 98.52,
+      "purity_pct": 60.18,
       "resolution_pct": 0.0
     },
     "nar/2018": {
-      "coverage_pct": 96.98,
-      "purity_pct": 58.59,
+      "coverage_pct": 97.01,
+      "purity_pct": 58.96,
       "resolution_pct": 0.0
     },
     "nar/2019": {
       "coverage_pct": 97.44,
-      "purity_pct": 58.79,
+      "purity_pct": 59.11,
       "resolution_pct": 0.0
     },
     "nar/2020": {
-      "coverage_pct": 93.75,
-      "purity_pct": 57.22,
+      "coverage_pct": 93.76,
+      "purity_pct": 57.38,
       "resolution_pct": 0.0
     },
     "nar/2021": {
       "coverage_pct": 96.46,
-      "purity_pct": 56.5,
+      "purity_pct": 56.88,
       "resolution_pct": 0.0
     },
     "nar/2022": {
-      "coverage_pct": 95.39,
-      "purity_pct": 57.41,
+      "coverage_pct": 95.4,
+      "purity_pct": 57.5,
       "resolution_pct": 0.0
     },
     "nar/2023": {
-      "coverage_pct": 96.64,
-      "purity_pct": 58.65,
+      "coverage_pct": 96.69,
+      "purity_pct": 59.19,
       "resolution_pct": 0.0
     },
     "nar/2024": {
-      "coverage_pct": 96.66,
-      "purity_pct": 62.19,
+      "coverage_pct": 96.67,
+      "purity_pct": 62.34,
       "resolution_pct": 0.0
     },
     "nar/2025": {
-      "coverage_pct": 96.73,
-      "purity_pct": 62.2,
+      "coverage_pct": 96.74,
+      "purity_pct": 62.4,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2005": {
@@ -1748,47 +1748,47 @@
     },
     "nat-biomed-eng/2017": {
       "coverage_pct": 100.0,
-      "purity_pct": 69.67,
+      "purity_pct": 70.13,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 53.57,
+      "purity_pct": 54.71,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 62.13,
+      "purity_pct": 64.3,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2020": {
       "coverage_pct": 99.92,
-      "purity_pct": 51.79,
+      "purity_pct": 54.76,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 58.7,
+      "purity_pct": 60.5,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2022": {
       "coverage_pct": 100.0,
-      "purity_pct": 60.76,
+      "purity_pct": 61.52,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2023": {
       "coverage_pct": 99.94,
-      "purity_pct": 62.14,
+      "purity_pct": 62.92,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2024": {
       "coverage_pct": 100.0,
-      "purity_pct": 63.92,
+      "purity_pct": 64.85,
       "resolution_pct": 0.0
     },
     "nat-biomed-eng/2025": {
       "coverage_pct": 100.0,
-      "purity_pct": 56.57,
+      "purity_pct": 59.66,
       "resolution_pct": 0.0
     },
     "nat-biotech/2005": {
@@ -1848,52 +1848,52 @@
     },
     "nat-biotech/2016": {
       "coverage_pct": 98.96,
-      "purity_pct": 56.86,
+      "purity_pct": 58.31,
       "resolution_pct": 0.0
     },
     "nat-biotech/2017": {
       "coverage_pct": 99.14,
-      "purity_pct": 62.66,
+      "purity_pct": 62.89,
       "resolution_pct": 0.0
     },
     "nat-biotech/2018": {
       "coverage_pct": 99.57,
-      "purity_pct": 57.37,
+      "purity_pct": 58.12,
       "resolution_pct": 0.0
     },
     "nat-biotech/2019": {
       "coverage_pct": 99.68,
-      "purity_pct": 54.94,
+      "purity_pct": 55.57,
       "resolution_pct": 0.0
     },
     "nat-biotech/2020": {
       "coverage_pct": 99.98,
-      "purity_pct": 50.68,
+      "purity_pct": 51.97,
       "resolution_pct": 0.0
     },
     "nat-biotech/2021": {
       "coverage_pct": 99.96,
-      "purity_pct": 55.3,
+      "purity_pct": 56.28,
       "resolution_pct": 0.0
     },
     "nat-biotech/2022": {
       "coverage_pct": 99.35,
-      "purity_pct": 56.46,
+      "purity_pct": 57.14,
       "resolution_pct": 0.0
     },
     "nat-biotech/2023": {
       "coverage_pct": 99.81,
-      "purity_pct": 60.16,
+      "purity_pct": 60.97,
       "resolution_pct": 0.0
     },
     "nat-biotech/2024": {
       "coverage_pct": 99.75,
-      "purity_pct": 57.77,
+      "purity_pct": 58.7,
       "resolution_pct": 0.0
     },
     "nat-biotech/2025": {
       "coverage_pct": 99.83,
-      "purity_pct": 56.42,
+      "purity_pct": 56.8,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2005": {
@@ -1953,17 +1953,17 @@
     },
     "nat-cell-bio/2016": {
       "coverage_pct": 98.63,
-      "purity_pct": 50.84,
+      "purity_pct": 52.29,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2017": {
       "coverage_pct": 93.27,
-      "purity_pct": 54.74,
+      "purity_pct": 55.42,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 50.11,
+      "purity_pct": 51.04,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2019": {
@@ -1973,32 +1973,32 @@
     },
     "nat-cell-bio/2020": {
       "coverage_pct": 99.94,
-      "purity_pct": 54.01,
+      "purity_pct": 54.84,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 50.83,
+      "purity_pct": 50.97,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2022": {
       "coverage_pct": 100.0,
-      "purity_pct": 52.47,
+      "purity_pct": 52.88,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2023": {
       "coverage_pct": 100.0,
-      "purity_pct": 52.8,
+      "purity_pct": 52.96,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2024": {
       "coverage_pct": 100.0,
-      "purity_pct": 57.01,
+      "purity_pct": 57.19,
       "resolution_pct": 0.0
     },
     "nat-cell-bio/2025": {
       "coverage_pct": 99.91,
-      "purity_pct": 56.65,
+      "purity_pct": 56.99,
       "resolution_pct": 0.0
     },
     "nat-ecol-evol/2005": {
@@ -2063,7 +2063,7 @@
     },
     "nat-ecol-evol/2017": {
       "coverage_pct": 99.73,
-      "purity_pct": 63.82,
+      "purity_pct": 64.0,
       "resolution_pct": 0.0
     },
     "nat-ecol-evol/2018": {
@@ -2073,7 +2073,7 @@
     },
     "nat-ecol-evol/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 65.74,
+      "purity_pct": 65.85,
       "resolution_pct": 0.0
     },
     "nat-ecol-evol/2020": {
@@ -2083,22 +2083,22 @@
     },
     "nat-ecol-evol/2021": {
       "coverage_pct": 99.94,
-      "purity_pct": 62.38,
+      "purity_pct": 63.75,
       "resolution_pct": 0.0
     },
     "nat-ecol-evol/2022": {
       "coverage_pct": 100.0,
-      "purity_pct": 63.61,
+      "purity_pct": 63.8,
       "resolution_pct": 0.0
     },
     "nat-ecol-evol/2023": {
       "coverage_pct": 99.95,
-      "purity_pct": 64.37,
+      "purity_pct": 64.42,
       "resolution_pct": 0.0
     },
     "nat-ecol-evol/2024": {
       "coverage_pct": 99.88,
-      "purity_pct": 65.43,
+      "purity_pct": 65.49,
       "resolution_pct": 0.0
     },
     "nat-ecol-evol/2025": {
@@ -2163,52 +2163,52 @@
     },
     "nat-genetics/2016": {
       "coverage_pct": 95.13,
-      "purity_pct": 50.43,
+      "purity_pct": 51.9,
       "resolution_pct": 0.0
     },
     "nat-genetics/2017": {
       "coverage_pct": 89.27,
-      "purity_pct": 44.51,
+      "purity_pct": 46.71,
       "resolution_pct": 0.0
     },
     "nat-genetics/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 53.6,
+      "purity_pct": 53.8,
       "resolution_pct": 0.0
     },
     "nat-genetics/2019": {
       "coverage_pct": 98.44,
-      "purity_pct": 50.71,
+      "purity_pct": 53.37,
       "resolution_pct": 0.0
     },
     "nat-genetics/2020": {
       "coverage_pct": 70.34,
-      "purity_pct": 37.33,
+      "purity_pct": 37.75,
       "resolution_pct": 0.0
     },
     "nat-genetics/2021": {
       "coverage_pct": 98.43,
-      "purity_pct": 55.77,
+      "purity_pct": 56.18,
       "resolution_pct": 0.0
     },
     "nat-genetics/2022": {
       "coverage_pct": 99.9,
-      "purity_pct": 58.5,
+      "purity_pct": 59.31,
       "resolution_pct": 0.0
     },
     "nat-genetics/2023": {
       "coverage_pct": 99.86,
-      "purity_pct": 58.69,
+      "purity_pct": 59.97,
       "resolution_pct": 0.0
     },
     "nat-genetics/2024": {
       "coverage_pct": 96.79,
-      "purity_pct": 51.46,
+      "purity_pct": 52.44,
       "resolution_pct": 0.0
     },
     "nat-genetics/2025": {
       "coverage_pct": 99.46,
-      "purity_pct": 52.64,
+      "purity_pct": 53.69,
       "resolution_pct": 0.0
     },
     "nat-immunol/2005": {
@@ -2268,52 +2268,52 @@
     },
     "nat-immunol/2016": {
       "coverage_pct": 94.06,
-      "purity_pct": 52.61,
+      "purity_pct": 52.92,
       "resolution_pct": 0.0
     },
     "nat-immunol/2017": {
       "coverage_pct": 83.21,
-      "purity_pct": 45.32,
+      "purity_pct": 46.23,
       "resolution_pct": 0.0
     },
     "nat-immunol/2018": {
       "coverage_pct": 99.94,
-      "purity_pct": 47.95,
+      "purity_pct": 48.01,
       "resolution_pct": 0.0
     },
     "nat-immunol/2019": {
       "coverage_pct": 99.11,
-      "purity_pct": 50.49,
+      "purity_pct": 51.13,
       "resolution_pct": 0.0
     },
     "nat-immunol/2020": {
       "coverage_pct": 98.64,
-      "purity_pct": 56.17,
+      "purity_pct": 57.02,
       "resolution_pct": 0.0
     },
     "nat-immunol/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 52.38,
+      "purity_pct": 52.88,
       "resolution_pct": 0.0
     },
     "nat-immunol/2022": {
       "coverage_pct": 99.9,
-      "purity_pct": 49.07,
+      "purity_pct": 49.37,
       "resolution_pct": 0.0
     },
     "nat-immunol/2023": {
       "coverage_pct": 99.8,
-      "purity_pct": 52.63,
+      "purity_pct": 53.23,
       "resolution_pct": 0.0
     },
     "nat-immunol/2024": {
       "coverage_pct": 100.0,
-      "purity_pct": 54.41,
+      "purity_pct": 54.72,
       "resolution_pct": 0.0
     },
     "nat-immunol/2025": {
-      "coverage_pct": 99.94,
-      "purity_pct": 49.82,
+      "coverage_pct": 99.97,
+      "purity_pct": 50.5,
       "resolution_pct": 0.0
     },
     "nat-metab/2005": {
@@ -2388,37 +2388,37 @@
     },
     "nat-metab/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 55.59,
+      "purity_pct": 55.68,
       "resolution_pct": 0.0
     },
     "nat-metab/2020": {
       "coverage_pct": 99.64,
-      "purity_pct": 60.0,
+      "purity_pct": 62.01,
       "resolution_pct": 0.0
     },
     "nat-metab/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 60.3,
+      "purity_pct": 61.57,
       "resolution_pct": 0.0
     },
     "nat-metab/2022": {
       "coverage_pct": 99.9,
-      "purity_pct": 58.64,
+      "purity_pct": 59.63,
       "resolution_pct": 0.0
     },
     "nat-metab/2023": {
       "coverage_pct": 99.8,
-      "purity_pct": 53.89,
+      "purity_pct": 54.88,
       "resolution_pct": 0.0
     },
     "nat-metab/2024": {
       "coverage_pct": 99.84,
-      "purity_pct": 61.8,
+      "purity_pct": 62.25,
       "resolution_pct": 0.0
     },
     "nat-metab/2025": {
       "coverage_pct": 99.96,
-      "purity_pct": 60.71,
+      "purity_pct": 60.94,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2005": {
@@ -2478,52 +2478,52 @@
     },
     "nat-microbiol/2016": {
       "coverage_pct": 99.81,
-      "purity_pct": 59.37,
+      "purity_pct": 59.55,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2017": {
       "coverage_pct": 99.75,
-      "purity_pct": 63.13,
+      "purity_pct": 63.43,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 56.05,
+      "purity_pct": 56.52,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 61.63,
+      "purity_pct": 62.39,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2020": {
       "coverage_pct": 100.0,
-      "purity_pct": 68.4,
+      "purity_pct": 69.12,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 56.01,
+      "purity_pct": 57.04,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2022": {
       "coverage_pct": 99.94,
-      "purity_pct": 62.18,
+      "purity_pct": 62.27,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2023": {
       "coverage_pct": 99.95,
-      "purity_pct": 62.92,
+      "purity_pct": 63.23,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2024": {
       "coverage_pct": 99.88,
-      "purity_pct": 59.86,
+      "purity_pct": 60.12,
       "resolution_pct": 0.0
     },
     "nat-microbiol/2025": {
       "coverage_pct": 99.94,
-      "purity_pct": 62.82,
+      "purity_pct": 63.18,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2005": {
@@ -2583,52 +2583,52 @@
     },
     "nat-neurosci/2016": {
       "coverage_pct": 99.3,
-      "purity_pct": 57.67,
+      "purity_pct": 58.73,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2017": {
       "coverage_pct": 98.19,
-      "purity_pct": 60.39,
+      "purity_pct": 61.05,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 57.59,
+      "purity_pct": 58.74,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2019": {
       "coverage_pct": 99.82,
-      "purity_pct": 55.18,
+      "purity_pct": 55.54,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2020": {
       "coverage_pct": 99.05,
-      "purity_pct": 55.79,
+      "purity_pct": 56.61,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 66.08,
+      "purity_pct": 66.65,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2022": {
       "coverage_pct": 99.9,
-      "purity_pct": 57.03,
+      "purity_pct": 58.09,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2023": {
-      "coverage_pct": 99.67,
-      "purity_pct": 59.64,
+      "coverage_pct": 99.72,
+      "purity_pct": 61.4,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2024": {
-      "coverage_pct": 99.89,
-      "purity_pct": 57.49,
+      "coverage_pct": 99.93,
+      "purity_pct": 59.23,
       "resolution_pct": 0.0
     },
     "nat-neurosci/2025": {
       "coverage_pct": 97.71,
-      "purity_pct": 60.98,
+      "purity_pct": 61.84,
       "resolution_pct": 0.0
     },
     "nat-plants/2005": {
@@ -2688,52 +2688,52 @@
     },
     "nat-plants/2016": {
       "coverage_pct": 94.66,
-      "purity_pct": 57.39,
+      "purity_pct": 57.7,
       "resolution_pct": 0.0
     },
     "nat-plants/2017": {
       "coverage_pct": 97.06,
-      "purity_pct": 53.65,
+      "purity_pct": 53.55,
       "resolution_pct": 0.0
     },
     "nat-plants/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 54.61,
+      "purity_pct": 54.53,
       "resolution_pct": 0.0
     },
     "nat-plants/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 46.83,
+      "purity_pct": 46.98,
       "resolution_pct": 0.0
     },
     "nat-plants/2020": {
-      "coverage_pct": 99.92,
-      "purity_pct": 59.47,
+      "coverage_pct": 100.0,
+      "purity_pct": 59.25,
       "resolution_pct": 0.0
     },
     "nat-plants/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 59.06,
+      "purity_pct": 59.13,
       "resolution_pct": 0.0
     },
     "nat-plants/2022": {
       "coverage_pct": 100.0,
-      "purity_pct": 50.85,
+      "purity_pct": 50.93,
       "resolution_pct": 0.0
     },
     "nat-plants/2023": {
       "coverage_pct": 99.9,
-      "purity_pct": 57.65,
+      "purity_pct": 57.41,
       "resolution_pct": 0.0
     },
     "nat-plants/2024": {
-      "coverage_pct": 99.68,
-      "purity_pct": 59.52,
+      "coverage_pct": 99.73,
+      "purity_pct": 59.41,
       "resolution_pct": 0.0
     },
     "nat-plants/2025": {
       "coverage_pct": 99.44,
-      "purity_pct": 59.24,
+      "purity_pct": 59.38,
       "resolution_pct": 0.0
     },
     "nature/2005": {
@@ -2793,52 +2793,52 @@
     },
     "nature/2016": {
       "coverage_pct": 97.76,
-      "purity_pct": 53.87,
+      "purity_pct": 54.11,
       "resolution_pct": 0.0
     },
     "nature/2017": {
       "coverage_pct": 94.14,
-      "purity_pct": 55.16,
+      "purity_pct": 55.54,
       "resolution_pct": 0.0
     },
     "nature/2018": {
       "coverage_pct": 99.0,
-      "purity_pct": 53.51,
+      "purity_pct": 53.92,
       "resolution_pct": 0.0
     },
     "nature/2019": {
       "coverage_pct": 96.91,
-      "purity_pct": 58.82,
+      "purity_pct": 59.5,
       "resolution_pct": 0.0
     },
     "nature/2020": {
       "coverage_pct": 98.29,
-      "purity_pct": 49.52,
+      "purity_pct": 49.83,
       "resolution_pct": 0.0
     },
     "nature/2021": {
       "coverage_pct": 97.45,
-      "purity_pct": 50.49,
+      "purity_pct": 51.4,
       "resolution_pct": 0.0
     },
     "nature/2022": {
       "coverage_pct": 98.54,
-      "purity_pct": 54.58,
+      "purity_pct": 55.4,
       "resolution_pct": 0.0
     },
     "nature/2023": {
       "coverage_pct": 98.67,
-      "purity_pct": 56.88,
+      "purity_pct": 57.81,
       "resolution_pct": 0.0
     },
     "nature/2024": {
       "coverage_pct": 98.22,
-      "purity_pct": 56.7,
+      "purity_pct": 57.38,
       "resolution_pct": 0.0
     },
     "nature/2025": {
-      "coverage_pct": 97.74,
-      "purity_pct": 55.82,
+      "coverage_pct": 97.8,
+      "purity_pct": 56.6,
       "resolution_pct": 0.0
     },
     "neuron/2005": {
@@ -2898,52 +2898,52 @@
     },
     "neuron/2016": {
       "coverage_pct": 93.88,
-      "purity_pct": 62.04,
+      "purity_pct": 62.94,
       "resolution_pct": 0.0
     },
     "neuron/2017": {
       "coverage_pct": 90.86,
-      "purity_pct": 59.23,
+      "purity_pct": 59.99,
       "resolution_pct": 0.0
     },
     "neuron/2018": {
       "coverage_pct": 84.09,
-      "purity_pct": 51.87,
+      "purity_pct": 52.78,
       "resolution_pct": 0.0
     },
     "neuron/2019": {
       "coverage_pct": 94.07,
-      "purity_pct": 62.03,
+      "purity_pct": 63.05,
       "resolution_pct": 0.0
     },
     "neuron/2020": {
-      "coverage_pct": 87.83,
-      "purity_pct": 47.36,
+      "coverage_pct": 87.88,
+      "purity_pct": 47.79,
       "resolution_pct": 0.0
     },
     "neuron/2021": {
       "coverage_pct": 88.84,
-      "purity_pct": 52.07,
+      "purity_pct": 53.55,
       "resolution_pct": 0.0
     },
     "neuron/2022": {
       "coverage_pct": 95.96,
-      "purity_pct": 62.38,
+      "purity_pct": 63.43,
       "resolution_pct": 0.0
     },
     "neuron/2023": {
       "coverage_pct": 91.59,
-      "purity_pct": 57.39,
+      "purity_pct": 58.06,
       "resolution_pct": 0.0
     },
     "neuron/2024": {
       "coverage_pct": 94.04,
-      "purity_pct": 53.1,
+      "purity_pct": 54.38,
       "resolution_pct": 0.0
     },
     "neuron/2025": {
       "coverage_pct": 83.49,
-      "purity_pct": 50.39,
+      "purity_pct": 50.69,
       "resolution_pct": 0.0
     },
     "nsmb/2005": {
@@ -3003,52 +3003,52 @@
     },
     "nsmb/2016": {
       "coverage_pct": 99.19,
-      "purity_pct": 59.58,
+      "purity_pct": 60.55,
       "resolution_pct": 0.0
     },
     "nsmb/2017": {
       "coverage_pct": 95.99,
-      "purity_pct": 50.56,
+      "purity_pct": 50.73,
       "resolution_pct": 0.0
     },
     "nsmb/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 58.14,
+      "purity_pct": 58.66,
       "resolution_pct": 0.0
     },
     "nsmb/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 57.0,
+      "purity_pct": 57.22,
       "resolution_pct": 0.0
     },
     "nsmb/2020": {
       "coverage_pct": 100.0,
-      "purity_pct": 61.71,
+      "purity_pct": 62.03,
       "resolution_pct": 0.0
     },
     "nsmb/2021": {
       "coverage_pct": 100.0,
-      "purity_pct": 58.58,
+      "purity_pct": 59.12,
       "resolution_pct": 0.0
     },
     "nsmb/2022": {
       "coverage_pct": 99.92,
-      "purity_pct": 60.08,
+      "purity_pct": 60.57,
       "resolution_pct": 0.0
     },
     "nsmb/2023": {
       "coverage_pct": 99.75,
-      "purity_pct": 56.86,
+      "purity_pct": 57.78,
       "resolution_pct": 0.0
     },
     "nsmb/2024": {
       "coverage_pct": 100.0,
-      "purity_pct": 51.78,
+      "purity_pct": 52.86,
       "resolution_pct": 0.0
     },
     "nsmb/2025": {
       "coverage_pct": 99.9,
-      "purity_pct": 60.04,
+      "purity_pct": 61.36,
       "resolution_pct": 0.0
     },
     "plant-cell/2005": {
@@ -3108,12 +3108,12 @@
     },
     "plant-cell/2016": {
       "coverage_pct": 100.0,
-      "purity_pct": 60.03,
+      "purity_pct": 59.96,
       "resolution_pct": 0.0
     },
     "plant-cell/2017": {
       "coverage_pct": 99.87,
-      "purity_pct": 55.86,
+      "purity_pct": 55.73,
       "resolution_pct": 0.0
     },
     "plant-cell/2018": {
@@ -3123,12 +3123,12 @@
     },
     "plant-cell/2019": {
       "coverage_pct": 100.0,
-      "purity_pct": 52.27,
+      "purity_pct": 52.52,
       "resolution_pct": 0.0
     },
     "plant-cell/2020": {
-      "coverage_pct": 99.43,
-      "purity_pct": 54.69,
+      "coverage_pct": 99.74,
+      "purity_pct": 55.2,
       "resolution_pct": 0.0
     },
     "plant-cell/2021": {
@@ -3138,22 +3138,22 @@
     },
     "plant-cell/2022": {
       "coverage_pct": 99.96,
-      "purity_pct": 60.86,
+      "purity_pct": 60.94,
       "resolution_pct": 0.0
     },
     "plant-cell/2023": {
       "coverage_pct": 99.31,
-      "purity_pct": 56.02,
+      "purity_pct": 55.83,
       "resolution_pct": 0.0
     },
     "plant-cell/2024": {
       "coverage_pct": 99.87,
-      "purity_pct": 60.99,
+      "purity_pct": 61.16,
       "resolution_pct": 0.0
     },
     "plant-cell/2025": {
       "coverage_pct": 100.0,
-      "purity_pct": 70.31,
+      "purity_pct": 70.1,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2005": {
@@ -3213,7 +3213,7 @@
     },
     "plos-comp-bio/2016": {
       "coverage_pct": 100.0,
-      "purity_pct": 66.47,
+      "purity_pct": 66.59,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2017": {
@@ -3223,42 +3223,42 @@
     },
     "plos-comp-bio/2018": {
       "coverage_pct": 99.93,
-      "purity_pct": 61.45,
+      "purity_pct": 61.82,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2019": {
       "coverage_pct": 99.88,
-      "purity_pct": 65.97,
+      "purity_pct": 66.28,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2020": {
       "coverage_pct": 99.97,
-      "purity_pct": 66.38,
+      "purity_pct": 66.6,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2021": {
       "coverage_pct": 99.92,
-      "purity_pct": 65.22,
+      "purity_pct": 65.46,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2022": {
       "coverage_pct": 99.95,
-      "purity_pct": 69.72,
+      "purity_pct": 69.81,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2023": {
       "coverage_pct": 99.91,
-      "purity_pct": 66.59,
+      "purity_pct": 67.42,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2024": {
       "coverage_pct": 99.93,
-      "purity_pct": 66.99,
+      "purity_pct": 67.52,
       "resolution_pct": 0.0
     },
     "plos-comp-bio/2025": {
-      "coverage_pct": 99.71,
-      "purity_pct": 70.15,
+      "coverage_pct": 99.74,
+      "purity_pct": 70.39,
       "resolution_pct": 0.0
     },
     "pnas/2005": {
@@ -3318,52 +3318,52 @@
     },
     "pnas/2016": {
       "coverage_pct": 92.16,
-      "purity_pct": 59.46,
+      "purity_pct": 59.82,
       "resolution_pct": 0.0
     },
     "pnas/2017": {
       "coverage_pct": 99.18,
-      "purity_pct": 64.2,
+      "purity_pct": 64.72,
       "resolution_pct": 0.0
     },
     "pnas/2018": {
       "coverage_pct": 95.26,
-      "purity_pct": 61.46,
+      "purity_pct": 61.8,
       "resolution_pct": 0.0
     },
     "pnas/2019": {
       "coverage_pct": 99.06,
-      "purity_pct": 62.94,
+      "purity_pct": 63.44,
       "resolution_pct": 0.0
     },
     "pnas/2020": {
       "coverage_pct": 95.37,
-      "purity_pct": 61.05,
+      "purity_pct": 61.75,
       "resolution_pct": 0.0
     },
     "pnas/2021": {
       "coverage_pct": 98.02,
-      "purity_pct": 64.18,
+      "purity_pct": 64.57,
       "resolution_pct": 0.0
     },
     "pnas/2022": {
-      "coverage_pct": 93.77,
-      "purity_pct": 61.09,
+      "coverage_pct": 93.79,
+      "purity_pct": 61.66,
       "resolution_pct": 0.0
     },
     "pnas/2023": {
       "coverage_pct": 93.91,
-      "purity_pct": 59.87,
+      "purity_pct": 60.74,
       "resolution_pct": 0.0
     },
     "pnas/2024": {
       "coverage_pct": 97.22,
-      "purity_pct": 63.9,
+      "purity_pct": 64.45,
       "resolution_pct": 0.0
     },
     "pnas/2025": {
       "coverage_pct": 95.58,
-      "purity_pct": 62.21,
+      "purity_pct": 62.67,
       "resolution_pct": 0.34
     },
     "sci-immunol/2005": {
@@ -3423,17 +3423,17 @@
     },
     "sci-immunol/2016": {
       "coverage_pct": 100.0,
-      "purity_pct": 55.15,
+      "purity_pct": 57.44,
       "resolution_pct": 0.0
     },
     "sci-immunol/2017": {
-      "coverage_pct": 99.81,
-      "purity_pct": 51.46,
+      "coverage_pct": 99.91,
+      "purity_pct": 53.44,
       "resolution_pct": 0.0
     },
     "sci-immunol/2018": {
       "coverage_pct": 96.19,
-      "purity_pct": 54.14,
+      "purity_pct": 54.42,
       "resolution_pct": 0.0
     },
     "sci-immunol/2019": {
@@ -3443,32 +3443,32 @@
     },
     "sci-immunol/2020": {
       "coverage_pct": 98.11,
-      "purity_pct": 63.02,
+      "purity_pct": 63.85,
       "resolution_pct": 0.0
     },
     "sci-immunol/2021": {
-      "coverage_pct": 84.13,
-      "purity_pct": 47.36,
+      "coverage_pct": 84.16,
+      "purity_pct": 48.28,
       "resolution_pct": 0.0
     },
     "sci-immunol/2022": {
       "coverage_pct": 99.53,
-      "purity_pct": 54.43,
+      "purity_pct": 55.64,
       "resolution_pct": 0.0
     },
     "sci-immunol/2023": {
       "coverage_pct": 95.6,
-      "purity_pct": 53.1,
+      "purity_pct": 54.31,
       "resolution_pct": 0.0
     },
     "sci-immunol/2024": {
       "coverage_pct": 100.0,
-      "purity_pct": 56.42,
+      "purity_pct": 57.49,
       "resolution_pct": 0.0
     },
     "sci-immunol/2025": {
-      "coverage_pct": 97.8,
-      "purity_pct": 58.99,
+      "coverage_pct": 98.12,
+      "purity_pct": 59.97,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2005": {
@@ -3528,52 +3528,52 @@
     },
     "sci-transl-med/2016": {
       "coverage_pct": 99.88,
-      "purity_pct": 57.48,
+      "purity_pct": 58.54,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2017": {
       "coverage_pct": 99.98,
-      "purity_pct": 57.61,
+      "purity_pct": 58.78,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2018": {
       "coverage_pct": 100.0,
-      "purity_pct": 51.45,
+      "purity_pct": 52.78,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2019": {
       "coverage_pct": 99.98,
-      "purity_pct": 61.36,
+      "purity_pct": 62.38,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2020": {
       "coverage_pct": 99.34,
-      "purity_pct": 60.5,
+      "purity_pct": 61.46,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2021": {
       "coverage_pct": 99.45,
-      "purity_pct": 55.05,
+      "purity_pct": 55.72,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2022": {
       "coverage_pct": 98.68,
-      "purity_pct": 56.15,
+      "purity_pct": 56.75,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2023": {
-      "coverage_pct": 97.09,
-      "purity_pct": 55.7,
+      "coverage_pct": 97.11,
+      "purity_pct": 56.74,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2024": {
-      "coverage_pct": 87.48,
-      "purity_pct": 51.69,
+      "coverage_pct": 87.57,
+      "purity_pct": 52.46,
       "resolution_pct": 0.0
     },
     "sci-transl-med/2025": {
       "coverage_pct": 94.66,
-      "purity_pct": 56.49,
+      "purity_pct": 58.31,
       "resolution_pct": 0.0
     },
     "science/2005": {
@@ -3633,52 +3633,52 @@
     },
     "science/2016": {
       "coverage_pct": 77.45,
-      "purity_pct": 45.59,
+      "purity_pct": 46.07,
       "resolution_pct": 0.0
     },
     "science/2017": {
-      "coverage_pct": 82.92,
-      "purity_pct": 50.12,
+      "coverage_pct": 82.94,
+      "purity_pct": 50.29,
       "resolution_pct": 0.0
     },
     "science/2018": {
-      "coverage_pct": 76.46,
-      "purity_pct": 45.55,
+      "coverage_pct": 76.75,
+      "purity_pct": 46.05,
       "resolution_pct": 0.0
     },
     "science/2019": {
       "coverage_pct": 80.87,
-      "purity_pct": 43.36,
+      "purity_pct": 43.99,
       "resolution_pct": 0.0
     },
     "science/2020": {
-      "coverage_pct": 72.15,
-      "purity_pct": 44.81,
+      "coverage_pct": 72.25,
+      "purity_pct": 45.15,
       "resolution_pct": 0.45
     },
     "science/2021": {
       "coverage_pct": 88.29,
-      "purity_pct": 50.07,
+      "purity_pct": 50.68,
       "resolution_pct": 0.0
     },
     "science/2022": {
-      "coverage_pct": 81.84,
-      "purity_pct": 49.99,
+      "coverage_pct": 81.85,
+      "purity_pct": 50.11,
       "resolution_pct": 0.0
     },
     "science/2023": {
       "coverage_pct": 89.54,
-      "purity_pct": 55.27,
+      "purity_pct": 55.6,
       "resolution_pct": 0.0
     },
     "science/2024": {
       "coverage_pct": 87.72,
-      "purity_pct": 52.98,
+      "purity_pct": 53.39,
       "resolution_pct": 0.0
     },
     "science/2025": {
-      "coverage_pct": 96.58,
-      "purity_pct": 59.9,
+      "coverage_pct": 96.61,
+      "purity_pct": 60.55,
       "resolution_pct": 0.0
     },
     "structure/2005": {
@@ -3738,37 +3738,37 @@
     },
     "structure/2016": {
       "coverage_pct": 98.99,
-      "purity_pct": 60.5,
+      "purity_pct": 60.63,
       "resolution_pct": 0.0
     },
     "structure/2017": {
       "coverage_pct": 100.0,
-      "purity_pct": 64.46,
+      "purity_pct": 64.79,
       "resolution_pct": 0.0
     },
     "structure/2018": {
       "coverage_pct": 98.03,
-      "purity_pct": 57.37,
+      "purity_pct": 57.14,
       "resolution_pct": 0.0
     },
     "structure/2019": {
       "coverage_pct": 99.82,
-      "purity_pct": 60.9,
+      "purity_pct": 60.63,
       "resolution_pct": 0.0
     },
     "structure/2020": {
       "coverage_pct": 98.85,
-      "purity_pct": 66.99,
+      "purity_pct": 67.52,
       "resolution_pct": 0.0
     },
     "structure/2021": {
       "coverage_pct": 97.73,
-      "purity_pct": 68.29,
+      "purity_pct": 68.51,
       "resolution_pct": 0.0
     },
     "structure/2022": {
       "coverage_pct": 100.0,
-      "purity_pct": 62.27,
+      "purity_pct": 61.96,
       "resolution_pct": 0.0
     },
     "structure/2023": {
@@ -3778,12 +3778,12 @@
     },
     "structure/2024": {
       "coverage_pct": 98.03,
-      "purity_pct": 64.64,
+      "purity_pct": 64.93,
       "resolution_pct": 0.0
     },
     "structure/2025": {
       "coverage_pct": 96.51,
-      "purity_pct": 61.38,
+      "purity_pct": 63.57,
       "resolution_pct": 0.0
     }
   }
