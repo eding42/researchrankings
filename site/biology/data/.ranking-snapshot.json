@@ -35,33 +35,33 @@
     "rank": 9,
     "name": "University of Oxford"
   },
-  "https://openalex.org/I78577930": {
-    "rank": 10,
-    "name": "Columbia University"
-  },
   "https://openalex.org/I204465549": {
-    "rank": 11,
+    "rank": 10,
     "name": "Washington University in St. Louis"
+  },
+  "https://openalex.org/I78577930": {
+    "rank": 11,
+    "name": "Columbia University"
   },
   "https://openalex.org/I241749": {
     "rank": 12,
     "name": "University of Cambridge"
   },
-  "https://openalex.org/I95457486": {
-    "rank": 13,
-    "name": "University of California, Berkeley"
-  },
   "https://openalex.org/I201448701": {
-    "rank": 14,
+    "rank": 13,
     "name": "University of Washington"
   },
-  "https://openalex.org/I161318765": {
-    "rank": 15,
-    "name": "University of California, Los Angeles"
+  "https://openalex.org/I95457486": {
+    "rank": 14,
+    "name": "University of California, Berkeley"
   },
   "https://openalex.org/I205783295": {
-    "rank": 16,
+    "rank": 15,
     "name": "Cornell University"
+  },
+  "https://openalex.org/I161318765": {
+    "rank": 16,
+    "name": "University of California, Los Angeles"
   },
   "https://openalex.org/I867280407": {
     "rank": 17,
@@ -111,89 +111,89 @@
     "rank": 28,
     "name": "Scripps Research Institute"
   },
-  "https://openalex.org/I135310074": {
-    "rank": 29,
-    "name": "University of Wisconsin\u2013Madison"
-  },
   "https://openalex.org/I111979921": {
-    "rank": 30,
+    "rank": 29,
     "name": "Northwestern University"
   },
-  "https://openalex.org/I181547552": {
-    "rank": 31,
-    "name": "Baylor College of Medicine"
+  "https://openalex.org/I135310074": {
+    "rank": 30,
+    "name": "University of Wisconsin\u2013Madison"
   },
-  "https://openalex.org/I53964585": {
+  "https://openalex.org/I4210165038": {
+    "rank": 31,
+    "name": "University of Chinese Academy of Sciences"
+  },
+  "https://openalex.org/I181547552": {
     "rank": 32,
-    "name": "Weizmann Institute of Science"
+    "name": "Baylor College of Medicine"
   },
   "https://openalex.org/I20089843": {
     "rank": 33,
     "name": "Princeton University"
   },
-  "https://openalex.org/I35440088": {
+  "https://openalex.org/I53964585": {
     "rank": 34,
+    "name": "Weizmann Institute of Science"
+  },
+  "https://openalex.org/I35440088": {
+    "rank": 35,
     "name": "ETH Zurich"
   },
-  "https://openalex.org/I4210165038": {
-    "rank": 35,
-    "name": "University of Chinese Academy of Sciences"
-  },
-  "https://openalex.org/I47508984": {
-    "rank": 36,
-    "name": "Imperial College London"
-  },
   "https://openalex.org/I170201317": {
-    "rank": 37,
+    "rank": 36,
     "name": "University of Pittsburgh"
   },
-  "https://openalex.org/I84218800": {
+  "https://openalex.org/I20231570": {
+    "rank": 37,
+    "name": "Peking University"
+  },
+  "https://openalex.org/I47508984": {
     "rank": 38,
+    "name": "Imperial College London"
+  },
+  "https://openalex.org/I84218800": {
+    "rank": 39,
     "name": "University of California, Davis"
   },
   "https://openalex.org/I122411786": {
-    "rank": 39,
+    "rank": 40,
     "name": "California Institute of Technology"
   },
   "https://openalex.org/I98704320": {
-    "rank": 40,
+    "rank": 41,
     "name": "Icahn School of Medicine at Mount Sinai"
   },
   "https://openalex.org/I1343551460": {
-    "rank": 41,
+    "rank": 42,
     "name": "The University of Texas MD Anderson Cancer Center"
   },
-  "https://openalex.org/I20231570": {
-    "rank": 42,
-    "name": "Peking University"
-  },
-  "https://openalex.org/I166722992": {
-    "rank": 43,
-    "name": "University of Massachusetts Chan Medical School"
-  },
   "https://openalex.org/I98677209": {
-    "rank": 44,
+    "rank": 43,
     "name": "University of Edinburgh"
   },
   "https://openalex.org/I200719446": {
-    "rank": 45,
+    "rank": 44,
     "name": "Vanderbilt University"
   },
-  "https://openalex.org/I28166907": {
+  "https://openalex.org/I124055696": {
+    "rank": 45,
+    "name": "University of Copenhagen"
+  },
+  "https://openalex.org/I166722992": {
     "rank": 46,
+    "name": "University of Massachusetts Chan Medical School"
+  },
+  "https://openalex.org/I5023651": {
+    "rank": 47,
+    "name": "McGill University"
+  },
+  "https://openalex.org/I28166907": {
+    "rank": 48,
     "name": "Karolinska Institutet"
   },
   "https://openalex.org/I150468666": {
-    "rank": 47,
-    "name": "Emory University"
-  },
-  "https://openalex.org/I124055696": {
-    "rank": 48,
-    "name": "University of Copenhagen"
-  },
-  "https://openalex.org/I5023651": {
     "rank": 49,
-    "name": "McGill University"
+    "name": "Emory University"
   },
   "https://openalex.org/I130238516": {
     "rank": 50,

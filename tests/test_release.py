@@ -10,10 +10,19 @@ from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'pipeline'))
+from build_release import latest_complete_year
+from fields import load_fields
 from package_site import package, stamp_pages, PACKAGE_MARKER, CORE_FILES
 from prepare_refresh import preserve_paper_evidence, collection_evidence
 import promote_release as promotion
 import aggregate
+
+
+class DefaultWindowTests(unittest.TestCase):
+    def test_a_new_calendar_year_does_not_move_the_default_window(self):
+        for field in load_fields().values():
+            for day in (datetime.date(2026, 12, 31), datetime.date(2027, 1, 1), datetime.date(2030, 6, 1)):
+                self.assertEqual(latest_complete_year(field, day), min(day.year - 1, field.default_end_year))
 
 
 class ReleaseTests(unittest.TestCase):

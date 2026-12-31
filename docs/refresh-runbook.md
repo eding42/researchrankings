@@ -95,6 +95,20 @@ collectors:
 list of units filed under each university; see
 [institution-umbrella-plan.md](institution-umbrella-plan.md).
 
+A new year is collected as an optional one. `default_end_year` in
+`data/fields.json` sets the last year of the default window for each field, and
+the site marks later years as partial. Building in a new calendar year does not
+change it; move it in all three fields together, with user approval.
+
+Before building a new year:
+
+- Leave out papers an earlier year of the same journal already has. OpenAlex
+  redates online-first papers when their issue appears.
+- Fetch complete author lists for works cut at 100 authors.
+- Add single-author news, comments, highlights and letters to
+  `data/excluded-works.csv`, using the label the publisher or PubMed prints, and
+  run `find_repeated_papers.py`. PubMed adds labels for months after publication.
+
 Backfill or normalize only the intended cache tree. Use the stdlib normalizer
 by default; the semantic normalizer is optional and should run separately.
 Adjudicate new raw strings, replay prior decisions after normalization, and run
@@ -241,6 +255,10 @@ To run one command for all three fields at once, on every core, use
 python3 pipeline/run_fields.py pipeline/verify.py --field {field} --all \
   --cache-dir {cache} --data-dir .tmp/release-{field}
 ```
+
+The three audits together need about 13 GB of free memory. If the machine has
+less, add `--fields <field>` and run them one after another: one that swaps takes
+far longer.
 
 Review finding changes against the baseline and explain intended credit changes.
 Stop for any critical finding, an unexplained high finding that the same checks
