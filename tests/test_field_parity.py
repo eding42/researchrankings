@@ -110,8 +110,14 @@ class TestFieldParity(unittest.TestCase):
                     self.assertTrue(any((data / 'papers' / area).glob('*.json')), 'no paper lists')
 
     def test_every_field_has_school_pages(self):
-        counts = {field: len(list((site_dir(field) / 'institution').glob('*/index.html'))) for field in FIELDS}
-        self.assertEqual(len(set(counts.values())), 1, counts)
+        # A field may have more pages than the list shows: schools that left the top 100 keep theirs.
+        recorded = json.loads((ROOT / 'data/institution-pages.json').read_text(encoding='utf-8'))
+        listed = {}
+        for field in FIELDS:
+            folder = site_dir(field) / 'institution'
+            self.assertEqual({page.parent.name for page in folder.glob('*/index.html')}, set(recorded[field].values()))
+            listed[field] = (folder / 'index.html').read_text(encoding='utf-8').count('<li><span class="n">')
+        self.assertEqual(set(listed.values()), {100}, listed)
 
     def test_page_options(self):
         options = {field: page_options(field) for field in FIELDS}

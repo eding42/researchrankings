@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Write each field's default ranking into its index.html, so the institution names
-// are in the page before any script runs, plus one page per ranked institution
-// under institution/, its coverage data, and the sitemap. Every field goes through
-// the same code. Uses site/core/rank.js, so the numbers are the ones the browser
-// computes for the default selection.
+// are in the page before any script runs, plus one page per institution in the top
+// 100 (or ever in it) under institution/, its coverage data, and the sitemap. Every
+// field goes through the same code. Uses site/core/rank.js, so the numbers are the
+// ones the browser computes for the default selection.
 //
 //   node pipeline/prerender_site.mjs           rewrite the generated files
 //   node pipeline/prerender_site.mjs --check   exit 1 if any is out of date
@@ -16,6 +16,9 @@ import path from 'node:path';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE_SIZE = 100; // matches site/main.js
 const DEFAULT_REGION = 'US';
+// Every institution that has had a page, by field, with its address. Pages stay
+// up after a school leaves the top 100 or is renamed, so links to them still work.
+export const PAGE_LIST = path.join(ROOT, 'data', 'institution-pages.json');
 // What differs between fields. Names, titles and addresses come from each index.html.
 // `subject` and `short` are message keys: every locale translates them once.
 export const FIELDS = [
@@ -66,6 +69,19 @@ function rowHtml(r) {
 
 export const slugOf = (name) => name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// The recorded addresses plus any institution that has just entered the top 100.
+// New ones go last, so the file changes only where a school was added.
+export function pageSlugs(recorded, rows) {
+  const slugs = new Map(Object.entries(recorded));
+  for (const r of rows) {
+    const id = r.id.replace(OPENALEX_PREFIX, '');
+    if (!slugs.has(id)) slugs.set(id, slugOf(r.name));
+  }
+  const all = [...slugs.values()];
+  if (new Set(all).size !== all.length || all.some((s) => !s)) throw new Error('Institution page addresses are not unique');
+  return slugs;
+}
 
 // Relative links in a fragment of a field's index.html, made root-relative.
 const rooted = (html, dir) => html
@@ -306,8 +322,9 @@ export function buildBootstrap(fieldDir) {
 export async function build(siteDir = path.join(ROOT, 'site')) {
   const files = new Map();
   const locs = [];
+  const recorded = JSON.parse(readFileSync(PAGE_LIST, 'utf8'));
   for (const field of FIELDS) {
-    for (const [rel, text] of await buildField(siteDir, field)) files.set(field.dir + rel, text);
+    for (const [rel, text] of await buildField(siteDir, field, recorded)) files.set(field.dir + rel, text);
     const pages = [...files.keys()].filter((rel) => rel.startsWith(`${field.dir}institution/`))
       .map((rel) => rel.replace(/index\.html$/, ''));
     locs.push(...['', 'methodology', 'coverage'].map((rel) => field.dir + rel),
@@ -321,6 +338,7 @@ export async function build(siteDir = path.join(ROOT, 'site')) {
 ${locs.map((l) => `  <url><loc>${origin}${l}</loc></url>`).join('\n')}
 </urlset>
 `);
+  files.set(path.relative(siteDir, PAGE_LIST), `${JSON.stringify(recorded, null, 1)}\n`);
   return files;
 }
 
@@ -335,7 +353,7 @@ function pageMeta(html) {
   };
 }
 
-async function buildField(siteDir, field) {
+async function buildField(siteDir, field, recorded) {
   const fieldDir = path.join(siteDir, field.dir);
   const read = (rel) => readFileSync(path.join(fieldDir, rel));
   const json = (rel) => JSON.parse(read(rel).toString('utf8'));
@@ -429,19 +447,21 @@ async function buildField(siteDir, field) {
   // The same Pacific date as the "Updated" line.
   const citeDate = new Date(generated).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
   const cite = (url) => `    <p class="stamp">Cite as: <cite dir="ltr">${meta.site}, ${citeDate}, ${url}</cite></p>`;
-  const slugs = rows.map((r) => slugOf(r.name));
-  if (new Set(slugs).size !== slugs.length || slugs.some((s) => !s)) throw new Error('Institution slugs are not unique');
-  const urlOf = (i) => `${ORIGIN}institution/${slugs[i]}/`;
-  const link = (i) => `<a href="${root}institution/${slugs[i]}/">${esc(rows[i].name)}</a>`;
+  const slugs = pageSlugs(recorded[field.id], rows);
+  recorded[field.id] = Object.fromEntries(slugs);
+  const slug = (r) => r && slugs.get(r.id.replace(OPENALEX_PREFIX, ''));
+  const urlOf = (r) => `${ORIGIN}institution/${slug(r)}/`;
+  const link = (r) => `<a href="${root}institution/${slug(r)}/">${esc(r.name)}</a>`;
   const crumbs = (items) => ({
     '@type': 'BreadcrumbList',
     itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
   });
 
-  const card = (i, dir) => i < 0 || i >= rows.length ? '<span></span>'
-    : `<a class="inst-near ${dir}" href="${root}institution/${slugs[i]}/"><span class="k">${dir === 'prev' ? '← ' : ''}#${rows[i].rank}${dir === 'next' ? ' →' : ''}</span>${esc(rows[i].name)}</a>`;
+  const card = (r, dir) => !slug(r) ? '<span></span>'
+    : `<a class="inst-near ${dir}" href="${root}institution/${slug(r)}/"><span class="k">${dir === 'prev' ? '← ' : ''}#${r.rank}${dir === 'next' ? ' →' : ''}</span>${esc(r.name)}</a>`;
 
-  rows.forEach((r, i) => {
+  ranked.forEach((r, i) => {
+    if (!slug(r)) return;
     const byRank = r.perArea.map((a) => ({ ...a, name: areaName.get(a.area), rank: a.adj > 0 ? areaRank.get(a.area)?.get(r.id) ?? null : null }))
       .sort((p, q) => (p.rank ?? Infinity) - (q.rank ?? Infinity));
     const maxAdj = Math.max(...byRank.map((a) => a.adj));
@@ -459,13 +479,13 @@ async function buildField(siteDir, field) {
     const history = H.institutionHistory(annual, r.id);
     const description = `${r.name} ranks #${r.rank} of ${fmtInt.format(ranked.length)} US institutions in ${field.subject} research, ${years}.`;
     const name = `${r.name} ${field.short} research ranking`;
-    files.set(`institution/${slugs[i]}/index.html`, page({
+    files.set(`institution/${slug(r)}/index.html`, page({
       title: `${name} · ${meta.site}`,
-      description, url: urlOf(i), ...shell, mainClass: 'wrap inst-page',
+      description, url: urlOf(r), ...shell, mainClass: 'wrap inst-page',
       ld: { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'WebPage', '@id': urlOf(i), url: urlOf(i), name, description, dateModified: generated,
+        { '@type': 'WebPage', '@id': urlOf(r), url: urlOf(r), name, description, dateModified: generated,
           isPartOf: { '@id': `${ORIGIN}#website` }, about: { '@type': r.type === 'education' ? 'CollegeOrUniversity' : 'Organization', name: r.name, sameAs: r.id } },
-        crumbs([['Rankings', ORIGIN], ['Institutions', `${ORIGIN}institution/`], [r.name, urlOf(i)]]),
+        crumbs([['Rankings', ORIGIN], ['Institutions', `${ORIGIN}institution/`], [r.name, urlOf(r)]]),
       ] },
       body: `    <p class="crumb"><a href="${root}institution/">Institutions</a></p>
     <h1>${esc(r.name)}</h1>
@@ -493,11 +513,11 @@ ${areaRows}
       <section>
         <h2>US rank by year</h2>
         ${yearChart(history, r.name)}
-        <nav class="inst-nears" aria-label="Ranked next to it">${card(i - 1, 'prev')}${card(i + 1, 'next')}</nav>
+        <nav class="inst-nears" aria-label="Ranked next to it">${card(ranked[i - 1], 'prev')}${card(ranked[i + 1], 'next')}</nav>
       </section>
     </div>
-    <p class="stamp">${updatedLine} · <a href="${esc(R.reportUrl({ name: r.name, id: r.id, page: urlOf(i) }))}">Report a problem</a></p>
-${cite(urlOf(i))}`,
+    <p class="stamp">${updatedLine} · <a href="${esc(R.reportUrl({ name: r.name, id: r.id, page: urlOf(r) }))}">Report a problem</a></p>
+${cite(urlOf(r))}`,
     }));
   });
 
@@ -515,7 +535,7 @@ ${cite(urlOf(i))}`,
     <p class="stamp">${updatedLine}</p>
 ${rankingsCta(root)}
     <ol class="inst-index">
-${rows.map((r, i) => `      <li><span class="n">${r.rank}</span>${link(i)}<span class="s">${fmt2.format(r.score)}</span></li>`).join('\n')}
+${rows.map((r) => `      <li><span class="n">${r.rank}</span>${link(r)}<span class="s">${fmt2.format(r.score)}</span></li>`).join('\n')}
     </ol>
 ${cite(listUrl)}`,
     mainClass: 'wrap inst-page',
@@ -555,6 +575,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       writeFileSync(path.join(siteDir, rel), text);
     }
     for (const rel of stale) rmSync(path.join(siteDir, rel), { recursive: true });
-    console.log(`Wrote ${changed.length} of ${files.size} generated files; removed ${stale.length} stale.`);
+    console.log(`Wrote ${changed.length} of ${files.size} generated files; removed ${stale.length} stale${stale.length ? `: ${stale.join(', ')}` : ''}.`);
   }
 }

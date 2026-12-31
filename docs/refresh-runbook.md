@@ -304,7 +304,7 @@ With commit approval, create a review branch and stage only reviewed paths:
 ```sh
 git switch -c data/refresh-YYYY-MM-DD
 git add data/areas.json data/affiliation-map.csv data/excluded-works.csv \
-  data/institution-aliases.csv cache site/data site/index.html site/institution \
+  data/institution-aliases.csv data/institution-pages.json cache site/data site/index.html site/institution \
   site/sitemap.xml README.md
 ```
 
@@ -368,8 +368,9 @@ npx wrangler pages deploy dist/ece --project-name ecerankings --branch main   # 
 ```
 
 `prerender_site.mjs` writes the default ranking into `site/index.html`, one page per
-ranked institution under `site/institution/`, the same for `site/biology/` and
-`site/earth-space/`, and one combined `site/sitemap.xml`. It also writes
+institution that is or has been in the top 100 under `site/institution/` (it records
+each page's address in `data/institution-pages.json`, so no address is ever
+dropped), the same for `site/biology/` and `site/earth-space/`, and one combined `site/sitemap.xml`. It also writes
 a compact copy of each field's default US view (`bootstrap.json` in `site/`,
 `site/biology/` and `site/earth-space/`), so run it after a release in any field and
 commit the result with the data. The packager refuses an `index.html` or
