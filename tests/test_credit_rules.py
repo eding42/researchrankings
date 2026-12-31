@@ -33,7 +33,7 @@ class CreditRulesTest(unittest.TestCase):
             stats, usage = verify_global.scan_cache(tmp, ['neuron'], rules, set())
             self.assertEqual((stats['neuron', 2020]['credit'], usage['Uni A']), (1.0, 1.0))
             verify._init_quality_worker(rules)
-            self.assertEqual(verify._scan_quality_venue(('neuron', tmp))[0]['neuron', 2020]['raw_resolved'], 1)
+            self.assertEqual(verify._scan_quality_venue((tmp, 'neuron'))[0]['neuron', 2020]['raw_resolved'], 1)
             self.assertEqual(adjudication.string_weights([tmp])[1]['Uni A'], 1.0)
             self.assertEqual(adjudication.string_weights([tmp], {'cell'})[1], {})
 

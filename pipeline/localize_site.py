@@ -11,6 +11,7 @@ import re
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
+from aggregation_runtime import file_pool
 from split_sites import ORIGINS
 
 
@@ -440,6 +441,76 @@ def alternatives(published, origin, route):
                       for code, path in links)
 
 
+_edition = None
+
+
+def _share(state):
+    global _edition
+    _edition = state
+
+
+def _write_edition(code):
+    """Write every page in one language. Returns the files and the addresses to list."""
+    (stage, build_time, sources, published, visible, public_names, ids_by_name, area_ids,
+     origin, routes, date) = _edition
+    paths = []
+    urls = []
+    locale = visible.get(code, {})
+    messages = locale.get('messages', {})
+    areas = locale.get('areas', {})
+    # A name shared by several institutions stays in English.
+    people = {name: public_names.get(min(ids), {}).get(code, {}).get('name', name) if len(ids) == 1 else name
+              for name, ids in ids_by_name.items()}
+    for name, original in sources.items():
+        interactive = name in RANKING_PAGES
+        if code == 'en' and not visible and name != 'index.html':
+            continue
+        route = public_route(name)
+        error_page = name == '404.html'
+        translated_route = localized_route(route, code)
+        head = []
+        page = original
+        if code != 'en':
+            page = SitePage(name, original, origin, routes, people, area_ids,
+                            locale=locale, code=code, date=date).render()
+            if interactive:
+                page = re.sub(r'(<p class="stamp" id="data-stamp")>[^<]*',
+                              rf'\1 data-localized-date="{build_time}">', page, count=1)
+            if code not in published or error_page:
+                head.append('<meta name="robots" content="noindex">')
+            if not error_page and not CANONICAL.search(page):
+                head.append(f'<link rel="canonical" href="{urljoin(origin, translated_route)}">')
+            if code in published and not error_page:
+                urls.append(urljoin(origin, translated_route))
+        if published and (code == 'en' or code in published) and not error_page:
+            head.append(alternatives(published, origin, route))
+        if interactive or name.endswith('coverage.html'):
+            payload = dict(locale=code, page=route, messages=messages)
+            if interactive:
+                payload.update(areas=areas, clusters=locale.get('clusters', {}),
+                               regions=locale.get('regions', {}), localRegion=locale.get('localRegion'),
+                               names=public_names)
+            if name.endswith('coverage.html'):
+                payload['areaLabels'] = {label: areas[key] for label, key in area_ids.items() if key in areas}
+            head.append(f'<script type="application/json" id="ranking-localization">{script_json(payload)}</script>')
+        elif visible and not error_page:
+            head.append('<script type="module" src="/core/localization.js"></script>')
+        page = page.replace('</head>', '  ' + '\n  '.join(head) + '\n</head>', 1) if head else page
+        if visible and not error_page:
+            menu = language_menu(visible, code, route, static=not interactive)
+            page, inserted = re.subn(r'(<header class="site-header">.*?)(</nav>)',
+                                     lambda match: f'{match[1]}  {menu}\n      {match[2]}', page, count=1, flags=re.S)
+            if not inserted:
+                raise ValueError(f'No site navigation for the language menu: {name}')
+        filename = name if code == 'en' else f'{code.lower()}/{name}'
+        destination = stage / filename
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(page, encoding='utf-8')
+        if code != 'en':
+            paths.append(filename)
+    return paths, urls
+
+
 def install_localizations(site, stage, build_time, preview_locales=(), *, html_files=None):
     sources, available, names = load_locales(site)
     if html_files is not None:
@@ -471,60 +542,12 @@ def install_localizations(site, stage, build_time, preview_locales=(), *, html_f
     date = datetime.fromisoformat(build_time).astimezone(ZoneInfo('America/Los_Angeles')).date().isoformat()
     paths = []
     urls = []
-    for code in ('en', *visible):
-        locale = visible.get(code, {})
-        messages = locale.get('messages', {})
-        areas = locale.get('areas', {})
-        # A name shared by several institutions stays in English.
-        people = {name: public_names.get(min(ids), {}).get(code, {}).get('name', name) if len(ids) == 1 else name
-                  for name, ids in ids_by_name.items()}
-        for name, original in sources.items():
-            interactive = name in RANKING_PAGES
-            if code == 'en' and not visible and name != 'index.html':
-                continue
-            route = public_route(name)
-            error_page = name == '404.html'
-            translated_route = localized_route(route, code)
-            head = []
-            page = original
-            if code != 'en':
-                page = SitePage(name, original, origin, routes, people, area_ids,
-                                locale=locale, code=code, date=date).render()
-                if interactive:
-                    page = re.sub(r'(<p class="stamp" id="data-stamp")>[^<]*',
-                                  rf'\1 data-localized-date="{build_time}">', page, count=1)
-                if code not in published or error_page:
-                    head.append('<meta name="robots" content="noindex">')
-                if not error_page and not CANONICAL.search(page):
-                    head.append(f'<link rel="canonical" href="{urljoin(origin, translated_route)}">')
-                if code in published and not error_page:
-                    urls.append(urljoin(origin, translated_route))
-            if published and (code == 'en' or code in published) and not error_page:
-                head.append(alternatives(published, origin, route))
-            if interactive or name.endswith('coverage.html'):
-                payload = dict(locale=code, page=route, messages=messages)
-                if interactive:
-                    payload.update(areas=areas, clusters=locale.get('clusters', {}),
-                                   regions=locale.get('regions', {}), localRegion=locale.get('localRegion'),
-                                   names=public_names)
-                if name.endswith('coverage.html'):
-                    payload['areaLabels'] = {label: areas[key] for label, key in area_ids.items() if key in areas}
-                head.append(f'<script type="application/json" id="ranking-localization">{script_json(payload)}</script>')
-            elif visible and not error_page:
-                head.append('<script type="module" src="/core/localization.js"></script>')
-            page = page.replace('</head>', '  ' + '\n  '.join(head) + '\n</head>', 1) if head else page
-            if visible and not error_page:
-                menu = language_menu(visible, code, route, static=not interactive)
-                page, inserted = re.subn(r'(<header class="site-header">.*?)(</nav>)',
-                                         lambda match: f'{match[1]}  {menu}\n      {match[2]}', page, count=1, flags=re.S)
-                if not inserted:
-                    raise ValueError(f'No site navigation for the language menu: {name}')
-            filename = name if code == 'en' else f'{code.lower()}/{name}'
-            destination = stage / filename
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_text(page, encoding='utf-8')
-            if code != 'en':
-                paths.append(filename)
+    state = (stage, build_time, sources, published, visible, public_names, ids_by_name, area_ids, origin, routes, date)
+    with file_pool(initializer=_share, initargs=(state,)) as submit:
+        for edition in [submit(_write_edition, code) for code in ('en', *visible)]:
+            written, listed = edition.result()
+            paths += written
+            urls += listed
     if urls:
         path = stage / 'sitemap.xml'
         content = '\n'.join(f'  <url><loc>{url}</loc></url>' for url in urls)

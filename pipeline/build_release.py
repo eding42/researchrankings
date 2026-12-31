@@ -13,13 +13,12 @@ import csv
 import datetime
 import json
 import math
-import multiprocessing
 import pathlib
 import shutil
 import subprocess
 import sys
 
-from aggregation_runtime import available_cpus, digest, digest_files, select_executor
+from aggregation_runtime import available_cpus, digest, digest_files, select_executor, worker_context
 from cache_store import ensure_current
 from fields import add_field_argument, get_field
 from institution_umbrellas import RELEASE_ARTIFACT, Umbrellas
@@ -32,7 +31,7 @@ LIVE_RECORDS = 'data/refresh/institution-records-2026-10-28.json'
 CODE_FILES = ['pipeline/aggregate.py', 'pipeline/front_matter.py',
               'pipeline/aggregation_runtime.py', 'pipeline/fields.py',
               'pipeline/institution_umbrellas.py',
-              'pipeline/workkey.py', 'pipeline/paper_details.py', 'pipeline/split.py', 'pipeline/build_release.py',
+              'pipeline/workkey.py', 'pipeline/paper_details.py', 'pipeline/author_table.py', 'pipeline/split.py', 'pipeline/build_release.py',
               'pipeline/verify.py', 'pipeline/promote_release.py', 'pipeline/cache_store.py']
 
 
@@ -194,8 +193,8 @@ def validate(output, registry, workers=None):
                 author_sums.update(sums_d)
                 author_rows.update(rows_d)
             else:
-                ctx = multiprocessing.get_context('spawn')
-                with concurrent.futures.ProcessPoolExecutor(max_workers=min(worker_count, len(tasks)), mp_context=ctx) as pool:
+                with concurrent.futures.ProcessPoolExecutor(max_workers=min(worker_count, len(tasks)),
+                                                            mp_context=worker_context()) as pool:
                     for sums_d, rows_d in pool.map(_validate_author_chunk, tasks):
                         author_sums.update(sums_d)
                         author_rows.update(rows_d)
@@ -233,10 +232,9 @@ def cached_institutions(cache_dir, registry, wanted, workers=None):
         _init_wanted(wanted)
         results = [_scan_file_institutions(p) for p in paths]
     else:
-        ctx = multiprocessing.get_context('spawn')
         with concurrent.futures.ProcessPoolExecutor(
             max_workers=min(worker_count, len(paths)),
-            mp_context=ctx,
+            mp_context=worker_context(),
             initializer=_init_wanted,
             initargs=(wanted,),
         ) as pool:
@@ -361,14 +359,17 @@ def main():
         command.extend(['--institution-umbrellas', str(umbrella_copy)])
     with (output / 'aggregate.log').open('w') as log:
         subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
-    subprocess.run([sys.executable, str(ROOT / 'pipeline/split.py'), '--field', field.id,
+    # Splitting the tables and naming the institutions both only read them.
+    split = subprocess.Popen([sys.executable, str(ROOT / 'pipeline/split.py'), '--field', field.id,
                     '--area-input', str(output / 'inst-area-year.csv'),
                     '--venue-input', str(output / 'inst-venue-year.csv'),
                     '--areas', str(ROOT / field.areas_file), '--out', str(output)],
-                   cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+                   cwd=ROOT, stdout=subprocess.DEVNULL)
     metadata = institution_metadata(read_csv(output / 'inst-area-year.csv'), args.cache_dir.resolve(), registry, workers=workers,
                                     umbrellas=Umbrellas(umbrella_path) if umbrella_path else None)
     (output / 'institutions.json').write_text(json.dumps(metadata, ensure_ascii=False, separators=(',', ':')) + '\n')
+    if split.wait():
+        raise ValueError('split.py failed')
     result = validate(output, registry, workers=workers)
     result['paper_files'] = validate_papers(output, registry, workers=workers)
     if any(digest(ROOT / path) != value for path, value in initial_hashes.items()):

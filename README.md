@@ -45,7 +45,7 @@ python3 -m http.server --directory site 8000
 Pipeline scripts and Python tests use Python 3.11+ stdlib only; frontend tests use Node.js:
 
 ```sh
-python3.12 -m unittest discover -s tests -p 'test_*.py'
+python3.12 pipeline/run_tests.py
 node --test tests/frontend/*.test.mjs
 ```
 

@@ -42,7 +42,7 @@ Read [phases and severity](references/phases-and-severity.md) for per-phase chec
 | Did an ML edition meet its gates? | `python3.12 pipeline/harvest_ml.py --venue <v> --year <y> --stage gates` |
 | Would rankings change, and why? | `python3.12 pipeline/compare_aggregates.py --reference <ref> --candidate <cand>` |
 
-`verify.py` is read-only by default. It compares every field with the snapshots beside that field's published data. Pass `--update-snapshots` only right after a promotion; it refuses on critical findings, and on high ones unless `--accept-high` states you reviewed them. It needs `--all`, because a baseline from part of a field would hide regressions in the rest. `--report` writes the full detail file to `data/reports/verify-<field>-YYYY-MM-DD.md`.
+`verify.py` is read-only by default. It compares every field with the snapshots beside that field's published data. Pass `--update-snapshots` only for a reviewed candidate, where the new baseline waits until promotion installs it, or right after a promotion; it refuses on critical findings, and on high ones unless `--accept-high` states you reviewed them. It needs `--all`, because a baseline from part of a field would hide regressions in the rest. `--report` writes the full detail file to `data/reports/verify-<field>-YYYY-MM-DD.md`.
 
 ## How to read a run
 

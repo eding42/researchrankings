@@ -36,18 +36,16 @@ Read-only. Python stdlib only.
 """
 
 import argparse
-import concurrent.futures
 import json
-import multiprocessing
 import os
 import re
 import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from aggregation_runtime import available_cpus  # noqa: E402
 from fields import add_field_argument, get_field  # noqa: E402
 from front_matter import is_research  # noqa: E402
+from scan_pool import run_scans  # noqa: E402
 from workkey import record_key, work_key  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -163,25 +161,18 @@ def _scan_venue(args):
     return venue, c, dict(zero), dict(examples)
 
 
-def scan(cache_dir, registry, excluded=frozenset(), all_areas=False, workers=None):
+def plan(registry, excluded=frozenset(), all_areas=False):
+    """This scan's entry for scan_pool.run_scans."""
+    venues = {v["key"] for a in registry["areas"].values() if all_areas or a.get("default_on", True)
+              for v in a["venues"]}
+    return _scan_venue, _init_worker, (excluded,), venues
+
+
+def scan(cache_dir, registry, excluded=frozenset(), all_areas=False, workers=None, scanned=None):
     """One pass over the default-on cache. Returns per-venue counters."""
-    venues = sorted({v["key"] for a in registry["areas"].values() if all_areas or a.get("default_on", True)
-                     for v in a["venues"]})
     out = {"venues": {}, "zero": defaultdict(Counter), "examples": defaultdict(list)}
-    worker_count = max(1, workers or available_cpus())
-    if worker_count <= 1 or len(venues) <= 2:
-        _init_worker(excluded)
-        results = [_scan_venue((cache_dir, v)) for v in venues]
-    else:
-        ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(
-            max_workers=min(worker_count, len(venues)),
-            mp_context=ctx,
-            initializer=_init_worker,
-            initargs=(excluded,),
-        ) as pool:
-            results = list(pool.map(_scan_venue, [(cache_dir, v) for v in venues]))
-    for venue, c, zero, examples in results:
+    found = scanned or run_scans({"authors": plan(registry, excluded, all_areas)}, cache_dir, workers)["authors"]
+    for venue, c, zero, examples in (found[v] for v in sorted(found)):
         if c is None:
             continue
         out["venues"][venue] = c
@@ -239,12 +230,12 @@ def check(flags, result):
     return flags
 
 
-def run(registry, cache_dir, area=None, all_areas=False, workers=None):
+def run(registry, cache_dir, area=None, all_areas=False, workers=None, scanned=None):
     if area and area != "all":
         registry = {**registry, "areas": {area: registry["areas"][area]}}
     flags = {"critical": [], "high": [], "medium": [], "low": []}
     print("\n── Phase 5: Author integrity ──")
-    result = scan(cache_dir, registry, load_excluded(), all_areas, workers=workers)
+    result = scan(cache_dir, registry, load_excluded(), all_areas, workers=workers, scanned=scanned)
     check(flags, result)
     total = Counter()
     for c in result["venues"].values():

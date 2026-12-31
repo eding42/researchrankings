@@ -20,11 +20,7 @@ env:
   GIT_LFS_SKIP_SMUDGE: "1"
 
 jobs:
-  check:
-    uses: ./.github/workflows/check.yml
-
   deploy:
-    needs: check
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -36,16 +32,11 @@ jobs:
         with:
           lfs: false
 
-      - uses: actions/setup-python@v7
+      # The same checks as a PR. They leave the packaged sites behind, so what is
+      # published is exactly what passed.
+      - uses: ./.github/actions/check
         with:
-          python-version: "3.12"
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-
-      - name: Package
-        run: python3 pipeline/package_site.py --all-fields --out "$RUNNER_TEMP/dist"
+          out: ${{ runner.temp }}/dist
 
       # The ECE site redirects the old /biology/ and /earth-space/ addresses, so
       # it is deployed only after both of those sites serve this commit.
@@ -54,6 +45,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          npx --yes wrangler@4.168.0 --version  # fetched once, before the parallel runs
           publish() {
             npx --yes wrangler@4.168.0 pages deploy "$RUNNER_TEMP/dist/$1" \
               --project-name "$2" --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=false
@@ -65,6 +57,8 @@ jobs:
             echo "::error::$2 reports ${live:-nothing}, expected $GITHUB_SHA"
             exit 1
           }
-          publish biology biologyrankings
-          publish earth-space earthspacerankings
+          publish biology biologyrankings & first=$!
+          publish earth-space earthspacerankings & second=$!
+          wait "$first"
+          wait "$second"
           publish ece ecerankings
