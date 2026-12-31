@@ -234,6 +234,14 @@ python3 pipeline/compare_aggregates.py --reference <site-data> --candidate .tmp/
 The verifier compares the candidate with the snapshots beside the field's
 published data.
 
+To run one command for all three fields at once, on every core, use
+`run_fields.py`; it fills in each field's name and directories:
+
+```sh
+python3 pipeline/run_fields.py pipeline/verify.py --field {field} --all \
+  --cache-dir {cache} --data-dir .tmp/release-{field}
+```
+
 Review finding changes against the baseline and explain intended credit changes.
 Stop for any critical finding, an unexplained high finding that the same checks
 do not report on unchanged `main`, regressions, dropped publisher membership,
@@ -250,8 +258,8 @@ to clear a failure. Never advance snapshots to hide findings.
 After validation passes:
 
 ```sh
-python3 pipeline/promote_release.py --field <field> --cache-dir <candidate-cache> \
-  --release .tmp/release-<field> --check-only
+python3 pipeline/verify.py --field <field> --all --cache-dir <candidate-cache> \
+  --data-dir .tmp/release-<field> --update-snapshots --accept-high
 python3 pipeline/promote_release.py --field <field> --cache-dir <candidate-cache> \
   --release .tmp/release-<field>
 ```
@@ -263,17 +271,15 @@ release no longer has, updates the README dataset table, and writes the release
 manifest last. Keep the previous release until verification and publication
 finish.
 
-Then record the promoted data as the field's new baseline, so the next release
-is compared with this one:
-
-```sh
-python3 pipeline/verify.py --field <field> --all --update-snapshots --accept-high
-```
-
-`--accept-high` states that you reviewed the high findings and that they are
-known gaps. A critical finding always blocks the update. The command prints
-`Baseline written` when it saves, and still exits 2 while high findings remain.
-Commit the two `.*-snapshot.json` files with the release.
+The first command records the candidate as the field's new baseline, so the next
+release is compared with this one. `--accept-high` states that you reviewed the
+high findings and that they are known gaps. A critical finding always blocks the
+update. The command prints `Baseline written` when it saves, and still exits 2
+while high findings remain. The baseline waits in the candidate as
+`.*-snapshot.next.json`; promotion installs it. Commit the two
+`.*-snapshot.json` files with the release. If you already passed both options
+when verifying, skip the first command. `promote_release.py --check-only` runs
+promotion's checks alone.
 
 With commit approval, create a review branch and stage only reviewed paths:
 
@@ -307,7 +313,7 @@ To retry after a failure, run it from `main` with the dry run off.
 **Before opening a PR.** A conflict-free merge only proves the text combined. Rebuild
 the branch on current `origin/main` (fetch first; the local `main` may be stale),
 resolve overlaps by hand, then run the CI checks from a clean checkout of the
-committed files: `python3 -m unittest discover -s tests -p 'test_*.py'`,
+committed files: `python3 pipeline/run_tests.py`,
 `node --test tests/frontend/*.test.mjs`, then `node pipeline/prerender_site.mjs`
 (no `git diff` under `site/` afterwards), `python3 pipeline/update_readme_stats.py
 --check`, and `python3 pipeline/package_site.py --out <dir>`.

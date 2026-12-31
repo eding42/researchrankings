@@ -12,18 +12,19 @@ Usage:
     python3 pipeline/verify.py --report              # Write report file
 """
 import argparse
-import concurrent.futures
 import csv
 import json
-import multiprocessing
 import os
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from datetime import date
+from functools import lru_cache
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aggregation_runtime import available_cpus  # noqa: E402
+from scan_pool import run_scans  # noqa: E402
 from workkey import work_key  # noqa: E402  (shared work-identity helper)
 from aggregate import raw_affiliations  # noqa: E402
 from credit_rules import load_rules  # noqa: E402
@@ -38,7 +39,6 @@ MAP_CSV = os.path.join(REPO_ROOT, "data", "affiliation-map.csv")
 KNOWN_JSON = os.path.join(REPO_ROOT, "data", "known-strong.json")
 INST_JSON = os.path.join(REPO_ROOT, "data", "institutions.json")
 REPORTS_DIR = os.path.join(REPO_ROOT, "data", "reports")
-COVERAGE_SNAPSHOT = os.path.join(SITE_DATA, ".coverage-snapshot.json")
 CREDIT_TYPES = {"education"}
 
 # Keep findings few. A line belongs here only when somebody can act on it:
@@ -101,7 +101,7 @@ def _init_quality_worker(rules):
 
 
 def _scan_quality_venue(args):
-    vkey, cache_dir = args
+    cache_dir, vkey = args
     rules = _QUALITY_RULES
     vy_stats = {}
     nested = {}
@@ -153,7 +153,21 @@ def _scan_quality_venue(args):
     return vy_stats, nested
 
 
-def compute_quality_scan(areas, args, rules):
+def scoped_venues(areas, args):
+    """Venue to area, for the areas this run covers."""
+    return {v["key"]: ak for ak, area in areas["areas"].items()
+            if not args.area or args.area == "all" or ak == args.area for v in area["venues"]}
+
+
+def worker_count(args):
+    return 1 if getattr(args, "sequential", False) else max(1, getattr(args, "workers", None) or available_cpus())
+
+
+def quality_plan(areas, args, rules):
+    return _scan_quality_venue, _init_quality_worker, (rules,), scoped_venues(areas, args)
+
+
+def compute_quality_scan(areas, args, rules, scanned=None):
     """One pass over every cached work, classifying each authorship into:
       - native_clean:  institutions[] resolved AND unambiguous lineage (len 1)
                         AND has country_code AND has type  ("perfect")
@@ -168,13 +182,6 @@ def compute_quality_scan(areas, args, rules):
     nested-lineage institutions (id -> {count, name}) for Phase 2's
     ambiguous-lineage check.
     """
-    v2a = {}
-    for ak, area in areas["areas"].items():
-        if args.area and args.area != "all" and ak != args.area:
-            continue
-        for v in area["venues"]:
-            v2a[v["key"]] = ak
-
     vy_stats = {}  # (vkey, year) -> counts dict
     nested_institutions = {}  # inst_id -> {"count": n, "name": str}
 
@@ -182,22 +189,8 @@ def compute_quality_scan(areas, args, rules):
         return {"total": 0, "native_clean": 0, "native_flawed": 0,
                 "raw_resolved": 0, "raw_unresolved": 0, "empty": 0}
 
-    sorted_venues = sorted(v2a)
-    worker_count = 1 if getattr(args, "sequential", False) else max(1, getattr(args, "workers", None) or available_cpus())
-    if worker_count <= 1 or len(sorted_venues) <= 2:
-        _init_quality_worker(rules)
-        results = [_scan_quality_venue((vk, CACHE_DIR)) for vk in sorted_venues]
-    else:
-        ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(
-            max_workers=min(worker_count, len(sorted_venues)),
-            mp_context=ctx,
-            initializer=_init_quality_worker,
-            initargs=(rules,),
-        ) as pool:
-            results = list(pool.map(_scan_quality_venue, [(vk, CACHE_DIR) for vk in sorted_venues]))
-
-    for v_stats, v_nested in results:
+    found = scanned or run_scans({"quality": quality_plan(areas, args, rules)}, CACHE_DIR, worker_count(args))["quality"]
+    for v_stats, v_nested in (found[v] for v in sorted(found)):
         vy_stats.update(v_stats)
         for iid, entry in v_nested.items():
             cur = nested_institutions.get(iid)
@@ -255,6 +248,14 @@ def load_baseline(name):
     return None
 
 
+def baseline_path(name):
+    """Where this run writes a new baseline. A candidate's waits beside it as .next.json until
+    promotion, so checking the candidate again still compares with the published data."""
+    if os.path.realpath(SITE_DATA) != os.path.realpath(PUBLISHED_DATA):
+        name = name.replace(".json", ".next.json")
+    return os.path.join(SITE_DATA, name)
+
+
 def may_accept(all_flags, accept_high=False):
     """A baseline is never written over a critical finding, nor over a high one nobody reviewed."""
     return not any(flags["critical"] or (flags["high"] and not accept_high) for flags in all_flags.values())
@@ -281,7 +282,7 @@ def save_snapshot(vy_stats, global_stats):
             for (vk, yr), s in vy_stats.items()
         },
     }
-    with open(COVERAGE_SNAPSHOT, "w") as f:
+    with open(baseline_path(".coverage-snapshot.json"), "w") as f:
         json.dump(data, f, indent=2)
 
 
@@ -305,7 +306,7 @@ def _init_harvest_worker(excluded_keys, rules):
 
 
 def _scan_harvest_venue(args):
-    vkey, cache_dir = args
+    cache_dir, vkey = args
     vdir = os.path.join(cache_dir, vkey)
     cached_years = set()
     counts = {}
@@ -350,7 +351,19 @@ def _scan_harvest_venue(args):
     return cached_years, counts, dup_ids, credited, solo_count, blatant
 
 
-def phase1_harvest(areas, args, rules, vy_stats, global_stats, prev_snapshot):
+def excluded_works():
+    path = os.path.join(REPO_ROOT, "data", "excluded-works.csv")
+    if not os.path.exists(path):
+        return frozenset()
+    with open(path) as f:
+        return frozenset(r["work_key"] for r in csv.DictReader(f) if r.get("work_key"))
+
+
+def harvest_plan(areas, args, rules):
+    return _scan_harvest_venue, _init_harvest_worker, (excluded_works(), rules), scoped_venues(areas, args)
+
+
+def phase1_harvest(areas, args, rules, vy_stats, global_stats, prev_snapshot, scanned=None):
     """Check venue-year coverage, affiliation coverage, and coverage
     regressions vs. the last recorded run."""
     print("\n═══ Phase 1: Harvest Integrity ═══")
@@ -365,33 +378,14 @@ def phase1_harvest(areas, args, rules, vy_stats, global_stats, prev_snapshot):
         for v in area["venues"]:
             v2a[v["key"]] = (ak, v)
 
-    excluded_keys = set()
-    excl_csv = os.path.join(REPO_ROOT, "data", "excluded-works.csv")
-    if os.path.exists(excl_csv):
-        with open(excl_csv) as f:
-            excluded_keys = {r["work_key"] for r in csv.DictReader(f) if r.get("work_key")}
-
-    sorted_vkeys = sorted(v2a)
-    worker_count = 1 if getattr(args, "sequential", False) else max(1, getattr(args, "workers", None) or available_cpus())
-    if worker_count <= 1 or len(sorted_vkeys) <= 2:
-        _init_harvest_worker(frozenset(excluded_keys), rules)
-        harvest_results = [_scan_harvest_venue((vk, CACHE_DIR)) for vk in sorted_vkeys]
-    else:
-        ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(
-            max_workers=min(worker_count, len(sorted_vkeys)),
-            mp_context=ctx,
-            initializer=_init_harvest_worker,
-            initargs=(frozenset(excluded_keys), rules),
-        ) as pool:
-            harvest_results = list(pool.map(_scan_harvest_venue, [(vk, CACHE_DIR) for vk in sorted_vkeys]))
+    found = scanned or run_scans({"harvest": harvest_plan(areas, args, rules)}, CACHE_DIR, worker_count(args))["harvest"]
 
     solo = defaultdict(int)
     credited_works = defaultdict(int)
     blatant = []
 
     # Check every venue's cached years
-    for vkey, (cached_years, counts, dup_ids, v_credited, v_solo, v_blatant) in zip(sorted_vkeys, harvest_results):
+    for vkey, (cached_years, counts, dup_ids, v_credited, v_solo, v_blatant) in sorted(found.items()):
         ak, vdef = v2a[vkey]
         expected_years = vdef.get("years", {})
         expected_floor = vdef.get("expected_per_year", [None, None])[0]
@@ -434,6 +428,7 @@ def phase1_harvest(areas, args, rules, vy_stats, global_stats, prev_snapshot):
                             f"[{vkey}/{yr}] {count} papers ({pctf:.0f}% of floor {expected_floor})"
                         )
 
+    excluded_keys = excluded_works()
     if excluded_keys:
         print(f"  Exclusion list active: {len(excluded_keys)} works "
               f"(data/excluded-works.csv)")
@@ -512,7 +507,18 @@ def phase1_harvest(areas, args, rules, vy_stats, global_stats, prev_snapshot):
 # Phase 2: Normalization integrity
 # ════════════════════════════════════════════════════════════════════
 
-def phase2_normalization(areas, args, vy_stats, global_stats, nested_institutions, prev_snapshot):
+def start_detectors():
+    """The map detectors are separate programs, so they run while the rest is checked."""
+    detectors = {}
+    for name in ("fix_campus_clusters.py", "fix_acronym_collisions.py", "fix_name_mismatches.py"):
+        path = os.path.join(REPO_ROOT, "pipeline", name)
+        if os.path.exists(path):
+            detectors[name] = subprocess.Popen([sys.executable, path], stdout=subprocess.PIPE,
+                                               stderr=subprocess.DEVNULL, text=True)
+    return detectors
+
+
+def phase2_normalization(areas, args, vy_stats, global_stats, nested_institutions, prev_snapshot, detectors=None):
     """Check resolution rate, type distribution, cluster misattributions,
     acronyms, ambiguous institution lineage, and purity/resolution regressions."""
     print("\n═══ Phase 2: Normalization Integrity ═══")
@@ -521,6 +527,17 @@ def phase2_normalization(areas, args, vy_stats, global_stats, nested_institution
     if not os.path.exists(MAP_CSV):
         flags["critical"].append("affiliation-map.csv not found")
         return flags
+
+    detectors = detectors or start_detectors()
+
+    def finished(name, timeout):
+        process = detectors[name]
+        try:
+            output, _ = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            raise
+        return subprocess.CompletedProcess(process.args, process.returncode, output)
 
     rows = []
     with open(MAP_CSV) as f:
@@ -681,6 +698,18 @@ def phase2_normalization(areas, args, vy_stats, global_stats, nested_institution
                "Hong Kong University of Science"],
     }
 
+    keywords = [(len(k), cc, k, k.lower(), re.compile(r"(?<!\w)" + re.escape(k.lower()) + r"(?!\w)"))
+                for cc, names in known_geo.items() for k in names]
+
+    @lru_cache(maxsize=None)
+    def best_geo(name):
+        # Whole-word match, longest keyword wins: "MIT" must not match RMIT or
+        # Mitsubishi, and "École Polytechnique" (FR) must yield to "École
+        # Polytechnique Fédérale" (CH). The plain search first skips nearly every pattern.
+        name = name.lower()
+        return max(((size, cc, k) for size, cc, k, plain, pattern in keywords
+                    if plain in name and pattern.search(name)), default=None)
+
     geo_conflicts = Counter()  # (name, mapped country, expected country) -> map rows
     for r in rows:
         if r["status"] not in ("auto", "manual", "joint"):
@@ -692,14 +721,10 @@ def phase2_normalization(areas, args, vy_stats, global_stats, nested_institution
         for name, actual_cc in zip(names, ccs):
             if not name or not actual_cc:
                 continue
-            # Whole-word match, longest keyword wins: "MIT" must not match RMIT or
-            # Mitsubishi, and "École Polytechnique" (FR) must yield to "École
-            # Polytechnique Fédérale" (CH).
-            matches = [(len(k), cc, k) for cc, keywords in known_geo.items() for k in keywords
-                       if re.search(r"(?<!\w)" + re.escape(k.lower()) + r"(?!\w)", name.lower())]
-            if not matches:
+            match = best_geo(name)
+            if not match:
                 continue
-            _, expected_cc, kw = max(matches)
+            _, expected_cc, _ = match
             # Mainland campuses of Hong Kong universities (CUHK-Shenzhen,
             # HKUST-Guangzhou) are rightly CN.
             if expected_cc == "HK" and re.search(r"Shenzhen|Guangzhou", name):
@@ -756,13 +781,8 @@ def phase2_normalization(areas, args, vy_stats, global_stats, nested_institution
             flags["medium"].append(f"{short_acronym_mismatches} rows where short matched_via is not an official acronym")
 
     # 2e. Campus cluster check (re-run the fixer and count changes)
-    import subprocess
-    cluster_script = os.path.join(REPO_ROOT, "pipeline", "fix_campus_clusters.py")
-    if os.path.exists(cluster_script):
-        result = subprocess.run(
-            [sys.executable, cluster_script],
-            capture_output=True, text=True, timeout=120
-        )
+    if "fix_campus_clusters.py" in detectors:
+        result = finished("fix_campus_clusters.py", timeout=120)
         if result.returncode:
             flags["critical"].append("Campus-cluster detector failed; validation is incomplete")
         fix_match = None
@@ -787,13 +807,9 @@ def phase2_normalization(areas, args, vy_stats, global_stats, nested_institution
         ("fix_acronym_collisions.py", "acronym-collision"),
         ("fix_name_mismatches.py", "full-name-mismatch"),
     ):
-        script = os.path.join(REPO_ROOT, "pipeline", script_name)
-        if not os.path.exists(script):
+        if script_name not in detectors:
             continue
-        result = subprocess.run(
-            [sys.executable, script],
-            capture_output=True, text=True, timeout=600
-        )
+        result = finished(script_name, timeout=600)
         if result.returncode:
             flags["critical"].append(f"{script_name} detector failed; validation is incomplete")
         n_fix = None
@@ -910,7 +926,22 @@ def phase2_normalization(areas, args, vy_stats, global_stats, nested_institution
 # Phase 3: Aggregate integrity
 # ════════════════════════════════════════════════════════════════════
 
-def phase3_aggregate(areas, args):
+def count_author_years(args):
+    """Author-area-years in author-info.csv: those with several institutions, and all of them."""
+    _, path = args
+    first, several = {}, set()
+    with open(path, newline="") as f:
+        rows = csv.reader(f)
+        header = next(rows)
+        author, area, year, inst = map(header.index, ("author_id", "area", "year", "institution_id"))
+        for r in rows:
+            key = (r[author], r[area], r[year])
+            if first.setdefault(key, r[inst]) != r[inst]:
+                several.add(key)
+    return len(several), len(first)
+
+
+def phase3_aggregate(areas, args, scanned=None):
     """Check zero-count audit, venue contribution, top-N sanity, author consistency."""
     print("\n═══ Phase 3: Aggregate Integrity ═══")
     flags = {"critical": [], "high": [], "medium": [], "low": []}
@@ -1036,14 +1067,7 @@ def phase3_aggregate(areas, args):
         print("  [skipped] author cross-validation: author-info.csv is not in Git; "
               "rebuild it with pipeline/aggregate.py")
     else:
-        author_insts = defaultdict(set)
-        with open(author_csv) as f:
-            for r in csv.DictReader(f):
-                key = (r["author_id"], r["area"], r["year"])
-                author_insts[key].add(r["institution_id"])
-
-        multi_inst_authors = sum(1 for v in author_insts.values() if len(v) > 1)
-        total_keys = len(author_insts)
+        multi_inst_authors, total_keys = scanned or count_author_years((None, author_csv))
         if total_keys > 0 and multi_inst_authors / total_keys > 0.01:
             flags["medium"].append(
                 f"{multi_inst_authors}/{total_keys} author-area-year tuples have multiple institutions ({multi_inst_authors/total_keys*100:.1f}%)"
@@ -1164,7 +1188,7 @@ def write_report(all_flags, args, global_stats=None):
 
 
 def main():
-    global CACHE_DIR, SITE_DATA, PUBLISHED_DATA, COVERAGE_SNAPSHOT, AREAS_JSON, CREDIT_TYPES
+    global CACHE_DIR, SITE_DATA, PUBLISHED_DATA, AREAS_JSON, CREDIT_TYPES
     parser = argparse.ArgumentParser(description="Verify pipeline data quality for a field.")
     add_field_argument(parser, default="ece")
     parser.add_argument("--phase", type=int, choices=[1, 2, 3, 4, 5], default=None,
@@ -1193,7 +1217,6 @@ def main():
     SITE_DATA = os.path.realpath(args.data_dir or field_cfg.site_data_path)
     PUBLISHED_DATA = os.path.realpath(field_cfg.site_data_path)
     AREAS_JSON = os.path.realpath(args.areas_json or field_cfg.areas_path)
-    COVERAGE_SNAPSHOT = os.path.join(SITE_DATA, '.coverage-snapshot.json')
     CREDIT_TYPES = set(field_cfg.default_credit_types)
 
     if not args.all and not args.phase:
@@ -1216,6 +1239,22 @@ def main():
         parser.error(str(error))
 
     all_flags = {}
+    import verify_authors
+    import verify_global
+    workers = worker_count(args)
+    # A full run reads the cache once per scan. One pool runs them all, so a
+    # large venue in one scan never leaves the other cores idle.
+    scanned, rules, detectors = {}, None, None
+    author_csv = os.path.realpath(os.path.join(SITE_DATA, "author-info.csv"))
+    if args.all:
+        rules = load_rules(field_cfg)
+        scope = areas if args.area in (None, "all") else {**areas, "areas": {args.area: areas["areas"][args.area]}}
+        detectors = start_detectors()
+        scanned = run_scans({**({"author_years": (count_author_years, None, (), [author_csv])}
+                                if os.path.exists(author_csv) else {}),
+                             "quality": quality_plan(areas, args, rules), "harvest": harvest_plan(areas, args, rules),
+                             **verify_global.plans(scope, rules, CACHE_DIR),
+                             "authors": verify_authors.plan(scope, verify_authors.load_excluded())}, CACHE_DIR, workers)
 
     # Phases 1 and 2 both need the same per-authorship quality scan
     # (coverage, purity, resolution, nested lineage). Compute it once and
@@ -1223,30 +1262,26 @@ def main():
     need_scan = args.all or args.phase in (1, 2)
     vy_stats = global_stats = nested_institutions = prev_snapshot = None
     if need_scan:
-        rules = load_rules(field_cfg)
+        rules = rules or load_rules(field_cfg)
         print("Scanning the cache for authorship quality (coverage/purity/lineage)...")
-        vy_stats, global_stats, nested_institutions = compute_quality_scan(areas, args, rules)
+        vy_stats, global_stats, nested_institutions = compute_quality_scan(areas, args, rules, scanned.get("quality"))
         prev_snapshot = load_snapshot()
 
     if args.all or args.phase == 1:
-        all_flags["Phase 1: Harvest Integrity"] = phase1_harvest(areas, args, rules, vy_stats, global_stats, prev_snapshot)
+        all_flags["Phase 1: Harvest Integrity"] = phase1_harvest(
+            areas, args, rules, vy_stats, global_stats, prev_snapshot, scanned.get("harvest"))
     if args.all or args.phase == 2:
         all_flags["Phase 2: Normalization Integrity"] = phase2_normalization(
-            areas, args, vy_stats, global_stats, nested_institutions, prev_snapshot
-        )
+            areas, args, vy_stats, global_stats, nested_institutions, prev_snapshot, detectors)
     if args.all or args.phase == 3:
-        all_flags["Phase 3: Aggregate Integrity"] = phase3_aggregate(areas, args)
+        all_flags["Phase 3: Aggregate Integrity"] = phase3_aggregate(areas, args, scanned.get("author_years", {}).get(author_csv))
     if args.all or args.phase == 4:
         # Corpus-wide findings ranked by the credit they move; see verify_global.py.
-        import verify_global
-        workers = 1 if args.sequential else (args.workers or available_cpus())
         all_flags["Phase 4: Global Audit"] = verify_global.run(
-            areas, field_cfg, CACHE_DIR, SITE_DATA, args.area, workers=workers)
+            areas, field_cfg, CACHE_DIR, SITE_DATA, args.area, workers=workers, scanned=scanned)
     if args.all or args.phase == 5:
         # Author lists: missing, truncated, repeated, group-named, garbled; see verify_authors.py.
-        import verify_authors
-        workers = 1 if args.sequential else (args.workers or available_cpus())
-        all_flags["Phase 5: Author Integrity"] = verify_authors.run(areas, CACHE_DIR, args.area, workers=workers)
+        all_flags["Phase 5: Author Integrity"] = verify_authors.run(areas, CACHE_DIR, args.area, workers=workers, scanned=scanned.get("authors"))
 
     # Persist the new snapshot AFTER both phases have diffed against the
     # previous one, so this run's regression checks compare against the
@@ -1257,7 +1292,7 @@ def main():
     if accepted:
         save_snapshot(vy_stats, global_stats)
     if accepted and hasattr(args, "_ranking_snapshot"):
-        with open(os.path.join(SITE_DATA, ".ranking-snapshot.json"), "w") as f:
+        with open(baseline_path(".ranking-snapshot.json"), "w") as f:
             json.dump(args._ranking_snapshot, f, indent=2)
         print(f"\nBaseline written in {SITE_DATA}")
 

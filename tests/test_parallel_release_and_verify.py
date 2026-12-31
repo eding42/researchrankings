@@ -227,6 +227,14 @@ class BaselineTests(unittest.TestCase):
                     mock.patch.object(verify, 'PUBLISHED_DATA', str(published)):
                 self.assertEqual(verify.load_baseline('.ranking-snapshot.json'), {'I1': {'rank': 1}})
                 self.assertIsNone(verify.load_baseline('.coverage-snapshot.json'))
+                # Its own new baseline waits for promotion, out of the next check's sight.
+                waiting = Path(verify.baseline_path('.ranking-snapshot.json'))
+                self.assertEqual(waiting, candidate / '.ranking-snapshot.next.json')
+                waiting.write_text('{}')
+                self.assertEqual(verify.load_baseline('.ranking-snapshot.json'), {'I1': {'rank': 1}})
+            with mock.patch.object(verify, 'SITE_DATA', str(published)), \
+                    mock.patch.object(verify, 'PUBLISHED_DATA', str(published)):
+                self.assertEqual(Path(verify.baseline_path('.ranking-snapshot.json')).name, '.ranking-snapshot.json')
 
     def test_a_baseline_covers_the_whole_field(self):
         for scope in (['--phase', '1'], ['--all', '--area', 'comms']):

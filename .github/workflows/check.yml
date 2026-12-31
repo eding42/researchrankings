@@ -1,12 +1,9 @@
-# Checks every PR to main, and runs again before each deploy (deploy.yml).
-# Works from committed files only: no Git LFS downloads, no network data
-# collection, no rebuild of the rankings.
+# Checks every PR to main. deploy.yml runs the same steps before publishing.
 name: Check
 
 on:
   pull_request:
     branches: [main]
-  workflow_call:
 
 permissions:
   contents: read
@@ -25,27 +22,6 @@ jobs:
         with:
           lfs: false
 
-      - uses: actions/setup-python@v7
+      - uses: ./.github/actions/check
         with:
-          python-version: "3.12"
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-
-      - name: Python tests
-        run: python3 -m unittest discover -s tests -p 'test_*.py'
-
-      - name: Frontend tests
-        run: node --test tests/frontend/*.test.mjs
-
-      - name: Prerendered pages match the committed data
-        run: |
-          node pipeline/prerender_site.mjs
-          git diff --exit-code -- site || {
-            echo "::error::Prerendered pages are out of date. Run node pipeline/prerender_site.mjs and commit the result."
-            exit 1
-          }
-
-      - name: Package (checks every data file against its release manifest)
-        run: python3 pipeline/package_site.py --all-fields --out "$RUNNER_TEMP/dist"
+          out: ${{ runner.temp }}/dist

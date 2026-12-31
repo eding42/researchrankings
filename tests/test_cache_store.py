@@ -113,6 +113,8 @@ class CacheStoreTests(unittest.TestCase):
         release = self.root / 'release'
         release.mkdir()
         (release / 'jssc.json').write_text('[]')
+        for name in ('coverage', 'ranking'):
+            (release / f'.{name}-snapshot.next.json').write_text(f'"{name}"')
         rules = hashlib.sha256(b'{}').hexdigest()
         (self.root / 'data').mkdir(exist_ok=True)
         for folder in (self.root / 'data', release):
@@ -136,6 +138,8 @@ class CacheStoreTests(unittest.TestCase):
         self.assertEqual(self.raw.read_text(), '{"id": "promoted"}\n')
         self.assertEqual(gzip.decompress(self.packed.read_bytes()), candidate.read_bytes())
         self.assertEqual((self.root / 'site/data/jssc.json').read_text(), '[]')
+        # The baseline accepted for the candidate replaces the published one.
+        self.assertEqual((self.root / 'site/data/.ranking-snapshot.json').read_text(), '"ranking"')
         cache_store.ensure_current(self.cache)
 
     def test_every_script_that_reads_raw_files_checks_them(self):

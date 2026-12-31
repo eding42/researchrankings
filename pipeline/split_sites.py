@@ -11,6 +11,10 @@ import re
 import shutil
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
+from aggregation_runtime import file_pool
+
+PAGE_BATCHES = 64
+
 ORIGINS = {
     'ece': 'https://ecerankings.eding.dev/',
     'biology': 'https://biologyrankings.eding.dev/',
@@ -73,6 +77,11 @@ def rewrite_page(source, page, field, codes):
     return PAYLOAD.sub(payload, source)
 
 
+def rewrite_pages(pages, codes):
+    for source, destination, page, field in pages:
+        destination.write_text(rewrite_page(source.read_text(encoding='utf-8'), page, field, codes), encoding='utf-8')
+
+
 def redirects(codes):
     """Cloudflare Pages rules for the old addresses; exact paths go before wildcards."""
     exact, wildcard = [], []
@@ -93,6 +102,7 @@ def split_sites(stage, output, codes):
         owner, path = address(urlsplit(url).path, codes)
         urls[owner].append(urljoin(ORIGINS[owner], path))
 
+    pages = []
     for source in sorted(path for path in stage.rglob('*') if path.is_file()):
         relative = source.relative_to(stage).as_posix()
         field, path = address('/' + relative, codes)
@@ -101,12 +111,16 @@ def split_sites(stage, output, codes):
             destination = output / site / path.lstrip('/')
             destination.parent.mkdir(parents=True, exist_ok=True)
             if source.suffix == '.html':
-                destination.write_text(
-                    rewrite_page(source.read_text(encoding='utf-8'), '/' + relative, site, codes), encoding='utf-8')
+                pages.append((source, destination, '/' + relative, site))
             elif shared:
                 shutil.copyfile(source, destination)
             else:
                 source.rename(destination)
+    # Neighbouring pages are alike, so dealing them out in turn evens the batches.
+    batches = [batch for batch in (pages[number::PAGE_BATCHES] for number in range(PAGE_BATCHES)) if batch]
+    with file_pool() as submit:
+        for batch in [submit(rewrite_pages, batch, codes) for batch in batches]:
+            batch.result()
 
     for field in SISTERS:
         # Without its own 404 page, Cloudflare answers unknown addresses with the home page.

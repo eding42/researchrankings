@@ -1,14 +1,14 @@
 """Export and reconcile the paper evidence collected by the ranking kernel."""
 import collections
-import concurrent.futures
 import csv
 import html
 import json
 import math
-import multiprocessing
 from pathlib import Path
 import re
 import tempfile
+
+from aggregation_runtime import file_pool
 
 MAX_ASSET_BYTES = 25 * 1024 * 1024
 PAPER_PATH = re.compile(r'papers/([a-zA-Z0-9_-]+)/(\d{4})\.json')
@@ -62,56 +62,38 @@ def _export_file(path, sources):
         raise ValueError(f'Paper evidence exceeds the public asset limit: {path}')
 
 
-def _run(workers, function, tasks):
-    """Submit independent file tasks to spawned processes; None when run here instead."""
-    if workers < 2 or len(tasks) < 2:
-        for task in tasks:
-            function(*task)
-        return None, []
-    pool = concurrent.futures.ProcessPoolExecutor(max_workers=min(workers, len(tasks)),
-                                                  mp_context=multiprocessing.get_context('spawn'))
-    return pool, [pool.submit(function, *task) for task in tasks]
-
-
-def _wait(pool, futures):
-    if pool is None:
-        return
-    try:
-        for future in futures:
-            future.result()
-    finally:
-        pool.shutdown(wait=True, cancel_futures=True)
-
-
 class PaperExport:
     """Write the evidence files in the background while the caller writes its tables.
 
     Workers spool each venue's evidence to disk, so the reducing process never
-    holds it. Call finish() before using the release.
+    holds it. Call start() once every venue is in, and finish() before using the
+    release.
     """
-    def __init__(self, output, venue_areas, workers=1):
+    def __init__(self, output, venue_areas):
         self.output = Path(output)
         self.venue_areas = venue_areas
-        self.workers = workers
         self._temporary = tempfile.TemporaryDirectory(prefix='ecerankings-papers-')
         self.spool = self._temporary.name
-        self._pool, self._futures = None, []
+        self._futures, self._tasks = [], []
 
     def collect(self, results):
-        """Yield the credit tables, then start the export once every venue is in."""
+        """Yield the credit tables, noting which files each venue's evidence goes to."""
         chunks = collections.defaultdict(list)
         for result in results:
             venue, years = result[-2:]
             for year in years:
                 chunks[self.venue_areas[venue][0], year].append((venue, Path(self.spool) / venue / f'{year}.json'))
             yield result[:-2]
-        self._pool, self._futures = _run(self.workers, _export_file, [
-            (self.output / 'papers' / area / f'{year}.json', sources)
-            for (area, year), sources in sorted(chunks.items())])
+        self._tasks = [(_export_file, self.output / 'papers' / area / f'{year}.json', sources)
+                       for (area, year), sources in sorted(chunks.items())]
+
+    def start(self, submit):
+        self._futures = [submit(*task) for task in self._tasks]
 
     def finish(self):
         try:
-            _wait(self._pool, self._futures)
+            for future in self._futures:
+                future.result()
         finally:
             self._temporary.cleanup()
 
@@ -179,8 +161,11 @@ def validate_papers(output, registry, workers=1):
         files[match[1], int(match[2])] = path
     if not files or files.keys() != expected_area.keys() or files.keys() != expected_venue.keys():
         raise ValueError('Paper evidence does not cover the aggregate area-years')
-    _wait(*_run(workers, _validate_file, [
-        (path, {venue['key'] for venue in registry['areas'][area]['venues']},
+    tasks = [
+        (_validate_file, path, {venue['key'] for venue in registry['areas'][area]['venues']},
          expected_area[area, year], expected_venue[area, year])
-        for (area, year), path in sorted(files.items())]))
+        for (area, year), path in sorted(files.items())]
+    with file_pool(workers) as submit:
+        for future in [submit(*task) for task in tasks]:
+            future.result()
     return len(files)

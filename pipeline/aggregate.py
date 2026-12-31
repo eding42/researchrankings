@@ -63,6 +63,7 @@ rankings. See SPLIT_MULTI_INSTITUTION below to check how often it happens.
 
 import argparse
 import csv
+import gc
 import json
 import os
 import re
@@ -545,20 +546,25 @@ def merge_results(results):
             excluded_works, nonresearch_works)
 
 
-def sorted_credit_rows(table, author=False):
-    """Sort by credit then identity without allocating millions of sort tuples."""
-    buckets = defaultdict(list)
-    for key, value in table.items():
-        credit = value if author else value['adjusted_count']
-        buckets[credit].append(key)
-    for credit in sorted(buckets, reverse=True):
-        keys = buckets[credit]
-        if author:
-            keys.sort(key=lambda key: key if key[0] is not None else ('', *key[1:]))
-        else:
-            keys.sort()
-        for key in keys:
-            yield key, table[key]
+def sorted_credit_rows(table):
+    """Rows by falling credit, then identity."""
+    return sorted(table.items(), key=lambda row: (-row[1]['adjusted_count'], row[0]))
+
+
+def write_institution_tables(output_dir, inst_area_year, inst_venue_year, inst_names):
+    inst_out = os.path.join(output_dir, "inst-area-year.csv")
+    with open(inst_out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["institution_id", "institution_name", "area", "year", "pub_count", "adjusted_count"])
+        for (inst_id, area, year), vals in sorted_credit_rows(inst_area_year):
+            w.writerow([inst_id, inst_names[inst_id], area, year, vals["pub_count"], round(vals["adjusted_count"], 5)])
+
+    venue_out = os.path.join(output_dir, "inst-venue-year.csv")
+    with open(venue_out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["institution_id", "institution_name", "area", "venue", "year", "pub_count", "adjusted_count"])
+        for (inst_id, area, venue, year), vals in sorted_credit_rows(inst_venue_year):
+            w.writerow([inst_id, inst_names[inst_id], area, venue, year, vals["pub_count"], round(vals["adjusted_count"], 5)])
 
 
 def main():
@@ -614,7 +620,7 @@ def main():
     if args.paper_details and (not args.out or os.path.commonpath([os.path.realpath(default_out_dir), output_dir]) == os.path.realpath(default_out_dir)):
         parser.error("--paper-details requires a separate output directory")
 
-    from aggregation_runtime import aggregate_venues, available_cpus, select_executor, store_tables
+    from aggregation_runtime import aggregate_venues, file_pool, select_executor, store_tables
     if not args.sequential:
         try:
             select_executor(args.executor)
@@ -658,7 +664,9 @@ def main():
     papers = None
     if args.paper_details:
         from paper_details import PaperExport
-        papers = PaperExport(output_dir, v2a, 1 if args.sequential else args.workers or available_cpus())
+        papers = PaperExport(output_dir, v2a)
+    from author_table import AuthorTable
+    authors = AuthorTable()
     report = {}
     results = aggregate_venues(venue_keys, v2a, args.year, affil_map, excluded, aliases,
                               cache_dir, venue_exclusions, credit_types=CREDIT_TYPES, umbrellas=umbrellas,
@@ -666,9 +674,10 @@ def main():
                               workers=args.workers,
                               executor=args.executor, sequential=args.sequential,
                               aggregation_cache_dir=None if args.no_aggregation_cache else args.aggregation_cache_dir,
-                              report=report, output=output_dir, paper_spool=papers and papers.spool)
+                              report=report, output=output_dir, paper_spool=papers and papers.spool, author_spool=authors.spool)
     if papers:
         results = papers.collect(results)
+    gc.disable()  # What the merge allocates is all kept, so collecting only rescans it.
 
     (inst_area_year, inst_venue_year, author_area_year_inst, inst_names,
      author_names, total_works, total_authorship_pairs, dropped_no_edu_inst,
@@ -687,29 +696,18 @@ def main():
 
     os.makedirs(output_dir, exist_ok=True)
 
-    inst_out = os.path.join(output_dir, "inst-area-year.csv")
-    with open(inst_out, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["institution_id", "institution_name", "area", "year", "pub_count", "adjusted_count"])
-        for (inst_id, area, year), vals in sorted_credit_rows(inst_area_year):
-            w.writerow([inst_id, inst_names[inst_id], area, year, vals["pub_count"], round(vals["adjusted_count"], 5)])
-
-    venue_out = os.path.join(output_dir, "inst-venue-year.csv")
-    with open(venue_out, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["institution_id", "institution_name", "area", "venue", "year", "pub_count", "adjusted_count"])
-        for (inst_id, area, venue, year), vals in sorted_credit_rows(inst_venue_year):
-            w.writerow([inst_id, inst_names[inst_id], area, venue, year, vals["pub_count"], round(vals["adjusted_count"], 5)])
-
+    # Workers build the author table and the paper evidence while this process
+    # writes the two institution tables.
     author_out = os.path.join(output_dir, "author-info.csv")
-    with open(author_out, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["author_id", "author_name", "institution_id", "institution_name", "area", "year", "adjusted_count"])
-        for (author_id, area, year, inst_id), adj in sorted_credit_rows(author_area_year_inst, author=True):
-            # Rows without an author ID combine many people, so no one name fits.
-            w.writerow([author_id, author_names[author_id] if author_id else "", inst_id, inst_names[inst_id], area, year, round(adj, 5)])
-    if papers:
-        papers.finish()
+    with file_pool(1 if args.sequential else args.workers) as submit:
+        authors.merge(submit, [venue['venue'] for venue in report['venues']])
+        if papers:
+            papers.start(submit)
+        write_institution_tables(output_dir, inst_area_year, inst_venue_year, inst_names)
+        authors.write(submit, author_out, inst_names)
+        if papers:
+            papers.finish()
+        authors.finish()
     report['metrics'] = dict(works=total_works, authorships=total_authorship_pairs,
                             dropped_no_education=dropped_no_edu_inst, crossref_resolved=crossref_resolved,
                             multi_institution_authors=multi_inst_author_events,
@@ -728,8 +726,8 @@ def main():
     print(f"Crossref-resolved via map:    {crossref_resolved}")
     print(f"Multi-education-inst authors: {multi_inst_author_events}  (share split provisionally)")
     print(f"Distinct credited institutions: {len(inst_names)}")
-    print(f"Wrote {inst_out}")
-    print(f"Wrote {venue_out}")
+    print(f"Wrote {os.path.join(output_dir, 'inst-area-year.csv')}")
+    print(f"Wrote {os.path.join(output_dir, 'inst-venue-year.csv')}")
     print(f"Wrote {author_out}")
 
     if nested_institutions:

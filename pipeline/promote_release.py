@@ -147,9 +147,15 @@ def main():
         check_inputs(manifest, field.areas_file)
         write_readme(readme, readme_stats)
         atomic_copy(release / 'manifest.json', public / 'manifest.json')
+        # The baseline accepted when the candidate was verified takes effect with it.
+        baselines = [release / f'.{name}-snapshot.next.json' for name in ('coverage', 'ranking')]
+        accepted = all(path.is_file() for path in baselines)
+        for path in baselines if accepted else ():
+            atomic_copy(path, public / path.name.replace('.next', ''))
         print(f'Promoted {len(files)} cache files ({len(changed)} newly compressed) and '
               f'validated public data into {field.site_data_dir}; removed {len(stale)} stale JSON files; '
-              'no commit or deployment')
+              + ('new baselines installed; ' if accepted else 'no accepted baselines in the candidate; ')
+              + 'no commit or deployment')
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(2, f'Promotion refused: {error}\n')
 

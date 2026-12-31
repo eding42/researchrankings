@@ -1,7 +1,8 @@
 # Parallel aggregation and reproducible releases
 
 The release builder uses all available CPUs by default. Ordinary CPython runs
-spawned worker processes; free-threaded CPython with its GIL disabled runs worker
+worker processes, forked on Linux so that they share the parent's tables, and
+spawned elsewhere; free-threaded CPython with its GIL disabled runs worker
 threads. Both execute the same venue kernel and reduce results in sorted venue
 order. Use Python 3.11 or newer; no additional Python packages are required.
 
@@ -12,7 +13,7 @@ python3 pipeline/build_release.py \
   --out .tmp/new-release --workers 16
 ```
 
-`--executor processes` selects spawned processes explicitly. A free-threaded
+`--executor processes` selects processes explicitly. A free-threaded
 interpreter can use `--executor threads`, for example:
 
 ```bash
@@ -55,7 +56,15 @@ Release reconciliation still runs on every restored export.
 
 Workers also write each venue's paper evidence to a temporary directory instead of
 returning it. The per-area paper files are then written in parallel while the
-main process writes the CSV tables, and the release check reads them in parallel.
+main process writes the institution tables, and the release check reads them in
+parallel. Author rows never reach the main process either: workers split them by
+author, add them up, and write `author-info.csv` in runs of falling credit
+(`author_table.py`).
+
+The verifier's full-cache scans share one pool, largest venue first
+(`scan_pool.py`). `run_fields.py` runs one command for every field at once, so
+one field's single-process stretches overlap another's parallel ones.
+`run_tests.py` gives each test file its own process.
 
 Workers own their mutable state. Shared resolver tables are read-only. Reduction
 preserves the sequential last-observation name rule and first-observation lineage
@@ -147,3 +156,21 @@ handling every paper record. Moving that work into the workers brought it to 63 
 with eight, and that process's peak memory from 2.6 to 1.9 GB.
 All published files were byte-identical. Reusing every venue shard would save only
 about nine seconds more, since loading and merging them is most of the remaining cost.
+
+## All cores, 2026-12-30
+
+Same 16-CPU machine, all three fields, aggregation cache off. "Before" ran the
+fields one after another with eight build workers and four audit workers.
+
+| Step | Before | After | Busy cores, before → after | Peak memory, after |
+|---|---:|---:|---:|---:|
+| Build all three releases | 127 s | 63 s | 3.2 → 9.7 | 6.7 GB |
+| Audit all three (`verify.py --all`) | 316 s | 56 s | 1.7 → 13.3 | 12.3 GB |
+| Package the three sites | 42 s | 11 s | 1 → 16 while writing pages | |
+| Python tests | 54 s | 20 s | | 1.7 GB |
+
+All 966 data files, the audits' findings and baselines, and the 8,625 packaged
+files (apart from build times) were identical. Most of the audit's gain came from
+one loop that searched every map row for each of about 200 school names; it now
+looks at each distinct name once. Nothing limits memory: on a machine with less
+than about 16 GB free, pass `--fields` to audit one field at a time.

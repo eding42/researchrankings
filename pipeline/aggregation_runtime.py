@@ -4,6 +4,8 @@ Workers own their accumulators. Only the parent reduces them, in venue order.
 An edition edit invalidates its whole venue, preserving cross-year deduplication.
 """
 import concurrent.futures
+import contextlib
+import gc
 import hashlib
 import json
 import math
@@ -20,7 +22,7 @@ SCHEMA_VERSION = 3
 TABLE_FILES = ('inst-area-year.csv', 'inst-venue-year.csv', 'author-info.csv')
 ROOT = Path(__file__).resolve().parents[1]
 DEPENDENCIES = ('pipeline/aggregate.py', 'pipeline/aggregation_runtime.py', 'pipeline/workkey.py',
-                'pipeline/paper_details.py', 'pipeline/institution_umbrellas.py', 'pipeline/front_matter.py',
+                'pipeline/paper_details.py', 'pipeline/author_table.py', 'pipeline/institution_umbrellas.py', 'pipeline/front_matter.py',
                 'data/institution-metadata-corrections.json',
                 'data/areas.json', 'data/affiliation-map.csv', 'data/institution-aliases.csv',
                 'data/excluded-works.csv')
@@ -41,6 +43,46 @@ def digest_files(paths, workers=None):
 def available_cpus():
     counter = getattr(os, 'process_cpu_count', os.cpu_count)
     return max(1, counter() or 1)
+
+
+def worker_context():
+    """Forked workers share the parent's tables instead of each unpickling a copy.
+
+    Start them only while no other thread runs. Elsewhere than Linux, spawn.
+    """
+    return multiprocessing.get_context('fork' if sys.platform == 'linux' and not gil_disabled() else 'spawn')
+
+
+def _run_now(function, *arguments):
+    future = concurrent.futures.Future()
+    future.set_result(function(*arguments))
+    return future
+
+
+def _start_worker(initializer, initargs):
+    gc.disable()  # Short-lived file tasks build no reference cycles worth collecting.
+    if initializer:
+        initializer(*initargs)
+
+
+@contextlib.contextmanager
+def file_pool(workers=None, initializer=None, initargs=()):
+    """Yield submit(function, *arguments): on worker processes, or run at once with one worker.
+
+    Large read-only state belongs in initargs, which forked workers share.
+    """
+    workers = workers or available_cpus()
+    if workers == 1:
+        if initializer:
+            initializer(*initargs)
+        yield _run_now
+        return
+    pool = concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=worker_context(),
+                                                  initializer=_start_worker, initargs=(initializer, initargs))
+    try:
+        yield pool.submit
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
 
 
 def gil_disabled():
@@ -148,11 +190,11 @@ def _atomic_json(path, value):
 
 
 def _process(task):
-    venue, fingerprint, sources, destination, persistent, paper_spool = task
+    venue, fingerprint, sources, destination, persistent, paper_spool, author_spool = task
     path = Path(destination)
     if persistent:
         try:
-            return True, _spooled(_read(task), paper_spool)
+            return True, _spooled(venue, _read(task), paper_spool, author_spool)
         except (OSError, ValueError, KeyError, TypeError, OverflowError):
             pass
     papers = None
@@ -168,11 +210,15 @@ def _process(task):
                             'result': _encode(result), 'papers': evidence})
         _atomic_json(path.with_suffix('.meta'), {'schema_version': SCHEMA_VERSION,
                                                'fingerprint': fingerprint, 'sha256': digest(path)})
-    return False, _spooled((*result, venue, evidence) if paper_spool else result, paper_spool)
+    return False, _spooled(venue, (*result, venue, evidence) if paper_spool else result, paper_spool, author_spool)
 
 
-def _spooled(result, paper_spool):
-    """Leave paper evidence on disk: sending it to the reducer costs more than counting it."""
+def _spooled(venue, result, paper_spool, author_spool):
+    """Leave author rows and paper evidence on disk: sending them to the reducer costs more than counting them."""
+    if author_spool:
+        from author_table import spool
+        spool(author_spool, venue, result[2], result[4])
+        result = (*result[:2], {}, result[3], {}, *result[5:])
     if not paper_spool:
         return result
     from paper_details import spool_papers
@@ -250,7 +296,7 @@ def store_tables(cache, fingerprint, output, metrics):
 
 def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cache_dir,
                      venue_exclusions, credit_types=None, *, workers=None, executor='auto', sequential=False,
-                     aggregation_cache_dir=None, report=None, output=None, paper_spool=None,
+                     aggregation_cache_dir=None, report=None, output=None, paper_spool=None, author_spool=None,
                      umbrellas=None, corrections=None):
     """Yield one verified venue result at a time, in canonical reduction order."""
     start = time.perf_counter()
@@ -296,7 +342,7 @@ def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cach
             fingerprint = _fingerprint([config, venue, [(str(p.relative_to(cache_dir)), hashes[p])
                                                         for p in sources[venue]]])
             tasks.append((venue, fingerprint, [(str(p), hashes[p]) for p in sources[venue]],
-                          str(destination / (fingerprint + '.json')), bool(aggregation_cache_dir), paper_spool))
+                          str(destination / (fingerprint + '.json')), bool(aggregation_cache_dir), paper_spool, author_spool))
         report['fingerprint'] = _fingerprint([SCHEMA_VERSION, [task[1] for task in tasks], config])
         report['table_cache_hit'] = False
         cached_metrics = (restore_tables(destination, report['fingerprint'], output)
@@ -313,7 +359,7 @@ def aggregate_venues(venues, v2a, year, affiliation_map, excluded, aliases, cach
                                 initializer=_initialize, initargs=arguments)
                 else:
                     pool = concurrent.futures.ProcessPoolExecutor(max_workers=n_workers,
-                                mp_context=multiprocessing.get_context('spawn'),
+                                mp_context=worker_context(),
                                 initializer=_initialize, initargs=arguments)
                 # Submission order improves utilization; reduction order never changes.
                 for task in sorted(tasks, key=lambda t: -sum(Path(p).stat().st_size for p, _ in t[2])):

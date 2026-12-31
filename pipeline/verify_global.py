@@ -41,21 +41,19 @@ Read-only. Python stdlib only.
 """
 
 import argparse
-import concurrent.futures
 import csv
 import json
-import multiprocessing
 import os
 import re
 import statistics
 import sys
 import unicodedata
 
-from aggregation_runtime import available_cpus
 from collections import Counter, defaultdict
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scan_pool import run_scans  # noqa: E402
 from workkey import work_key, record_key  # noqa: E402
 from affiliation_evidence import country_contradiction, looks_like_company  # noqa: E402,F401
 
@@ -224,22 +222,15 @@ def _scan_venue(args):
     return stats, dict(usage)
 
 
-def scan_cache(cache_dir, venues, rules, excluded, *, workers=None):
+def plan(venues, rules, excluded):
+    """This scan's entry for scan_pool.run_scans."""
+    return _scan_venue, _init_scan_worker, (rules, excluded), venues
+
+
+def scan_cache(cache_dir, venues, rules, excluded, *, workers=None, scanned=None):
     """One pass over the cache. Returns per-venue-year stats and map usage."""
-    sorted_venues = sorted(venues)
-    worker_count = max(1, workers or available_cpus())
-    if worker_count <= 1 or len(sorted_venues) <= 2:
-        _init_scan_worker(rules, excluded)
-        results = [_scan_venue((cache_dir, v)) for v in sorted_venues]
-    else:
-        ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(
-            max_workers=min(worker_count, len(sorted_venues)),
-            mp_context=ctx,
-            initializer=_init_scan_worker,
-            initargs=(rules, excluded),
-        ) as pool:
-            results = list(pool.map(_scan_venue, [(cache_dir, v) for v in sorted_venues]))
+    found = scanned or run_scans({"global": plan(venues, rules, excluded)}, cache_dir, workers)["global"]
+    results = [found[venue] for venue in sorted(found)]
     stats = {}
     usage = Counter()
     for v_stats, v_usage in results:
@@ -252,9 +243,10 @@ def grade(amount, critical, high):
     return "critical" if amount >= critical else "high" if amount >= high else None
 
 
-def check_mismapped(flags, affil_map, usage, credit_types=frozenset({"education"})):
+def check_mismapped(flags, affil_map, usage, credit_types=frozenset({"education"}), contradicted=None):
     """G1 and G2: accepted rows the raw string itself contradicts."""
-    for label, test in (("country", lambda raw, row: country_contradiction(raw, row.get("country_code"))),
+    for label, test in (("country", lambda raw, row: country_contradiction(raw, row.get("country_code"))
+                         if contradicted is None else raw in contradicted),
                         ("company", lambda raw, row: looks_like_company(raw))):
         by_target = defaultdict(lambda: [0.0, 0, "", 0.0])   # credit, rows, example, example credit
         for raw, row in affil_map.items():
@@ -556,7 +548,34 @@ def check_dropped_credit(flags, result):
     flags["low"].append(f"[drop/summary] dropped credit by reason (default-on areas): {parts}")
 
 
-def run(registry, field, cache_dir=None, data_dir=None, area=None, *, workers=None):
+MAP_JOBS = 32
+_map_rows = ()
+
+
+def _init_map_worker(affil_map):
+    global _map_rows
+    _map_rows = list(affil_map.items())
+
+
+def _scan_map(args):
+    """The map rows whose raw string names another country, from every MAP_JOBS-th row."""
+    _, job = args
+    return {raw for raw, row in _map_rows[job::MAP_JOBS]
+            if accepted(row) and country_contradiction(raw, row.get("country_code"))}
+
+
+def plans(registry, rules, cache_dir):
+    """This phase's scans of a (scoped) registry, for scan_pool.run_scans."""
+    excluded = load_exclusions(EXCLUDED_CSV)
+    scans = {"global": plan([v["key"] for a in registry["areas"].values() for v in a["venues"]], rules, excluded),
+             "map": (_scan_map, _init_map_worker, (load_map(MAP_CSV),), range(MAP_JOBS))}
+    if os.path.exists(dropped_credit.INDEX_JSON):
+        scans["dropped"] = dropped_credit.plan(registry, rules, dropped_credit.load_types(), excluded,
+                                               dropped_credit.load_negative(cache_dir))
+    return scans
+
+
+def run(registry, field, cache_dir=None, data_dir=None, area=None, *, workers=None, scanned=None):
     """Run every global check for one field. Returns the usual {severity: [messages]} flags."""
     cache_dir = cache_dir or field.cache_path
     data_dir = data_dir or field.site_data_path
@@ -571,23 +590,19 @@ def run(registry, field, cache_dir=None, data_dir=None, area=None, *, workers=No
     if os.path.exists(FIRST_YEARS_JSON):
         with open(FIRST_YEARS_JSON) as handle:
             first_years = json.load(handle)
-    venues = [v["key"] for a in registry["areas"].values() for v in a["venues"]]
-    stats, usage = scan_cache(cache_dir, venues, rules, load_exclusions(EXCLUDED_CSV),
-                              workers=workers)
+    scanned = scanned or run_scans(plans(registry, rules, cache_dir), cache_dir, workers)
+    stats, usage = scan_cache(cache_dir, (), rules, (), scanned=scanned["global"])
 
     print(f"\n── Phase 4: Global audit (window {window[0]}–{window[1]}) ──")
-    check_mismapped(flags, affil_map, usage, rules.credit_types)
+    check_mismapped(flags, affil_map, usage, rules.credit_types, set().union(*scanned["map"].values()))
     check_missing_years(flags, registry, stats, window, first_years)
     check_repeated_papers(flags, registry, stats, window)
     check_venue_years(flags, registry, stats, window)
     check_nonresearch(flags, registry, stats, window)
     check_aggregate_years(flags, registry, data_dir, window)
     check_reference_lists(flags, data_dir, set(registry["areas"]))
-    if os.path.exists(dropped_credit.INDEX_JSON):
-        check_dropped_credit(flags, dropped_credit.scan(
-            cache_dir, registry, rules, dropped_credit.load_types(), load_exclusions(EXCLUDED_CSV),
-            dropped_credit.load_negative(cache_dir),
-            workers=workers))
+    if "dropped" in scanned:
+        check_dropped_credit(flags, dropped_credit.scan(cache_dir, registry, rules, {}, scanned=scanned["dropped"]))
     else:
         flags["medium"].append("[drop] data/institutions.json is missing, so dropped credit could not be classified")
     print(f"  {len(flags['critical'])} critical, {len(flags['high'])} high, {len(flags['medium'])} medium")

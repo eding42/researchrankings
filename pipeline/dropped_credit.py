@@ -32,20 +32,18 @@ Read-only. Stdlib only. Used by verify_global.py (Phase 4); also runnable:
 """
 
 import argparse
-import concurrent.futures
 import csv
 import json
-import multiprocessing
 import os
 import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aggregate  # noqa: E402
-from aggregation_runtime import available_cpus  # noqa: E402
 from credit_rules import load_rules  # noqa: E402
 from fields import add_field_argument, get_field  # noqa: E402
 from front_matter import is_research  # noqa: E402
+from scan_pool import run_scans  # noqa: E402
 from workkey import record_key, short_id, work_key  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -171,32 +169,26 @@ def _scan_venue(args):
     return venue, total, reasons, authors_c, by_venue, dict(institutions), stale_works
 
 
+def scanned_venues(registry, all_areas=False):
+    return {venue["key"]: area_key for area_key, area in registry["areas"].items()
+            if all_areas or area.get("default_on", True) for venue in area["venues"]}
+
+
+def plan(registry, rules, types, excluded=frozenset(), negative=frozenset(), all_areas=False):
+    """This scan's entry for scan_pool.run_scans."""
+    return _scan_venue, _init_worker, (rules, types, excluded, negative), scanned_venues(registry, all_areas)
+
+
 def scan(cache_dir, registry, rules, types, excluded=frozenset(), negative=frozenset(), all_areas=False,
-         workers=None):
+         workers=None, scanned=None):
     """Replay the aggregator's per-author decision across the cache."""
-    venues = {}
-    for area_key, area in registry["areas"].items():
-        if all_areas or area.get("default_on", True):
-            for venue in area["venues"]:
-                venues[venue["key"]] = area_key
+    venues = scanned_venues(registry, all_areas)
     out = {"total": 0.0, "reasons": Counter(), "authors": Counter(), "by_venue": defaultdict(Counter),
            "institutions": defaultdict(Counter), "stale_works": Counter(),
            "venues": venues}
-    sorted_venues = sorted(venues)
-    worker_count = max(1, workers or available_cpus())
-    if worker_count <= 1 or len(sorted_venues) <= 2:
-        _init_worker(rules, types, excluded, negative)
-        results = [_scan_venue((cache_dir, v)) for v in sorted_venues]
-    else:
-        ctx = multiprocessing.get_context("spawn")
-        with concurrent.futures.ProcessPoolExecutor(
-            max_workers=min(worker_count, len(sorted_venues)),
-            mp_context=ctx,
-            initializer=_init_worker,
-            initargs=(rules, types, excluded, negative),
-        ) as pool:
-            results = list(pool.map(_scan_venue, [(cache_dir, v) for v in sorted_venues]))
-    for venue, total, reasons, authors_c, by_venue, institutions, stale_works in results:
+    found = scanned or run_scans(
+        {"dropped": plan(registry, rules, types, excluded, negative, all_areas)}, cache_dir, workers)["dropped"]
+    for venue, total, reasons, authors_c, by_venue, institutions, stale_works in (found[v] for v in sorted(found)):
         out["total"] += total
         out["reasons"].update(reasons)
         out["authors"].update(authors_c)
