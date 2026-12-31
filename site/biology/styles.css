@@ -23,16 +23,3 @@
   --series-3: light-dark(#9b5a1f, #c97e3a);
   --series-4: light-dark(#8e3579, #bb54a4);
 }
-
-[data-units] details {
-  margin: 12px 0 0 1em;
-  max-width: 64ch;
-  font-size: 14px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-[data-units] summary { cursor: pointer; color: var(--link); font-weight: 600; }
-[data-units] ul { list-style: none; margin: 6px 0 0; padding-left: 1.1em; }
-[data-units] li { padding: 3px 0; }
-[data-units] a { color: var(--text-2); }
-[data-units] a:hover { color: var(--link); }

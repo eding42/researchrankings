@@ -2,9 +2,9 @@
   "schema_version": 1,
   "field": "earth-space",
   "description": "Institutions ranked by peer-reviewed research papers in Astronomy & Astrophysics, Planetary Science, Geosciences, and Cryosphere & Climate Dynamics.",
-  "generated_at": "2026-12-25T08:37:01.237784+00:00",
-  "source_revision": "cfcb33162f9615b88da20eb8fcf1472a88d2ef06",
-  "source_tree_dirty": true,
+  "generated_at": "2026-12-25T08:49:44.257496+00:00",
+  "source_revision": "b4d3c8eed7c68df70a1dbad20e003506cede314c",
+  "source_tree_dirty": false,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
   "code_hashes": {
@@ -16,14 +16,14 @@
     "pipeline/workkey.py": "a6218a5a62d33f198cd398f31468085818ca600d95a86a7bcbf7565b1cb71e78",
     "pipeline/paper_details.py": "b43e98fb3f0ea9dd4ecad445f576843da8ef6875a681a4b5f0d265ef0dcff4f6",
     "pipeline/split.py": "6ac755d1e23a28ccefff01904b6456914b86ba1d1c96c29c334235654294b8b2",
-    "pipeline/build_release.py": "67c12c87f64bb8839b34b4630d132a9c9de517be5de33299e3831ba396f31190",
+    "pipeline/build_release.py": "aad449ad660f7b783f0575e9bc714c76c1b2e78720a592aadc7af4fcdd138407",
     "pipeline/verify.py": "fcceea10f09849e03e0b21a7abee3afde59b620d2dd793e1ab86ffb6f29101a3",
     "pipeline/promote_release.py": "6d6e1fcc0c5350e8e2563e79ec60d159424cca861f6524d93329b6fe8045049e",
     "pipeline/cache_store.py": "cd09d0a5d02fe39dde9086f78f3491ff7768813c5768df1c5d5449e1324afdd3"
   },
   "aggregation": {
     "executor": "processes",
-    "workers": 16,
+    "workers": 8,
     "cache_hits": 27,
     "cache_misses": 0,
     "venues": [
@@ -169,7 +169,7 @@
     },
     "fingerprint": "00d6a2a509845538e14ec5698c8840138567080232c649e80b2dbc5ef123b9a7",
     "table_cache_hit": false,
-    "aggregation_seconds": 24.094825509000657,
+    "aggregation_seconds": 16.13008202600031,
     "metrics": {
       "works": 298217,
       "authorships": 2478959,
@@ -187,7 +187,7 @@
   "default_end_year": 2025,
   "methodology": "Equal 1/N author credit, split between the unique credited institutions (education, facility, government, nonprofit) each author lists; geometric mean of 1+area counts minus 1.",
   "input_hashes": {
-    "registry": "9397b6aa588cb3222dbadaed27cb16d55e00cbe2ee6ac158d72fae746be126ae",
+    "registry": "c8197502ca967e2ed1f17714044cdb2c7352fc44cf77920db99d61f54fd76bc8",
     "affiliation_map": "72c3106acb59cf884da2cb64b5700f5ea4f265ffa52bfb702bcff1bd95cfef30",
     "institution_aliases": "0af04d0b782c479ddb6f6fe8ede7034ec077945c987ada72062069c1e5072421",
     "excluded_works": "75f6c76323949a8e2c99e95e46bff3c1c4920ea88ad7910547099b67a4bab7e8",
@@ -198,8 +198,8 @@
   },
   "artifacts": {
     "areas.json": {
-      "sha256": "9397b6aa588cb3222dbadaed27cb16d55e00cbe2ee6ac158d72fae746be126ae",
-      "bytes": 13048
+      "sha256": "c8197502ca967e2ed1f17714044cdb2c7352fc44cf77920db99d61f54fd76bc8",
+      "bytes": 22753
     },
     "astronomy/aa.json": {
       "sha256": "911ecb1680f60e751f64a8d77e8f8a05239793861103de9dd3b4e81c6107c2a4",

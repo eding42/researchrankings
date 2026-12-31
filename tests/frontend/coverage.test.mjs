@@ -8,8 +8,10 @@ const registry = { areas: { eda: { name: 'EDA', default_on: true, venues: [
   { key: 'conf', kind: 'conference', display: 'Example Conference (EXC)',
     years: { 2006: { source: 'crossref' }, 2007: { source: 'none', note: 'Not held' }, 2008: { source: 'none' } } },
   { key: 'jrnl', kind: 'journal', display: 'Example Journal' },
+  { key: 'section', kind: 'journal', display: 'Example Section',
+    years: { 2005: { source: 'none', note: 'Launched in 2006' }, 2006: { source: 'none', counted_in: 'jrnl' } } },
 ] } } };
-const rows = { conf: [{ y: 2004, a: 1 }, { y: 2005, a: 2 }, { y: 2006, a: 0 }, { y: 2008, a: 1 }, { y: 2011, a: 1 }], jrnl: [] };
+const rows = { conf: [{ y: 2004, a: 1 }, { y: 2005, a: 2 }, { y: 2006, a: 0 }, { y: 2008, a: 1 }, { y: 2011, a: 1 }], jrnl: [], section: [{ y: 2007, a: 1 }] };
 
 test('coverage comes from published credit, not from the venue list', () => {
   const summary = coverageSummary(registry, (area, venue) => rows[venue], 2010);
@@ -23,7 +25,16 @@ test('coverage comes from published credit, not from the venue list', () => {
   const html = renderCoverage(summary);
   assert.match(html, />EXC<\/th>/);
   assert.match(html, />Journals<\/th>.*>Example Journal<\/th>/);
-  assert.equal(html.match(/class="cov-key /g).length, 2 * (2010 - 2005 + 1));
+  assert.equal(html.match(/class="cov-key /g).length, 3 * (2010 - 2005 + 1));
+});
+
+test('a year counted under another journal names that journal', () => {
+  const section = coverageSummary(registry, (area, venue) => rows[venue], 2010).areas[0].venues[2];
+  assert.equal(cellState(section, 2005).label, '2005: The journal had not started.');
+  assert.deepEqual(cellState(section, 2006), { cls: 'cov-none', label: '2006: Papers are counted under Example Journal.' });
+  const unknown = structuredClone(registry);
+  unknown.areas.eda.venues[2].years[2006].counted_in = 'missing';
+  assert.throws(() => coverageSummary(unknown, (area, venue) => rows[venue], 2010), /counted_in names no venue: missing/);
 });
 
 test('short names use the trailing acronym', () => {
@@ -31,9 +42,10 @@ test('short names use the trailing acronym', () => {
   assert.equal(shortName('Symposium on VLSI Technology'), 'Symposium on VLSI Technology');
 });
 
-test('the published summary lists every registered venue', () => {
-  const published = JSON.parse(readFileSync(new URL('../../site/coverage-data.json', import.meta.url)));
-  const areas = JSON.parse(readFileSync(new URL('../../site/data/areas.json', import.meta.url))).areas;
+test('each published summary lists every registered venue', () => {
   const count = (list) => list.reduce((n, a) => n + a.venues.length, 0);
-  assert.equal(count(published.areas), count(Object.values(areas)));
+  for (const field of ['', 'biology/', 'earth-space/']) {
+    const json = (rel) => JSON.parse(readFileSync(new URL(`../../site/${field}${rel}`, import.meta.url)));
+    assert.equal(count(json('coverage-data.json').areas), count(Object.values(json('data/areas.json').areas)), field);
+  }
 });
