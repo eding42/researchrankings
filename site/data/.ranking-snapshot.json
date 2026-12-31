@@ -3,13 +3,13 @@
     "rank": 1,
     "name": "Massachusetts Institute of Technology"
   },
-  "https://openalex.org/I97018004": {
-    "rank": 2,
-    "name": "Stanford University"
-  },
   "https://openalex.org/I99065089": {
-    "rank": 3,
+    "rank": 2,
     "name": "Tsinghua University"
+  },
+  "https://openalex.org/I97018004": {
+    "rank": 3,
+    "name": "Stanford University"
   },
   "https://openalex.org/I136199984": {
     "rank": 4,
@@ -23,21 +23,21 @@
     "rank": 6,
     "name": "Shanghai Jiao Tong University"
   },
-  "https://openalex.org/I35440088": {
+  "https://openalex.org/I76130692": {
     "rank": 7,
+    "name": "Zhejiang University"
+  },
+  "https://openalex.org/I20231570": {
+    "rank": 8,
+    "name": "Peking University"
+  },
+  "https://openalex.org/I35440088": {
+    "rank": 9,
     "name": "ETH Zurich"
   },
   "https://openalex.org/I36258959": {
-    "rank": 8,
-    "name": "University of California San Diego"
-  },
-  "https://openalex.org/I20231570": {
-    "rank": 9,
-    "name": "Peking University"
-  },
-  "https://openalex.org/I76130692": {
     "rank": 10,
-    "name": "Zhejiang University"
+    "name": "University of California San Diego"
   },
   "https://openalex.org/I157725225": {
     "rank": 11,
@@ -63,45 +63,45 @@
     "rank": 16,
     "name": "Nanyang Technological University"
   },
-  "https://openalex.org/I74973139": {
-    "rank": 17,
-    "name": "Carnegie Mellon University"
-  },
   "https://openalex.org/I165932596": {
-    "rank": 18,
+    "rank": 17,
     "name": "National University of Singapore"
   },
-  "https://openalex.org/I5124864": {
-    "rank": 19,
-    "name": "\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne"
-  },
-  "https://openalex.org/I157485424": {
-    "rank": 20,
-    "name": "Korea Advanced Institute of Science and Technology"
-  },
   "https://openalex.org/I126520041": {
-    "rank": 21,
+    "rank": 18,
     "name": "University of Science and Technology of China"
   },
-  "https://openalex.org/I241749": {
+  "https://openalex.org/I74973139": {
+    "rank": 19,
+    "name": "Carnegie Mellon University"
+  },
+  "https://openalex.org/I4210165038": {
+    "rank": 20,
+    "name": "University of Chinese Academy of Sciences"
+  },
+  "https://openalex.org/I157485424": {
+    "rank": 21,
+    "name": "Korea Advanced Institute of Science and Technology"
+  },
+  "https://openalex.org/I5124864": {
     "rank": 22,
+    "name": "\u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne"
+  },
+  "https://openalex.org/I241749": {
+    "rank": 23,
     "name": "University of Cambridge"
   },
   "https://openalex.org/I20089843": {
-    "rank": 23,
+    "rank": 24,
     "name": "Princeton University"
   },
   "https://openalex.org/I185261750": {
-    "rank": 24,
+    "rank": 25,
     "name": "University of Toronto"
   },
   "https://openalex.org/I40120149": {
-    "rank": 25,
-    "name": "University of Oxford"
-  },
-  "https://openalex.org/I4210165038": {
     "rank": 26,
-    "name": "University of Chinese Academy of Sciences"
+    "name": "University of Oxford"
   },
   "https://openalex.org/I205783295": {
     "rank": 27,
@@ -123,80 +123,80 @@
     "rank": 31,
     "name": "University of Electronic Science and Technology of China"
   },
-  "https://openalex.org/I78577930": {
+  "https://openalex.org/I47720641": {
     "rank": 32,
-    "name": "Columbia University"
+    "name": "Huazhong University of Science and Technology"
   },
-  "https://openalex.org/I219193219": {
+  "https://openalex.org/I78577930": {
     "rank": 33,
-    "name": "Purdue University West Lafayette"
+    "name": "Columbia University"
   },
   "https://openalex.org/I79576946": {
     "rank": 34,
     "name": "University of Pennsylvania"
   },
-  "https://openalex.org/I66946132": {
+  "https://openalex.org/I219193219": {
     "rank": 35,
+    "name": "Purdue University West Lafayette"
+  },
+  "https://openalex.org/I66946132": {
+    "rank": 36,
     "name": "University of Maryland, College Park"
   },
-  "https://openalex.org/I47720641": {
-    "rank": 36,
-    "name": "Huazhong University of Science and Technology"
-  },
-  "https://openalex.org/I1174212": {
-    "rank": 37,
-    "name": "University of Southern California"
-  },
   "https://openalex.org/I139264467": {
-    "rank": 38,
+    "rank": 37,
     "name": "Seoul National University"
   },
-  "https://openalex.org/I201448701": {
+  "https://openalex.org/I76569877": {
+    "rank": 38,
+    "name": "Southeast University"
+  },
+  "https://openalex.org/I1174212": {
     "rank": 39,
+    "name": "University of Southern California"
+  },
+  "https://openalex.org/I201448701": {
+    "rank": 40,
     "name": "University of Washington"
   },
   "https://openalex.org/I62916508": {
-    "rank": 40,
+    "rank": 41,
     "name": "Technical University of Munich"
   },
   "https://openalex.org/I145311948": {
-    "rank": 41,
+    "rank": 42,
     "name": "Johns Hopkins University"
   },
   "https://openalex.org/I177725633": {
-    "rank": 42,
+    "rank": 43,
     "name": "Chinese University of Hong Kong"
   },
-  "https://openalex.org/I76569877": {
-    "rank": 43,
-    "name": "Southeast University"
+  "https://openalex.org/I24943067": {
+    "rank": 44,
+    "name": "Fudan University"
   },
   "https://openalex.org/I200769079": {
-    "rank": 44,
+    "rank": 45,
     "name": "Hong Kong University of Science and Technology"
   },
   "https://openalex.org/I32971472": {
-    "rank": 45,
-    "name": "Yale University"
-  },
-  "https://openalex.org/I174306211": {
     "rank": 46,
-    "name": "Technion \u2013 Israel Institute of Technology"
+    "name": "Yale University"
   },
   "https://openalex.org/I16733864": {
     "rank": 47,
     "name": "National Taiwan University"
   },
-  "https://openalex.org/I135310074": {
+  "https://openalex.org/I174306211": {
     "rank": 48,
+    "name": "Technion \u2013 Israel Institute of Technology"
+  },
+  "https://openalex.org/I135310074": {
+    "rank": 49,
     "name": "University of Wisconsin\u2013Madison"
   },
-  "https://openalex.org/I24943067": {
-    "rank": 49,
-    "name": "Fudan University"
-  },
-  "https://openalex.org/I154570441": {
+  "https://openalex.org/I204983213": {
     "rank": 50,
-    "name": "University of California, Santa Barbara"
+    "name": "Harbin Institute of Technology"
   }
 }

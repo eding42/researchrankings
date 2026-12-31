@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-31",
   "global": {
-    "coverage_pct": 95.26,
-    "purity_pct": 58.46,
-    "resolution_pct": 65.88
+    "coverage_pct": 95.18,
+    "purity_pct": 58.82,
+    "resolution_pct": 64.28
   },
   "venue_years": {
     "asplos/2005": {
@@ -222,9 +222,9 @@
       "resolution_pct": null
     },
     "automatica/2026": {
-      "coverage_pct": 97.16,
-      "purity_pct": 79.54,
-      "resolution_pct": null
+      "coverage_pct": 99.58,
+      "purity_pct": 78.54,
+      "resolution_pct": 0.0
     },
     "cdc/2005": {
       "coverage_pct": 95.46,
@@ -436,6 +436,11 @@
       "purity_pct": 53.73,
       "resolution_pct": 4.48
     },
+    "cleo/2026": {
+      "coverage_pct": 99.16,
+      "purity_pct": 68.86,
+      "resolution_pct": 0.84
+    },
     "cvpr/2005": {
       "coverage_pct": 98.05,
       "purity_pct": 72.7,
@@ -540,6 +545,11 @@
       "coverage_pct": 99.8,
       "purity_pct": 0.35,
       "resolution_pct": 70.05
+    },
+    "cvpr/2026": {
+      "coverage_pct": 99.74,
+      "purity_pct": 60.64,
+      "resolution_pct": 48.68
     },
     "dac/2001": {
       "coverage_pct": 85.71,
@@ -668,8 +678,8 @@
     },
     "dac/2026": {
       "coverage_pct": 100.0,
-      "purity_pct": null,
-      "resolution_pct": 86.59
+      "purity_pct": 48.13,
+      "resolution_pct": 81.41
     },
     "ecce/2009": {
       "coverage_pct": 95.53,
@@ -862,8 +872,8 @@
       "resolution_pct": 0.0
     },
     "edl/2026": {
-      "coverage_pct": 98.27,
-      "purity_pct": 77.06,
+      "coverage_pct": 99.98,
+      "purity_pct": 72.8,
       "resolution_pct": 0.0
     },
     "emsoft/2005": {
@@ -1731,6 +1741,11 @@
       "purity_pct": 0.16,
       "resolution_pct": 81.0
     },
+    "icra/2026": {
+      "coverage_pct": 99.21,
+      "purity_pct": 51.05,
+      "resolution_pct": 65.89
+    },
     "iedm/2005": {
       "coverage_pct": 89.34,
       "purity_pct": 56.56,
@@ -1940,6 +1955,11 @@
       "coverage_pct": 100.0,
       "purity_pct": null,
       "resolution_pct": 79.46
+    },
+    "ieeemems/2026": {
+      "coverage_pct": 99.88,
+      "purity_pct": 43.61,
+      "resolution_pct": 64.74
     },
     "ims/2005": {
       "coverage_pct": 91.32,
@@ -2152,9 +2172,9 @@
       "resolution_pct": 86.94
     },
     "infocom/2026": {
-      "coverage_pct": 99.53,
-      "purity_pct": 0.07,
-      "resolution_pct": 82.85
+      "coverage_pct": 99.54,
+      "purity_pct": 39.27,
+      "resolution_pct": 81.52
     },
     "interspeech/2005": {
       "coverage_pct": 98.16,
@@ -2260,6 +2280,11 @@
       "coverage_pct": 99.29,
       "purity_pct": 0.11,
       "resolution_pct": 68.85
+    },
+    "interspeech/2026": {
+      "coverage_pct": 99.89,
+      "purity_pct": null,
+      "resolution_pct": 70.1
     },
     "isca/2005": {
       "coverage_pct": 97.17,
@@ -2367,9 +2392,9 @@
       "resolution_pct": 71.66
     },
     "isca/2026": {
-      "coverage_pct": 96.92,
-      "purity_pct": 2.93,
-      "resolution_pct": 65.35
+      "coverage_pct": 96.47,
+      "purity_pct": 51.47,
+      "resolution_pct": 48.61
     },
     "isit/2005": {
       "coverage_pct": 82.89,
@@ -2476,6 +2501,11 @@
       "purity_pct": 0.4,
       "resolution_pct": 91.9
     },
+    "isit/2026": {
+      "coverage_pct": 99.1,
+      "purity_pct": 68.37,
+      "resolution_pct": 75.71
+    },
     "isscc/2005": {
       "coverage_pct": 88.27,
       "purity_pct": 61.2,
@@ -2581,6 +2611,11 @@
       "purity_pct": null,
       "resolution_pct": 53.31
     },
+    "isscc/2026": {
+      "coverage_pct": 98.85,
+      "purity_pct": 26.72,
+      "resolution_pct": 37.68
+    },
     "jlt/2005": {
       "coverage_pct": 92.6,
       "purity_pct": 76.05,
@@ -2685,6 +2720,11 @@
       "coverage_pct": 99.97,
       "purity_pct": 0.17,
       "resolution_pct": 74.55
+    },
+    "jlt/2026": {
+      "coverage_pct": 99.66,
+      "purity_pct": 81.73,
+      "resolution_pct": 0.51
     },
     "jsac/2005": {
       "coverage_pct": 91.8,
@@ -2792,9 +2832,9 @@
       "resolution_pct": null
     },
     "jsac/2026": {
-      "coverage_pct": 98.04,
-      "purity_pct": 84.87,
-      "resolution_pct": 0.0
+      "coverage_pct": 99.62,
+      "purity_pct": 83.75,
+      "resolution_pct": 8.57
     },
     "jssc/2005": {
       "coverage_pct": 89.91,
@@ -2902,8 +2942,8 @@
       "resolution_pct": null
     },
     "jssc/2026": {
-      "coverage_pct": 96.99,
-      "purity_pct": 77.58,
+      "coverage_pct": 100.0,
+      "purity_pct": 77.47,
       "resolution_pct": 0.0
     },
     "jstsp/2007": {
@@ -3002,9 +3042,9 @@
       "resolution_pct": null
     },
     "jstsp/2026": {
-      "coverage_pct": 97.67,
-      "purity_pct": 86.89,
-      "resolution_pct": null
+      "coverage_pct": 98.01,
+      "purity_pct": 84.78,
+      "resolution_pct": 0.0
     },
     "light-sa/2012": {
       "coverage_pct": 95.56,
@@ -3077,9 +3117,9 @@
       "resolution_pct": null
     },
     "light-sa/2026": {
-      "coverage_pct": 99.21,
-      "purity_pct": 70.14,
-      "resolution_pct": null
+      "coverage_pct": 100.0,
+      "purity_pct": 64.59,
+      "resolution_pct": 0.0
     },
     "miccai/2005": {
       "coverage_pct": 99.26,
@@ -3186,6 +3226,11 @@
       "purity_pct": 69.55,
       "resolution_pct": 0.0
     },
+    "miccai/2026": {
+      "coverage_pct": 99.56,
+      "purity_pct": 80.64,
+      "resolution_pct": 0.56
+    },
     "micro/2005": {
       "coverage_pct": 96.1,
       "purity_pct": 85.97,
@@ -3290,6 +3335,11 @@
       "coverage_pct": 100.0,
       "purity_pct": null,
       "resolution_pct": 81.25
+    },
+    "micro/2026": {
+      "coverage_pct": 99.93,
+      "purity_pct": 59.49,
+      "resolution_pct": 50.92
     },
     "mobicom/2005": {
       "coverage_pct": 100.0,
@@ -3396,6 +3446,11 @@
       "purity_pct": null,
       "resolution_pct": 94.22
     },
+    "mobicom/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 51.96,
+      "resolution_pct": 84.71
+    },
     "nat-comms/2010": {
       "coverage_pct": 99.22,
       "purity_pct": 55.06,
@@ -3476,6 +3531,11 @@
       "purity_pct": 69.65,
       "resolution_pct": 0.0
     },
+    "nat-comms/2026": {
+      "coverage_pct": 99.84,
+      "purity_pct": 64.46,
+      "resolution_pct": 0.55
+    },
     "nat-electronics/2016": {
       "coverage_pct": 0.0,
       "purity_pct": null,
@@ -3527,8 +3587,8 @@
       "resolution_pct": 0.0
     },
     "nat-electronics/2026": {
-      "coverage_pct": 97.49,
-      "purity_pct": 70.94,
+      "coverage_pct": 99.89,
+      "purity_pct": 67.49,
       "resolution_pct": 0.0
     },
     "nat-photonics/2006": {
@@ -3632,8 +3692,8 @@
       "resolution_pct": 0.0
     },
     "nat-photonics/2026": {
-      "coverage_pct": 98.96,
-      "purity_pct": 66.93,
+      "coverage_pct": 99.95,
+      "purity_pct": 60.16,
       "resolution_pct": 0.0
     },
     "nat-phys/2005": {
@@ -3741,6 +3801,11 @@
       "purity_pct": 60.46,
       "resolution_pct": 0.0
     },
+    "nat-phys/2026": {
+      "coverage_pct": 99.75,
+      "purity_pct": 53.81,
+      "resolution_pct": 0.0
+    },
     "nature/2005": {
       "coverage_pct": 84.43,
       "purity_pct": 51.36,
@@ -3845,6 +3910,11 @@
       "coverage_pct": 94.59,
       "purity_pct": 61.49,
       "resolution_pct": 0.0
+    },
+    "nature/2026": {
+      "coverage_pct": 97.5,
+      "purity_pct": 59.34,
+      "resolution_pct": 0.26
     },
     "neurips/1987": {
       "coverage_pct": 5.26,
@@ -4102,8 +4172,8 @@
       "resolution_pct": 0.0
     },
     "npjqi/2026": {
-      "coverage_pct": 96.58,
-      "purity_pct": 64.92,
+      "coverage_pct": 100.0,
+      "purity_pct": 60.48,
       "resolution_pct": 0.0
     },
     "optica/2014": {
@@ -4165,6 +4235,11 @@
       "coverage_pct": 62.87,
       "purity_pct": 21.68,
       "resolution_pct": 59.23
+    },
+    "optica/2026": {
+      "coverage_pct": 90.16,
+      "purity_pct": 64.33,
+      "resolution_pct": 9.88
     },
     "pnas/2005": {
       "coverage_pct": 99.45,
@@ -4271,6 +4346,11 @@
       "purity_pct": 69.7,
       "resolution_pct": 0.0
     },
+    "pnas/2026": {
+      "coverage_pct": 98.68,
+      "purity_pct": 66.8,
+      "resolution_pct": 2.59
+    },
     "prl/2005": {
       "coverage_pct": 91.42,
       "purity_pct": 57.73,
@@ -4376,6 +4456,11 @@
       "purity_pct": 61.55,
       "resolution_pct": 0.0
     },
+    "prl/2026": {
+      "coverage_pct": 84.82,
+      "purity_pct": 56.97,
+      "resolution_pct": 8.62
+    },
     "prx/2011": {
       "coverage_pct": 96.63,
       "purity_pct": 50.0,
@@ -4451,6 +4536,11 @@
       "purity_pct": 59.32,
       "resolution_pct": 0.0
     },
+    "prx/2026": {
+      "coverage_pct": 61.2,
+      "purity_pct": 40.86,
+      "resolution_pct": 8.0
+    },
     "prxquantum/2016": {
       "coverage_pct": 0.0,
       "purity_pct": null,
@@ -4502,9 +4592,9 @@
       "resolution_pct": null
     },
     "prxquantum/2026": {
-      "coverage_pct": 90.11,
-      "purity_pct": 58.4,
-      "resolution_pct": null
+      "coverage_pct": 88.77,
+      "purity_pct": 52.59,
+      "resolution_pct": 0.0
     },
     "qst/2016": {
       "coverage_pct": 100.0,
@@ -4557,8 +4647,8 @@
       "resolution_pct": null
     },
     "qst/2026": {
-      "coverage_pct": 97.74,
-      "purity_pct": 68.22,
+      "coverage_pct": 99.67,
+      "purity_pct": 68.69,
       "resolution_pct": 0.0
     },
     "ral/2015": {
@@ -4617,9 +4707,9 @@
       "resolution_pct": 0.0
     },
     "ral/2026": {
-      "coverage_pct": 97.37,
-      "purity_pct": 80.91,
-      "resolution_pct": 0.0
+      "coverage_pct": 99.97,
+      "purity_pct": 79.63,
+      "resolution_pct": 0.55
     },
     "rtas/2005": {
       "coverage_pct": 98.34,
@@ -4891,6 +4981,11 @@
       "purity_pct": 71.51,
       "resolution_pct": null
     },
+    "sci-adv/2026": {
+      "coverage_pct": 99.96,
+      "purity_pct": 65.44,
+      "resolution_pct": 1.06
+    },
     "science/2005": {
       "coverage_pct": 87.37,
       "purity_pct": 33.13,
@@ -4996,6 +5091,11 @@
       "purity_pct": 62.03,
       "resolution_pct": 0.0
     },
+    "science/2026": {
+      "coverage_pct": 87.67,
+      "purity_pct": 53.5,
+      "resolution_pct": 1.01
+    },
     "scirobotics/2016": {
       "coverage_pct": 100.0,
       "purity_pct": 78.95,
@@ -5047,9 +5147,9 @@
       "resolution_pct": 0.0
     },
     "scirobotics/2026": {
-      "coverage_pct": 98.57,
-      "purity_pct": 64.13,
-      "resolution_pct": null
+      "coverage_pct": 100.0,
+      "purity_pct": 71.85,
+      "resolution_pct": 8.0
     },
     "sigcomm/2005": {
       "coverage_pct": 99.0,
@@ -5158,8 +5258,8 @@
     },
     "sigcomm/2026": {
       "coverage_pct": 100.0,
-      "purity_pct": null,
-      "resolution_pct": 57.1
+      "purity_pct": 43.05,
+      "resolution_pct": 43.46
     },
     "tac/2005": {
       "coverage_pct": 95.7,
@@ -5267,9 +5367,9 @@
       "resolution_pct": null
     },
     "tac/2026": {
-      "coverage_pct": 98.35,
-      "purity_pct": 85.08,
-      "resolution_pct": null
+      "coverage_pct": 99.41,
+      "purity_pct": 85.11,
+      "resolution_pct": 0.0
     },
     "tap/2005": {
       "coverage_pct": 94.36,
@@ -5377,9 +5477,9 @@
       "resolution_pct": 0.0
     },
     "tap/2026": {
-      "coverage_pct": 97.86,
-      "purity_pct": 85.64,
-      "resolution_pct": 0.0
+      "coverage_pct": 99.72,
+      "purity_pct": 83.37,
+      "resolution_pct": 1.05
     },
     "tbme/2005": {
       "coverage_pct": 96.37,
@@ -5487,9 +5587,9 @@
       "resolution_pct": 0.0
     },
     "tbme/2026": {
-      "coverage_pct": 97.74,
-      "purity_pct": 82.58,
-      "resolution_pct": 0.0
+      "coverage_pct": 99.12,
+      "purity_pct": 81.08,
+      "resolution_pct": 3.33
     },
     "tcad/2005": {
       "coverage_pct": 94.24,
@@ -5597,8 +5697,8 @@
       "resolution_pct": null
     },
     "tcad/2026": {
-      "coverage_pct": 96.25,
-      "purity_pct": 82.48,
+      "coverage_pct": 98.86,
+      "purity_pct": 82.8,
       "resolution_pct": 0.0
     },
     "tcom/2005": {
@@ -5707,9 +5807,9 @@
       "resolution_pct": null
     },
     "tcom/2026": {
-      "coverage_pct": 99.32,
-      "purity_pct": 90.33,
-      "resolution_pct": null
+      "coverage_pct": 100.0,
+      "purity_pct": 87.97,
+      "resolution_pct": 1.2
     },
     "tecs/2005": {
       "coverage_pct": 95.3,
@@ -5817,9 +5917,9 @@
       "resolution_pct": null
     },
     "tecs/2026": {
-      "coverage_pct": 96.66,
-      "purity_pct": 83.61,
-      "resolution_pct": null
+      "coverage_pct": 100.0,
+      "purity_pct": 79.78,
+      "resolution_pct": 0.0
     },
     "ted/2005": {
       "coverage_pct": 93.18,
@@ -5927,8 +6027,8 @@
       "resolution_pct": 0.0
     },
     "ted/2026": {
-      "coverage_pct": 97.57,
-      "purity_pct": 83.13,
+      "coverage_pct": 100.0,
+      "purity_pct": 75.93,
       "resolution_pct": 0.0
     },
     "tip/2005": {
@@ -6037,9 +6137,9 @@
       "resolution_pct": 0.0
     },
     "tip/2026": {
-      "coverage_pct": 98.24,
-      "purity_pct": 85.19,
-      "resolution_pct": 0.0
+      "coverage_pct": 100.0,
+      "purity_pct": 85.96,
+      "resolution_pct": 0.98
     },
     "tit/2005": {
       "coverage_pct": 97.0,
@@ -6147,9 +6247,9 @@
       "resolution_pct": null
     },
     "tit/2026": {
-      "coverage_pct": 98.58,
-      "purity_pct": 87.66,
-      "resolution_pct": null
+      "coverage_pct": 99.57,
+      "purity_pct": 86.85,
+      "resolution_pct": 5.56
     },
     "tmtt/2005": {
       "coverage_pct": 94.94,
@@ -6257,8 +6357,8 @@
       "resolution_pct": null
     },
     "tmtt/2026": {
-      "coverage_pct": 98.66,
-      "purity_pct": 89.34,
+      "coverage_pct": 99.94,
+      "purity_pct": 87.47,
       "resolution_pct": 0.0
     },
     "ton/2005": {
@@ -6367,9 +6467,9 @@
       "resolution_pct": 0.0
     },
     "ton/2026": {
-      "coverage_pct": 95.83,
-      "purity_pct": 88.79,
-      "resolution_pct": null
+      "coverage_pct": 100.0,
+      "purity_pct": 86.27,
+      "resolution_pct": 0.0
     },
     "tpami/2005": {
       "coverage_pct": 94.65,
@@ -6477,9 +6577,9 @@
       "resolution_pct": 0.0
     },
     "tpami/2026": {
-      "coverage_pct": 97.76,
-      "purity_pct": 82.62,
-      "resolution_pct": 0.0
+      "coverage_pct": 99.26,
+      "purity_pct": 85.16,
+      "resolution_pct": 0.61
     },
     "tpel/2005": {
       "coverage_pct": 93.68,
@@ -6587,8 +6687,8 @@
       "resolution_pct": 0.0
     },
     "tpel/2026": {
-      "coverage_pct": 95.23,
-      "purity_pct": 85.91,
+      "coverage_pct": 88.87,
+      "purity_pct": 78.04,
       "resolution_pct": 0.0
     },
     "tpwrs/2005": {
@@ -6697,9 +6797,9 @@
       "resolution_pct": null
     },
     "tpwrs/2026": {
-      "coverage_pct": 97.97,
-      "purity_pct": 91.54,
-      "resolution_pct": null
+      "coverage_pct": 98.09,
+      "purity_pct": 87.23,
+      "resolution_pct": 0.0
     },
     "transducers/2005": {
       "coverage_pct": 99.96,
@@ -6862,9 +6962,9 @@
       "resolution_pct": 0.0
     },
     "tro/2026": {
-      "coverage_pct": 97.72,
-      "purity_pct": 82.31,
-      "resolution_pct": null
+      "coverage_pct": 99.65,
+      "purity_pct": 79.09,
+      "resolution_pct": 0.0
     },
     "tsp/2005": {
       "coverage_pct": 95.31,
@@ -6972,9 +7072,9 @@
       "resolution_pct": null
     },
     "tsp/2026": {
-      "coverage_pct": 99.29,
-      "purity_pct": 87.85,
-      "resolution_pct": null
+      "coverage_pct": 99.79,
+      "purity_pct": 85.45,
+      "resolution_pct": 13.04
     },
     "twc/2005": {
       "coverage_pct": 95.39,
@@ -7082,8 +7182,8 @@
       "resolution_pct": null
     },
     "twc/2026": {
-      "coverage_pct": 98.8,
-      "purity_pct": 89.59,
+      "coverage_pct": 100.0,
+      "purity_pct": 88.02,
       "resolution_pct": 0.0
     },
     "vlsi-circuits/2005": {
@@ -7190,6 +7290,11 @@
       "coverage_pct": 100.0,
       "purity_pct": null,
       "resolution_pct": 39.61
+    },
+    "vlsi-circuits/2026": {
+      "coverage_pct": 100.0,
+      "purity_pct": 12.65,
+      "resolution_pct": 34.68
     }
   }
 }
