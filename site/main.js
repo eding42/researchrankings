@@ -13,7 +13,7 @@ if (!setupLanguageMenu()) initRankingsApp({
   bootstrapPath: relativeToSite('bootstrap.json'),
   unitNamesPath: relativeToSite('unit-names.json'),
   methodologyHref: localizedPage('/methodology.html'),
-  hasSectorFilter: true,
+  hasSectorFilter: false,
   hasPrerenderedTable: true,
   facultyDataPath: relativeToSite('faculty/current.json'),
 });

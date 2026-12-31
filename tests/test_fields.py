@@ -20,7 +20,6 @@ class TestFields(unittest.TestCase):
             self.assertTrue(cfg.short_name)
             self.assertTrue(cfg.description)
             self.assertTrue(cfg.default_credit_types)
-            self.assertLessEqual(cfg.earliest_year, cfg.default_start_year)
             self.assertLessEqual(cfg.default_start_year, cfg.default_end_year)
 
     def test_file_paths_exist_on_disk(self):

@@ -1,6 +1,6 @@
 """Central field registry loader and helper for multi-discipline rankings.
 
-Defines the fields, directory paths, and capability flags across all
+Defines the fields, their directory paths and default years across all
 supported ranking disciplines (ECE, Biology, Earth & Space).
 """
 
@@ -10,7 +10,7 @@ import argparse
 import json
 import os
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_FIELDS_PATH = os.path.join(REPO_ROOT, "data", "fields.json")
@@ -27,10 +27,8 @@ class FieldConfig:
     areas_file: str
     cache_dir: str
     default_credit_types: List[str]
-    earliest_year: int
     default_start_year: int
     default_end_year: int
-    capabilities: Dict[str, Any] = field(default_factory=dict)
     aliases: List[str] = field(default_factory=list)
     # Reviewed units credited to their university; None keeps every unit's own row.
     institution_umbrellas: Optional[str] = None
@@ -56,9 +54,6 @@ class FieldConfig:
     def site_data_path(self) -> str:
         return self.path(self.site_data_dir)
 
-    def has_capability(self, key: str, default: bool = False) -> bool:
-        return bool(self.capabilities.get(key, default))
-
 
 DEFAULT_FIELDS_DATA = {
     "ece": {
@@ -72,14 +67,8 @@ DEFAULT_FIELDS_DATA = {
         "cache_dir": "cache",
         "default_credit_types": ["education"],
         "institution_umbrellas": "data/institution-umbrellas.json",
-        "earliest_year": 2016,
         "default_start_year": 2016,
         "default_end_year": 2025,
-        "capabilities": {
-            "has_sector_filter": True,
-            "strict_manifest_checksums": True,
-            "prerender_institutions": True,
-        },
         "aliases": ["ece", "engineering"],
     },
     "biology": {
@@ -93,14 +82,8 @@ DEFAULT_FIELDS_DATA = {
         "cache_dir": "cache_biosciences",
         "default_credit_types": ["education"],
         "institution_umbrellas": "data/institution-umbrellas.json",
-        "earliest_year": 2016,
         "default_start_year": 2016,
         "default_end_year": 2025,
-        "capabilities": {
-            "has_sector_filter": False,
-            "strict_manifest_checksums": True,
-            "prerender_institutions": True,
-        },
         "aliases": ["bio", "biology", "biosciences"],
     },
     "earth-space": {
@@ -113,14 +96,8 @@ DEFAULT_FIELDS_DATA = {
         "areas_file": "data/areas_earth_space.json",
         "cache_dir": "cache",
         "default_credit_types": ["education", "facility", "government", "nonprofit"],
-        "earliest_year": 2005,
         "default_start_year": 2016,
         "default_end_year": 2025,
-        "capabilities": {
-            "has_sector_filter": True,
-            "strict_manifest_checksums": True,
-            "prerender_institutions": True,
-        },
         "aliases": ["earth-space", "earth_space", "geo", "space"],
     },
 }
@@ -153,10 +130,8 @@ def load_fields(
             areas_file=cfg.get("areas_file", f"data/areas_{fid}.json"),
             cache_dir=cfg.get("cache_dir", "cache"),
             default_credit_types=list(cfg.get("default_credit_types", ["education"])),
-            earliest_year=int(cfg.get("earliest_year", 2016)),
             default_start_year=int(cfg.get("default_start_year", 2016)),
             default_end_year=int(cfg.get("default_end_year", 2025)),
-            capabilities=dict(cfg.get("capabilities", {})),
             aliases=list(cfg.get("aliases", [fid])),
             institution_umbrellas=cfg.get("institution_umbrellas"),
             repo_root=root,
