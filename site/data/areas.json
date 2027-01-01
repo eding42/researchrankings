@@ -2981,9 +2981,9 @@
           "key": "interspeech",
           "display": "Interspeech",
           "kind": "conference",
-          "status": "candidate",
+          "status": "verified",
           "openalex_ids": [],
-          "notes": "ISCA archived technical proceedings from 2005–2026, including one eligible Show & Tell paper.",
+          "notes": "Verified 2026-12-31 for 2016-2025. Membership is the ISCA Archive proceedings. 2025 cache has 1,149 DOI papers versus 1,150 DOI-bearing archive papers (99.91%). The omitted item is Show & Tell francis25_interspeech. Author-slot affiliation coverage 2016-2025 is 99.7%.",
           "years": {
             "2005": {
               "source": "cached"
@@ -3019,34 +3019,54 @@
               "source": "cached"
             },
             "2016": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 775,
+              "container_title": "Interspeech 2016"
             },
             "2017": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 795,
+              "container_title": "Interspeech 2017"
             },
             "2018": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 749,
+              "container_title": "Interspeech 2018"
             },
             "2019": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 914,
+              "container_title": "Interspeech 2019"
             },
             "2020": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 1016,
+              "container_title": "Interspeech 2020"
             },
             "2021": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 962,
+              "container_title": "Interspeech 2021"
             },
             "2022": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 1102,
+              "container_title": "Interspeech 2022"
             },
             "2023": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 1093,
+              "container_title": "Interspeech 2023"
             },
             "2024": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 1021,
+              "container_title": "Interspeech 2024"
             },
             "2025": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 1149,
+              "container_title": "Interspeech 2025"
             },
             "2026": {
               "source": "cached"
@@ -4144,9 +4164,9 @@
           "key": "mobicom",
           "display": "ACM MobiCom",
           "kind": "conference",
-          "status": "candidate",
+          "status": "verified",
           "openalex_ids": [],
-          "notes": "ACM SIGMOBILE conference research sessions, reconciled to conference programs and accepted-paper lists.",
+          "notes": "Verified 2026-12-31 for 2016-2025. Membership is the official accepted-paper list, not the full Crossref proceedings container. 2025 official list and cache both have 76 main-track papers (https://www.sigmobile.org/mobicom/2025/accepted.html). Posters, demos and workshops are excluded. Author-slot affiliation coverage 2016-2025 is 100%.",
           "years": {
             "2005": {
               "source": "cached"
@@ -4182,34 +4202,54 @@
               "source": "cached"
             },
             "2016": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/2973750",
+              "count": 31
             },
             "2017": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3117811",
+              "count": 35
             },
             "2018": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3241539",
+              "count": 42
             },
             "2019": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3300061",
+              "count": 55
             },
             "2020": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3372224",
+              "count": 62
             },
             "2021": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3447993",
+              "count": 60
             },
             "2022": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3495243",
+              "count": 56
             },
             "2023": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3570361",
+              "count": 92
             },
             "2024": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3636534",
+              "count": 103
             },
             "2025": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1145/3680207",
+              "count": 76
             },
             "2026": {
               "source": "crossref",
@@ -5851,25 +5891,47 @@
             2000,
             4800
           ],
-          "notes": "Publisher-first cache for 2016–2025 uses https://proceedings.neurips.cc/ for membership. In 2025 the publisher list contains 5,823 papers across all tracks. The cache includes 5,286 Conference and 497 Datasets & Benchmarks papers and excludes 40 Position papers. The fact sheet reports 5,290 Conference acceptances. Historical Crossref entries below document prior source coverage. See data/refresh/ml-harvest-2026-10-29.json for per-edition checks.",
+          "notes": "Publisher-first cache for 2016-2025 uses https://proceedings.neurips.cc/. 2025 cache has 5,783 papers: 5,286 Conference and 497 Datasets & Benchmarks; 40 Position papers are excluded. The 2025 fact sheet reports 5,290 Conference acceptances. 2021 cache has 2,334 Conference papers and omits the 174 Datasets & Benchmarks papers, so NeurIPS stays candidate.",
           "years": {
             "2022": {
-              "source": "crossref",
-              "doi_prefix": "10.52202/068431",
-              "count": 2834,
-              "container_title": "Advances in Neural Information Processing Systems 35"
+              "source": "publisher",
+              "count": 2834
             },
             "2023": {
-              "source": "crossref",
-              "doi_prefix": "10.52202/075280",
-              "count": 3540,
-              "container_title": "Advances in Neural Information Processing Systems 36"
+              "source": "publisher",
+              "count": 3540
             },
             "2024": {
-              "source": "crossref",
-              "doi_prefix": "10.52202/079017",
-              "count": 4494,
-              "container_title": "Advances in Neural Information Processing Systems 37"
+              "source": "publisher",
+              "count": 4493
+            },
+            "2016": {
+              "source": "publisher",
+              "count": 569
+            },
+            "2017": {
+              "source": "publisher",
+              "count": 679
+            },
+            "2018": {
+              "source": "publisher",
+              "count": 1009
+            },
+            "2019": {
+              "source": "publisher",
+              "count": 1428
+            },
+            "2020": {
+              "source": "publisher",
+              "count": 1898
+            },
+            "2021": {
+              "source": "publisher",
+              "count": 2334
+            },
+            "2025": {
+              "source": "publisher",
+              "count": 5783
             }
           }
         },
@@ -5878,12 +5940,64 @@
           "display": "International Conference on Machine Learning (ICML)",
           "kind": "conference",
           "openalex_ids": [],
-          "status": "candidate",
+          "status": "verified",
           "expected_per_year": [
-            1500,
+            300,
             3800
           ],
-          "notes": "Publisher-first cache for 2016–2026 uses Proceedings of Machine Learning Research for membership. PMLR volume 306 (https://proceedings.mlr.press/v306/) lists 6,552 papers for 2026, position papers included, the same as the fact sheet. PMLR volume 267 (https://proceedings.mlr.press/v267/) lists 3,330 papers for 2025, including position papers, versus 3,333 in the fact sheet (3,260 main-track plus 73 position). See data/refresh/ml-harvest-2026-10-29.json for per-edition checks."
+          "notes": "Verified 2026-12-31 for 2016-2025. Publisher-first membership from Proceedings of Machine Learning Research. 2025 PMLR volume 267 lists 3,330 papers, including 73 position papers; cache matches that list. The fact sheet reports 3,333 (3,260 main-track plus 73 position). Author-slot affiliation coverage 2016-2025 is 99.6%. PMLR volume 306 (https://proceedings.mlr.press/v306/) lists 6,552 papers for 2026, position papers included, the same as the fact sheet. See data/refresh/ml-harvest-2026-10-29.json for per-edition checks.",
+          "years": {
+            "2016": {
+              "source": "publisher",
+              "count": 322,
+              "container_title": "Proceedings of Machine Learning Research 48"
+            },
+            "2017": {
+              "source": "publisher",
+              "count": 434,
+              "container_title": "Proceedings of Machine Learning Research 70"
+            },
+            "2018": {
+              "source": "publisher",
+              "count": 620,
+              "container_title": "Proceedings of Machine Learning Research 80"
+            },
+            "2019": {
+              "source": "publisher",
+              "count": 773,
+              "container_title": "Proceedings of Machine Learning Research 97"
+            },
+            "2020": {
+              "source": "publisher",
+              "count": 1084,
+              "container_title": "Proceedings of Machine Learning Research 119"
+            },
+            "2021": {
+              "source": "publisher",
+              "count": 1183,
+              "container_title": "Proceedings of Machine Learning Research 139"
+            },
+            "2022": {
+              "source": "publisher",
+              "count": 1233,
+              "container_title": "Proceedings of Machine Learning Research 162"
+            },
+            "2023": {
+              "source": "publisher",
+              "count": 1828,
+              "container_title": "Proceedings of Machine Learning Research 202"
+            },
+            "2024": {
+              "source": "publisher",
+              "count": 2610,
+              "container_title": "Proceedings of Machine Learning Research 235"
+            },
+            "2025": {
+              "source": "publisher",
+              "count": 3330,
+              "container_title": "Proceedings of Machine Learning Research 267"
+            }
+          }
         },
         {
           "key": "iclr",
@@ -5892,12 +6006,12 @@
           "openalex_ids": [
             "S4306419637"
           ],
-          "status": "candidate",
+          "status": "verified",
           "expected_per_year": [
             1500,
             3800
           ],
-          "notes": "Publisher-first cache for 2017–2026 uses the ICLR proceedings and OpenReview accepted records for membership. In 2026, the proceedings list 5,351 papers versus 5,357 in the fact sheet. In 2025, the proceedings and authenticated OpenReview agree on 3,703 papers versus 3,704 in the fact sheet. See data/refresh/ml-harvest-2026-10-29.json for per-edition checks.",
+          "notes": "Verified 2026-12-31 for 2016-2025. Publisher-first membership from the ICLR proceedings and OpenReview accepted records. 2016 cache matches the official conference-track count of 80 and now has affiliations. 2025 proceedings list 3,703 papers versus 3,704 in the fact sheet. Author-slot affiliation coverage 2016-2025 is 98.5%. In 2026, the proceedings list 5,351 papers versus 5,357 in the fact sheet. See data/refresh/ml-harvest-2026-10-29.json for per-edition checks.",
           "years": {
             "2005": {
               "source": "none",
@@ -5930,6 +6044,46 @@
             "2012": {
               "source": "none",
               "note": "The first ICLR was held in 2013."
+            },
+            "2016": {
+              "source": "publisher",
+              "count": 80
+            },
+            "2017": {
+              "source": "publisher",
+              "count": 198
+            },
+            "2018": {
+              "source": "publisher",
+              "count": 337
+            },
+            "2019": {
+              "source": "publisher",
+              "count": 502
+            },
+            "2020": {
+              "source": "publisher",
+              "count": 687
+            },
+            "2021": {
+              "source": "publisher",
+              "count": 859
+            },
+            "2022": {
+              "source": "publisher",
+              "count": 1094
+            },
+            "2023": {
+              "source": "publisher",
+              "count": 1573
+            },
+            "2024": {
+              "source": "publisher",
+              "count": 2260
+            },
+            "2025": {
+              "source": "publisher",
+              "count": 3703
             }
           }
         }
@@ -5958,9 +6112,9 @@
           "key": "miccai",
           "display": "MICCAI",
           "kind": "conference",
-          "status": "candidate",
+          "status": "verified",
           "openalex_ids": [],
-          "notes": "MICCAI main-conference research papers in the refereed Springer proceedings.",
+          "notes": "Verified 2026-12-31 for 2016-2025. Membership is the MICCAI main-conference research papers in the refereed Springer proceedings. 2025 official count, Springer proceedings and cache all have 1,027 papers. Workshops and correction chapters are excluded. Author-slot affiliation coverage 2016-2025 is 98.4%; 2025 is 92.3%.",
           "years": {
             "2005": {
               "source": "cached"
@@ -5996,34 +6150,54 @@
               "source": "cached"
             },
             "2016": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-319",
+              "count": 228
             },
             "2017": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-319",
+              "count": 255
             },
             "2018": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-030",
+              "count": 372
             },
             "2019": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-030",
+              "count": 538
             },
             "2020": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-030",
+              "count": 542
             },
             "2021": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-030",
+              "count": 531
             },
             "2022": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-031",
+              "count": 573
             },
             "2023": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-031",
+              "count": 730
             },
             "2024": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-031",
+              "count": 856
             },
             "2025": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1007/978-3-032",
+              "count": 1027
             },
             "2026": {
               "source": "crossref",
@@ -6452,9 +6626,9 @@
           "key": "ieeemems",
           "display": "IEEE MEMS",
           "kind": "conference",
-          "status": "candidate",
+          "status": "verified",
           "openalex_ids": [],
-          "notes": "IEEE International Conference on Micro Electro Mechanical Systems proceedings.",
+          "notes": "Verified 2026-12-31 for 2016-2025. Membership is the numbered IEEE MEMS proceedings papers. 2025 proceedings TOC and cache both have 311 papers. Published plenaries and invited papers with page numbers are included. Author-slot affiliation coverage 2016-2025 is 99.96%.",
           "years": {
             "2005": {
               "source": "cached"
@@ -6490,34 +6664,54 @@
               "source": "cached"
             },
             "2016": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/memsys.2016",
+              "count": 328
             },
             "2017": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/memsys.2017",
+              "count": 351
             },
             "2018": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/memsys.2018",
+              "count": 339
             },
             "2019": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/memsys.2019",
+              "count": 285
             },
             "2020": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/mems46641.2020",
+              "count": 340
             },
             "2021": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/mems51782.2021",
+              "count": 267
             },
             "2022": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/mems51670.2022",
+              "count": 268
             },
             "2023": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/mems49605.2023",
+              "count": 312
             },
             "2024": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/mems58180.2024",
+              "count": 306
             },
             "2025": {
-              "source": "cached"
+              "source": "crossref",
+              "doi_prefix": "10.1109/mems61431.2025",
+              "count": 311
             },
             "2026": {
               "source": "crossref",
@@ -6530,9 +6724,9 @@
           "key": "transducers",
           "display": "Transducers",
           "kind": "conference",
-          "status": "candidate",
+          "status": "verified",
           "openalex_ids": [],
-          "notes": "International Conference on Solid-State Sensors, Actuators and Microsystems proceedings. Includes listed papers from invited, plenary, and keynote sessions.",
+          "notes": "Verified 2026-12-31 for 2016-2025. Membership is the Transducers proceedings papers with assigned start pages, including invited papers that appear in the proceedings. 2025 TOC and cache both have 542 papers. Even years were not held. Author-slot affiliation coverage on held years 2017-2025 is 99.85%.",
           "years": {
             "2005": {
               "source": "cached"
@@ -6577,35 +6771,44 @@
               "note": "The conference is biennial and was not held in this year."
             },
             "2017": {
-              "source": "cached"
+              "source": "crossref",
+              "count": 550,
+              "doi_prefix": "10.1109/transducers.2017"
             },
             "2018": {
               "source": "none",
               "note": "The conference is biennial and was not held in this year."
             },
             "2019": {
-              "source": "cached"
+              "source": "crossref",
+              "count": 643,
+              "doi_prefix": "10.1109/transducers.2019"
             },
             "2020": {
               "source": "none",
               "note": "The conference is biennial and was not held in this year."
             },
             "2021": {
-              "source": "cached"
+              "source": "crossref",
+              "count": 380,
+              "doi_prefix": "10.1109/transducers50396.2021"
             },
             "2022": {
               "source": "none",
               "note": "The conference is biennial and was not held in this year."
             },
             "2023": {
-              "source": "cached"
+              "source": "publisher",
+              "count": 566
             },
             "2024": {
               "source": "none",
               "note": "The conference is biennial and was not held in this year."
             },
             "2025": {
-              "source": "cached"
+              "source": "crossref",
+              "count": 542,
+              "doi_prefix": "10.1109/transducers61432.2025"
             },
             "2026": {
               "source": "none",

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "field": "earth-space",
   "description": "Institutions ranked by peer-reviewed research papers in Astronomy & Astrophysics, Planetary Science, Geosciences, and Cryosphere & Climate Dynamics.",
-  "generated_at": "2027-01-01T04:07:16.024096+00:00",
-  "source_revision": "eda6f8d6188b68ea795453214b0768dbcc8444e5",
+  "generated_at": "2027-01-01T10:09:42.331230+00:00",
+  "source_revision": "6eb97b014601bb6dcd12f2143a66e2529c6fef4b",
   "source_tree_dirty": true,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
@@ -18,159 +18,159 @@
     "pipeline/author_table.py": "06bf169891fd5b729375cb635eaa9d1db7fb804c996cbc6c84bbcb79b03ec9fd",
     "pipeline/split.py": "6ac755d1e23a28ccefff01904b6456914b86ba1d1c96c29c334235654294b8b2",
     "pipeline/build_release.py": "0354b69373120f61d1285e0d1ed83a5f599f5479f37e059e1ff4b811fe93eaa1",
-    "pipeline/verify.py": "b693304edd338151e6c5f8941d9c4e3afa548861a94cd26705d868df684b4888",
+    "pipeline/verify.py": "2b28cd0946757c8bd849cbc2351d5f858fa00cd281f023fb209c78a37da93107",
     "pipeline/promote_release.py": "c720e2bc2d1c4c580aeff1b5791054ae6aff45513905224e0f2b924d501d0f91",
     "pipeline/cache_store.py": "cd09d0a5d02fe39dde9086f78f3491ff7768813c5768df1c5d5449e1324afdd3"
   },
   "aggregation": {
     "executor": "processes",
     "workers": 16,
-    "cache_hits": 27,
-    "cache_misses": 0,
+    "cache_hits": 0,
+    "cache_misses": 27,
     "venues": [
       {
         "venue": "aa",
-        "fingerprint": "cfe612521f3245b21e66a3f59482c1bb5dfa1779b6bf6c90e875317e55dc4fb0",
-        "cache_hit": true
+        "fingerprint": "c2d33f1a649dfafb8df70e466364a8a8789476fc98b0b802d06b42ad5828fcf4",
+        "cache_hit": false
       },
       {
         "venue": "aj",
-        "fingerprint": "37fcc478792b3a1bdc3c9103b8f633b998e2ed85c951ab066a53191f5dab73d2",
-        "cache_hit": true
+        "fingerprint": "b111e5cb7012cb146226cc8be42aa84cd416c81561d66b632acc9a9e1decb8b5",
+        "cache_hit": false
       },
       {
         "venue": "apj",
-        "fingerprint": "66f337ae3c293926b5c30c1bb48df1462655d8825858594e0ecb4cb2a70ae90f",
-        "cache_hit": true
+        "fingerprint": "bf6e48b3d2c231908079057faf8101b76a40ec9a34ac636f982963cc5e8cd66c",
+        "cache_hit": false
       },
       {
         "venue": "apjl",
-        "fingerprint": "b18f7a6ab90eb276d5b5bb6f0a5aa36a34bac26bbc8b3298249a12a8bb550420",
-        "cache_hit": true
+        "fingerprint": "7447caefc1e53704ba331b533c0e5679e35bbe36724808173b93668d19645e83",
+        "cache_hit": false
       },
       {
         "venue": "apjs",
-        "fingerprint": "a6fb428d0f511f20ec374517d9ab22bccd2aa39cd1ec54d249de9bac6540608e",
-        "cache_hit": true
+        "fingerprint": "3ef1b840df8b611d5e16f69ff8f38eec731c46fb4395279ecfa71b062364e8d8",
+        "cache_hit": false
       },
       {
         "venue": "cryosphere",
-        "fingerprint": "6af39c21caba75a084256d046c6e5c96790427fb5833845e631d56cf7bb39bfc",
-        "cache_hit": true
+        "fingerprint": "a94a8be5e72338e71e4e29e5bd83d2f9c458e04e7b86396040acfe048e85bc76",
+        "cache_hit": false
       },
       {
         "venue": "epsl",
-        "fingerprint": "06fe8ef081e2ae476aa332687a56d98da94ad61d196621e4d30eae026f93e074",
-        "cache_hit": true
+        "fingerprint": "8b61829709e6bf1f6e8b77c60a091e425b4ba09bb90d71248d41e074331c6d26",
+        "cache_hit": false
       },
       {
         "venue": "ess",
-        "fingerprint": "4ff88a890d577217d1f778ee28f5504cad82cf673a4866418131adbe5ee2d9c9",
-        "cache_hit": true
+        "fingerprint": "44efba01bf741933889dee0fe7a464b559497603046d15d1c0e66f418d036913",
+        "cache_hit": false
       },
       {
         "venue": "geology",
-        "fingerprint": "52295f7cc822afb8b5b50dcdd9456ddec6f5876319b7fd48005cf645afb5b6dd",
-        "cache_hit": true
+        "fingerprint": "2625429190d3860ca1b2bd508fb843778a8ed2c86acaf677ceeba5f918e2beb3",
+        "cache_hit": false
       },
       {
         "venue": "geoscience-frontiers",
-        "fingerprint": "7f12a9e81b9acbf5124158ae3aabfc64a27cc433e3e9ab7d69f492e5c6e2109e",
-        "cache_hit": true
+        "fingerprint": "228ab7386b7d84559908846d69937fe4a24beab4e56b7e501f075445437ddd47",
+        "cache_hit": false
       },
       {
         "venue": "gsa-bulletin",
-        "fingerprint": "43279894680a299358604e22122297bf31afb7672587ef7e9c8551527b23acd4",
-        "cache_hit": true
+        "fingerprint": "c9d32e2db5bbd8ecda5425c259a1d29bfe3bed4821307dc9c5fb72ee3b23308d",
+        "cache_hit": false
       },
       {
         "venue": "icarus",
-        "fingerprint": "6609bf8507185373500166302e971547328ae25121c2cedac23ed44124bccba6",
-        "cache_hit": true
+        "fingerprint": "0c8558df2f664676fd348d0db7a9ce1281b80131df3f3e830ea04ddbf458700f",
+        "cache_hit": false
       },
       {
         "venue": "jglac",
-        "fingerprint": "13855a50f7ff045586e561282f2168c8b8bfd6011c54e6085df0adeea46be340",
-        "cache_hit": true
+        "fingerprint": "67047eaa882b4847e74762548521b017286b578ad895cb87f310a7e423e5c1b8",
+        "cache_hit": false
       },
       {
         "venue": "jgr-atmospheres",
-        "fingerprint": "dac10b725dc53f4da163c374fe420dc84e140e7988f6d9356b09ccfca6df8732",
-        "cache_hit": true
+        "fingerprint": "9ed6190273bc27cc4876982d701acb1666f53200bb155eea811bdccd3fb46113",
+        "cache_hit": false
       },
       {
         "venue": "jgr-oceans",
-        "fingerprint": "0f6b7cd9dc53d4ccac29b9b8e7ce6573d6b5437ff58cfa56af5806bfbf3aa499",
-        "cache_hit": true
+        "fingerprint": "1b9db96d43b399396bb811341a27a682f18053f6c6f7c1ea4054b5d830b380fc",
+        "cache_hit": false
       },
       {
         "venue": "jgr-planets",
-        "fingerprint": "0a84e3e0e7c08aa74b5c9e075b23317e6615fe4e9f6e0d3d2bccab45b7d7bc7b",
-        "cache_hit": true
+        "fingerprint": "84c52fc3641bfda85995e720e5ca09d025a683182ab582c2751f1bcb9eb05b6e",
+        "cache_hit": false
       },
       {
         "venue": "jgr-solid-earth",
-        "fingerprint": "3ef9539eaad9a8fbc9c4d0146f4b7b6ae5ca6391b849aae0092dd1ad3658324b",
-        "cache_hit": true
+        "fingerprint": "264c2fb9098c6e391e702eecec5214b4852cd1614c5aba12a5953d72f0b55ca3",
+        "cache_hit": false
       },
       {
         "venue": "maps",
-        "fingerprint": "c37f96855dabe313e4fd9752d1e79e37620bb3cb1eb9053a09972a6d7640c128",
-        "cache_hit": true
+        "fingerprint": "46d3841515b9b39b3f077f0998a727103be81c53115b71e1e89a4688ec45c920",
+        "cache_hit": false
       },
       {
         "venue": "mnras",
-        "fingerprint": "a17c316748424e003ab1df86231712e5ca940a0545fec17af01ad74cd7d5c962",
-        "cache_hit": true
+        "fingerprint": "074bf1d720d443159df383bd13f27d1d9e26cf9c89ead81358faf83c10c73760",
+        "cache_hit": false
       },
       {
         "venue": "nat-astro",
-        "fingerprint": "20aad32829dd01d6e1111dc2f72e6cd85aeb1e8a9e1084867b7c45f47f3917c0",
-        "cache_hit": true
+        "fingerprint": "495dde4259c719aac1dcaaf23879cec993ce6ca6e4de87ba6949cc39bb16006a",
+        "cache_hit": false
       },
       {
         "venue": "nat-geo",
-        "fingerprint": "0e722c200166e308bf84f7118ea5ad2e1f05742e4e22def69b019a31be8d5d85",
-        "cache_hit": true
+        "fingerprint": "11e5ad8bccf79a7d7e078ecf34d60a38f2427cf3ce805912a262ad4121ceda4b",
+        "cache_hit": false
       },
       {
         "venue": "precambrian-res",
-        "fingerprint": "b26d78cbc0bb20588a783ed1a3195e48aac339a5a16049d24f90808424e08d3e",
-        "cache_hit": true
+        "fingerprint": "19233998b7b08ef3466de2c21aa56adf9182cfc13c4d3709b35f8f9dfafb6eca",
+        "cache_hit": false
       },
       {
         "venue": "psj",
-        "fingerprint": "091e2ac287cb5dfa2686a607dc8735297a4451617578b0f8e312a268e632aa5f",
-        "cache_hit": true
+        "fingerprint": "ebbb2347d52de64f0620f47c1dbe3e61a8e7e04ee338dc635d3e46a2414bee5c",
+        "cache_hit": false
       },
       {
         "venue": "qsr",
-        "fingerprint": "b58dea11c7d11a7e8f0642b300667cbd58b3527957a363ae3b19c8e01a5c12a4",
-        "cache_hit": true
+        "fingerprint": "7d8bfa54466180a550495e693ab01ca26a2e5a34e7c576b571ac320368d102bb",
+        "cache_hit": false
       },
       {
         "venue": "science-astro",
-        "fingerprint": "5ae578c8e8cccc610d2ab73db5e13daea665d4dee1a5e2cbf95725407a550794",
-        "cache_hit": true
+        "fingerprint": "3cf95ad00c8c82136571ea163fea2e7661fba073a770c9f9ba322cafa5a7b0f6",
+        "cache_hit": false
       },
       {
         "venue": "solid-earth",
-        "fingerprint": "47dc305de336c4dea09ca2237df0a744d77fa5df630a472c09d65f8bef989049",
-        "cache_hit": true
+        "fingerprint": "7800384fc0674aafa99ec2a8f4bf95bb46bd2aaa6ee010a00f31ec285c9eb57b",
+        "cache_hit": false
       },
       {
         "venue": "ssr",
-        "fingerprint": "48b91bceabf70075db36f2e6bd3909b9210ab980059b574178a55a7374fc3382",
-        "cache_hit": true
+        "fingerprint": "a5eaf8220707e3328a0620cbfb7fb353dc000f825732d8031198acde9fe5f791",
+        "cache_hit": false
       }
     ],
     "runtime": {
       "version": "3.12.16 (main, Dec 15 2026, 20:41:48) [Clang 23.1.3 ]",
       "gil_disabled": false
     },
-    "fingerprint": "b045dc15e2840e951431577db8db545ca676a680a3df5566eaeb9e274d5bb2cc",
+    "fingerprint": "d29df1857d2f93b843e9e7fee4a55db0fb43facdc90198ef72526e2201df3a78",
     "table_cache_hit": false,
-    "aggregation_seconds": 16.951173319946975,
+    "aggregation_seconds": 15.261283130035736,
     "metrics": {
       "works": 318762,
       "authorships": 2725397,
@@ -188,7 +188,7 @@
   "methodology": "Equal 1/N author credit, split between the unique credited institutions (education, facility, government, nonprofit) each author lists; geometric mean of 1+area counts minus 1.",
   "input_hashes": {
     "registry": "c8197502ca967e2ed1f17714044cdb2c7352fc44cf77920db99d61f54fd76bc8",
-    "affiliation_map": "013a1e7ce3b32e40c9c8d2578f184cf2fa8c9bf1e53302cf137ab2ddf26b218a",
+    "affiliation_map": "42460e86ae3ae24268826e45a54afb14d7d2d5c6e4351424310e43c858aed26e",
     "institution_aliases": "0af04d0b782c479ddb6f6fe8ede7034ec077945c987ada72062069c1e5072421",
     "excluded_works": "ebf47e7d15b1105bbb0087f1f304fb55ce7b4a6d59ebf2e49304efbdc38f3234",
     "institution_metadata_overrides": "c5c8f89738490e009000621fc0071e0e2f5d95d868ae83435b86862351847aaa",
@@ -4169,20 +4169,20 @@
       {
         "venue": "iclr",
         "year": "2024",
-        "bytes": 4653489,
-        "sha256": "afbddd354a15fa13af4c520436622bc7c4d48937a0ff2a55b624e431d14b887d"
+        "bytes": 4673799,
+        "sha256": "fd7b541bf16b2aee79b5340008a8c3fe9aeb6042cbcf0fb4df91a701a2feca5d"
       },
       {
         "venue": "iclr",
         "year": "2025",
-        "bytes": 7796847,
-        "sha256": "44e3e40a72d6cc42e10a99404be1f171ec279a9c4994696dec8dff0f91353e67"
+        "bytes": 7816303,
+        "sha256": "e015739bff84a9b9093bfac5db1c51e4747bd4b59df60a1b3547d2688bf9cdd7"
       },
       {
         "venue": "iclr",
         "year": "2026",
-        "bytes": 10883336,
-        "sha256": "2cdf16f815a518ff698d59a7f9da2b0ccabdb7ca62534f0cd957c46563b4ebb0"
+        "bytes": 10941647,
+        "sha256": "a56c72f1126766c1835b0b9ba7f02019f1422dc7777aa0df88d4a68c60dc2c87"
       },
       {
         "venue": "icml",
@@ -4379,44 +4379,44 @@
       {
         "venue": "icml",
         "year": "2020",
-        "bytes": 1513945,
-        "sha256": "32585c71aa2c8e8cd003be4505c766849c16318270af792f13833680398240ae"
+        "bytes": 1514462,
+        "sha256": "e577705b3845b5650c3c10503ed0640e9805b0c01aa7e3490d8af2e50b668c1c"
       },
       {
         "venue": "icml",
         "year": "2021",
-        "bytes": 2007428,
-        "sha256": "6d40fbf0575bb87022ada75e0b111b479d38d07abd05f1ee3f300a4e3c1a5f96"
+        "bytes": 2008977,
+        "sha256": "4fb4e53f8a2b2009e09cd9ba856786a9f47d318fb8a084840ba100ea85fa7a9f"
       },
       {
         "venue": "icml",
         "year": "2022",
-        "bytes": 1861524,
-        "sha256": "d79240c03a9d1adc625c2fc817619156f8e4a4072023ef44061d9e51216bed54"
+        "bytes": 1863668,
+        "sha256": "11edaed4c4f1c8de665d164f4f0d56a597fe9cfd4b7544b26fb0a466541f8591"
       },
       {
         "venue": "icml",
         "year": "2023",
-        "bytes": 2767585,
-        "sha256": "01db55fa93cfe1d99a54a854ef67219d4f9fff95b67f07321debfc0652b1670b"
+        "bytes": 2773565,
+        "sha256": "95142d48ecd746a0823862104a0d6c4a5571c1d5d42fa7bb4ea9e5e81be3f633"
       },
       {
         "venue": "icml",
         "year": "2024",
-        "bytes": 4950280,
-        "sha256": "391cf52e1a84de2d2f580f72df83ac64f23201e16b03d38626459bb6c53df41b"
+        "bytes": 4962281,
+        "sha256": "bfe8c36c1a607a387ee42377aeb92e63c5983ca565412730f57ede024e22f96d"
       },
       {
         "venue": "icml",
         "year": "2025",
-        "bytes": 5778546,
-        "sha256": "101eed75309d0f64a2bee2875a833c0eb7e8f5fba0548546cfe23ad5f013826c"
+        "bytes": 5793479,
+        "sha256": "3d5f7b3ae27e52581a0a334d650dcdbd7c23f4272b11b78684868cafa809a9ce"
       },
       {
         "venue": "icml",
         "year": "2026",
-        "bytes": 11752480,
-        "sha256": "393e160d2188cde40e8f0b3db4cb298340562b680115049063565d80bdd020c1"
+        "bytes": 11773870,
+        "sha256": "d1dbf428f37f34abf45662fb7c5f2694b82b9849384aa83a3e96e0262c241d9f"
       },
       {
         "venue": "icra",
@@ -8519,62 +8519,62 @@
       {
         "venue": "neurips",
         "year": "2016",
-        "bytes": 838859,
-        "sha256": "aba4354dc875a21bd055cc264e069d5bbb94fd4968b7bdc4a8be81f325203986"
+        "bytes": 840023,
+        "sha256": "c981c99bd0fb5f4a64caf76263dcbb8e001b35481d9b48488b6d5a192a15d3ce"
       },
       {
         "venue": "neurips",
         "year": "2017",
-        "bytes": 1015129,
-        "sha256": "c32fdcf4c4fbf17a5943395914e3b2061dee8ee9281af45ce17875736837feb9"
+        "bytes": 1019051,
+        "sha256": "79033a77b5ae0088e515d649f2b6b8dc4518fc913f81b4020206b6b1c4869aa4"
       },
       {
         "venue": "neurips",
         "year": "2018",
-        "bytes": 1533505,
-        "sha256": "1328eec969f4b14e1a5708c4d42374c01e830adf4c14c78b1fc1ba49f8b80843"
+        "bytes": 1538887,
+        "sha256": "1bad3831c7ef930dc167809039b2c88851fce8ed8a4d5beee02d79054536049a"
       },
       {
         "venue": "neurips",
         "year": "2019",
-        "bytes": 2142202,
-        "sha256": "8f5d98bac59f07b10d90d31a4bc80fd1045e0502f9fe161b2168144cca33fe00"
+        "bytes": 2149976,
+        "sha256": "b3a6e979c567436b6ac37f526f66f014a858569f1f8fb8b7ecc56036753f27cb"
       },
       {
         "venue": "neurips",
         "year": "2020",
-        "bytes": 2945996,
-        "sha256": "1d7989bd4612f01cab1075d417feb43a13d73e79e0b6bac0c9e257162ebf9bc4"
+        "bytes": 2960481,
+        "sha256": "5027d47b5e9b73b326e12dfe7559fad5b8fbdbfff83294582e1e8ecf87f84ea9"
       },
       {
         "venue": "neurips",
         "year": "2021",
-        "bytes": 3681636,
-        "sha256": "ac5e553748c71d14276e35d144470a5bdd9df6b6a7432a0f924c7f0d3aa19350"
+        "bytes": 3693051,
+        "sha256": "75b618801f443d17cd507b96ab4a80c51bbd0563e9652ccd4a0ab3d04675e53a"
       },
       {
         "venue": "neurips",
         "year": "2022",
-        "bytes": 4776270,
-        "sha256": "7b091ddefe12009c4e45f251ab3e5933365cfb65eb1df8fb801c2d2760b2f1bf"
+        "bytes": 4788792,
+        "sha256": "82c6412f3e0111d0861f08338196255edea39ab34be1ffe3eb5d2ea95d5e444f"
       },
       {
         "venue": "neurips",
         "year": "2023",
-        "bytes": 6089180,
-        "sha256": "5825b33c04949386b88825b1eff18947f5f2c3d1189203ac743d7316791e0d85"
+        "bytes": 6101429,
+        "sha256": "fbb72a1233d04c3726c294e403d32ffa4b8acdfdfdcc70967b5a45d04f1addc3"
       },
       {
         "venue": "neurips",
         "year": "2024",
-        "bytes": 8372134,
-        "sha256": "36088d30ae15e4ec468539433b767c89d2066bd9fd86e5422f73633498d32009"
+        "bytes": 8409704,
+        "sha256": "a5c9e4819b6ca807f60492b539e49b0c0fde0d842edd215343f41c3e72d05f3c"
       },
       {
         "venue": "neurips",
         "year": "2025",
-        "bytes": 11919483,
-        "sha256": "45cbc85ae1ebb483dbe2f5088a7480222e842b19bbd0cd3fe85ae7ed05ad8ec3"
+        "bytes": 11973869,
+        "sha256": "a3afab3845aae05bb44f93d6ae44e1728232366016494dd82756052a5766c2e9"
       },
       {
         "venue": "neurips",
