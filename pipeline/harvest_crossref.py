@@ -81,8 +81,10 @@ from source_api import MAILTO  # noqa: E402
 
 if __package__:
     from . import refresh_conferences
+    from . import paper_lists
 else:
     import refresh_conferences
+    import paper_lists
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.path.join(REPO_ROOT, "cache")
@@ -223,18 +225,41 @@ def trim_work(item, edition_year):
 
 
 def harvest_year(venue_key, venue_display, year, entry, dry_run=False, venue_kind="conference"):
-    if entry.get("dois"):
-        count = len(entry["dois"])
-        print(f"  [{venue_key}/{year}] {count} registered proceedings DOIs")
-        if dry_run:
-            return
+    try:
+        saved = paper_lists.saved_keys(entry, venue_key, year)
+    except paper_lists.PaperListError as exc:
+        raise refresh_conferences.RefreshError(str(exc)) from exc
+    if saved is not None:
+        count = len(saved)
+        print(f"  [{venue_key}/{year}] {count} registered proceedings papers")
         path = Path(CACHE_DIR) / venue_key / str(year) / "works.jsonl"
-        if refresh_conferences.load_cached_edition(path, venue_key, year, entry):
+        cached = refresh_conferences.load_cached_edition(path, venue_key, year, entry) if path.is_file() else None
+        if dry_run:
+            if cached is None:
+                raise refresh_conferences.RefreshError(
+                    f"{venue_key}/{year}: cache does not match the saved paper list"
+                )
+            print(f"  [{venue_key}/{year}] dry-run, cache matches the saved list ({count} works).")
+            return
+        if entry.get("source") != "crossref":
+            raise refresh_conferences.RefreshError(
+                f"{venue_key}/{year}: saved paper lists are harvested only for crossref years"
+            )
+        if cached is not None:
             print(f"  [{venue_key}/{year}] already complete ({count} works). Skipping.")
             return
+        if path.is_file():
+            raise refresh_conferences.RefreshError(
+                f"{venue_key}/{year}: cache does not match the saved paper list; leaving cache unchanged"
+            )
         works, _ = refresh_conferences.api_works(
-            venue_key, year, entry, {}, None, {"crossref_calls": 0}
+            venue_key, year, entry, {}, None, {"crossref_calls": 0},
+            membership_cache_root=CACHE_DIR,
         )
+        if len(works) != count:
+            raise refresh_conferences.RefreshError(
+                f"{venue_key}/{year}: harvested {len(works)} works, saved list has {count}"
+            )
         refresh_conferences.write_atomic(path, works)
         print(f"  [{venue_key}/{year}] done, {len(works)} works written to {path}")
         return
@@ -423,10 +448,17 @@ def main():
             print(f"  [{args.venue}/{year}] not in registry years{{}}, skipping.", file=sys.stderr)
             continue
         if entry.get("source") != "crossref":
+            if args.dry_run and paper_lists.has_saved_list(entry):
+                harvest_year(args.venue, venue["display"], year, entry, dry_run=True, venue_kind=venue.get("kind", "conference"))
+                continue
             print(f"  [{args.venue}/{year}] registered as {entry.get('source')} -- use pipeline/harvest.py instead.")
             continue
         harvest_year(args.venue, venue["display"], year, entry, dry_run=args.dry_run, venue_kind=venue.get("kind", "conference"))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (paper_lists.PaperListError, refresh_conferences.RefreshError) as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(1)
