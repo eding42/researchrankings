@@ -57,16 +57,23 @@ def _resolve_list_path(relative, root):
     return resolved
 
 
-def _keys_from_values(values, venue_key, year, expected_count):
+def _keys_from_values(values, venue_key, year, entry):
     keys = [normalize_key(value) for value in values]
     if any(not key for key in keys):
         raise PaperListError(f"{venue_key}/{year}: saved paper list has an empty or invalid key")
     if len(set(keys)) != len(keys):
         raise PaperListError(f"{venue_key}/{year}: saved paper list has duplicate papers")
+    expected_count = entry.get("count")
     if expected_count is not None and expected_count != len(keys):
         raise PaperListError(
             f"{venue_key}/{year}: saved paper list has {len(keys)} papers, registry count is {expected_count}"
         )
+    prefixes = tuple(part.strip().lower() for part in (entry.get("doi_prefix") or "").split(",") if part.strip())
+    if prefixes:
+        allowed_prefixes = ("id:", *prefixes)
+        for key in keys:
+            if not key.startswith(allowed_prefixes):
+                raise PaperListError(f"{venue_key}/{year}: {key} is outside the registered DOI prefix")
     return keys
 
 
@@ -74,7 +81,7 @@ def saved_keys(entry, venue_key, year, root=None):
     """Return the saved membership keys, or None when the year has no saved list.
 
     Raises PaperListError if a pointed-to file is missing or does not match
-    the year entry's count.
+    the year entry's count or DOI prefix scope.
     """
     root = Path(root) if root is not None else ROOT
     relative = entry.get("paper_list")
@@ -110,11 +117,11 @@ def saved_keys(entry, venue_key, year, root=None):
             raise PaperListError(
                 f"{venue_key}/{year}: paper list count {file_count} differs from {len(papers)} papers"
             )
-        return _keys_from_values(papers, venue_key, year, entry.get("count"))
+        return _keys_from_values(papers, venue_key, year, entry)
     if inline is not None:
         if not isinstance(inline, list):
             raise PaperListError(f"{venue_key}/{year}: dois must be a list")
-        return _keys_from_values(inline, venue_key, year, entry.get("count"))
+        return _keys_from_values(inline, venue_key, year, entry)
     return None
 
 

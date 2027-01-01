@@ -553,7 +553,7 @@ def main(argv=None):
     from cache_store import require_current
     require_current(args.baseline_cache)
     if args.oa_call_limit<0 or args.oa_call_limit>OA_LIMIT_DEFAULT: ap.error(f'OpenAlex call cap cannot exceed {OA_LIMIT_DEFAULT}')
-    reg=json.load(open(ROOT/'data/areas.json')); key=oa_key(); state={'oa_calls':0,'oa_limit':args.oa_call_limit,'crossref_calls':0}
+    reg=json.loads((ROOT/'data/areas.json').read_text()); key=oa_key(); state={'oa_calls':0,'oa_limit':args.oa_call_limit,'crossref_calls':0}
     previous={}; prior_oa_calls=prior_crossref_calls=0
     previous_rows=[]
     if args.resume_report:
@@ -629,6 +629,13 @@ def main(argv=None):
             item.update(meta)
             if entry.get('source')=='openalex':
                 works=hydrate_truncated_openalex(works,state,key)
+            if len(works)==0 and entry.get('source')!='none': raise RefreshError('source returned zero works')
+            seen=set()
+            for w in works:
+                d=norm_doi(w.get('doi'))
+                if d and d in seen: raise RefreshError('final DOI duplicate')
+                if d: seen.add(d)
+                if int(w.get('publication_year') or 0)!=year: raise RefreshError('final work has wrong edition year')
             if entry.get('source')=='crossref':
                 item['baseline_alignment_merge']=preserve_aligned_baseline_enrichment(works,vkey,year,args.baseline_cache)
             if entry.get('source')=='crossref' and not args.no_enrich:
@@ -648,13 +655,6 @@ def main(argv=None):
                 item['registered_count_delta']=len(works)-expected
                 if item['registered_count_delta']:
                     item['registered_count_delta_reason']='Current source query passed edition, DOI, prefix/container, and pagination checks; registered count is treated as dated metadata and the observed delta is reported without forcing a match.'
-            if len(works)==0 and entry.get('source')!='none': raise RefreshError('source returned zero works')
-            seen=set()
-            for w in works:
-                d=norm_doi(w.get('doi'))
-                if d and d in seen: raise RefreshError('final DOI duplicate')
-                if d: seen.add(d)
-                if int(w.get('publication_year') or 0)!=year: raise RefreshError('final work has wrong edition year')
             write_atomic(out,works)
             item.update({'status':'complete','works':len(works),'checksum_sha256':checksum(out),'path':str(out),
                          'affiliation_coverage_pct':round(100*sum(coverage(w)[0] for w in works)/max(1,sum(coverage(w)[1] for w in works)),2)})

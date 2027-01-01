@@ -45,7 +45,7 @@ class PaperListTests(unittest.TestCase):
             relative = self.write_list(root, "test", 2020, papers)
             entry = {
                 "source": "crossref",
-                "doi_prefix": "10.1145/123",
+                "doi_prefix": "10.1145/456, 10.1145/123",
                 "container_title": "Test 2020",
                 "count": 2,
                 "paper_list": relative,
@@ -168,6 +168,24 @@ class PaperListTests(unittest.TestCase):
             self.assertEqual([rc.norm_doi(row["doi"]) for row in works], papers)
             self.assertEqual(meta["api_count"], 1)
 
+    def test_out_of_scope_doi_blocks_saved_and_inline_lists(self):
+        doi = "10.1145/456.1"
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            relative = self.write_list(root, "test", 2020, [doi])
+            path = self.write_cache(root / "cache", "test", 2020, [work(doi)])
+            entry = {"source": "crossref", "doi_prefix": "10.1145/123", "count": 1}
+            with patch.object(paper_lists, "ROOT", root), \
+                 patch.object(rc, "crossref_page", return_value={"message": {"items": [{"DOI": doi}]}}) as fetch:
+                for list_entry in ({"paper_list": relative}, {"dois": [doi]}):
+                    with self.subTest(list_entry=list_entry):
+                        registered = {**entry, **list_entry}
+                        with self.assertRaisesRegex(rc.RefreshError, "outside the registered DOI prefix"):
+                            rc.api_works("test", 2020, registered, {}, None, {"crossref_calls": 0})
+                        with self.assertRaisesRegex(rc.RefreshError, "outside the registered DOI prefix"):
+                            rc.load_cached_edition(path, "test", 2020, registered)
+                fetch.assert_not_called()
+
     def test_refresh_copies_no_doi_papers_from_cache_and_fails_before_fetching_if_missing(self):
         papers = ["10.1109/mems.1", "id:ieeemems:2019:T-011"]
         with TemporaryDirectory() as directory:
@@ -241,6 +259,38 @@ class PaperListTests(unittest.TestCase):
                 with self.assertRaises(rc.RefreshError):
                     harvest_crossref.harvest_year("transducers", "Transducers", 2023, publisher)
             self.assertFalse(missing_path.exists())
+
+    def test_refresh_validates_cached_id_year_before_writing_or_enriching(self):
+        doi = "10.1109/mems.1"
+        ident = "ieeemems:2019:T-011"
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            relative = self.write_list(root, "ieeemems", 2019, [doi, f"id:{ident}"])
+            entry = {"source": "crossref", "doi_prefix": "10.1109/mems", "count": 2, "paper_list": relative}
+            registry = {"areas": {"test": {"venues": [
+                {"key": "ieeemems", "kind": "conference", "years": {"2019": entry}},
+            ]}}}
+            (root / "data" / "areas.json").write_text(json.dumps(registry))
+            baseline = root / "baseline"
+            self.write_cache(baseline, "ieeemems", 2019, [work(ident=ident, year=2018, source="publisher")])
+            output = root / "staged"
+            path = self.write_cache(output, "ieeemems", 2019, [work(doi, year=2019)])
+            original = path.read_bytes()
+            report = root / "report.json"
+
+            with patch.object(rc, "ROOT", root), patch.object(paper_lists, "ROOT", root), \
+                 patch.object(rc, "crossref_page", return_value={"message": {"items": [{"DOI": doi}]}}), \
+                 patch.object(rc, "enrich_crossref", side_effect=lambda works, state, key: works) as enrich:
+                status = rc.main([
+                    "--output", str(output), "--baseline-cache", str(baseline),
+                    "--report", str(report), "--venue", "ieeemems", "--years", "2019", "2019",
+                ])
+            self.assertEqual(status, 1)
+            result = json.loads(report.read_text())["results"][0]
+            self.assertEqual(result["status"], "blocked")
+            self.assertIn("wrong edition year", result["error"])
+            self.assertEqual(path.read_bytes(), original)
+            enrich.assert_not_called()
 
     def test_saved_keys_rejects_bad_list_files(self):
         with TemporaryDirectory() as directory:
