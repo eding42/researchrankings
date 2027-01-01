@@ -24,13 +24,16 @@ export const PAGE_LIST = path.join(ROOT, 'data', 'institution-pages.json');
 export const FIELDS = [
   { id: 'ece', dir: '', subject: 'electrical and computer engineering', short: 'ECE',
     keywords: ['electrical and computer engineering', 'ECE rankings', 'graduate program rankings'],
-    sources: ['https://openalex.org/', 'https://www.crossref.org/'] },
+    sources: ['https://openalex.org/', 'https://www.crossref.org/'],
+    areasFile: 'data/areas.json' },
   { id: 'biology', dir: 'biology/', subject: 'biology', short: 'biology',
     keywords: ['biology', 'biosciences', 'biomedical research', 'biology rankings'],
-    sources: ['https://openalex.org/'] },
+    sources: ['https://openalex.org/'],
+    areasFile: 'data/areas_biosciences.json' },
   { id: 'earth-space', dir: 'earth-space/', subject: 'Earth and space science', short: 'Earth and space science',
     keywords: ['astronomy', 'planetary science', 'geosciences', 'climate science'],
-    sources: ['https://openalex.org/'] },
+    sources: ['https://openalex.org/'],
+    areasFile: 'data/areas_earth_space.json' },
 ];
 const TYPE_BADGES = {
   facility: ['Facility', 'Research facility / observatory'],
@@ -203,6 +206,7 @@ export function coverageSummary(registry, rowsFor, last) {
         const none = Object.fromEntries(gaps.filter(([, entry]) => !entry.counted_in)
           .map(([y, entry]) => [y, unborn(+y) ? 'The journal had not started.' : entry.note || 'No edition']));
         return { name: v.display || v.key, kind: v.kind, years, none,
+          ...(v.status === 'candidate' && { status: 'candidate' }),
           ...(elsewhere.length && { counted_in: Object.fromEntries(elsewhere) }) };
       }),
     })),
@@ -425,7 +429,14 @@ async function buildField(siteDir, field, recorded) {
   const files = new Map([['index.html', html]]);
   const venueRows = (area, venue) => (existsSync(path.join(fieldDir, 'data', area, `${venue}.json`))
     ? json(`data/${area}/${venue}.json`) : []);
-  files.set('coverage-data.json', `${JSON.stringify(coverageSummary(registry, venueRows, to))}\n`);
+  const sourceRegistry = JSON.parse(readFileSync(path.join(ROOT, field.areasFile), 'utf8'));
+  const statusByKey = new Map(Object.values(sourceRegistry.areas).flatMap((area) =>
+    (area.venues || []).map((venue) => [venue.key, venue.status])));
+  const coverageRegistry = { areas: Object.fromEntries(Object.entries(registry.areas).map(([id, area]) => [id, {
+    ...area,
+    venues: (area.venues || []).map((venue) => ({ ...venue, status: statusByKey.get(venue.key) ?? venue.status })),
+  }])) };
+  files.set('coverage-data.json', `${JSON.stringify(coverageSummary(coverageRegistry, venueRows, to))}\n`);
   files.set('bootstrap.json', buildBootstrap(fieldDir));
 
   // ---- One page per ranked institution ----

@@ -1,6 +1,6 @@
 ---
 name: refresh-data
-description: Use when asked to refresh, rebuild, validate, promote, or publish the ECERankings data end-to-end, including "push the new data", monthly/quarterly refreshes, and release packaging.
+description: Use when asked to refresh, rebuild, validate, promote, or publish the ResearchRankings data end-to-end, including "push the new data", monthly/quarterly refreshes, and release packaging.
 ---
 
 # Refresh and publish rankings data

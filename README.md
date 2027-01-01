@@ -1,6 +1,6 @@
 <div align="center">
 
-# ECERankings.org
+# ResearchRankings
 
 *Metrics-based rankings of academic research output modeled on [CSRankings](https://csrankings.org), built on [OpenAlex](https://openalex.org), [Crossref](https://www.crossref.org), and publisher proceedings.*
 

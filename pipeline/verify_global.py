@@ -610,7 +610,7 @@ def run(registry, field, cache_dir=None, data_dir=None, area=None, *, workers=No
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Global audit of the ECERankings corpus.")
+    parser = argparse.ArgumentParser(description="Global audit of the ResearchRankings corpus.")
     add_field_argument(parser, default="ece")
     parser.add_argument("--cache-dir")
     parser.add_argument("--data-dir")

@@ -249,7 +249,7 @@ def run(registry, cache_dir, area=None, all_areas=False, workers=None, scanned=N
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Author-list integrity of the ECERankings corpus.")
+    parser = argparse.ArgumentParser(description="Author-list integrity of the ResearchRankings corpus.")
     add_field_argument(parser, default="ece")
     parser.add_argument("--cache-dir", help="default: the field's cache")
     parser.add_argument("--all-areas", action="store_true", help="include areas that are off by default")

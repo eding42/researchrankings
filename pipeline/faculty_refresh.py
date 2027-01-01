@@ -142,7 +142,7 @@ def get_url(target):
             raise ValueError('Faculty sources must use public HTTPS URLs without credentials')
         if spec['method'] not in ('GET','POST'):raise ValueError('Unsupported source request method')
         data=urllib.parse.urlencode(spec['form'],doseq=True).encode() if spec['method']=='POST' else None
-        headers={'User-Agent': 'ECERankings faculty roster research (public university sources)'}
+        headers={'User-Agent': 'ResearchRankings faculty roster research (public university sources)'}
         if spec.get('referer'):
             # A page-context Referer is what the university's own page sends to its directory API; same-site https only.
             ref=urllib.parse.urlsplit(spec['referer'])

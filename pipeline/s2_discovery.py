@@ -102,7 +102,7 @@ class Client:
             if self.offline:
                 raise S2Error('Offline S2 cache miss')
             headers = {'Accept': 'application/json', 'Content-Type': 'application/json',
-                       'User-Agent': 'ECERankings-S2-discovery/1.0'}
+                       'User-Agent': 'ResearchRankings-S2-discovery/1.0'}
             if self.api_key:
                 headers['x-api-key'] = self.api_key
             for attempt in range(self.attempts):

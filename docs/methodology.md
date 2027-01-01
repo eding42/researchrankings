@@ -1,6 +1,6 @@
 # Methodology
 
-How ECERankings and its sister rankings (Biology, Earth & Space) count research,
+How the ResearchRankings sites (ECERankings, BiologyRankings and EarthSpaceRankings) count research,
 and why. Changing anything here needs the maintainer's explicit approval.
 Venues and area defaults live in the registries (`data/areas.json`,
 `data/areas_biosciences.json`, `data/areas_earth_space.json`); how to run a
@@ -132,9 +132,10 @@ Consequences:
 
 ## Open questions
 
-- **ML venue status**: NeurIPS, ICML and ICLR count by default but stay
-  `candidate` until their data covers the full year range (ICLR 2016, for
-  example, has no affiliations). Maintainer decision, 2026-11-24.
+- **ML venue status**: NeurIPS, ICML and ICLR count by default. ICML and ICLR
+  cover 2016–2025, including ICLR 2016 affiliations. NeurIPS stays `candidate`
+  because the 2021 cache has the 2,334 Conference papers and omits the 174
+  Datasets & Benchmarks papers.
 - **Current-faculty attribution mode**: designed above, not built.
 - **Second-tier venues**: no tiering yet.
 - **Biology clinical medicine** (JAMA, Lancet, NEJM families): deferred; see

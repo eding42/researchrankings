@@ -1,9 +1,9 @@
 ---
 name: add-language
-description: Add or update an ECERankings interface language through the locale catalog, sourced university names, independent review, and packaged preview.
+description: Add or update a ResearchRankings interface language through the locale catalog, sourced university names, independent review, and packaged preview.
 ---
 
-# Add an ECERankings language
+# Add a ResearchRankings language
 
 Follow these six steps for each new or updated locale. A locale covers the site's public pages under its language path. Use the packager's page inventory as the source of truth. The ranking engine, institution IDs, and published dataset are shared across languages. Language switching preserves ranking geography and URL filters.
 

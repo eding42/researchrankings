@@ -20,7 +20,7 @@ import urllib.parse
 import urllib.request
 import urllib.robotparser
 
-USER_AGENT = 'ECERankings placement data collector (public academic research; https://github.com/eding42/researchrankings)'
+USER_AGENT = 'ResearchRankings placement data collector (public academic research; https://github.com/eding42/researchrankings)'
 MAX_RESPONSE_BYTES = 15 * 1024 * 1024  # 15 MiB safety cap
 RETRYABLE_REASONS = frozenset({'timeout', 'http_5xx', 'http_429', 'network', 'http_protocol', 'robots_transient'})
 MULTI_SPACE_RE = re.compile(r'\s+')
