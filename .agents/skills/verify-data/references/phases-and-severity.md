@@ -9,7 +9,7 @@
 
 **Phase 2: normalization** (`data/affiliation-map.csv`, shared by every field, so its map findings repeat in each)
 - resolution rate and type mix; one institution ID with conflicting countries; geo-heuristic mismatches;
-- compound strings; acronym and campus checks; ambiguous lineage; per-area affiliation gap; purity and resolution scorecards.
+- compound strings; acronym and campus checks; ambiguous lineage; per-area affiliation gap; purity and resolution scorecards. Purity is the share of authors OpenAlex itself matched, so a venue-year read mostly from publisher PDFs is judged by resolution instead.
 
 **Phase 3: aggregate** (the field's published data or candidate `--data-dir`)
 - `known-strong` zero audit; venues contributing zero credit; under-collected areas;

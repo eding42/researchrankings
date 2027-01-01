@@ -570,5 +570,56 @@ class KeyedLegendLayoutsTest(unittest.TestCase):
                                               ["University of North", "University of South"]])
 
 
+class PmlrLeftColumnTests(unittest.TestCase):
+    """ICML pages read from the left column alone."""
+
+    HEADER = """
+                 A Paper About Something
+
+    Ana Ruiz * 1 Bo Chen * 1 2 Cy Dunn † 3
+
+    Abstract                      Right-hand text (Lee et al., 2024)
+"""
+    LEFT = """    Abstract
+    We study 2 Things and 1 More.
+1. Introduction
+Body text ends here with 3 Cases.
+  *                                 1
+    Equal contribution † Equal advising  Graduate School of Data Sci-
+ence, Seoul National University 2 KAIST 3 University of
+Bern, Switzerland. Correspondence to: Ana Ruiz <a@b.c>.
+
+Proceedings of the 43 rd International Conference on Machine
+Learning, Seoul, South Korea. PMLR 306, 2026.
+"""
+    AUTHORS = ["Ana Ruiz", "Bo Chen", "Cy Dunn"]
+
+    def test_raised_keys_and_unknown_notes(self):
+        r = pa.extract(self.HEADER, self.AUTHORS, self.LEFT)
+        self.assertEqual(r["confidence"], "high")
+        self.assertEqual(r["affiliations"], [
+            ["Graduate School of Data Science, Seoul National University"],
+            ["Graduate School of Data Science, Seoul National University", "KAIST"],
+            ["University of Bern, Switzerland"]])
+
+    def test_an_employer_in_the_note_goes_to_review(self):
+        left = (self.LEFT.replace("Equal advising", "Work done at Yale University")
+                .replace("  *                                 1", "  *                                               1"))
+        self.assertNotEqual(pa.extract(self.HEADER, self.AUTHORS, left)["confidence"], "high")
+
+    def test_text_after_the_last_affiliation_is_dropped(self):
+        left = self.LEFT.replace("Bern, Switzerland.", "Bern, Switzerland (cy@bern.ch).")
+        r = pa.extract(self.HEADER, self.AUTHORS, left)
+        self.assertEqual((r["confidence"], r["affiliations"][2]), ("high", ["University of Bern, Switzerland"]))
+
+    def test_a_missing_key_goes_to_review(self):
+        left = self.LEFT.replace("3 University of", "University of")
+        self.assertNotEqual(pa.extract(self.HEADER, self.AUTHORS, left)["confidence"], "high")
+
+    def test_an_unmarked_author_goes_to_review(self):
+        header = self.HEADER.replace("Bo Chen * 1 2", "Bo Chen")
+        self.assertNotEqual(pa.extract(header, self.AUTHORS, self.LEFT)["confidence"], "high")
+
+
 if __name__ == "__main__":
     unittest.main()

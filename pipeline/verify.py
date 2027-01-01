@@ -116,12 +116,13 @@ def _scan_quality_venue(args):
             continue
         year = int(yd)
         s = {"total": 0, "native_clean": 0, "native_flawed": 0,
-             "raw_resolved": 0, "raw_unresolved": 0, "empty": 0}
+             "raw_resolved": 0, "raw_unresolved": 0, "empty": 0, "printed": 0}
         with open(wf) as f:
             for line in f:
                 w = json.loads(line)
                 for a in w.get("authorships", []):
                     s["total"] += 1
+                    s["printed"] += a.get("affiliation_source", "").startswith("publisher-pdf")
                     insts = a.get("institutions") or []
                     raw = raw_affiliations(a)
                     if insts:
@@ -187,7 +188,7 @@ def compute_quality_scan(areas, args, rules, scanned=None):
 
     def blank():
         return {"total": 0, "native_clean": 0, "native_flawed": 0,
-                "raw_resolved": 0, "raw_unresolved": 0, "empty": 0}
+                "raw_resolved": 0, "raw_unresolved": 0, "empty": 0, "printed": 0}
 
     found = scanned or run_scans({"quality": quality_plan(areas, args, rules)}, CACHE_DIR, worker_count(args))["quality"]
     for v_stats, v_nested in (found[v] for v in sorted(found)):
@@ -233,9 +234,10 @@ def resolution_pct(s):
 
 
 def is_native_capable(s):
-    """Whether this venue-year has ever produced OpenAlex-native institutions
-    (vs. being structurally Crossref/S2-only, which can never hit 'purity')."""
-    return (s["native_clean"] + s["native_flawed"]) > 0
+    """Whether this venue-year takes its institutions from OpenAlex, so 'purity' can judge it.
+    One that is Crossref/S2-only, or read mostly from the publisher's own papers, holds printed
+    addresses instead and is judged by how many of them resolve."""
+    return (s["native_clean"] + s["native_flawed"]) > 0 and 2 * s.get("printed", 0) <= s["total"]
 
 
 def load_baseline(name):

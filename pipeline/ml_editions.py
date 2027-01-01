@@ -2,7 +2,7 @@
 
 PMLR_ICML_VOLUMES = {2013: 28, 2014: 32, 2015: 37, 2016: 48, 2017: 70, 2018: 80,
                      2019: 97, 2020: 119, 2021: 139, 2022: 162, 2023: 202,
-                     2024: 235, 2025: 267}
+                     2024: 235, 2025: 267, 2026: 306}
 
 # Edition registry. `expected` anchors are official counts for the included
 # track set, each with its source; a count alone never passes the membership
@@ -16,6 +16,17 @@ EDITIONS = {
         "expected": [{"count": 80, "scope": "included",
                       "source": "https://iclr.cc/archive/www/lib/exe/fetch.php%3Fmedia%3Diclr2016%3Aopening.pdf",
                       "note": "Senior program chair's opening slides, conference track (slide 2)."}],
+    },
+    ("iclr", 2026): {
+        "adapter": "proceedings_listing",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026",
+        "include_tracks": ["Conference"],
+        "s2_venue": "ICLR",
+        "openreview_venueid": "ICLR.cc/2026/Conference",
+        "expected": [
+            {"count": 5351, "scope": "included", "source": "https://proceedings.iclr.cc/paper_files/paper/2026"},
+            {"count": 5357, "scope": "included", "source": "https://media.iclr.cc/Conferences/ICLR2026/ICLR2026_Fact_Sheet.pdf"},
+        ],
     },
     ("iclr", 2025): {
         "adapter": "proceedings_listing",
@@ -112,6 +123,9 @@ _ICML_COUNTS = {
             "note": "3,260 main-track papers plus 73 position papers. PMLR v267 prints both with no track "
                     "label (its 73 'Position:' titles); position papers count, as they do in ICML 2024's "
                     "volume and anchor."}],
+    2026: [{"count": 6552, "scope": "included",
+            "source": "https://media.icml.cc/Conferences/ICML2026/ICML2026_Fact_Sheet.pdf",
+            "note": "PMLR v306 lists the same 6,552 papers, position papers included, as in 2024 and 2025."}],
 }
 for _year, _volume in PMLR_ICML_VOLUMES.items():
     EDITIONS[("icml", _year)] = {

@@ -88,6 +88,20 @@ def render_context(pdf_path, png_path, dpi=RENDER_DPI):
     return {"dpi": dpi}
 
 
+def render_footnote(pdf_path, png_path, dpi=RENDER_DPI):
+    """Render the lower left column, where an ICML page keys its affiliations.
+
+    A viewer shrinks a whole page until the footnote's raised numbers blur.
+    """
+    png_path.parent.mkdir(parents=True, exist_ok=True)
+    scale = dpi / 72.0
+    subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", str(dpi), "-png", "-singlefile",
+                    "-x", str(int(40 * scale)), "-y", str(int(470 * scale)),
+                    "-W", str(int(262 * scale)), "-H", str(int(290 * scale)),
+                    str(pdf_path), str(png_path.with_suffix(""))], check=True, capture_output=True, timeout=120)
+    return {"dpi": dpi}
+
+
 def _path_label(path):
     path = Path(path)
     return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
@@ -121,12 +135,15 @@ def prep(ed, works, sample_size=DEFAULT_SAMPLE, batch_size=DEFAULT_BATCH, worker
         tasks = tasks[:limit]
     counts = Counter(kind for _, kind, _ in tasks)
 
+    pmlr = ed.config.get("adapter") == "pmlr_bib"
+    context_name, render_second = ("footnote", render_footnote) if pmlr else ("context", render_context)
+
     def one(item):
         key, kind, member = item
         # Reuse requires both rendered views. A crop alone can omit affiliation
         # footnotes at the bottom of page one.
         png = p["img"] / f"{member['membership_id']}-{RENDER_DPI}dpi.png"
-        context_png = p["img"] / f"{member['membership_id']}-{RENDER_DPI}dpi-context.png"
+        context_png = p["img"] / f"{member['membership_id']}-{RENDER_DPI}dpi-{context_name}.png"
         if png.exists() and context_png.exists():
             return key, kind, member, png, context_png, None
         pdf = ed.pdf_dir / f"{member['membership_id']}.pdf"
@@ -139,7 +156,7 @@ def prep(ed, works, sample_size=DEFAULT_SAMPLE, batch_size=DEFAULT_BATCH, worker
             pdf.write_bytes(body)
             fetched = True
         info = render_crop(pdf, png)
-        render_context(pdf, context_png)
+        render_second(pdf, context_png)
         # PDFs fetched only to render a sample/conflict crop are not kept.
         if fetched and not keep_pdfs and kind != "review":
             pdf.unlink()

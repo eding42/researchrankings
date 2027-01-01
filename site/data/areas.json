@@ -5883,7 +5883,7 @@
             1500,
             3800
           ],
-          "notes": "Publisher-first cache for 2016–2025 uses Proceedings of Machine Learning Research for membership. PMLR volume 267 (https://proceedings.mlr.press/v267/) lists 3,330 papers for 2025, including position papers, versus 3,333 in the fact sheet (3,260 main-track plus 73 position). See data/refresh/ml-harvest-2026-10-29.json for per-edition checks."
+          "notes": "Publisher-first cache for 2016–2026 uses Proceedings of Machine Learning Research for membership. PMLR volume 306 (https://proceedings.mlr.press/v306/) lists 6,552 papers for 2026, position papers included, the same as the fact sheet. PMLR volume 267 (https://proceedings.mlr.press/v267/) lists 3,330 papers for 2025, including position papers, versus 3,333 in the fact sheet (3,260 main-track plus 73 position). See data/refresh/ml-harvest-2026-10-29.json for per-edition checks."
         },
         {
           "key": "iclr",
@@ -5897,7 +5897,7 @@
             1500,
             3800
           ],
-          "notes": "Publisher-first cache for 2017–2025 uses the ICLR proceedings and OpenReview accepted records for membership. In 2025, the proceedings and authenticated OpenReview agree on 3,703 papers versus 3,704 in the fact sheet. See data/refresh/ml-harvest-2026-10-29.json for per-edition checks.",
+          "notes": "Publisher-first cache for 2017–2026 uses the ICLR proceedings and OpenReview accepted records for membership. In 2026, the proceedings list 5,351 papers versus 5,357 in the fact sheet. In 2025, the proceedings and authenticated OpenReview agree on 3,703 papers versus 3,704 in the fact sheet. See data/refresh/ml-harvest-2026-10-29.json for per-edition checks.",
           "years": {
             "2005": {
               "source": "none",

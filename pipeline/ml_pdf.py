@@ -71,6 +71,19 @@ def stage_pdf(ed, workers=PDF_WORKERS, keep_pdfs=False, offline=False):
     def text_path(m):
         return ed.pdf_text_dir / f"{m['membership_id']}.txt"
 
+    # An ICML page keys its affiliations in a footnote of the left column,
+    # which full-width text interleaves with the right one.
+    pmlr = ed.config.get("adapter") == "pmlr_bib"
+
+    def left_path(m):
+        return ed.pdf_text_dir / f"{m['membership_id']}.left.txt"
+
+    def read_left(m):
+        path, pdf_path = left_path(m), ed.pdf_dir / f"{m['membership_id']}.pdf"
+        if pmlr and not path.exists() and pdf_path.exists():
+            path.write_text(pdf_affiliations.left_column_text(pdf_path), encoding="utf8")
+        return path.read_text(encoding="utf8") if path.exists() else None
+
     def fetch(member):
         pdf_path = ed.pdf_dir / f"{member['membership_id']}.pdf"
         if pdf_path.exists():
@@ -89,7 +102,7 @@ def stage_pdf(ed, workers=PDF_WORKERS, keep_pdfs=False, offline=False):
         tmp = tpath.with_suffix(".part")
         tmp.write_text(text, encoding="utf8")
         os.replace(tmp, tpath)
-        result = pdf_affiliations.extract(text, member["authors"])
+        result = pdf_affiliations.extract(text, member["authors"], read_left(member))
         # Keep the PDF only where a human (or the image fallback) may need it.
         if not keep_pdfs and result["confidence"] == "high":
             pdf_path.unlink()
@@ -97,7 +110,8 @@ def stage_pdf(ed, workers=PDF_WORKERS, keep_pdfs=False, offline=False):
                 "pdf_sha256": hashlib.sha256(body).hexdigest(), "pdf_bytes": len(body),
                 "text_sha256": hashlib.sha256(text.encode("utf8")).hexdigest(), "at": utc_now()}
 
-    todo = [m for m in members if m["paper_key"] not in fetched or not text_path(m).exists()]
+    todo = [m for m in members if m["paper_key"] not in fetched or not text_path(m).exists()
+            or (pmlr and not left_path(m).exists() and not offline)]
     counts["already_fetched"] = len(members) - len(todo)
     if todo:
         start = time.monotonic()
@@ -123,7 +137,7 @@ def stage_pdf(ed, workers=PDF_WORKERS, keep_pdfs=False, offline=False):
         tpath = text_path(member)
         if member["paper_key"] not in fetched or not tpath.exists():
             continue
-        result = pdf_affiliations.extract(tpath.read_text(encoding="utf8"), member["authors"])
+        result = pdf_affiliations.extract(tpath.read_text(encoding="utf8"), member["authors"], read_left(member))
         rows.append({"paper_key": member["paper_key"], "extractor_version": pdf_affiliations.EXTRACTOR_VERSION,
                      "text_sha256": fetched[member["paper_key"]].get("text_sha256"), **result})
         counts[f"confidence:{result['confidence']}"] += 1

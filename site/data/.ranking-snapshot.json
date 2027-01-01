@@ -75,13 +75,13 @@
     "rank": 19,
     "name": "Carnegie Mellon University"
   },
-  "https://openalex.org/I4210165038": {
-    "rank": 20,
-    "name": "University of Chinese Academy of Sciences"
-  },
   "https://openalex.org/I157485424": {
-    "rank": 21,
+    "rank": 20,
     "name": "Korea Advanced Institute of Science and Technology"
+  },
+  "https://openalex.org/I4210165038": {
+    "rank": 21,
+    "name": "University of Chinese Academy of Sciences"
   },
   "https://openalex.org/I5124864": {
     "rank": 22,
@@ -139,13 +139,13 @@
     "rank": 35,
     "name": "Purdue University West Lafayette"
   },
-  "https://openalex.org/I66946132": {
-    "rank": 36,
-    "name": "University of Maryland, College Park"
-  },
   "https://openalex.org/I139264467": {
-    "rank": 37,
+    "rank": 36,
     "name": "Seoul National University"
+  },
+  "https://openalex.org/I66946132": {
+    "rank": 37,
+    "name": "University of Maryland, College Park"
   },
   "https://openalex.org/I76569877": {
     "rank": 38,
@@ -155,21 +155,21 @@
     "rank": 39,
     "name": "University of Southern California"
   },
-  "https://openalex.org/I201448701": {
+  "https://openalex.org/I177725633": {
     "rank": 40,
+    "name": "Chinese University of Hong Kong"
+  },
+  "https://openalex.org/I201448701": {
+    "rank": 41,
     "name": "University of Washington"
   },
   "https://openalex.org/I62916508": {
-    "rank": 41,
+    "rank": 42,
     "name": "Technical University of Munich"
   },
   "https://openalex.org/I145311948": {
-    "rank": 42,
-    "name": "Johns Hopkins University"
-  },
-  "https://openalex.org/I177725633": {
     "rank": 43,
-    "name": "Chinese University of Hong Kong"
+    "name": "Johns Hopkins University"
   },
   "https://openalex.org/I24943067": {
     "rank": 44,
@@ -183,13 +183,13 @@
     "rank": 46,
     "name": "Yale University"
   },
-  "https://openalex.org/I16733864": {
-    "rank": 47,
-    "name": "National Taiwan University"
-  },
   "https://openalex.org/I174306211": {
-    "rank": 48,
+    "rank": 47,
     "name": "Technion \u2013 Israel Institute of Technology"
+  },
+  "https://openalex.org/I16733864": {
+    "rank": 48,
+    "name": "National Taiwan University"
   },
   "https://openalex.org/I135310074": {
     "rank": 49,

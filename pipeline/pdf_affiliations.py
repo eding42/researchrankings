@@ -29,13 +29,14 @@ Anything below "high" belongs in a review queue, not in automatic credit.
 """
 from __future__ import annotations
 
+from itertools import islice
 import re
 import subprocess
 import unicodedata
 
 PDFTOTEXT = "pdftotext"
 # Bump when extraction logic changes; harvest_ml re-extracts stored text.
-EXTRACTOR_VERSION = 12
+EXTRACTOR_VERSION = 13
 
 
 _ABSTRACT = re.compile(r"^\s*A\s*B\s*S\s*T\s*R\s*A\s*C\s*T\b", re.I)
@@ -77,6 +78,13 @@ def first_page_text(pdf_path, timeout=60):
     """Layout-mode text of page 1, or '' when the PDF has no extractable text."""
     result = subprocess.run([PDFTOTEXT, "-f", "1", "-l", "1", "-layout", str(pdf_path), "-"],
                             capture_output=True, timeout=timeout)
+    return result.stdout.decode("utf8", "replace") if result.returncode == 0 else ""
+
+
+def left_column_text(pdf_path, width=300, timeout=60):
+    """Layout text of page 1's left column (an ICML page is 612 points wide)."""
+    result = subprocess.run([PDFTOTEXT, "-f", "1", "-l", "1", "-layout", "-x", "0", "-y", "0", "-W", str(width),
+                             "-H", "800", str(pdf_path), "-"], capture_output=True, timeout=timeout)
     return result.stdout.decode("utf8", "replace") if result.returncode == 0 else ""
 
 
@@ -754,12 +762,22 @@ def _affiliation_footnote_needs_review(text):
     return False
 
 
-def extract(text, authors):
+def extract(text, authors, left=None):
     """Map byline authors to affiliation strings from first-page layout text.
 
     Returns {"layout", "confidence", "affiliations": [[str, ...] per author],
              "anchored": n, "reason"}.
+    `left` is an ICML page's left column, which holds its keyed footnote.
     """
+    if left:
+        if result := extract_pmlr(text, left, authors):
+            return result
+        # The general reader takes body text for affiliations on some of these
+        # pages, so what it finds is a draft for image review.
+        result = extract(text, authors)
+        if result["confidence"] == "high":
+            result.update(confidence="partial", reason="ICML footnote not read in full")
+        return result
     lines, saw_abstract = header_lines(text)
     out = {"layout": None, "confidence": "none", "affiliations": [[] for _ in authors],
            "anchored": 0, "reason": None}
@@ -801,6 +819,113 @@ def extract(text, authors):
     else:
         out["reason"] = "authors anchored but no affiliation text attached"
     return out
+
+
+# --- ICML (PMLR) pages, read from the left column alone -------------------
+_PMLR_KEY = re.compile(r"(?:(?<=\s)|^)(\d{1,2})\s+(?=[^\W\d_])")
+_PMLR_NAME = re.compile(r"(\S.*?)\s?((?:(?:\d{1,2}|[" + _SYM + r"+]+)(?=[\s,]|$)[\s,]*)+)")
+_NOTE_ORG = re.compile(r"\b(?:universit\w*|institut\w*|college|laborator\w*|CIFAR)\b", re.I)
+
+
+# What can trail the last affiliation of the footnote: role notes, e-mail
+# addresses, funding and later-address sentences.
+_PMLR_TAIL = re.compile(r"\s+[" + _SYM + r"]+\s*(?=[A-Z])|[\s,;.(]*\bE-?mails?\b\s*:|[\s(,;]+[\w.{},+ -]*@|"
+                        r"[.;]\s+(?=(?:Partially|Supported|First author|The authors?|Authors?|For any|Work|This work|Part of)\b)|"
+                        r"[.;]\s+(?=[^.;]*\bis (?:currently|now)\b)")
+
+
+def _pmlr_entry(text):
+    """(affiliation, trailing note) of one keyed entry."""
+    m = _PMLR_TAIL.search(text)
+    return (text, "") if not m else (text[:m.start()], text[m.end():])
+
+
+def pmlr_footnote(left):
+    """(note, {key: affiliation}) from an ICML page's left column.
+
+    The template always sets the keyed list ("1 A University 2 B Lab ...")
+    between the role notes and "Correspondence to:", above the "Proceedings
+    of ..." line. Only a complete 1, 2, 3 ... run counts, so a number inside
+    an address or the body text cannot become a key.
+    """
+    lines = left.splitlines()
+    end = next((i for i in range(len(lines) - 1, -1, -1) if re.match(r"\s*Proceedings of the\b", lines[i])), None)
+    if end is None:
+        return "", {}
+    rows = []
+    for line in lines[max(0, end - 45):end]:
+        above = rows[-1] if rows else ""
+        if above and _MARK_GROUP.match(above.replace(" ", "")) and line.strip():
+            # Raised keys land on their own line: put each back over its text.
+            for m in sorted(re.finditer(r"\S+", above), key=lambda m: -m.start()):
+                at = next((w.start() for w in re.finditer(r"\S+", line) if w.start() >= m.start() - 1), len(line))
+                line = f"{line[:at]}{m.group()} {line[at:]}"
+            rows[-1] = line
+        else:
+            rows.append(line)
+    head = next((i for i, row in enumerate(rows) if _ABSTRACT.match(row)), -1)
+    text = ""
+    for row in (r.strip() for r in rows[head + 1:] if r.strip()):
+        text = text[:-1] + row if re.search(r"[a-zà-ÿ]-$", text) and row[:1].islower() else f"{text} {row}".strip()
+    text = re.split(r"\bCorresponden(?:ce|ts?)(?:\s+(?:to|author))?\s*:|\bCorrespon(?:dence)?\s+to\b", text)[0]
+    keys = [(m.start(), m.end(), int(m.group(1))) for m in _PMLR_KEY.finditer(text)]
+    for first in range(len(keys) - 1, -1, -1):
+        if keys[first][2] != 1:
+            continue
+        run = [keys[first]]
+        for key in keys[first + 1:]:
+            if key[2] == run[-1][2] + 1:
+                run.append(key)
+        cuts = [k[0] for k in run[1:]] + [len(text)]
+        parts = {str(k[2]): _pmlr_entry(text[k[1]:cut]) for k, cut in zip(run, cuts)}
+        legend = {k: _clean_affiliation(v.strip(" ,;.")) for k, (v, _) in parts.items()}
+        if any(len(v) > 300 or _CITATION.search(v) for v in legend.values()):
+            return "", {}
+        before = text[:run[0][0]]
+        starts = [m.start() for m in re.finditer(r"(?:(?<=\s)|^)[" + _SYM + r"+]+\s*(?=[A-Z])", before)]
+        tails = " ".join(t for _, t in parts.values() if not re.search(r"\bis (?:currently|now)\b|@", t))
+        return ((before[starts[0]:] if starts else "") + tails,
+                {k: v for k, v in legend.items() if v and not re.match(r"The authors\b|Equal\b", v)})
+    return "", {}
+
+
+def pmlr_byline(lines, authors):
+    """Marks per author, read in byline order, or None unless every name lines up."""
+    first = next((i for i, l in enumerate(lines) if locate_authors([l], authors) and any(locate_authors([l], authors))
+                  and re.search(r"\s\d{1,2}(?:\s|$)", l)), None)
+    if first is None:
+        return None
+    found = [(m.group(1).strip(" ,"), re.findall(r"\d{1,2}|[" + _SYM + r"+]+", m.group(2)))
+             for m in islice(_PMLR_NAME.finditer(" ".join(" ".join(lines[first:]).split())), len(authors))]
+    # Figure text can follow the byline; names must match from the first on.
+    if len(found) < len(authors):
+        return None
+    folded = [fold(a) for a in authors]
+    for k, (name, _) in enumerate(found):
+        name = fold(name)
+        # An unmarked name runs into the next one: leave that page to review.
+        if (not set(name.split()) & set(folded[k].split())
+                or any(o != folded[k] and o in name for o in folded)
+                or len(name.split()) > len(folded[k].split()) + 2):
+            return None
+    return [marks for _, marks in found]
+
+
+def extract_pmlr(text, left, authors):
+    """`extract` for an ICML page, or None when the page is not a complete
+    keyed byline over a complete keyed footnote."""
+    lines, saw_abstract = header_lines(text)
+    marks = pmlr_byline(lines, authors) if saw_abstract else None
+    note, legend = pmlr_footnote(left)
+    if not marks or not legend:
+        return None
+    digits = [[m for m in ms if m.isdigit()] for ms in marks]
+    if not all(digits) or any(d not in legend for ds in digits for d in ds):
+        return None
+    if set(legend) - {d for ds in digits for d in ds} or _NOTE_ORG.search(note):
+        return None
+    return {"layout": "pmlr-footnote", "confidence": "high", "anchored": len(authors), "reason": None,
+            "affiliations": [list(dict.fromkeys(legend[d] for d in ds)) for ds in digits]}
 
 
 # Generic words that say nothing about which institution a string names.
