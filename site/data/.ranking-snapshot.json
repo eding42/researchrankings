@@ -23,13 +23,13 @@
     "rank": 6,
     "name": "Shanghai Jiao Tong University"
   },
-  "https://openalex.org/I76130692": {
-    "rank": 7,
-    "name": "Zhejiang University"
-  },
   "https://openalex.org/I20231570": {
-    "rank": 8,
+    "rank": 7,
     "name": "Peking University"
+  },
+  "https://openalex.org/I76130692": {
+    "rank": 8,
+    "name": "Zhejiang University"
   },
   "https://openalex.org/I35440088": {
     "rank": 9,
@@ -75,13 +75,13 @@
     "rank": 19,
     "name": "Carnegie Mellon University"
   },
-  "https://openalex.org/I157485424": {
-    "rank": 20,
-    "name": "Korea Advanced Institute of Science and Technology"
-  },
   "https://openalex.org/I4210165038": {
-    "rank": 21,
+    "rank": 20,
     "name": "University of Chinese Academy of Sciences"
+  },
+  "https://openalex.org/I157485424": {
+    "rank": 21,
+    "name": "Korea Advanced Institute of Science and Technology"
   },
   "https://openalex.org/I5124864": {
     "rank": 22,
@@ -151,17 +151,17 @@
     "rank": 38,
     "name": "Southeast University"
   },
-  "https://openalex.org/I1174212": {
+  "https://openalex.org/I177725633": {
     "rank": 39,
+    "name": "Chinese University of Hong Kong"
+  },
+  "https://openalex.org/I1174212": {
+    "rank": 40,
     "name": "University of Southern California"
   },
   "https://openalex.org/I201448701": {
-    "rank": 40,
-    "name": "University of Washington"
-  },
-  "https://openalex.org/I177725633": {
     "rank": 41,
-    "name": "Chinese University of Hong Kong"
+    "name": "University of Washington"
   },
   "https://openalex.org/I62916508": {
     "rank": 42,

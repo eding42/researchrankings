@@ -57,8 +57,8 @@ https://openalex.org/I136199984,Harvard University,elite_bio,nature,2026,130,42.
 https://openalex.org/I95457486,"University of California, Berkeley",elite_bio,pnas,2011,96,42.17741
 https://openalex.org/I79576946,University of Pennsylvania,elite_bio,pnas,2005,67,41.896
 https://openalex.org/I97018004,Stanford University,elite_bio,pnas,2013,105,41.71849
+https://openalex.org/I136199984,Harvard University,elite_bio,nature,2023,118,41.60379
 https://openalex.org/I201448701,University of Washington,elite_bio,pnas,2006,71,41.48527
-https://openalex.org/I136199984,Harvard University,elite_bio,nature,2023,116,41.47753
 https://openalex.org/I95457486,"University of California, Berkeley",elite_bio,pnas,2008,88,41.41397
 https://openalex.org/I145311948,Johns Hopkins University,elite_bio,pnas,2011,80,41.21181
 https://openalex.org/I180670191,"University of California, San Francisco",elite_bio,pnas,2009,88,41.05007
@@ -200,8 +200,8 @@ https://openalex.org/I40120149,University of Oxford,elite_bio,pnas,2020,69,29.20
 https://openalex.org/I201448701,University of Washington,elite_bio,pnas,2016,59,29.0271
 https://openalex.org/I63966007,Massachusetts Institute of Technology,elite_bio,pnas,2013,91,28.96127
 https://openalex.org/I95457486,"University of California, Berkeley",elite_bio,pnas,2017,62,28.83776
+https://openalex.org/I136199984,Harvard University,elite_bio,nature,2021,96,28.80874
 https://openalex.org/I95457486,"University of California, Berkeley",elite_bio,pnas,2006,56,28.77327
-https://openalex.org/I136199984,Harvard University,elite_bio,nature,2021,95,28.74208
 https://openalex.org/I136199984,Harvard University,elite_bio,nature,2018,82,28.67375
 https://openalex.org/I32971472,Yale University,elite_bio,pnas,2023,55,28.62001
 https://openalex.org/I204465549,Washington University in St. Louis,elite_bio,pnas,2007,63,28.49114
@@ -244,8 +244,8 @@ https://openalex.org/I161318765,"University of California, Los Angeles",elite_bi
 https://openalex.org/I201448701,University of Washington,elite_bio,pnas,2013,64,26.77271
 https://openalex.org/I136199984,Harvard University,elite_bio,cell,2019,70,26.75053
 https://openalex.org/I136199984,Harvard University,elite_bio,cell,2005,43,26.68448
+https://openalex.org/I136199984,Harvard University,elite_bio,cell,2024,67,26.67086
 https://openalex.org/I867280407,The University of Texas Southwestern Medical Center,elite_bio,pnas,2010,58,26.63225
-https://openalex.org/I136199984,Harvard University,elite_bio,cell,2024,66,26.59943
 https://openalex.org/I36258959,University of California San Diego,elite_bio,pnas,2024,53,26.52357
 https://openalex.org/I161318765,"University of California, Los Angeles",elite_bio,pnas,2008,66,26.51932
 https://openalex.org/I204465549,Washington University in St. Louis,elite_bio,pnas,2013,59,26.45935
@@ -275,9 +275,9 @@ https://openalex.org/I95457486,"University of California, Berkeley",elite_bio,pn
 https://openalex.org/I205783295,Cornell University,elite_bio,pnas,2012,79,25.50918
 https://openalex.org/I84218800,"University of California, Davis",elite_bio,pnas,2013,57,25.50559
 https://openalex.org/I36258959,University of California San Diego,elite_bio,pnas,2025,63,25.48215
+https://openalex.org/I136199984,Harvard University,neuro,neuron,2017,39,25.43554
 https://openalex.org/I201448701,University of Washington,elite_bio,pnas,2007,64,25.40124
 https://openalex.org/I136199984,Harvard University,biochem-struct,mol-cell,2006,42,25.33248
-https://openalex.org/I136199984,Harvard University,neuro,neuron,2017,39,25.29269
 https://openalex.org/I180670191,"University of California, San Francisco",elite_bio,pnas,2020,72,25.23559
 https://openalex.org/I78577930,Columbia University,elite_bio,pnas,2008,57,25.22496
 https://openalex.org/I40347166,University of Chicago,elite_bio,pnas,2010,52,25.19434
@@ -338,8 +338,8 @@ https://openalex.org/I57206974,New York University,elite_bio,pnas,2019,51,23.510
 https://openalex.org/I32971472,Yale University,elite_bio,pnas,2024,49,23.48867
 https://openalex.org/I83399316,Rockefeller University,elite_bio,pnas,2006,53,23.46939
 https://openalex.org/I205783295,Cornell University,elite_bio,pnas,2021,53,23.46174
+https://openalex.org/I136199984,Harvard University,elite_bio,cell,2025,67,23.45413
 https://openalex.org/I20231570,Peking University,elite_bio,pnas,2026,57,23.43793
-https://openalex.org/I136199984,Harvard University,elite_bio,cell,2025,66,23.4015
 https://openalex.org/I63966007,Massachusetts Institute of Technology,elite_bio,pnas,2021,55,23.38363
 https://openalex.org/I97018004,Stanford University,elite_bio,nature,2020,65,23.35982
 https://openalex.org/I20089843,Princeton University,elite_bio,pnas,2015,46,23.35519
@@ -444,6 +444,7 @@ https://openalex.org/I185261750,University of Toronto,elite_bio,pnas,2017,45,21.
 https://openalex.org/I83399316,Rockefeller University,elite_bio,pnas,2010,46,20.99232
 https://openalex.org/I201448701,University of Washington,elite_bio,pnas,2014,68,20.99205
 https://openalex.org/I83399316,Rockefeller University,elite_bio,pnas,2015,39,20.97675
+https://openalex.org/I204465549,Washington University in St. Louis,elite_bio,pnas,2025,46,20.96966
 https://openalex.org/I157725225,University of Illinois Urbana-Champaign,elite_bio,pnas,2012,48,20.94731
 https://openalex.org/I97018004,Stanford University,elite_bio,cell,2016,39,20.92146
 https://openalex.org/I57206974,New York University,elite_bio,pnas,2005,42,20.89665
@@ -488,7 +489,6 @@ https://openalex.org/I97018004,Stanford University,elite_bio,nature,2026,66,20.0
 https://openalex.org/I136199984,Harvard University,biochem-struct,nar,2012,31,20.00404
 https://openalex.org/I145311948,Johns Hopkins University,elite_bio,pnas,2024,40,20.00346
 https://openalex.org/I185261750,University of Toronto,elite_bio,pnas,2026,48,19.97186
-https://openalex.org/I204465549,Washington University in St. Louis,elite_bio,pnas,2025,45,19.96966
 https://openalex.org/I4210165038,University of Chinese Academy of Sciences,biochem-struct,nar,2025,41,19.94322
 https://openalex.org/I205783295,Cornell University,elite_bio,pnas,2014,60,19.91173
 https://openalex.org/I136199984,Harvard University,biochem-struct,mol-cell,2017,35,19.88367
@@ -2950,6 +2950,7 @@ https://openalex.org/I98704320,Icahn School of Medicine at Mount Sinai,elite_bio
 https://openalex.org/I32971472,Yale University,cancer-transl,jci,2007,16,7.60696
 https://openalex.org/I241749,University of Cambridge,elite_bio,nature,2025,40,7.60646
 https://openalex.org/I91045830,Texas A&M University,elite_bio,pnas,2024,23,7.60557
+https://openalex.org/I204465549,Washington University in St. Louis,elite_bio,nature,2008,23,7.60553
 https://openalex.org/I205349734,Hokkaido University,elite_bio,pnas,2010,17,7.60398
 https://openalex.org/I5023651,McGill University,elite_bio,pnas,2016,20,7.59802
 https://openalex.org/I223532165,University of Utah,elite_bio,pnas,2016,16,7.59731
@@ -3439,7 +3440,6 @@ https://openalex.org/I40347166,University of Chicago,comp-bio,plos-comp-bio,2023
 https://openalex.org/I32389192,University of Alabama at Birmingham,elite_bio,pnas,2013,18,7.00751
 https://openalex.org/I181547552,Baylor College of Medicine,neuro,neuron,2026,9,7.00746
 https://openalex.org/I183067930,Shanghai Jiao Tong University,comp-bio,bioinformatics,2021,10,7.00481
-https://openalex.org/I204465549,Washington University in St. Louis,elite_bio,nature,2008,23,7.00137
 https://openalex.org/I39343248,Humboldt-Universität zu Berlin,comp-bio,plos-comp-bio,2024,13,7.00129
 https://openalex.org/I223822909,Heidelberg University,biochem-struct,nar,2016,17,7.00103
 https://openalex.org/I170897317,Duke University,elite_bio,science,2008,10,7.0
@@ -3768,6 +3768,7 @@ https://openalex.org/I145311948,Johns Hopkins University,genetics,genome-bio,201
 https://openalex.org/I1334819555,Memorial Sloan Kettering Cancer Center,elite_bio,nature,2022,20,6.65948
 https://openalex.org/I126307644,University of Iowa,elite_bio,pnas,2008,22,6.65947
 https://openalex.org/I79576946,University of Pennsylvania,elite_bio,nature,2015,14,6.65593
+https://openalex.org/I204465549,Washington University in St. Louis,elite_bio,nature,2010,26,6.65582
 https://openalex.org/I197251160,Hebrew University of Jerusalem,biochem-struct,nar,2018,10,6.65328
 https://openalex.org/I97018004,Stanford University,bioeng-biotech,nat-biomed-eng,2017,11,6.65293
 https://openalex.org/I204465549,Washington University in St. Louis,mol-cell,dev-cell,2018,8,6.65238
@@ -4708,7 +4709,6 @@ https://openalex.org/I123431417,Scripps Research Institute,elite_bio,science,202
 https://openalex.org/I98677209,University of Edinburgh,comp-bio,plos-comp-bio,2019,12,5.93583
 https://openalex.org/I131249849,Oregon State University,elite_bio,pnas,2007,11,5.93579
 https://openalex.org/I241749,University of Cambridge,comp-bio,plos-comp-bio,2023,12,5.93494
-https://openalex.org/I204465549,Washington University in St. Louis,elite_bio,nature,2010,26,5.93119
 https://openalex.org/I40120149,University of Oxford,neuro,nat-neurosci,2014,10,5.93095
 https://openalex.org/I241749,University of Cambridge,mol-cell,embo-j,2024,11,5.93043
 https://openalex.org/I123431417,Scripps Research Institute,elite_bio,pnas,2023,13,5.93019
@@ -6561,6 +6561,7 @@ https://openalex.org/I63966007,Massachusetts Institute of Technology,bioeng-biot
 https://openalex.org/I32971472,Yale University,elite_bio,nature,2009,11,4.95487
 https://openalex.org/I135598925,Kyushu University,elite_bio,pnas,2026,14,4.95352
 https://openalex.org/I99065089,Tsinghua University,elite_bio,cell,2020,16,4.95313
+https://openalex.org/I138006243,University of Arizona,elite_bio,pnas,2015,13,4.95294
 https://openalex.org/I97018004,Stanford University,biochem-struct,nar,2021,19,4.95288
 https://openalex.org/I74973139,Carnegie Mellon University,comp-bio,bioinformatics,2026,9,4.95238
 https://openalex.org/I32971472,Yale University,neuro,neuron,2021,10,4.95228
@@ -6730,7 +6731,6 @@ https://openalex.org/I889458895,University of Hong Kong,elite_bio,pnas,2011,12,4
 https://openalex.org/I1343551460,The University of Texas MD Anderson Cancer Center,cancer-transl,jci,2011,10,4.88512
 https://openalex.org/I172675005,Nanyang Technological University,biochem-struct,nar,2018,9,4.88506
 https://openalex.org/I32971472,Yale University,immuno-micro,immunity,2010,9,4.88456
-https://openalex.org/I138006243,University of Arizona,elite_bio,pnas,2015,12,4.88151
 https://openalex.org/I4210165038,University of Chinese Academy of Sciences,elite_bio,science,2025,23,4.88135
 https://openalex.org/I188538660,University of Colorado Boulder,elite_bio,pnas,2025,12,4.88097
 https://openalex.org/I27837315,University of Michigan,comp-bio,plos-comp-bio,2024,8,4.88095
@@ -7808,6 +7808,7 @@ https://openalex.org/I56590836,Monash University,elite_bio,pnas,2024,13,4.47116
 https://openalex.org/I124055696,University of Copenhagen,elite_bio,pnas,2015,19,4.47113
 https://openalex.org/I136199984,Harvard University,immuno-micro,nat-immunol,2007,10,4.47108
 https://openalex.org/I107672454,Dartmouth College,elite_bio,pnas,2019,7,4.47078
+https://openalex.org/I145311948,Johns Hopkins University,biochem-struct,mol-cell,2020,9,4.47067
 https://openalex.org/I92446798,Colorado State University,elite_bio,pnas,2025,13,4.46993
 https://openalex.org/I51713134,University of Colorado Anschutz,elite_bio,pnas,2026,17,4.46977
 https://openalex.org/I4210165038,University of Chinese Academy of Sciences,biochem-struct,structure,2026,7,4.4697
@@ -8144,7 +8145,6 @@ https://openalex.org/I145608581,University of Miami,elite_bio,pnas,2006,10,4.360
 https://openalex.org/I79576946,University of Pennsylvania,immuno-micro,immunity,2021,7,4.36029
 https://openalex.org/I241749,University of Cambridge,biochem-struct,mol-cell,2026,10,4.35998
 https://openalex.org/I204730241,Université Paris Cité,mol-cell,jcb,2021,10,4.35973
-https://openalex.org/I145311948,Johns Hopkins University,biochem-struct,mol-cell,2020,8,4.35956
 https://openalex.org/I136199984,Harvard University,immuno-micro,immunity,2010,13,4.35871
 https://openalex.org/I99065089,Tsinghua University,biochem-struct,nar,2014,8,4.35867
 https://openalex.org/I3045169105,Southern University of Science and Technology,biochem-struct,nar,2024,8,4.35848
@@ -10594,6 +10594,7 @@ https://openalex.org/I165779595,The University of Melbourne,biochem-struct,nar,2
 https://openalex.org/I145311948,Johns Hopkins University,immuno-micro,nat-microbiol,2025,8,3.71118
 https://openalex.org/I166722992,University of Massachusetts Chan Medical School,biochem-struct,mol-cell,2005,7,3.71111
 https://openalex.org/I63966007,Massachusetts Institute of Technology,cancer-transl,sci-transl-med,2026,17,3.71078
+https://openalex.org/I59411706,Adam Mickiewicz University in Poznań,biochem-struct,nar,2016,7,3.71068
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,biochem-struct,nar,2026,7,3.71062
 https://openalex.org/I133731052,University of Helsinki,ecology-evol,nat-ecol-evol,2020,10,3.71054
 https://openalex.org/I193775966,Yonsei University,elite_bio,pnas,2014,9,3.71051
@@ -10642,6 +10643,7 @@ https://openalex.org/I187986737,Collège de France,elite_bio,pnas,2006,8,3.70238
 https://openalex.org/I63966007,Massachusetts Institute of Technology,immuno-micro,immunity,2022,13,3.70202
 https://openalex.org/I1334819555,Memorial Sloan Kettering Cancer Center,biochem-struct,mol-cell,2022,8,3.70177
 https://openalex.org/I79576946,University of Pennsylvania,immuno-micro,jem,2024,6,3.70122
+https://openalex.org/I32971472,Yale University,cancer-transl,sci-transl-med,2023,11,3.70067
 https://openalex.org/I165733156,University of Georgia,biochem-struct,nar,2010,7,3.70056
 https://openalex.org/I57206974,New York University,biochem-struct,mol-cell,2008,5,3.7004
 https://openalex.org/I223822909,Heidelberg University,immuno-micro,cell-host-microbe,2009,5,3.7
@@ -10683,7 +10685,6 @@ https://openalex.org/I129604602,The University of Sydney,elite_bio,pnas,2008,11,
 https://openalex.org/I204465549,Washington University in St. Louis,cancer-transl,sci-transl-med,2011,6,3.69348
 https://openalex.org/I55732556,Arizona State University,elite_bio,pnas,2014,7,3.69268
 https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,neuro,nat-neurosci,2025,13,3.69213
-https://openalex.org/I59411706,Adam Mickiewicz University in Poznań,biochem-struct,nar,2016,7,3.69145
 https://openalex.org/I63135867,University of Cincinnati,elite_bio,pnas,2021,16,3.69066
 https://openalex.org/I161046081,University of Freiburg,mol-cell,jcb,2015,5,3.69048
 https://openalex.org/I78577930,Columbia University,cancer-transl,jci,2011,10,3.69037
@@ -10741,7 +10742,6 @@ https://openalex.org/I161046081,University of Freiburg,comp-bio,bioinformatics,2
 https://openalex.org/I2746051580,Université Paris Sciences et Lettres,mol-cell,embo-j,2017,7,3.67778
 https://openalex.org/I79576946,University of Pennsylvania,metabolism-physiol,nat-metab,2023,6,3.67766
 https://openalex.org/I913958620,Erasmus University Rotterdam,biochem-struct,nar,2019,8,3.67743
-https://openalex.org/I32971472,Yale University,cancer-transl,sci-transl-med,2023,11,3.67628
 https://openalex.org/I63966007,Massachusetts Institute of Technology,bioeng-biotech,nat-biomed-eng,2018,11,3.67595
 https://openalex.org/I114090438,Goethe University Frankfurt,elite_bio,pnas,2012,14,3.67553
 https://openalex.org/I201448701,University of Washington,biochem-struct,nar,2018,8,3.6754
@@ -10847,6 +10847,7 @@ https://openalex.org/I55732556,Arizona State University,elite_bio,pnas,2024,11,3
 https://openalex.org/I180670191,"University of California, San Francisco",comp-bio,plos-comp-bio,2018,7,3.65833
 https://openalex.org/I83399316,Rockefeller University,mol-cell,nat-cell-bio,2015,6,3.65815
 https://openalex.org/I172675005,Nanyang Technological University,elite_bio,pnas,2016,8,3.65801
+https://openalex.org/I919571938,The University of Texas Health Science Center at Houston,elite_bio,pnas,2016,9,3.65746
 https://openalex.org/I40120149,University of Oxford,genetics,nat-genetics,2007,17,3.65738
 https://openalex.org/I97565354,University of Lausanne,mol-cell,embo-j,2024,5,3.65714
 https://openalex.org/I37461747,Wuhan University,elite_bio,pnas,2009,4,3.65714
@@ -11253,6 +11254,7 @@ https://openalex.org/I78577930,Columbia University,comp-bio,plos-comp-bio,2010,5
 https://openalex.org/I111979921,Northwestern University,mol-cell,jcb,2006,5,3.56667
 https://openalex.org/I32971472,Yale University,immuno-micro,jem,2007,8,3.56667
 https://openalex.org/I185261750,University of Toronto,mol-cell,jcb,2021,7,3.56667
+https://openalex.org/I114027177,University of North Carolina at Chapel Hill,elite_bio,science,2016,7,3.56596
 https://openalex.org/I134113660,"University of Nevada, Reno",elite_bio,pnas,2015,4,3.56548
 https://openalex.org/I165932596,National University of Singapore,biochem-struct,nar,2021,10,3.56528
 https://openalex.org/I37461747,Wuhan University,comp-bio,bioinformatics,2026,6,3.56528
@@ -11469,7 +11471,6 @@ https://openalex.org/I57206974,New York University,neuro,neuron,2010,6,3.51667
 https://openalex.org/I157725225,University of Illinois Urbana-Champaign,comp-bio,plos-comp-bio,2020,5,3.51667
 https://openalex.org/I99464096,KU Leuven,comp-bio,bioinformatics,2022,5,3.51667
 https://openalex.org/I5388228,University of Rochester,biochem-struct,nar,2013,6,3.51667
-https://openalex.org/I114027177,University of North Carolina at Chapel Hill,elite_bio,science,2016,6,3.51657
 https://openalex.org/I40347166,University of Chicago,bioeng-biotech,nat-biotech,2023,6,3.51645
 https://openalex.org/I40347166,University of Chicago,biochem-struct,nar,2016,11,3.51627
 https://openalex.org/I78577930,Columbia University,genetics,nat-genetics,2026,17,3.5162
@@ -12920,7 +12921,6 @@ https://openalex.org/I166722992,University of Massachusetts Chan Medical School,
 https://openalex.org/I97565354,University of Lausanne,elite_bio,pnas,2014,9,3.25817
 https://openalex.org/I2746051580,Université Paris Sciences et Lettres,comp-bio,plos-comp-bio,2026,13,3.25801
 https://openalex.org/I139264467,Seoul National University,biochem-struct,nar,2007,6,3.25748
-https://openalex.org/I919571938,The University of Texas Health Science Center at Houston,elite_bio,pnas,2016,9,3.25746
 https://openalex.org/I173911158,Iowa State University,elite_bio,pnas,2020,9,3.25725
 https://openalex.org/I35440088,ETH Zurich,immuno-micro,jem,2021,8,3.25722
 https://openalex.org/I17974374,Universidade de São Paulo,elite_bio,pnas,2023,10,3.25699
@@ -13354,6 +13354,7 @@ https://openalex.org/I130769515,Pennsylvania State University,comp-bio,bioinform
 https://openalex.org/I154425047,University of Alberta,biochem-struct,nar,2006,5,3.18333
 https://openalex.org/I98677209,University of Edinburgh,comp-bio,plos-comp-bio,2021,7,3.18333
 https://openalex.org/I27837315,University of Michigan,elite_bio,cell,2011,9,3.18317
+https://openalex.org/I204465549,Washington University in St. Louis,biochem-struct,mol-cell,2021,9,3.18309
 https://openalex.org/I45129253,University College London,cancer-transl,jci,2008,10,3.18305
 https://openalex.org/I123431417,Scripps Research Institute,mol-cell,jcb,2008,10,3.18301
 https://openalex.org/I137902535,North Carolina State University,elite_bio,pnas,2020,13,3.18294
@@ -13964,7 +13965,6 @@ https://openalex.org/I63634437,Universidad Autónoma de Madrid,biochem-struct,na
 https://openalex.org/I66946132,"University of Maryland, College Park",biochem-struct,nar,2024,4,3.08333
 https://openalex.org/I204722609,Queen's University,elite_bio,pnas,2005,5,3.08333
 https://openalex.org/I124055696,University of Copenhagen,comp-bio,bioinformatics,2007,5,3.08333
-https://openalex.org/I204465549,Washington University in St. Louis,biochem-struct,mol-cell,2021,8,3.08309
 https://openalex.org/I29607241,École Normale Supérieure - PSL,elite_bio,pnas,2013,7,3.08288
 https://openalex.org/I97018004,Stanford University,biochem-struct,nsmb,2017,5,3.08279
 https://openalex.org/I592451,Indiana University,elite_bio,pnas,2020,21,3.08251
@@ -14095,6 +14095,7 @@ https://openalex.org/I188538660,University of Colorado Boulder,elite_bio,science
 https://openalex.org/I223822909,Heidelberg University,comp-bio,bioinformatics,2011,4,3.0625
 https://openalex.org/I15057530,Université de Bordeaux,elite_bio,pnas,2021,10,3.06232
 https://openalex.org/I27837315,University of Michigan,cancer-transl,jci,2014,11,3.06216
+https://openalex.org/I204465549,Washington University in St. Louis,biochem-struct,mol-cell,2020,6,3.0619
 https://openalex.org/I31746571,UNSW Sydney,elite_bio,pnas,2012,8,3.06172
 https://openalex.org/I169521973,University of New Mexico,elite_bio,pnas,2010,8,3.06168
 https://openalex.org/I57206974,New York University,immuno-micro,immunity,2008,6,3.06151
@@ -14813,7 +14814,6 @@ https://openalex.org/I170201317,University of Pittsburgh,mol-cell,jcb,2018,5,2.9
 https://openalex.org/I183067930,Shanghai Jiao Tong University,bioeng-biotech,nat-biomed-eng,2025,11,2.97914
 https://openalex.org/I131249849,Oregon State University,elite_bio,pnas,2019,8,2.97907
 https://openalex.org/I58200834,Southern Medical University,elite_bio,pnas,2023,9,2.9789
-https://openalex.org/I204465549,Washington University in St. Louis,biochem-struct,mol-cell,2020,5,2.97857
 https://openalex.org/I168635309,University of Calgary,elite_bio,pnas,2018,7,2.97799
 https://openalex.org/I138689650,University of Padua,biochem-struct,nar,2026,8,2.97783
 https://openalex.org/I19880235,Lomonosov Moscow State University,biochem-struct,nar,2010,5,2.97778
@@ -14937,6 +14937,7 @@ https://openalex.org/I92446798,Colorado State University,elite_bio,pnas,2018,8,2
 https://openalex.org/I170897317,Duke University,elite_bio,nature,2010,8,2.96046
 https://openalex.org/I126520041,University of Science and Technology of China,biochem-struct,nar,2022,6,2.96035
 https://openalex.org/I204465549,Washington University in St. Louis,metabolism-physiol,cell-metab,2019,5,2.96032
+https://openalex.org/I8961855,Universidad Nacional Autónoma de México,elite_bio,pnas,2020,9,2.96032
 https://openalex.org/I99464096,KU Leuven,comp-bio,bioinformatics,2021,4,2.96032
 https://openalex.org/I40120149,University of Oxford,cancer-transl,jci,2022,12,2.96019
 https://openalex.org/I63634437,Universidad Autónoma de Madrid,biochem-struct,nar,2023,5,2.96
@@ -15436,7 +15437,6 @@ https://openalex.org/I197347611,Korea University,comp-bio,bioinformatics,2019,4,
 https://openalex.org/I241749,University of Cambridge,mol-cell,jcb,2006,5,2.88889
 https://openalex.org/I27837315,University of Michigan,comp-bio,plos-comp-bio,2016,4,2.88889
 https://openalex.org/I53964585,Weizmann Institute of Science,neuro,neuron,2019,3,2.88889
-https://openalex.org/I8961855,Universidad Nacional Autónoma de México,elite_bio,pnas,2020,8,2.88889
 https://openalex.org/I126307644,University of Iowa,biochem-struct,nar,2018,5,2.88889
 https://openalex.org/I241749,University of Cambridge,mol-cell,nat-cell-bio,2006,6,2.88889
 https://openalex.org/I4405256745,Université Bordeaux Segalen,biochem-struct,nar,2008,3,2.88889
@@ -26195,6 +26195,7 @@ https://openalex.org/I204465549,Washington University in St. Louis,genetics,nat-
 https://openalex.org/I36258959,University of California San Diego,immuno-micro,nat-microbiol,2025,13,1.96292
 https://openalex.org/I136199984,Harvard University,mol-cell,embo-j,2026,10,1.96289
 https://openalex.org/I205783295,Cornell University,immuno-micro,nat-immunol,2021,5,1.9627
+https://openalex.org/I76130692,Zhejiang University,metabolism-physiol,nat-metab,2024,5,1.9627
 https://openalex.org/I39555362,University of Warwick,biochem-struct,nar,2023,4,1.9627
 https://openalex.org/I35440088,ETH Zurich,biochem-struct,nar,2015,6,1.96264
 https://openalex.org/I63966007,Massachusetts Institute of Technology,immuno-micro,cell-host-microbe,2022,4,1.9625
@@ -26397,6 +26398,7 @@ https://openalex.org/I919571938,The University of Texas Health Science Center at
 https://openalex.org/I79510175,Cardiff University,elite_bio,pnas,2025,8,1.94957
 https://openalex.org/I132053463,Université Libre de Bruxelles,elite_bio,pnas,2013,6,1.9494
 https://openalex.org/I155660961,University of Turku,biochem-struct,nar,2022,6,1.94934
+https://openalex.org/I25041050,Augusta University,elite_bio,pnas,2011,4,1.94921
 https://openalex.org/I58956616,Case Western Reserve University,biochem-struct,structure,2018,3,1.94853
 https://openalex.org/I157773358,Sun Yat-sen University,biochem-struct,mol-cell,2026,5,1.94851
 https://openalex.org/I96673099,Technical University of Denmark,elite_bio,pnas,2021,11,1.94848
@@ -26657,6 +26659,7 @@ https://openalex.org/I83399316,Rockefeller University,mol-cell,jcb,2025,4,1.9301
 https://openalex.org/I40347166,University of Chicago,immuno-micro,jem,2025,3,1.93006
 https://openalex.org/I887064364,University of Amsterdam,elite_bio,pnas,2021,13,1.92977
 https://openalex.org/I881766915,Nanjing University,cancer-transl,jci,2022,3,1.92965
+https://openalex.org/I180726961,Shenzhen University,biochem-struct,nar,2023,5,1.92937
 https://openalex.org/I40120149,University of Oxford,cancer-transl,jci,2015,6,1.92936
 https://openalex.org/I180670191,"University of California, San Francisco",cancer-transl,cancer-cell,2016,6,1.92932
 https://openalex.org/I392282,"University at Albany, State University of New York",biochem-struct,nar,2018,3,1.92929
@@ -27266,7 +27269,6 @@ https://openalex.org/I35440088,ETH Zurich,mol-cell,dev-cell,2012,6,1.89164
 https://openalex.org/I74801974,The University of Tokyo,biochem-struct,structure,2009,4,1.89158
 https://openalex.org/I126744593,"University of Maryland, Baltimore",biochem-struct,nar,2006,4,1.89147
 https://openalex.org/I180670191,"University of California, San Francisco",mol-cell,jcb,2024,5,1.89132
-https://openalex.org/I76130692,Zhejiang University,metabolism-physiol,nat-metab,2024,5,1.89127
 https://openalex.org/I20089843,Princeton University,comp-bio,cell-systems,2026,3,1.89091
 https://openalex.org/I205783295,Cornell University,genetics,genome-bio,2017,4,1.89087
 https://openalex.org/I62916508,Technical University of Munich,biochem-struct,nar,2019,8,1.89083
@@ -28066,7 +28068,6 @@ https://openalex.org/I114027177,University of North Carolina at Chapel Hill,gene
 https://openalex.org/I39804081,Sorbonne Université,immuno-micro,jem,2020,8,1.83878
 https://openalex.org/I19894307,Université de Montpellier,biochem-struct,mol-cell,2024,4,1.8386
 https://openalex.org/I223532165,University of Utah,neuro,neuron,2018,6,1.83848
-https://openalex.org/I180726961,Shenzhen University,biochem-struct,nar,2023,4,1.83846
 https://openalex.org/I138006243,University of Arizona,elite_bio,science,2011,6,1.83844
 https://openalex.org/I204730241,Université Paris Cité,cancer-transl,jci,2021,7,1.83841
 https://openalex.org/I1343551460,The University of Texas MD Anderson Cancer Center,immuno-micro,immunity,2012,3,1.83838
@@ -30450,6 +30451,7 @@ https://openalex.org/I881766915,Nanjing University,elite_bio,pnas,2013,4,1.71825
 https://openalex.org/I126744593,"University of Maryland, Baltimore",biochem-struct,nar,2007,3,1.71825
 https://openalex.org/I867280407,The University of Texas Southwestern Medical Center,mol-cell,embo-j,2021,2,1.71818
 https://openalex.org/I177725633,Chinese University of Hong Kong,biochem-struct,nar,2018,4,1.71806
+https://openalex.org/I17974374,Universidade de São Paulo,elite_bio,pnas,2010,7,1.71799
 https://openalex.org/I201448701,University of Washington,bioeng-biotech,nat-biotech,2009,3,1.71795
 https://openalex.org/I130769515,Pennsylvania State University,genetics,genome-res,2016,2,1.71795
 https://openalex.org/I205274468,Trinity College Dublin,elite_bio,pnas,2017,6,1.7177
@@ -30982,6 +30984,7 @@ https://openalex.org/I2746051580,Université Paris Sciences et Lettres,mol-cell,
 https://openalex.org/I201448701,University of Washington,cancer-transl,sci-transl-med,2013,6,1.68903
 https://openalex.org/I20231570,Peking University,mol-cell,dev-cell,2017,3,1.68889
 https://openalex.org/I83399316,Rockefeller University,biochem-struct,nsmb,2013,3,1.68873
+https://openalex.org/I187986737,Collège de France,elite_bio,pnas,2011,11,1.68836
 https://openalex.org/I180923762,University of Cologne,metabolism-physiol,cell-metab,2018,3,1.68831
 https://openalex.org/I74801974,The University of Tokyo,mol-cell,jcb,2005,5,1.68831
 https://openalex.org/I1343551460,The University of Texas MD Anderson Cancer Center,elite_bio,cell,2024,8,1.68813
@@ -32114,7 +32117,6 @@ https://openalex.org/I153648349,University of Leicester,elite_bio,pnas,2020,6,1.
 https://openalex.org/I133731052,University of Helsinki,elite_bio,nature,2023,11,1.63321
 https://openalex.org/I180923762,University of Cologne,elite_bio,nature,2016,9,1.63297
 https://openalex.org/I161318765,"University of California, Los Angeles",plant-bio,nat-plants,2025,3,1.63295
-https://openalex.org/I187986737,Collège de France,elite_bio,pnas,2011,10,1.63281
 https://openalex.org/I5388228,University of Rochester,cancer-transl,jci,2020,5,1.63276
 https://openalex.org/I1174212,University of Southern California,comp-bio,bioinformatics,2017,6,1.63258
 https://openalex.org/I40347166,University of Chicago,immuno-micro,nat-immunol,2005,4,1.63258
@@ -33427,6 +33429,7 @@ https://openalex.org/I181233156,University of Oregon,biochem-struct,nar,2018,2,1
 https://openalex.org/I57206974,New York University,bioeng-biotech,nat-biomed-eng,2021,2,1.57143
 https://openalex.org/I96673099,Technical University of Denmark,biochem-struct,nar,2022,9,1.57093
 https://openalex.org/I165951966,The University of Texas at San Antonio Health Science Center,cancer-transl,jci,2026,4,1.57083
+https://openalex.org/I76130692,Zhejiang University,immuno-micro,nat-microbiol,2023,4,1.57083
 https://openalex.org/I19880235,Lomonosov Moscow State University,elite_bio,pnas,2022,7,1.57081
 https://openalex.org/I118564535,University of Bern,biochem-struct,nar,2023,4,1.57077
 https://openalex.org/I91136226,University of Sheffield,elite_bio,pnas,2025,7,1.5706
@@ -36017,6 +36020,7 @@ https://openalex.org/I74801974,The University of Tokyo,immuno-micro,jem,2013,4,1
 https://openalex.org/I145608581,University of Miami,cancer-transl,jci,2011,5,1.46557
 https://openalex.org/I40347166,University of Chicago,immuno-micro,sci-immunol,2021,4,1.46546
 https://openalex.org/I899635006,Université Grenoble Alpes,biochem-struct,mol-cell,2015,3,1.46538
+https://openalex.org/I37987034,Guangzhou University,biochem-struct,nar,2024,2,1.46528
 https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,immuno-micro,jem,2021,4,1.46528
 https://openalex.org/I93860229,Politecnico di Milano,comp-bio,plos-comp-bio,2022,4,1.46528
 https://openalex.org/I277688954,Université Paris-Saclay,cancer-transl,cancer-cell,2025,3,1.46521
@@ -36412,7 +36416,6 @@ https://openalex.org/I63966007,Massachusetts Institute of Technology,genetics,ge
 https://openalex.org/I40120149,University of Oxford,genetics,genome-bio,2014,5,1.44594
 https://openalex.org/I98677209,University of Edinburgh,elite_bio,science,2020,9,1.44588
 https://openalex.org/I161318765,"University of California, Los Angeles",metabolism-physiol,nat-metab,2020,3,1.44583
-https://openalex.org/I76130692,Zhejiang University,immuno-micro,nat-microbiol,2023,4,1.44583
 https://openalex.org/I204308271,Medical College of Wisconsin,elite_bio,pnas,2021,5,1.44583
 https://openalex.org/I100532134,Lyon 1 Université,comp-bio,bioinformatics,2017,4,1.44571
 https://openalex.org/I123431417,Scripps Research Institute,biochem-struct,mol-cell,2011,4,1.4457
@@ -36588,6 +36591,7 @@ https://openalex.org/I89652312,Northwest A&F University,elite_bio,pnas,2017,3,1.
 https://openalex.org/I95013407,Universidad Pablo de Olavide,biochem-struct,nar,2024,2,1.4375
 https://openalex.org/I106959904,Florida Institute of Technology,elite_bio,pnas,2009,3,1.4375
 https://openalex.org/I204823248,Huazhong Agricultural University,biochem-struct,nar,2011,2,1.4375
+https://openalex.org/I25041050,Augusta University,mol-cell,jcb,2011,3,1.4375
 https://openalex.org/I32389192,University of Alabama at Birmingham,immuno-micro,immunity,2009,2,1.4375
 https://openalex.org/I72816309,Drexel University,biochem-struct,nar,2010,2,1.4375
 https://openalex.org/I153648349,University of Leicester,biochem-struct,nar,2009,3,1.4375
@@ -41820,7 +41824,6 @@ https://openalex.org/I39343248,Humboldt-Universität zu Berlin,immuno-micro,nat-
 https://openalex.org/I98677209,University of Edinburgh,elite_bio,science,2026,8,1.24349
 https://openalex.org/I204778367,Norwegian University of Science and Technology,elite_bio,science,2018,8,1.24313
 https://openalex.org/I79619799,University of Birmingham,biochem-struct,nar,2010,3,1.24306
-https://openalex.org/I37987034,Guangzhou University,biochem-struct,nar,2024,2,1.24306
 https://openalex.org/I86467917,James Cook University,ecology-evol,nat-ecol-evol,2017,4,1.24306
 https://openalex.org/I867280407,The University of Texas Southwestern Medical Center,neuro,nat-neurosci,2010,3,1.24298
 https://openalex.org/I123387679,Uppsala University,elite_bio,science,2023,14,1.24294
@@ -46130,6 +46133,7 @@ https://openalex.org/I53964585,Weizmann Institute of Science,immuno-micro,nat-im
 https://openalex.org/I57206974,New York University,immuno-micro,sci-immunol,2025,2,1.11538
 https://openalex.org/I123431417,Scripps Research Institute,cancer-transl,sci-transl-med,2017,9,1.11533
 https://openalex.org/I55143463,University of Turin,cancer-transl,sci-transl-med,2020,5,1.11532
+https://openalex.org/I135310074,University of Wisconsin–Madison,comp-bio,cell-systems,2023,3,1.1153
 https://openalex.org/I98677209,University of Edinburgh,elite_bio,nature,2012,11,1.11527
 https://openalex.org/I205783295,Cornell University,bioeng-biotech,nat-biotech,2012,4,1.1152
 https://openalex.org/I1118541,University of East Anglia,genetics,genome-bio,2019,3,1.11515
@@ -48070,7 +48074,6 @@ https://openalex.org/I150468666,Emory University,elite_bio,cell,2025,6,1.07134
 https://openalex.org/I5023651,McGill University,genetics,genome-res,2022,3,1.0711
 https://openalex.org/I98285908,The University of Osaka,immuno-micro,immunity,2018,4,1.07105
 https://openalex.org/I180670191,"University of California, San Francisco",bioeng-biotech,nat-biomed-eng,2022,5,1.07103
-https://openalex.org/I17974374,Universidade de São Paulo,elite_bio,pnas,2010,7,1.07093
 https://openalex.org/I151075929,Army Medical University,immuno-micro,jem,2013,2,1.07071
 https://openalex.org/I157773358,Sun Yat-sen University,immuno-micro,nat-microbiol,2023,2,1.07071
 https://openalex.org/I203951103,Keio University,cancer-transl,jci,2019,2,1.07071
@@ -50027,7 +50030,6 @@ https://openalex.org/I4387156284,Université Paris Descartes,neuro,neuron,2018,2
 https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,neuro,neuron,2016,2,1.02439
 https://openalex.org/I913481162,Wageningen University & Research,genetics,genome-bio,2015,2,1.02439
 https://openalex.org/I99464096,KU Leuven,cancer-transl,cancer-cell,2015,2,1.02439
-https://openalex.org/I135310074,University of Wisconsin–Madison,comp-bio,cell-systems,2023,2,1.02439
 https://openalex.org/I202276237,Medical University of Graz,cancer-transl,sci-transl-med,2025,3,1.02433
 https://openalex.org/I87216513,Michigan State University,elite_bio,nature,2008,3,1.02426
 https://openalex.org/I140221134,Anhui Agricultural University,elite_bio,pnas,2026,5,1.02424
@@ -57751,6 +57753,7 @@ https://openalex.org/I99065089,Tsinghua University,mol-cell,jcb,2017,1,1.0
 https://openalex.org/I99065089,Tsinghua University,neuro,nat-neurosci,2017,1,1.0
 https://openalex.org/I99065089,Tsinghua University,neuro,neuron,2016,1,1.0
 https://openalex.org/I9927081,Aalto University,bioeng-biotech,nat-biotech,2016,1,1.0
+https://openalex.org/I9927081,Aalto University,elite_bio,pnas,2009,1,1.0
 https://openalex.org/I99364266,Academy of Scientific and Innovative Research,biochem-struct,structure,2024,1,1.0
 https://openalex.org/I99364266,Academy of Scientific and Innovative Research,comp-bio,bioinformatics,2021,1,1.0
 https://openalex.org/I99364266,Academy of Scientific and Innovative Research,elite_bio,pnas,2017,1,1.0
@@ -59594,6 +59597,7 @@ https://openalex.org/I45129253,University College London,mol-cell,embo-j,2015,3,
 https://openalex.org/I135310074,University of Wisconsin–Madison,elite_bio,science,2012,4,0.98148
 https://openalex.org/I161318765,"University of California, Los Angeles",mol-cell,embo-j,2026,3,0.98136
 https://openalex.org/I59130452,University of Nebraska Medical Center,cancer-transl,jci,2025,4,0.9813
+https://openalex.org/I180726961,Shenzhen University,biochem-struct,nar,2022,6,0.98123
 https://openalex.org/I173899330,Henan University,mol-cell,dev-cell,2025,3,0.98123
 https://openalex.org/I124055696,University of Copenhagen,plant-bio,plant-cell,2015,5,0.9812
 https://openalex.org/I126307644,University of Iowa,cancer-transl,sci-transl-med,2011,2,0.9812
@@ -63314,7 +63318,6 @@ https://openalex.org/I99464096,KU Leuven,mol-cell,dev-cell,2024,2,0.89048
 https://openalex.org/I13469542,Vrije Universiteit Brussel,elite_bio,pnas,2014,3,0.89048
 https://openalex.org/I198244214,Université Clermont Auvergne,plant-bio,nat-plants,2025,3,0.89048
 https://openalex.org/I193662353,Utrecht University,immuno-micro,nat-microbiol,2022,4,0.89042
-https://openalex.org/I180726961,Shenzhen University,biochem-struct,nar,2022,5,0.89032
 https://openalex.org/I150468666,Emory University,elite_bio,nature,2006,4,0.89021
 https://openalex.org/I33213144,University of Florida,elite_bio,nature,2021,3,0.89017
 https://openalex.org/I86501945,University of Delaware,biochem-struct,nar,2020,4,0.89015
@@ -73413,6 +73416,7 @@ https://openalex.org/I161593684,Stockholm University,genetics,genome-res,2026,3,
 https://openalex.org/I223822909,Heidelberg University,mol-cell,dev-cell,2010,2,0.72143
 https://openalex.org/I141945490,University of British Columbia,biochem-struct,nsmb,2025,2,0.72143
 https://openalex.org/I162714631,George Mason University,elite_bio,pnas,2020,2,0.72143
+https://openalex.org/I25041050,Augusta University,elite_bio,pnas,2012,3,0.72143
 https://openalex.org/I3133055985,Westlake University,biochem-struct,nar,2021,4,0.72143
 https://openalex.org/I2279609970,Université de Lille,neuro,nat-neurosci,2021,2,0.72134
 https://openalex.org/I84218800,"University of California, Davis",genetics,genome-bio,2017,4,0.72133
@@ -73643,6 +73647,7 @@ https://openalex.org/I34809795,Medizinische Hochschule Hannover,elite_bio,nature
 https://openalex.org/I56590836,Monash University,elite_bio,nature,2019,11,0.7151
 https://openalex.org/I123387679,Uppsala University,elite_bio,nature,2013,6,0.71504
 https://openalex.org/I141945490,University of British Columbia,bioeng-biotech,nat-biomed-eng,2021,2,0.71491
+https://openalex.org/I919571938,The University of Texas Health Science Center at Houston,elite_bio,nature,2024,6,0.71486
 https://openalex.org/I74973139,Carnegie Mellon University,elite_bio,nature,2026,5,0.71482
 https://openalex.org/I241749,University of Cambridge,cancer-transl,sci-transl-med,2025,7,0.71476
 https://openalex.org/I126231945,Queen's University Belfast,immuno-micro,nat-microbiol,2026,2,0.71468
@@ -79966,7 +79971,6 @@ https://openalex.org/I24354313,Universidad de Buenos Aires,elite_bio,cell,2007,1
 https://openalex.org/I24354313,Universidad de Buenos Aires,immuno-micro,nat-immunol,2009,1,0.625
 https://openalex.org/I24603500,University of Massachusetts Amherst,biochem-struct,nar,2011,1,0.625
 https://openalex.org/I24603500,University of Massachusetts Amherst,mol-cell,embo-j,2005,1,0.625
-https://openalex.org/I25041050,Augusta University,mol-cell,jcb,2011,2,0.625
 https://openalex.org/I25846049,National Tsing Hua University,biochem-struct,structure,2015,1,0.625
 https://openalex.org/I26092322,Stellenbosch University,comp-bio,bioinformatics,2020,2,0.625
 https://openalex.org/I27804330,Brown University,biochem-struct,nar,2011,2,0.625
@@ -85387,7 +85391,6 @@ https://openalex.org/I201841394,Université Côte d'Azur,cancer-transl,cancer-ce
 https://openalex.org/I20231570,Peking University,genetics,genome-res,2021,2,0.55
 https://openalex.org/I22299242,Kyoto University,biochem-struct,mol-cell,2016,2,0.55
 https://openalex.org/I24571045,University of North Dakota,immuno-micro,nat-microbiol,2016,1,0.55
-https://openalex.org/I25041050,Augusta University,elite_bio,pnas,2012,2,0.55
 https://openalex.org/I28166907,Karolinska Institutet,bioeng-biotech,nat-biotech,2012,2,0.55
 https://openalex.org/I3133055985,Westlake University,plant-bio,plant-cell,2023,1,0.55
 https://openalex.org/I32389192,University of Alabama at Birmingham,cancer-transl,sci-transl-med,2023,2,0.55
@@ -90639,7 +90642,6 @@ https://openalex.org/I24943067,Fudan University,mol-cell,dev-cell,2015,1,0.5
 https://openalex.org/I25041050,Augusta University,biochem-struct,nar,2006,1,0.5
 https://openalex.org/I25041050,Augusta University,comp-bio,bioinformatics,2014,1,0.5
 https://openalex.org/I25041050,Augusta University,elite_bio,nature,2013,1,0.5
-https://openalex.org/I25041050,Augusta University,elite_bio,pnas,2011,1,0.5
 https://openalex.org/I25041050,Augusta University,elite_bio,science,2007,1,0.5
 https://openalex.org/I25041050,Augusta University,elite_bio,science,2025,1,0.5
 https://openalex.org/I25041050,Augusta University,immuno-micro,cell-host-microbe,2008,1,0.5
@@ -104749,6 +104751,7 @@ https://openalex.org/I165779595,The University of Melbourne,genetics,nat-genetic
 https://openalex.org/I5023651,McGill University,cancer-transl,jci,2012,3,0.35543
 https://openalex.org/I39343248,Humboldt-Universität zu Berlin,genetics,nat-genetics,2022,10,0.3553
 https://openalex.org/I32389192,University of Alabama at Birmingham,metabolism-physiol,cell-metab,2026,2,0.35526
+https://openalex.org/I4210136249,University of Applied Sciences Upper Austria,elite_bio,pnas,2021,3,0.35526
 https://openalex.org/I56067802,Université de Rennes,mol-cell,embo-j,2024,2,0.35526
 https://openalex.org/I74656192,University of Göttingen,neuro,nat-neurosci,2013,2,0.35526
 https://openalex.org/I194450716,Jilin University,elite_bio,pnas,2011,2,0.35526
@@ -107109,6 +107112,7 @@ https://openalex.org/I142637625,Okinawa Institute of Science and Technology Grad
 https://openalex.org/I142637625,Okinawa Institute of Science and Technology Graduate University,elite_bio,nature,2017,1,0.33333
 https://openalex.org/I142637625,Okinawa Institute of Science and Technology Graduate University,genetics,nat-genetics,2016,1,0.33333
 https://openalex.org/I142637625,Okinawa Institute of Science and Technology Graduate University,immuno-micro,nat-microbiol,2016,1,0.33333
+https://openalex.org/I142637625,Okinawa Institute of Science and Technology Graduate University,mol-cell,jcb,2008,1,0.33333
 https://openalex.org/I142740786,University of Louisville,biochem-struct,nar,2012,1,0.33333
 https://openalex.org/I142740786,University of Louisville,biochem-struct,structure,2017,1,0.33333
 https://openalex.org/I142740786,University of Louisville,comp-bio,bioinformatics,2011,1,0.33333
@@ -109951,6 +109955,7 @@ https://openalex.org/I99041443,Mississippi State University,elite_bio,science,20
 https://openalex.org/I99043593,Macquarie University,biochem-struct,nar,2013,1,0.33333
 https://openalex.org/I99065089,Tsinghua University,biochem-struct,nar,2007,1,0.33333
 https://openalex.org/I99065089,Tsinghua University,mol-cell,embo-j,2015,1,0.33333
+https://openalex.org/I9927081,Aalto University,comp-bio,plos-comp-bio,2006,1,0.33333
 https://openalex.org/I9927081,Aalto University,genetics,genome-bio,2016,1,0.33333
 https://openalex.org/I99364266,Academy of Scientific and Innovative Research,biochem-struct,structure,2021,1,0.33333
 https://openalex.org/I99364266,Academy of Scientific and Innovative Research,elite_bio,pnas,2023,1,0.33333
@@ -112845,6 +112850,7 @@ https://openalex.org/I24603500,University of Massachusetts Amherst,bioeng-biotec
 https://openalex.org/I24603500,University of Massachusetts Amherst,neuro,neuron,2019,1,0.3
 https://openalex.org/I24603500,University of Massachusetts Amherst,plant-bio,plant-cell,2021,1,0.3
 https://openalex.org/I24943067,Fudan University,bioeng-biotech,nat-biotech,2011,1,0.3
+https://openalex.org/I25041050,Augusta University,mol-cell,jcb,2013,1,0.3
 https://openalex.org/I25217355,University of Pavia,cancer-transl,jci,2006,1,0.3
 https://openalex.org/I27357992,Dalian University of Technology,comp-bio,bioinformatics,2025,1,0.3
 https://openalex.org/I2746051580,Université Paris Sciences et Lettres,elite_bio,pnas,2012,1,0.3
@@ -117890,6 +117896,7 @@ https://openalex.org/I49886154,Rush University,elite_bio,cell,2023,5,0.26202
 https://openalex.org/I198244214,Université Clermont Auvergne,elite_bio,pnas,2011,2,0.26202
 https://openalex.org/I23732399,Montana State University,elite_bio,science,2020,2,0.26202
 https://openalex.org/I4405259134,Université de Clermont I,elite_bio,pnas,2011,2,0.26202
+https://openalex.org/I919571938,The University of Texas Health Science Center at Houston,elite_bio,nature,2020,14,0.262
 https://openalex.org/I130701444,Georgia Institute of Technology,bioeng-biotech,nat-biotech,2014,4,0.26198
 https://openalex.org/I25974101,University of Würzburg,immuno-micro,nat-immunol,2026,4,0.26193
 https://openalex.org/I106785703,Institut polytechnique de Grenoble,comp-bio,plos-comp-bio,2020,2,0.2619
@@ -121293,7 +121300,6 @@ https://openalex.org/I4210134678,Consorzio Interuniversitario per le Biotecnolog
 https://openalex.org/I4210135357,Institut universitaire de cardiologie et de pneumologie de Québec,metabolism-physiol,cell-metab,2015,1,0.25
 https://openalex.org/I4210135985,Shanghai University of Medicine and Health Sciences,immuno-micro,immunity,2025,1,0.25
 https://openalex.org/I4210136249,University of Applied Sciences Upper Austria,biochem-struct,nar,2016,1,0.25
-https://openalex.org/I4210136249,University of Applied Sciences Upper Austria,elite_bio,pnas,2021,2,0.25
 https://openalex.org/I4210136522,Tokyo Women's Medical University,cancer-transl,cancer-cell,2009,1,0.25
 https://openalex.org/I4210136522,Tokyo Women's Medical University,mol-cell,dev-cell,2017,1,0.25
 https://openalex.org/I4210136522,Tokyo Women's Medical University,mol-cell,nat-cell-bio,2007,1,0.25
@@ -121354,6 +121360,7 @@ https://openalex.org/I43337087,Hebei University,biochem-struct,nar,2020,1,0.25
 https://openalex.org/I43337087,Hebei University,elite_bio,pnas,2022,2,0.25
 https://openalex.org/I43369023,"California State University, San Bernardino",mol-cell,jcb,2024,1,0.25
 https://openalex.org/I43406934,Université Laval,biochem-struct,mol-cell,2015,1,0.25
+https://openalex.org/I43406934,Université Laval,biochem-struct,nsmb,2025,1,0.25
 https://openalex.org/I43406934,Université Laval,biochem-struct,structure,2014,1,0.25
 https://openalex.org/I43406934,Université Laval,comp-bio,plos-comp-bio,2013,1,0.25
 https://openalex.org/I43406934,Université Laval,comp-bio,plos-comp-bio,2014,1,0.25
@@ -122660,6 +122667,8 @@ https://openalex.org/I99065089,Tsinghua University,comp-bio,plos-comp-bio,2012,1
 https://openalex.org/I99065089,Tsinghua University,mol-cell,nat-cell-bio,2009,1,0.25
 https://openalex.org/I9916479,Air Force Medical University,elite_bio,pnas,2019,1,0.25
 https://openalex.org/I9916479,Air Force Medical University,metabolism-physiol,cell-metab,2023,1,0.25
+https://openalex.org/I9927081,Aalto University,elite_bio,pnas,2007,1,0.25
+https://openalex.org/I9927081,Aalto University,elite_bio,pnas,2008,1,0.25
 https://openalex.org/I99364266,Academy of Scientific and Innovative Research,comp-bio,plos-comp-bio,2015,1,0.25
 https://openalex.org/I99464096,KU Leuven,comp-bio,plos-comp-bio,2009,1,0.25
 https://openalex.org/I99464096,KU Leuven,ecology-evol,nat-ecol-evol,2020,1,0.25
@@ -132554,7 +132563,6 @@ https://openalex.org/I926574661,Leipzig University,elite_bio,nature,2012,4,0.195
 https://openalex.org/I153718931,University of Ottawa,metabolism-physiol,cell-metab,2020,3,0.19541
 https://openalex.org/I76134821,Medical University of Vienna,cancer-transl,cancer-cell,2018,3,0.19537
 https://openalex.org/I159176309,Universität Hamburg,immuno-micro,immunity,2017,2,0.19534
-https://openalex.org/I919571938,The University of Texas Health Science Center at Houston,elite_bio,nature,2020,13,0.19533
 https://openalex.org/I4405260267,Institut für Prophylaxe und Epidemiologie der Kreislaufkrankheiten,elite_bio,nature,2019,1,0.1953
 https://openalex.org/I202697423,University of Zurich,cancer-transl,jci,2024,5,0.19529
 https://openalex.org/I27781120,Wenzhou Medical University,elite_bio,nature,2019,4,0.19524
@@ -135268,6 +135276,7 @@ https://openalex.org/I74656192,University of Göttingen,biochem-struct,nsmb,2023
 https://openalex.org/I74656192,University of Göttingen,mol-cell,jcb,2019,2,0.18056
 https://openalex.org/I848706,Sungkyunkwan University,bioeng-biotech,nat-biomed-eng,2025,2,0.18056
 https://openalex.org/I861853513,Sapienza University of Rome,immuno-micro,jem,2013,2,0.18056
+https://openalex.org/I90669466,École des hautes études en sciences sociales,elite_bio,pnas,2011,2,0.18056
 https://openalex.org/I166337079,Queen Mary University of London,cancer-transl,jci,2013,2,0.18056
 https://openalex.org/I2801811543,Fraternal Order of Eagles,mol-cell,embo-j,2024,1,0.18056
 https://openalex.org/I95674353,UCLouvain,biochem-struct,mol-cell,2007,2,0.18056
@@ -144537,7 +144546,6 @@ https://openalex.org/I94624287,University of Twente,elite_bio,pnas,2016,2,0.1434
 https://openalex.org/I157614274,University of Cape Town,elite_bio,nature,2023,2,0.14347
 https://openalex.org/I33849332,University of Malaya,elite_bio,nature,2023,2,0.14347
 https://openalex.org/I139660479,Central South University,immuno-micro,immunity,2020,3,0.14345
-https://openalex.org/I919571938,The University of Texas Health Science Center at Houston,elite_bio,nature,2024,5,0.14343
 https://openalex.org/I183067930,Shanghai Jiao Tong University,elite_bio,nature,2017,4,0.14342
 https://openalex.org/I62318514,University of Duisburg-Essen,elite_bio,pnas,2023,2,0.14342
 https://openalex.org/I80188885,Nippon Medical School,genetics,nat-genetics,2022,2,0.14341
@@ -147439,6 +147447,7 @@ https://openalex.org/I9916479,Air Force Medical University,elite_bio,nature,2018
 https://openalex.org/I9916479,Air Force Medical University,elite_bio,pnas,2006,1,0.14286
 https://openalex.org/I9916479,Air Force Medical University,immuno-micro,jem,2022,1,0.14286
 https://openalex.org/I9916479,Air Force Medical University,neuro,neuron,2006,1,0.14286
+https://openalex.org/I9927081,Aalto University,comp-bio,bioinformatics,2005,1,0.14286
 https://openalex.org/I99364266,Academy of Scientific and Innovative Research,elite_bio,pnas,2014,1,0.14286
 https://openalex.org/I99364266,Academy of Scientific and Innovative Research,mol-cell,jcb,2021,1,0.14286
 https://openalex.org/I99464096,KU Leuven,ecology-evol,nat-ecol-evol,2025,1,0.14286
@@ -185368,6 +185377,7 @@ https://openalex.org/I58200834,Southern Medical University,cancer-transl,sci-tra
 https://openalex.org/I58200834,Southern Medical University,genetics,genome-bio,2021,1,0.05882
 https://openalex.org/I58200834,Southern Medical University,immuno-micro,nat-microbiol,2020,1,0.05882
 https://openalex.org/I58200834,Southern Medical University,mol-cell,dev-cell,2020,1,0.05882
+https://openalex.org/I58782413,Maharaja Sriram Chandra Bhanja Deo University,elite_bio,pnas,2019,1,0.05882
 https://openalex.org/I58956616,Case Western Reserve University,bioeng-biotech,nat-biotech,2019,1,0.05882
 https://openalex.org/I58956616,Case Western Reserve University,elite_bio,cell,2009,1,0.05882
 https://openalex.org/I59130452,University of Nebraska Medical Center,elite_bio,cell,2018,1,0.05882
@@ -192905,6 +192915,7 @@ https://openalex.org/I21881038,IPB University,ecology-evol,nat-ecol-evol,2021,1,
 https://openalex.org/I21881038,IPB University,elite_bio,pnas,2011,1,0.04762
 https://openalex.org/I219193219,Purdue University West Lafayette,bioeng-biotech,nat-biomed-eng,2023,1,0.04762
 https://openalex.org/I21945476,Shanghai Normal University,bioeng-biotech,nat-biotech,2025,1,0.04762
+https://openalex.org/I221450849,University of Bío-Bío,genetics,genome-bio,2020,1,0.04762
 https://openalex.org/I22248866,AgroParisTech,genetics,genome-bio,2017,1,0.04762
 https://openalex.org/I22248866,AgroParisTech,immuno-micro,immunity,2017,1,0.04762
 https://openalex.org/I22248866,AgroParisTech,immuno-micro,nat-microbiol,2022,1,0.04762
@@ -193495,6 +193506,7 @@ https://openalex.org/I111979921,Northwestern University,bioeng-biotech,nat-biote
 https://openalex.org/I15766117,University of Graz,ecology-evol,nat-ecol-evol,2026,2,0.0469
 https://openalex.org/I592451,Indiana University,genetics,nat-genetics,2018,3,0.04689
 https://openalex.org/I8078737,Clemson University,elite_bio,pnas,2025,2,0.04689
+https://openalex.org/I102134673,Linköping University,biochem-struct,nar,2023,1,0.04688
 https://openalex.org/I111236770,University of Vermont,neuro,nat-neurosci,2012,1,0.04688
 https://openalex.org/I1314466530,Tokai University,genetics,genome-res,2008,1,0.04688
 https://openalex.org/I135310074,University of Wisconsin–Madison,immuno-micro,immunity,2021,1,0.04688
@@ -204197,6 +204209,7 @@ https://openalex.org/I176790772,Murdoch University,elite_bio,science,2025,2,0.03
 https://openalex.org/I33213144,University of Florida,genetics,nat-genetics,2017,2,0.03232
 https://openalex.org/I102149020,University of North Carolina at Charlotte,bioeng-biotech,nat-biotech,2020,2,0.03232
 https://openalex.org/I173093425,Chang Gung University,elite_bio,nature,2023,2,0.0323
+https://openalex.org/I192389796,Cal Poly Humboldt,ecology-evol,nat-ecol-evol,2024,2,0.0323
 https://openalex.org/I54108979,Norwegian University of Life Sciences,elite_bio,nature,2021,2,0.0323
 https://openalex.org/I34352273,Maastricht University,cancer-transl,sci-transl-med,2019,2,0.03229
 https://openalex.org/I100532134,Lyon 1 Université,elite_bio,cell,2021,1,0.03226
@@ -204678,7 +204691,6 @@ https://openalex.org/I100532134,Lyon 1 Université,immuno-micro,sci-immunol,2026
 https://openalex.org/I100930933,University College Dublin,bioeng-biotech,nat-biotech,2008,1,0.03125
 https://openalex.org/I101479585,South China Agricultural University,immuno-micro,cell-host-microbe,2016,1,0.03125
 https://openalex.org/I102064193,University of Siena,elite_bio,nature,2016,1,0.03125
-https://openalex.org/I102134673,Linköping University,biochem-struct,nar,2023,1,0.03125
 https://openalex.org/I102197404,Université Paris-Sud,immuno-micro,nat-microbiol,2019,1,0.03125
 https://openalex.org/I102208913,Shihezi University,cancer-transl,jci,2022,1,0.03125
 https://openalex.org/I102322142,"Rutgers, The State University of New Jersey",cancer-transl,sci-transl-med,2010,1,0.03125
@@ -206739,6 +206751,7 @@ https://openalex.org/I4210106163,Corporación Universitaria Minuto de Dios,elite
 https://openalex.org/I4210106325,Shandong Academy of Agricultural Sciences,elite_bio,pnas,2018,1,0.02941
 https://openalex.org/I4210106508,Borys Grinchenko Kyiv Metropolitan University,elite_bio,nature,2025,1,0.02941
 https://openalex.org/I4210107475,CUNY Advanced Science Research Center,elite_bio,science,2015,1,0.02941
+https://openalex.org/I4210108110,Mohamed I University,elite_bio,pnas,2017,1,0.02941
 https://openalex.org/I4210109520,TiFN,elite_bio,pnas,2018,1,0.02941
 https://openalex.org/I4210112471,Istanbul University-Cerrahpaşa,elite_bio,cell,2026,1,0.02941
 https://openalex.org/I4210116924,"Chinese University of Hong Kong, Shenzhen",biochem-struct,nar,2017,1,0.02941
@@ -207073,6 +207086,7 @@ https://openalex.org/I197347611,Korea University,cancer-transl,jci,2026,1,0.0289
 https://openalex.org/I203339264,Université de Lyon,biochem-struct,mol-cell,2019,1,0.02899
 https://openalex.org/I205747304,Institut National Polytechnique de Toulouse,elite_bio,science,2012,1,0.02899
 https://openalex.org/I25217355,University of Pavia,elite_bio,science,2014,1,0.02899
+https://openalex.org/I2802111147,University of Mbuji Mayi,elite_bio,nature,2024,1,0.02899
 https://openalex.org/I32021983,Christian-Albrechts-Universität zu Kiel,immuno-micro,nat-immunol,2025,1,0.02899
 https://openalex.org/I39422238,University of Illinois Chicago,genetics,nat-genetics,2007,1,0.02899
 https://openalex.org/I4210092658,Harvard–MIT Division of Health Sciences and Technology,mol-cell,nat-cell-bio,2021,1,0.02899
@@ -207855,7 +207869,6 @@ https://openalex.org/I191055192,Tokyo Kasei University,immuno-micro,immunity,200
 https://openalex.org/I191429286,Sam Houston State University,elite_bio,science,2022,1,0.02778
 https://openalex.org/I191879574,Inha University,bioeng-biotech,nat-biomed-eng,2022,1,0.02778
 https://openalex.org/I191996457,Dalian Medical University,mol-cell,embo-j,2018,1,0.02778
-https://openalex.org/I192389796,Cal Poly Humboldt,ecology-evol,nat-ecol-evol,2024,1,0.02778
 https://openalex.org/I192398990,Zagazig University,genetics,genome-res,2015,1,0.02778
 https://openalex.org/I192619145,University of the Witwatersrand,elite_bio,nature,2013,1,0.02778
 https://openalex.org/I192619145,University of the Witwatersrand,genetics,genome-res,2015,1,0.02778
@@ -216826,6 +216839,7 @@ https://openalex.org/I21250087,Charles University,metabolism-physiol,nat-metab,2
 https://openalex.org/I21370196,Aristotle University of Thessaloniki,ecology-evol,nat-ecol-evol,2022,1,0.01613
 https://openalex.org/I21449261,Masaryk University,genetics,nat-genetics,2015,1,0.01613
 https://openalex.org/I21491767,Aix-Marseille Université,genetics,genome-bio,2026,1,0.01613
+https://openalex.org/I21516984,Fontys University of Applied Sciences,elite_bio,pnas,2022,1,0.01613
 https://openalex.org/I22248866,AgroParisTech,comp-bio,cell-systems,2016,1,0.01613
 https://openalex.org/I22248866,AgroParisTech,genetics,nat-genetics,2025,1,0.01613
 https://openalex.org/I223822909,Heidelberg University,ecology-evol,nat-ecol-evol,2022,1,0.01613
