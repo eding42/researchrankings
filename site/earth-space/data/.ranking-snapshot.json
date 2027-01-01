@@ -19,17 +19,17 @@
     "rank": 5,
     "name": "University of Arizona"
   },
-  "https://openalex.org/I1306266525": {
+  "https://openalex.org/I241749": {
     "rank": 6,
+    "name": "University of Cambridge"
+  },
+  "https://openalex.org/I1306266525": {
+    "rank": 7,
     "name": "Goddard Space Flight Center"
   },
   "https://openalex.org/I875825670": {
-    "rank": 7,
-    "name": "National Institute for Astrophysics"
-  },
-  "https://openalex.org/I241749": {
     "rank": 8,
-    "name": "University of Cambridge"
+    "name": "National Institute for Astrophysics"
   },
   "https://openalex.org/I95457486": {
     "rank": 9,

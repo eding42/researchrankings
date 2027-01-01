@@ -1,15 +1,15 @@
 {
   "generated": "2027-01-01",
   "global": {
-    "coverage_pct": 96.72,
+    "coverage_pct": 97.27,
     "purity_pct": 53.02,
-    "resolution_pct": 2.55
+    "resolution_pct": 6.71
   },
   "venue_years": {
     "aa/2005": {
       "coverage_pct": 96.12,
       "purity_pct": 42.42,
-      "resolution_pct": 0.0
+      "resolution_pct": 11.63
     },
     "aa/2006": {
       "coverage_pct": 94.09,
@@ -29,7 +29,7 @@
     "aa/2009": {
       "coverage_pct": 98.63,
       "purity_pct": 42.18,
-      "resolution_pct": 0.0
+      "resolution_pct": 2.17
     },
     "aa/2010": {
       "coverage_pct": 98.65,
@@ -62,54 +62,54 @@
       "resolution_pct": 0.0
     },
     "aa/2016": {
-      "coverage_pct": 99.4,
+      "coverage_pct": 99.85,
       "purity_pct": 41.54,
       "resolution_pct": 0.0
     },
     "aa/2017": {
-      "coverage_pct": 99.08,
+      "coverage_pct": 99.88,
       "purity_pct": 42.98,
-      "resolution_pct": 0.0
+      "resolution_pct": 0.5
     },
     "aa/2018": {
-      "coverage_pct": 99.22,
+      "coverage_pct": 99.82,
       "purity_pct": 42.46,
       "resolution_pct": 0.0
     },
     "aa/2019": {
-      "coverage_pct": 99.03,
+      "coverage_pct": 99.82,
       "purity_pct": 43.37,
-      "resolution_pct": 0.0
+      "resolution_pct": 0.71
     },
     "aa/2020": {
-      "coverage_pct": 99.13,
+      "coverage_pct": 99.89,
       "purity_pct": 40.61,
       "resolution_pct": 0.0
     },
     "aa/2021": {
-      "coverage_pct": 99.15,
+      "coverage_pct": 99.79,
       "purity_pct": 43.38,
-      "resolution_pct": 0.0
+      "resolution_pct": 0.4
     },
     "aa/2022": {
-      "coverage_pct": 90.41,
-      "purity_pct": 41.81,
-      "resolution_pct": 0.0
+      "coverage_pct": 91.33,
+      "purity_pct": 41.85,
+      "resolution_pct": 0.23
     },
     "aa/2023": {
-      "coverage_pct": 90.85,
+      "coverage_pct": 91.96,
       "purity_pct": 40.99,
-      "resolution_pct": 0.56
+      "resolution_pct": 2.75
     },
     "aa/2024": {
-      "coverage_pct": 92.25,
+      "coverage_pct": 92.86,
       "purity_pct": 40.05,
-      "resolution_pct": 0.71
+      "resolution_pct": 2.31
     },
     "aa/2025": {
-      "coverage_pct": 83.94,
+      "coverage_pct": 84.64,
       "purity_pct": 35.11,
-      "resolution_pct": 0.2
+      "resolution_pct": 2.34
     },
     "aa/2026": {
       "coverage_pct": 90.64,
@@ -172,54 +172,54 @@
       "resolution_pct": null
     },
     "aj/2016": {
-      "coverage_pct": 96.82,
+      "coverage_pct": 98.68,
       "purity_pct": 57.15,
       "resolution_pct": 0.0
     },
     "aj/2017": {
-      "coverage_pct": 97.16,
+      "coverage_pct": 99.63,
       "purity_pct": 56.21,
-      "resolution_pct": 0.0
+      "resolution_pct": 0.56
     },
     "aj/2018": {
-      "coverage_pct": 98.24,
-      "purity_pct": 56.24,
-      "resolution_pct": 0.0
+      "coverage_pct": 99.91,
+      "purity_pct": 56.26,
+      "resolution_pct": 0.89
     },
     "aj/2019": {
-      "coverage_pct": 94.82,
+      "coverage_pct": 96.23,
       "purity_pct": 57.15,
       "resolution_pct": 0.0
     },
     "aj/2020": {
-      "coverage_pct": 95.1,
+      "coverage_pct": 96.67,
       "purity_pct": 56.13,
       "resolution_pct": 0.0
     },
     "aj/2021": {
-      "coverage_pct": 96.51,
+      "coverage_pct": 98.39,
       "purity_pct": 56.24,
-      "resolution_pct": 0.0
+      "resolution_pct": 0.69
     },
     "aj/2022": {
-      "coverage_pct": 97.4,
+      "coverage_pct": 99.94,
       "purity_pct": 57.29,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.97
     },
     "aj/2023": {
-      "coverage_pct": 98.03,
+      "coverage_pct": 99.97,
       "purity_pct": 58.43,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "aj/2024": {
-      "coverage_pct": 97.68,
+      "coverage_pct": 99.5,
       "purity_pct": 57.64,
-      "resolution_pct": 0.0
+      "resolution_pct": 3.98
     },
     "aj/2025": {
-      "coverage_pct": 96.79,
+      "coverage_pct": 99.34,
       "purity_pct": 58.24,
-      "resolution_pct": 0.0
+      "resolution_pct": 2.71
     },
     "aj/2026": {
       "coverage_pct": 99.62,
@@ -244,92 +244,92 @@
     "apj/2008": {
       "coverage_pct": 96.8,
       "purity_pct": 57.59,
-      "resolution_pct": 0.0
+      "resolution_pct": 35.19
     },
     "apj/2009": {
       "coverage_pct": 98.31,
       "purity_pct": 52.46,
-      "resolution_pct": 0.0
+      "resolution_pct": 34.85
     },
     "apj/2010": {
       "coverage_pct": 98.03,
       "purity_pct": 51.73,
-      "resolution_pct": 0.0
+      "resolution_pct": 22.64
     },
     "apj/2011": {
       "coverage_pct": 98.12,
       "purity_pct": 54.54,
-      "resolution_pct": 0.0
+      "resolution_pct": 50.0
     },
     "apj/2012": {
       "coverage_pct": 97.96,
       "purity_pct": 55.09,
-      "resolution_pct": 0.0
+      "resolution_pct": 32.73
     },
     "apj/2013": {
       "coverage_pct": 97.09,
       "purity_pct": 56.61,
-      "resolution_pct": 0.0
+      "resolution_pct": 40.74
     },
     "apj/2014": {
       "coverage_pct": 94.93,
       "purity_pct": 55.49,
-      "resolution_pct": 0.0
+      "resolution_pct": 15.69
     },
     "apj/2015": {
       "coverage_pct": 98.19,
       "purity_pct": 56.42,
-      "resolution_pct": 0.0
+      "resolution_pct": 33.8
     },
     "apj/2016": {
-      "coverage_pct": 98.73,
+      "coverage_pct": 99.6,
       "purity_pct": 57.35,
-      "resolution_pct": 0.0
+      "resolution_pct": 27.33
     },
     "apj/2017": {
-      "coverage_pct": 99.03,
+      "coverage_pct": 99.59,
       "purity_pct": 57.78,
-      "resolution_pct": 0.0
+      "resolution_pct": 26.47
     },
     "apj/2018": {
-      "coverage_pct": 98.62,
+      "coverage_pct": 99.37,
       "purity_pct": 54.74,
-      "resolution_pct": 0.0
+      "resolution_pct": 5.94
     },
     "apj/2019": {
-      "coverage_pct": 99.41,
+      "coverage_pct": 99.91,
       "purity_pct": 57.46,
-      "resolution_pct": 0.0
+      "resolution_pct": 22.86
     },
     "apj/2020": {
-      "coverage_pct": 99.07,
+      "coverage_pct": 99.75,
       "purity_pct": 55.92,
-      "resolution_pct": 0.0
+      "resolution_pct": 26.71
     },
     "apj/2021": {
-      "coverage_pct": 99.46,
-      "purity_pct": 57.84,
-      "resolution_pct": 0.0
+      "coverage_pct": 99.85,
+      "purity_pct": 57.85,
+      "resolution_pct": 30.45
     },
     "apj/2022": {
-      "coverage_pct": 99.46,
+      "coverage_pct": 99.84,
       "purity_pct": 56.19,
-      "resolution_pct": 0.0
+      "resolution_pct": 22.05
     },
     "apj/2023": {
-      "coverage_pct": 99.58,
+      "coverage_pct": 99.92,
       "purity_pct": 59.62,
-      "resolution_pct": 0.0
+      "resolution_pct": 32.35
     },
     "apj/2024": {
-      "coverage_pct": 99.04,
+      "coverage_pct": 99.47,
       "purity_pct": 59.83,
-      "resolution_pct": 0.0
+      "resolution_pct": 24.56
     },
     "apj/2025": {
-      "coverage_pct": 97.32,
+      "coverage_pct": 97.8,
       "purity_pct": 58.87,
-      "resolution_pct": 5.41
+      "resolution_pct": 33.33
     },
     "apj/2026": {
       "coverage_pct": 99.22,
@@ -364,7 +364,7 @@
     "apjl/2010": {
       "coverage_pct": 95.7,
       "purity_pct": 49.82,
-      "resolution_pct": 0.0
+      "resolution_pct": 24.32
     },
     "apjl/2011": {
       "coverage_pct": 98.41,
@@ -389,57 +389,57 @@
     "apjl/2015": {
       "coverage_pct": 98.69,
       "purity_pct": 51.81,
-      "resolution_pct": 0.0
+      "resolution_pct": 45.45
     },
     "apjl/2016": {
-      "coverage_pct": 98.71,
+      "coverage_pct": 99.54,
       "purity_pct": 54.61,
-      "resolution_pct": 0.0
+      "resolution_pct": 11.3
     },
     "apjl/2017": {
-      "coverage_pct": 80.17,
+      "coverage_pct": 80.39,
       "purity_pct": 46.25,
-      "resolution_pct": 0.0
+      "resolution_pct": 17.65
     },
     "apjl/2018": {
-      "coverage_pct": 99.38,
+      "coverage_pct": 99.85,
       "purity_pct": 52.02,
-      "resolution_pct": 0.0
+      "resolution_pct": 25.0
     },
     "apjl/2019": {
-      "coverage_pct": 87.2,
+      "coverage_pct": 87.72,
       "purity_pct": 48.06,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.61
     },
     "apjl/2020": {
-      "coverage_pct": 98.56,
+      "coverage_pct": 98.87,
       "purity_pct": 59.01,
-      "resolution_pct": 0.0
+      "resolution_pct": 12.5
     },
     "apjl/2021": {
-      "coverage_pct": 97.8,
+      "coverage_pct": 98.07,
       "purity_pct": 55.78,
-      "resolution_pct": 0.0
+      "resolution_pct": 20.97
     },
     "apjl/2022": {
-      "coverage_pct": 98.46,
+      "coverage_pct": 99.09,
       "purity_pct": 52.26,
-      "resolution_pct": 0.0
+      "resolution_pct": 20.56
     },
     "apjl/2023": {
-      "coverage_pct": 99.5,
+      "coverage_pct": 99.93,
       "purity_pct": 58.13,
-      "resolution_pct": 0.0
+      "resolution_pct": 27.1
     },
     "apjl/2024": {
-      "coverage_pct": 99.06,
+      "coverage_pct": 99.26,
       "purity_pct": 54.58,
-      "resolution_pct": 0.0
+      "resolution_pct": 28.81
     },
     "apjl/2025": {
-      "coverage_pct": 98.61,
+      "coverage_pct": 98.87,
       "purity_pct": 56.51,
-      "resolution_pct": 0.0
+      "resolution_pct": 22.94
     },
     "apjl/2026": {
       "coverage_pct": 98.35,
@@ -502,54 +502,54 @@
       "resolution_pct": 0.0
     },
     "apjs/2016": {
-      "coverage_pct": 98.46,
+      "coverage_pct": 98.88,
       "purity_pct": 49.95,
       "resolution_pct": 0.0
     },
     "apjs/2017": {
-      "coverage_pct": 97.05,
+      "coverage_pct": 98.27,
       "purity_pct": 47.09,
       "resolution_pct": 0.0
     },
     "apjs/2018": {
-      "coverage_pct": 97.33,
+      "coverage_pct": 98.13,
       "purity_pct": 51.72,
       "resolution_pct": 0.0
     },
     "apjs/2019": {
-      "coverage_pct": 98.14,
+      "coverage_pct": 99.26,
       "purity_pct": 49.17,
       "resolution_pct": 0.0
     },
     "apjs/2020": {
-      "coverage_pct": 99.01,
+      "coverage_pct": 99.34,
       "purity_pct": 47.19,
       "resolution_pct": 0.0
     },
     "apjs/2021": {
-      "coverage_pct": 93.58,
-      "purity_pct": 47.02,
-      "resolution_pct": 0.0
+      "coverage_pct": 95.15,
+      "purity_pct": 47.66,
+      "resolution_pct": 7.55
     },
     "apjs/2022": {
-      "coverage_pct": 97.08,
+      "coverage_pct": 98.23,
       "purity_pct": 52.97,
       "resolution_pct": 0.0
     },
     "apjs/2023": {
-      "coverage_pct": 99.31,
+      "coverage_pct": 99.97,
       "purity_pct": 54.99,
-      "resolution_pct": 0.0
+      "resolution_pct": 5.24
     },
     "apjs/2024": {
-      "coverage_pct": 93.91,
+      "coverage_pct": 95.78,
       "purity_pct": 56.19,
-      "resolution_pct": 0.0
+      "resolution_pct": 12.36
     },
     "apjs/2025": {
-      "coverage_pct": 97.98,
+      "coverage_pct": 99.15,
       "purity_pct": 56.11,
-      "resolution_pct": 30.0
+      "resolution_pct": 15.85
     },
     "apjs/2026": {
       "coverage_pct": 99.94,
@@ -602,54 +602,54 @@
       "resolution_pct": null
     },
     "cryosphere/2016": {
-      "coverage_pct": 98.8,
+      "coverage_pct": 99.91,
       "purity_pct": 50.88,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2017": {
-      "coverage_pct": 98.43,
+      "coverage_pct": 100.0,
       "purity_pct": 56.37,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2018": {
-      "coverage_pct": 98.94,
+      "coverage_pct": 100.0,
       "purity_pct": 52.96,
-      "resolution_pct": null
+      "resolution_pct": 7.14
     },
     "cryosphere/2019": {
-      "coverage_pct": 98.34,
+      "coverage_pct": 100.0,
       "purity_pct": 52.35,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2020": {
-      "coverage_pct": 98.84,
+      "coverage_pct": 99.88,
       "purity_pct": 45.85,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2021": {
-      "coverage_pct": 98.53,
+      "coverage_pct": 99.95,
       "purity_pct": 52.02,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2022": {
-      "coverage_pct": 98.27,
+      "coverage_pct": 100.0,
       "purity_pct": 47.1,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2023": {
-      "coverage_pct": 99.07,
+      "coverage_pct": 99.94,
       "purity_pct": 51.13,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2024": {
-      "coverage_pct": 98.24,
+      "coverage_pct": 99.95,
       "purity_pct": 54.11,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2025": {
-      "coverage_pct": 98.85,
+      "coverage_pct": 99.86,
       "purity_pct": 56.77,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "cryosphere/2026": {
       "coverage_pct": 100.0,
@@ -712,54 +712,54 @@
       "resolution_pct": null
     },
     "epsl/2016": {
-      "coverage_pct": 98.88,
+      "coverage_pct": 99.94,
       "purity_pct": 61.78,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "epsl/2017": {
-      "coverage_pct": 98.75,
+      "coverage_pct": 99.62,
       "purity_pct": 60.72,
       "resolution_pct": 0.0
     },
     "epsl/2018": {
-      "coverage_pct": 98.0,
+      "coverage_pct": 98.92,
       "purity_pct": 61.27,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "epsl/2019": {
-      "coverage_pct": 98.61,
+      "coverage_pct": 99.05,
       "purity_pct": 61.6,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "epsl/2020": {
-      "coverage_pct": 96.34,
+      "coverage_pct": 97.07,
       "purity_pct": 59.64,
       "resolution_pct": 0.0
     },
     "epsl/2021": {
-      "coverage_pct": 97.86,
+      "coverage_pct": 98.73,
       "purity_pct": 60.59,
       "resolution_pct": 0.0
     },
     "epsl/2022": {
-      "coverage_pct": 99.21,
+      "coverage_pct": 99.76,
       "purity_pct": 61.5,
-      "resolution_pct": null
-    },
-    "epsl/2023": {
-      "coverage_pct": 99.25,
-      "purity_pct": 56.89,
-      "resolution_pct": null
-    },
-    "epsl/2024": {
-      "coverage_pct": 96.97,
-      "purity_pct": 57.57,
       "resolution_pct": 0.0
     },
+    "epsl/2023": {
+      "coverage_pct": 99.92,
+      "purity_pct": 56.89,
+      "resolution_pct": 0.0
+    },
+    "epsl/2024": {
+      "coverage_pct": 98.08,
+      "purity_pct": 57.57,
+      "resolution_pct": 6.45
+    },
     "epsl/2025": {
-      "coverage_pct": 96.08,
+      "coverage_pct": 96.82,
       "purity_pct": 54.22,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "epsl/2026": {
       "coverage_pct": 96.48,
@@ -777,54 +777,54 @@
       "resolution_pct": null
     },
     "ess/2016": {
-      "coverage_pct": 94.3,
+      "coverage_pct": 95.85,
       "purity_pct": 52.85,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ess/2017": {
-      "coverage_pct": 96.77,
+      "coverage_pct": 100.0,
       "purity_pct": 51.61,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ess/2018": {
-      "coverage_pct": 96.81,
+      "coverage_pct": 100.0,
       "purity_pct": 50.61,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ess/2019": {
-      "coverage_pct": 97.57,
+      "coverage_pct": 100.0,
       "purity_pct": 46.2,
       "resolution_pct": 0.0
     },
     "ess/2020": {
-      "coverage_pct": 96.03,
+      "coverage_pct": 99.83,
       "purity_pct": 49.94,
       "resolution_pct": 0.0
     },
     "ess/2021": {
-      "coverage_pct": 97.39,
+      "coverage_pct": 99.94,
       "purity_pct": 52.92,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.96
     },
     "ess/2022": {
-      "coverage_pct": 96.66,
+      "coverage_pct": 99.88,
       "purity_pct": 56.77,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.61
     },
     "ess/2023": {
-      "coverage_pct": 97.46,
+      "coverage_pct": 99.74,
       "purity_pct": 57.11,
-      "resolution_pct": 0.0
+      "resolution_pct": 5.26
     },
     "ess/2024": {
-      "coverage_pct": 96.57,
+      "coverage_pct": 99.88,
       "purity_pct": 58.34,
-      "resolution_pct": null
+      "resolution_pct": 7.27
     },
     "ess/2025": {
-      "coverage_pct": 95.49,
+      "coverage_pct": 100.0,
       "purity_pct": 51.04,
-      "resolution_pct": 0.0
+      "resolution_pct": 3.37
     },
     "ess/2026": {
       "coverage_pct": 100.0,
@@ -887,54 +887,54 @@
       "resolution_pct": null
     },
     "geology/2016": {
-      "coverage_pct": 97.78,
+      "coverage_pct": 99.58,
       "purity_pct": 67.22,
       "resolution_pct": 0.0
     },
     "geology/2017": {
-      "coverage_pct": 94.86,
+      "coverage_pct": 96.55,
       "purity_pct": 67.38,
       "resolution_pct": 0.0
     },
     "geology/2018": {
-      "coverage_pct": 96.51,
+      "coverage_pct": 97.92,
       "purity_pct": 66.69,
       "resolution_pct": 0.0
     },
     "geology/2019": {
-      "coverage_pct": 98.39,
+      "coverage_pct": 99.7,
       "purity_pct": 67.62,
       "resolution_pct": 0.0
     },
     "geology/2020": {
-      "coverage_pct": 97.77,
+      "coverage_pct": 99.53,
       "purity_pct": 69.27,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "geology/2021": {
-      "coverage_pct": 97.68,
+      "coverage_pct": 99.62,
       "purity_pct": 68.82,
       "resolution_pct": 0.0
     },
     "geology/2022": {
-      "coverage_pct": 98.13,
+      "coverage_pct": 99.84,
       "purity_pct": 65.83,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "geology/2023": {
-      "coverage_pct": 96.76,
+      "coverage_pct": 97.87,
       "purity_pct": 70.96,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "geology/2024": {
-      "coverage_pct": 98.22,
+      "coverage_pct": 100.0,
       "purity_pct": 65.91,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "geology/2025": {
-      "coverage_pct": 98.34,
+      "coverage_pct": 99.67,
       "purity_pct": 67.83,
-      "resolution_pct": 0.0
+      "resolution_pct": 5.88
     },
     "geology/2026": {
       "coverage_pct": 100.0,
@@ -972,54 +972,54 @@
       "resolution_pct": 0.0
     },
     "geoscience-frontiers/2016": {
-      "coverage_pct": 94.95,
+      "coverage_pct": 100.0,
       "purity_pct": 59.62,
       "resolution_pct": 0.0
     },
     "geoscience-frontiers/2017": {
-      "coverage_pct": 96.56,
+      "coverage_pct": 100.0,
       "purity_pct": 65.01,
       "resolution_pct": 0.0
     },
     "geoscience-frontiers/2018": {
-      "coverage_pct": 95.85,
+      "coverage_pct": 100.0,
       "purity_pct": 61.04,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "geoscience-frontiers/2019": {
-      "coverage_pct": 97.15,
+      "coverage_pct": 99.59,
       "purity_pct": 62.74,
       "resolution_pct": 0.0
     },
     "geoscience-frontiers/2020": {
-      "coverage_pct": 96.49,
+      "coverage_pct": 100.0,
       "purity_pct": 62.7,
       "resolution_pct": 0.0
     },
     "geoscience-frontiers/2021": {
-      "coverage_pct": 97.23,
+      "coverage_pct": 100.0,
       "purity_pct": 64.52,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "geoscience-frontiers/2022": {
-      "coverage_pct": 98.85,
+      "coverage_pct": 100.0,
       "purity_pct": 66.71,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "geoscience-frontiers/2023": {
-      "coverage_pct": 92.55,
+      "coverage_pct": 94.92,
       "purity_pct": 67.38,
       "resolution_pct": 0.0
     },
     "geoscience-frontiers/2024": {
-      "coverage_pct": 96.64,
+      "coverage_pct": 99.42,
       "purity_pct": 58.98,
       "resolution_pct": 0.0
     },
     "geoscience-frontiers/2025": {
-      "coverage_pct": 96.44,
+      "coverage_pct": 99.53,
       "purity_pct": 65.48,
-      "resolution_pct": null
+      "resolution_pct": 3.03
     },
     "geoscience-frontiers/2026": {
       "coverage_pct": 99.93,
@@ -1082,54 +1082,54 @@
       "resolution_pct": null
     },
     "gsa-bulletin/2016": {
-      "coverage_pct": 96.0,
+      "coverage_pct": 98.48,
       "purity_pct": 70.86,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "gsa-bulletin/2017": {
-      "coverage_pct": 96.01,
+      "coverage_pct": 97.55,
       "purity_pct": 72.7,
       "resolution_pct": 0.0
     },
     "gsa-bulletin/2018": {
-      "coverage_pct": 97.95,
+      "coverage_pct": 100.0,
       "purity_pct": 66.47,
-      "resolution_pct": null
-    },
-    "gsa-bulletin/2019": {
-      "coverage_pct": 96.81,
-      "purity_pct": 65.96,
-      "resolution_pct": null
-    },
-    "gsa-bulletin/2020": {
-      "coverage_pct": 97.41,
-      "purity_pct": 56.79,
-      "resolution_pct": null
-    },
-    "gsa-bulletin/2021": {
-      "coverage_pct": 96.84,
-      "purity_pct": 59.73,
       "resolution_pct": 0.0
     },
+    "gsa-bulletin/2019": {
+      "coverage_pct": 98.94,
+      "purity_pct": 65.96,
+      "resolution_pct": 0.0
+    },
+    "gsa-bulletin/2020": {
+      "coverage_pct": 98.55,
+      "purity_pct": 56.79,
+      "resolution_pct": 0.0
+    },
+    "gsa-bulletin/2021": {
+      "coverage_pct": 99.23,
+      "purity_pct": 59.73,
+      "resolution_pct": 3.85
+    },
     "gsa-bulletin/2022": {
-      "coverage_pct": 96.73,
+      "coverage_pct": 99.92,
       "purity_pct": 65.53,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "gsa-bulletin/2023": {
-      "coverage_pct": 97.31,
+      "coverage_pct": 100.0,
       "purity_pct": 64.98,
       "resolution_pct": 0.0
     },
     "gsa-bulletin/2024": {
-      "coverage_pct": 97.22,
+      "coverage_pct": 100.0,
       "purity_pct": 68.12,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "gsa-bulletin/2025": {
-      "coverage_pct": 96.81,
+      "coverage_pct": 100.0,
       "purity_pct": 71.26,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "gsa-bulletin/2026": {
       "coverage_pct": 100.0,
@@ -1192,52 +1192,52 @@
       "resolution_pct": 0.0
     },
     "icarus/2016": {
-      "coverage_pct": 97.87,
+      "coverage_pct": 99.18,
       "purity_pct": 54.56,
       "resolution_pct": 0.0
     },
     "icarus/2017": {
-      "coverage_pct": 95.98,
-      "purity_pct": 52.01,
-      "resolution_pct": 0.0
+      "coverage_pct": 98.52,
+      "purity_pct": 52.05,
+      "resolution_pct": 2.63
     },
     "icarus/2018": {
-      "coverage_pct": 97.18,
-      "purity_pct": 52.96,
-      "resolution_pct": null
+      "coverage_pct": 99.03,
+      "purity_pct": 53.2,
+      "resolution_pct": 6.25
     },
     "icarus/2019": {
-      "coverage_pct": 96.8,
+      "coverage_pct": 98.12,
       "purity_pct": 51.56,
       "resolution_pct": 0.0
     },
     "icarus/2020": {
-      "coverage_pct": 93.23,
+      "coverage_pct": 95.73,
       "purity_pct": 49.82,
       "resolution_pct": 0.0
     },
     "icarus/2021": {
-      "coverage_pct": 96.4,
+      "coverage_pct": 98.44,
       "purity_pct": 53.17,
       "resolution_pct": 0.0
     },
     "icarus/2022": {
-      "coverage_pct": 97.72,
+      "coverage_pct": 99.9,
       "purity_pct": 56.87,
       "resolution_pct": 0.0
     },
     "icarus/2023": {
-      "coverage_pct": 95.06,
+      "coverage_pct": 96.37,
       "purity_pct": 54.55,
-      "resolution_pct": 0.0
+      "resolution_pct": 2.78
     },
     "icarus/2024": {
-      "coverage_pct": 95.86,
+      "coverage_pct": 98.44,
       "purity_pct": 51.96,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.75
     },
     "icarus/2025": {
-      "coverage_pct": 94.3,
+      "coverage_pct": 95.38,
       "purity_pct": 52.82,
       "resolution_pct": 0.0
     },
@@ -1302,54 +1302,54 @@
       "resolution_pct": null
     },
     "jglac/2016": {
-      "coverage_pct": 98.08,
+      "coverage_pct": 99.83,
       "purity_pct": 59.76,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2017": {
-      "coverage_pct": 97.52,
+      "coverage_pct": 100.0,
       "purity_pct": 61.14,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2018": {
-      "coverage_pct": 99.05,
+      "coverage_pct": 99.76,
       "purity_pct": 53.19,
       "resolution_pct": 0.0
     },
     "jglac/2019": {
-      "coverage_pct": 96.8,
+      "coverage_pct": 97.44,
       "purity_pct": 59.06,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2020": {
-      "coverage_pct": 95.93,
+      "coverage_pct": 97.62,
       "purity_pct": 60.44,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2021": {
-      "coverage_pct": 95.97,
+      "coverage_pct": 98.66,
       "purity_pct": 60.45,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2022": {
-      "coverage_pct": 96.12,
+      "coverage_pct": 97.83,
       "purity_pct": 62.27,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2023": {
-      "coverage_pct": 98.42,
+      "coverage_pct": 99.3,
       "purity_pct": 67.96,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2024": {
-      "coverage_pct": 96.31,
+      "coverage_pct": 96.93,
       "purity_pct": 68.65,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2025": {
-      "coverage_pct": 96.54,
+      "coverage_pct": 98.97,
       "purity_pct": 65.0,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jglac/2026": {
       "coverage_pct": 99.37,
@@ -1412,54 +1412,54 @@
       "resolution_pct": 0.0
     },
     "jgr-atmospheres/2016": {
-      "coverage_pct": 97.02,
+      "coverage_pct": 98.13,
       "purity_pct": 48.19,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-atmospheres/2017": {
-      "coverage_pct": 54.94,
+      "coverage_pct": 55.47,
       "purity_pct": 28.93,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-atmospheres/2018": {
-      "coverage_pct": 95.06,
+      "coverage_pct": 96.02,
       "purity_pct": 45.85,
       "resolution_pct": 0.0
     },
     "jgr-atmospheres/2019": {
-      "coverage_pct": 96.34,
+      "coverage_pct": 97.13,
       "purity_pct": 51.52,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-atmospheres/2020": {
-      "coverage_pct": 88.72,
+      "coverage_pct": 90.23,
       "purity_pct": 48.45,
       "resolution_pct": 0.0
     },
     "jgr-atmospheres/2021": {
-      "coverage_pct": 97.22,
+      "coverage_pct": 98.91,
       "purity_pct": 53.08,
-      "resolution_pct": 0.0
+      "resolution_pct": 6.74
     },
     "jgr-atmospheres/2022": {
-      "coverage_pct": 98.04,
+      "coverage_pct": 99.94,
       "purity_pct": 51.85,
-      "resolution_pct": 0.0
+      "resolution_pct": 13.83
     },
     "jgr-atmospheres/2023": {
-      "coverage_pct": 98.04,
+      "coverage_pct": 100.0,
       "purity_pct": 54.78,
-      "resolution_pct": 0.0
+      "resolution_pct": 5.21
     },
     "jgr-atmospheres/2024": {
-      "coverage_pct": 97.73,
+      "coverage_pct": 99.93,
       "purity_pct": 56.88,
-      "resolution_pct": 0.0
+      "resolution_pct": 8.15
     },
     "jgr-atmospheres/2025": {
-      "coverage_pct": 96.9,
+      "coverage_pct": 99.54,
       "purity_pct": 56.7,
-      "resolution_pct": 12.9
+      "resolution_pct": 6.44
     },
     "jgr-atmospheres/2026": {
       "coverage_pct": 99.96,
@@ -1522,54 +1522,54 @@
       "resolution_pct": null
     },
     "jgr-oceans/2016": {
-      "coverage_pct": 98.56,
+      "coverage_pct": 99.92,
       "purity_pct": 52.86,
-      "resolution_pct": 71.43
+      "resolution_pct": 23.08
     },
     "jgr-oceans/2017": {
-      "coverage_pct": 98.64,
+      "coverage_pct": 100.0,
       "purity_pct": 50.26,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-oceans/2018": {
-      "coverage_pct": 99.34,
+      "coverage_pct": 99.96,
       "purity_pct": 46.51,
-      "resolution_pct": null
+      "resolution_pct": 6.25
     },
     "jgr-oceans/2019": {
-      "coverage_pct": 99.37,
+      "coverage_pct": 99.96,
       "purity_pct": 49.21,
       "resolution_pct": 0.0
     },
     "jgr-oceans/2020": {
-      "coverage_pct": 98.97,
+      "coverage_pct": 99.97,
       "purity_pct": 54.6,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-oceans/2021": {
-      "coverage_pct": 98.26,
+      "coverage_pct": 99.81,
       "purity_pct": 50.79,
-      "resolution_pct": null
+      "resolution_pct": 9.76
     },
     "jgr-oceans/2022": {
-      "coverage_pct": 99.5,
+      "coverage_pct": 100.0,
       "purity_pct": 50.89,
-      "resolution_pct": null
+      "resolution_pct": 8.33
     },
     "jgr-oceans/2023": {
-      "coverage_pct": 99.72,
+      "coverage_pct": 100.0,
       "purity_pct": 50.55,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-oceans/2024": {
-      "coverage_pct": 99.22,
+      "coverage_pct": 100.0,
       "purity_pct": 56.33,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-oceans/2025": {
-      "coverage_pct": 98.97,
+      "coverage_pct": 100.0,
       "purity_pct": 53.2,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-oceans/2026": {
       "coverage_pct": 99.72,
@@ -1632,54 +1632,54 @@
       "resolution_pct": null
     },
     "jgr-planets/2016": {
-      "coverage_pct": 99.34,
+      "coverage_pct": 99.61,
       "purity_pct": 52.76,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-planets/2017": {
-      "coverage_pct": 99.01,
+      "coverage_pct": 99.67,
       "purity_pct": 53.3,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-planets/2018": {
-      "coverage_pct": 99.1,
+      "coverage_pct": 99.59,
       "purity_pct": 50.45,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-planets/2019": {
-      "coverage_pct": 99.15,
+      "coverage_pct": 99.81,
       "purity_pct": 57.71,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-planets/2020": {
-      "coverage_pct": 99.12,
+      "coverage_pct": 99.95,
       "purity_pct": 53.9,
-      "resolution_pct": null
+      "resolution_pct": 5.56
     },
     "jgr-planets/2021": {
-      "coverage_pct": 99.56,
+      "coverage_pct": 99.94,
       "purity_pct": 56.94,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-planets/2022": {
-      "coverage_pct": 99.19,
+      "coverage_pct": 99.77,
       "purity_pct": 50.31,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-planets/2023": {
-      "coverage_pct": 98.36,
+      "coverage_pct": 99.87,
       "purity_pct": 51.75,
       "resolution_pct": 0.0
     },
     "jgr-planets/2024": {
-      "coverage_pct": 98.61,
+      "coverage_pct": 99.95,
       "purity_pct": 57.11,
-      "resolution_pct": 0.0
+      "resolution_pct": 3.7
     },
     "jgr-planets/2025": {
-      "coverage_pct": 98.98,
+      "coverage_pct": 99.89,
       "purity_pct": 55.79,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-planets/2026": {
       "coverage_pct": 99.94,
@@ -1742,54 +1742,54 @@
       "resolution_pct": 0.0
     },
     "jgr-solid-earth/2016": {
-      "coverage_pct": 98.29,
+      "coverage_pct": 100.0,
       "purity_pct": 56.59,
-      "resolution_pct": null
+      "resolution_pct": 2.7
     },
     "jgr-solid-earth/2017": {
-      "coverage_pct": 99.16,
+      "coverage_pct": 100.0,
       "purity_pct": 57.73,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-solid-earth/2018": {
-      "coverage_pct": 99.14,
+      "coverage_pct": 100.0,
       "purity_pct": 58.0,
       "resolution_pct": 0.0
     },
     "jgr-solid-earth/2019": {
-      "coverage_pct": 98.73,
+      "coverage_pct": 99.94,
       "purity_pct": 59.66,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-solid-earth/2020": {
-      "coverage_pct": 99.01,
+      "coverage_pct": 99.91,
       "purity_pct": 56.53,
       "resolution_pct": 0.0
     },
     "jgr-solid-earth/2021": {
-      "coverage_pct": 98.99,
+      "coverage_pct": 99.73,
       "purity_pct": 60.61,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-solid-earth/2022": {
-      "coverage_pct": 98.79,
+      "coverage_pct": 99.84,
       "purity_pct": 58.2,
       "resolution_pct": 0.0
     },
     "jgr-solid-earth/2023": {
-      "coverage_pct": 98.93,
+      "coverage_pct": 99.96,
       "purity_pct": 55.19,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-solid-earth/2024": {
-      "coverage_pct": 98.96,
+      "coverage_pct": 100.0,
       "purity_pct": 55.2,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-solid-earth/2025": {
-      "coverage_pct": 98.25,
+      "coverage_pct": 99.71,
       "purity_pct": 58.34,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "jgr-solid-earth/2026": {
       "coverage_pct": 100.0,
@@ -1852,54 +1852,54 @@
       "resolution_pct": null
     },
     "maps/2016": {
-      "coverage_pct": 96.18,
+      "coverage_pct": 98.82,
       "purity_pct": 55.66,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "maps/2017": {
-      "coverage_pct": 95.68,
+      "coverage_pct": 97.84,
       "purity_pct": 60.0,
       "resolution_pct": 0.0
     },
     "maps/2018": {
-      "coverage_pct": 95.99,
+      "coverage_pct": 98.62,
       "purity_pct": 55.19,
       "resolution_pct": 0.0
     },
     "maps/2019": {
-      "coverage_pct": 93.79,
+      "coverage_pct": 98.13,
       "purity_pct": 56.85,
       "resolution_pct": 0.0
     },
     "maps/2020": {
-      "coverage_pct": 98.54,
+      "coverage_pct": 99.88,
       "purity_pct": 59.0,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "maps/2021": {
-      "coverage_pct": 94.1,
+      "coverage_pct": 98.38,
       "purity_pct": 53.99,
       "resolution_pct": 0.0
     },
     "maps/2022": {
-      "coverage_pct": 96.31,
+      "coverage_pct": 98.55,
       "purity_pct": 57.44,
       "resolution_pct": 0.0
     },
     "maps/2023": {
-      "coverage_pct": 96.73,
+      "coverage_pct": 98.72,
       "purity_pct": 61.29,
       "resolution_pct": 0.0
     },
     "maps/2024": {
-      "coverage_pct": 99.16,
+      "coverage_pct": 99.95,
       "purity_pct": 59.36,
       "resolution_pct": 0.0
     },
     "maps/2025": {
-      "coverage_pct": 97.82,
+      "coverage_pct": 99.16,
       "purity_pct": 61.38,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "maps/2026": {
       "coverage_pct": 99.84,
@@ -1909,42 +1909,42 @@
     "mnras/2005": {
       "coverage_pct": 92.92,
       "purity_pct": 60.54,
-      "resolution_pct": 3.08
+      "resolution_pct": 53.85
     },
     "mnras/2006": {
       "coverage_pct": 93.93,
       "purity_pct": 61.31,
-      "resolution_pct": 0.0
+      "resolution_pct": 43.55
     },
     "mnras/2007": {
       "coverage_pct": 93.83,
       "purity_pct": 60.18,
-      "resolution_pct": 0.0
+      "resolution_pct": 19.74
     },
     "mnras/2008": {
       "coverage_pct": 94.9,
       "purity_pct": 60.74,
-      "resolution_pct": 0.0
+      "resolution_pct": 19.18
     },
     "mnras/2009": {
       "coverage_pct": 93.85,
       "purity_pct": 59.6,
-      "resolution_pct": 0.0
+      "resolution_pct": 17.95
     },
     "mnras/2010": {
       "coverage_pct": 93.83,
       "purity_pct": 56.25,
-      "resolution_pct": 0.0
+      "resolution_pct": 12.5
     },
     "mnras/2011": {
       "coverage_pct": 94.31,
       "purity_pct": 57.47,
-      "resolution_pct": 0.0
+      "resolution_pct": 18.84
     },
     "mnras/2012": {
       "coverage_pct": 95.15,
       "purity_pct": 55.93,
-      "resolution_pct": 0.0
+      "resolution_pct": 43.24
     },
     "mnras/2013": {
       "coverage_pct": 98.46,
@@ -1962,54 +1962,54 @@
       "resolution_pct": 0.0
     },
     "mnras/2016": {
-      "coverage_pct": 97.93,
+      "coverage_pct": 99.19,
       "purity_pct": 57.35,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.75
     },
     "mnras/2017": {
-      "coverage_pct": 98.79,
+      "coverage_pct": 99.74,
       "purity_pct": 55.43,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.56
     },
     "mnras/2018": {
-      "coverage_pct": 99.25,
+      "coverage_pct": 99.87,
       "purity_pct": 55.65,
-      "resolution_pct": 0.0
+      "resolution_pct": 3.59
     },
     "mnras/2019": {
-      "coverage_pct": 99.12,
+      "coverage_pct": 99.89,
       "purity_pct": 57.05,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.78
     },
     "mnras/2020": {
-      "coverage_pct": 98.94,
+      "coverage_pct": 99.92,
       "purity_pct": 56.67,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.33
     },
     "mnras/2021": {
-      "coverage_pct": 98.89,
+      "coverage_pct": 99.88,
       "purity_pct": 58.11,
-      "resolution_pct": 0.0
+      "resolution_pct": 2.54
     },
     "mnras/2022": {
-      "coverage_pct": 98.95,
+      "coverage_pct": 99.88,
       "purity_pct": 57.86,
-      "resolution_pct": 0.0
+      "resolution_pct": 3.77
     },
     "mnras/2023": {
-      "coverage_pct": 98.62,
+      "coverage_pct": 99.69,
       "purity_pct": 56.46,
-      "resolution_pct": 0.0
+      "resolution_pct": 2.98
     },
     "mnras/2024": {
-      "coverage_pct": 98.88,
-      "purity_pct": 57.86,
-      "resolution_pct": 0.0
+      "coverage_pct": 99.51,
+      "purity_pct": 57.87,
+      "resolution_pct": 3.65
     },
     "mnras/2025": {
-      "coverage_pct": 98.36,
+      "coverage_pct": 99.11,
       "purity_pct": 59.14,
-      "resolution_pct": 0.0
+      "resolution_pct": 11.39
     },
     "mnras/2026": {
       "coverage_pct": 99.95,
@@ -2017,47 +2017,47 @@
       "resolution_pct": 18.37
     },
     "nat-astro/2017": {
-      "coverage_pct": 88.12,
+      "coverage_pct": 88.93,
       "purity_pct": 44.97,
       "resolution_pct": 0.0
     },
     "nat-astro/2018": {
-      "coverage_pct": 96.81,
+      "coverage_pct": 97.87,
       "purity_pct": 50.32,
-      "resolution_pct": 0.0
+      "resolution_pct": 1.49
     },
     "nat-astro/2019": {
-      "coverage_pct": 98.91,
+      "coverage_pct": 99.24,
       "purity_pct": 47.43,
       "resolution_pct": 0.0
     },
     "nat-astro/2020": {
-      "coverage_pct": 98.25,
+      "coverage_pct": 98.66,
       "purity_pct": 48.61,
       "resolution_pct": 0.0
     },
     "nat-astro/2021": {
-      "coverage_pct": 97.97,
+      "coverage_pct": 98.5,
       "purity_pct": 48.32,
       "resolution_pct": 0.0
     },
     "nat-astro/2022": {
-      "coverage_pct": 98.05,
+      "coverage_pct": 98.86,
       "purity_pct": 50.72,
       "resolution_pct": 0.0
     },
     "nat-astro/2023": {
-      "coverage_pct": 98.44,
+      "coverage_pct": 99.25,
       "purity_pct": 51.0,
       "resolution_pct": 0.0
     },
     "nat-astro/2024": {
-      "coverage_pct": 98.76,
+      "coverage_pct": 99.45,
       "purity_pct": 48.66,
       "resolution_pct": 0.0
     },
     "nat-astro/2025": {
-      "coverage_pct": 98.44,
+      "coverage_pct": 99.63,
       "purity_pct": 48.47,
       "resolution_pct": 0.0
     },
@@ -2107,52 +2107,52 @@
       "resolution_pct": 0.0
     },
     "nat-geo/2016": {
-      "coverage_pct": 93.21,
+      "coverage_pct": 94.37,
       "purity_pct": 57.12,
       "resolution_pct": 0.0
     },
     "nat-geo/2017": {
-      "coverage_pct": 97.04,
+      "coverage_pct": 97.72,
       "purity_pct": 59.31,
       "resolution_pct": 0.0
     },
     "nat-geo/2018": {
-      "coverage_pct": 99.03,
+      "coverage_pct": 99.51,
       "purity_pct": 63.55,
-      "resolution_pct": null
+      "resolution_pct": 12.5
     },
     "nat-geo/2019": {
-      "coverage_pct": 99.26,
+      "coverage_pct": 99.81,
       "purity_pct": 56.2,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "nat-geo/2020": {
-      "coverage_pct": 99.07,
+      "coverage_pct": 99.86,
       "purity_pct": 55.71,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "nat-geo/2021": {
-      "coverage_pct": 98.54,
+      "coverage_pct": 100.0,
       "purity_pct": 60.06,
       "resolution_pct": 0.0
     },
     "nat-geo/2022": {
-      "coverage_pct": 99.17,
+      "coverage_pct": 99.7,
       "purity_pct": 62.97,
-      "resolution_pct": 0.0
+      "resolution_pct": 10.0
     },
     "nat-geo/2023": {
-      "coverage_pct": 98.64,
+      "coverage_pct": 99.4,
       "purity_pct": 60.33,
       "resolution_pct": 0.0
     },
     "nat-geo/2024": {
-      "coverage_pct": 98.88,
+      "coverage_pct": 99.94,
       "purity_pct": 59.92,
       "resolution_pct": 0.0
     },
     "nat-geo/2025": {
-      "coverage_pct": 98.28,
+      "coverage_pct": 99.06,
       "purity_pct": 60.8,
       "resolution_pct": 0.0
     },
@@ -2217,54 +2217,54 @@
       "resolution_pct": 0.0
     },
     "precambrian-res/2016": {
-      "coverage_pct": 95.55,
+      "coverage_pct": 100.0,
       "purity_pct": 63.35,
       "resolution_pct": 0.0
     },
     "precambrian-res/2017": {
-      "coverage_pct": 96.48,
+      "coverage_pct": 99.9,
       "purity_pct": 59.89,
       "resolution_pct": 0.0
     },
     "precambrian-res/2018": {
-      "coverage_pct": 97.7,
+      "coverage_pct": 100.0,
       "purity_pct": 60.95,
       "resolution_pct": 0.0
     },
     "precambrian-res/2019": {
-      "coverage_pct": 96.97,
+      "coverage_pct": 99.94,
       "purity_pct": 57.64,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "precambrian-res/2020": {
-      "coverage_pct": 96.93,
+      "coverage_pct": 99.06,
       "purity_pct": 58.05,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "precambrian-res/2021": {
-      "coverage_pct": 96.1,
+      "coverage_pct": 98.86,
       "purity_pct": 62.57,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "precambrian-res/2022": {
-      "coverage_pct": 97.02,
+      "coverage_pct": 99.44,
       "purity_pct": 60.59,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "precambrian-res/2023": {
-      "coverage_pct": 96.22,
+      "coverage_pct": 100.0,
       "purity_pct": 57.91,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "precambrian-res/2024": {
-      "coverage_pct": 97.01,
+      "coverage_pct": 99.71,
       "purity_pct": 59.27,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "precambrian-res/2025": {
-      "coverage_pct": 94.41,
+      "coverage_pct": 97.32,
       "purity_pct": 65.38,
-      "resolution_pct": null
+      "resolution_pct": 2.7
     },
     "precambrian-res/2026": {
       "coverage_pct": 99.61,
@@ -2272,34 +2272,34 @@
       "resolution_pct": 0.0
     },
     "psj/2020": {
-      "coverage_pct": 97.17,
+      "coverage_pct": 100.0,
       "purity_pct": 62.63,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "psj/2021": {
-      "coverage_pct": 95.17,
+      "coverage_pct": 97.37,
       "purity_pct": 55.15,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "psj/2022": {
-      "coverage_pct": 96.62,
+      "coverage_pct": 99.25,
       "purity_pct": 54.58,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "psj/2023": {
-      "coverage_pct": 95.44,
+      "coverage_pct": 99.95,
       "purity_pct": 59.04,
       "resolution_pct": 0.0
     },
     "psj/2024": {
-      "coverage_pct": 94.8,
+      "coverage_pct": 97.1,
       "purity_pct": 55.16,
       "resolution_pct": 0.0
     },
     "psj/2025": {
-      "coverage_pct": 95.12,
+      "coverage_pct": 99.76,
       "purity_pct": 57.73,
-      "resolution_pct": 0.0
+      "resolution_pct": 0.83
     },
     "psj/2026": {
       "coverage_pct": 99.91,
@@ -2362,54 +2362,54 @@
       "resolution_pct": 0.0
     },
     "qsr/2016": {
-      "coverage_pct": 98.26,
+      "coverage_pct": 99.78,
       "purity_pct": 61.16,
-      "resolution_pct": null
-    },
-    "qsr/2017": {
-      "coverage_pct": 97.78,
-      "purity_pct": 60.4,
-      "resolution_pct": null
-    },
-    "qsr/2018": {
-      "coverage_pct": 97.79,
-      "purity_pct": 60.2,
-      "resolution_pct": null
-    },
-    "qsr/2019": {
-      "coverage_pct": 97.68,
-      "purity_pct": 61.25,
       "resolution_pct": 0.0
     },
+    "qsr/2017": {
+      "coverage_pct": 99.91,
+      "purity_pct": 60.4,
+      "resolution_pct": 2.08
+    },
+    "qsr/2018": {
+      "coverage_pct": 99.54,
+      "purity_pct": 60.2,
+      "resolution_pct": 0.0
+    },
+    "qsr/2019": {
+      "coverage_pct": 99.45,
+      "purity_pct": 61.25,
+      "resolution_pct": 3.85
+    },
     "qsr/2020": {
-      "coverage_pct": 96.52,
+      "coverage_pct": 98.23,
       "purity_pct": 58.78,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "qsr/2021": {
-      "coverage_pct": 96.79,
+      "coverage_pct": 98.72,
       "purity_pct": 62.92,
       "resolution_pct": 0.0
     },
     "qsr/2022": {
-      "coverage_pct": 97.79,
+      "coverage_pct": 99.73,
       "purity_pct": 59.9,
       "resolution_pct": 0.0
     },
     "qsr/2023": {
-      "coverage_pct": 97.56,
+      "coverage_pct": 99.76,
       "purity_pct": 60.02,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "qsr/2024": {
-      "coverage_pct": 96.71,
+      "coverage_pct": 99.67,
       "purity_pct": 61.34,
       "resolution_pct": 0.0
     },
     "qsr/2025": {
-      "coverage_pct": 94.73,
-      "purity_pct": 59.89,
-      "resolution_pct": 0.0
+      "coverage_pct": 98.96,
+      "purity_pct": 60.16,
+      "resolution_pct": 0.74
     },
     "qsr/2026": {
       "coverage_pct": 94.99,
@@ -2472,14 +2472,14 @@
       "resolution_pct": null
     },
     "science-astro/2016": {
-      "coverage_pct": 60.57,
+      "coverage_pct": 63.44,
       "purity_pct": 30.47,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "science-astro/2017": {
-      "coverage_pct": 82.45,
+      "coverage_pct": 82.61,
       "purity_pct": 49.44,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "science-astro/2018": {
       "coverage_pct": 74.55,
@@ -2487,7 +2487,7 @@
       "resolution_pct": 0.0
     },
     "science-astro/2019": {
-      "coverage_pct": 87.01,
+      "coverage_pct": 87.52,
       "purity_pct": 44.79,
       "resolution_pct": 0.0
     },
@@ -2497,19 +2497,19 @@
       "resolution_pct": null
     },
     "science-astro/2021": {
-      "coverage_pct": 93.49,
+      "coverage_pct": 93.84,
       "purity_pct": 46.4,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "science-astro/2022": {
-      "coverage_pct": 70.66,
+      "coverage_pct": 70.9,
       "purity_pct": 24.21,
       "resolution_pct": 0.0
     },
     "science-astro/2023": {
-      "coverage_pct": 96.11,
+      "coverage_pct": 96.62,
       "purity_pct": 47.64,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "science-astro/2024": {
       "coverage_pct": 97.09,
@@ -2557,54 +2557,54 @@
       "resolution_pct": null
     },
     "solid-earth/2016": {
-      "coverage_pct": 97.99,
+      "coverage_pct": 99.4,
       "purity_pct": 68.88,
       "resolution_pct": 0.0
     },
     "solid-earth/2017": {
-      "coverage_pct": 97.78,
+      "coverage_pct": 99.68,
       "purity_pct": 70.25,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "solid-earth/2018": {
-      "coverage_pct": 97.74,
+      "coverage_pct": 99.5,
       "purity_pct": 62.06,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "solid-earth/2019": {
-      "coverage_pct": 94.98,
+      "coverage_pct": 98.92,
       "purity_pct": 60.04,
       "resolution_pct": 0.0
     },
     "solid-earth/2020": {
-      "coverage_pct": 99.01,
+      "coverage_pct": 99.83,
       "purity_pct": 58.09,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "solid-earth/2021": {
-      "coverage_pct": 97.18,
+      "coverage_pct": 100.0,
       "purity_pct": 54.16,
       "resolution_pct": 0.0
     },
     "solid-earth/2022": {
-      "coverage_pct": 95.35,
+      "coverage_pct": 100.0,
       "purity_pct": 60.84,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "solid-earth/2023": {
-      "coverage_pct": 95.7,
+      "coverage_pct": 99.67,
       "purity_pct": 55.96,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "solid-earth/2024": {
-      "coverage_pct": 98.23,
+      "coverage_pct": 100.0,
       "purity_pct": 59.09,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "solid-earth/2025": {
-      "coverage_pct": 93.13,
+      "coverage_pct": 99.29,
       "purity_pct": 54.74,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "solid-earth/2026": {
       "coverage_pct": 99.77,
@@ -2667,52 +2667,52 @@
       "resolution_pct": null
     },
     "ssr/2016": {
-      "coverage_pct": 98.86,
+      "coverage_pct": 99.69,
       "purity_pct": 43.51,
-      "resolution_pct": 0.0
+      "resolution_pct": 10.0
     },
     "ssr/2017": {
-      "coverage_pct": 97.39,
+      "coverage_pct": 99.79,
       "purity_pct": 49.11,
-      "resolution_pct": 0.0
+      "resolution_pct": 11.11
     },
     "ssr/2018": {
-      "coverage_pct": 93.05,
+      "coverage_pct": 95.22,
       "purity_pct": 40.16,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ssr/2019": {
-      "coverage_pct": 98.87,
+      "coverage_pct": 99.37,
       "purity_pct": 49.5,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ssr/2020": {
-      "coverage_pct": 95.9,
+      "coverage_pct": 97.74,
       "purity_pct": 49.4,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ssr/2021": {
-      "coverage_pct": 95.86,
+      "coverage_pct": 98.14,
       "purity_pct": 37.62,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ssr/2022": {
-      "coverage_pct": 96.83,
+      "coverage_pct": 99.82,
       "purity_pct": 47.49,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ssr/2023": {
-      "coverage_pct": 98.7,
+      "coverage_pct": 99.86,
       "purity_pct": 46.01,
       "resolution_pct": 0.0
     },
     "ssr/2024": {
-      "coverage_pct": 96.49,
+      "coverage_pct": 99.84,
       "purity_pct": 48.62,
-      "resolution_pct": null
+      "resolution_pct": 0.0
     },
     "ssr/2025": {
-      "coverage_pct": 95.69,
+      "coverage_pct": 98.65,
       "purity_pct": 47.8,
       "resolution_pct": 0.0
     },
