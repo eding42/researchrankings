@@ -4749,13 +4749,13 @@
           "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
           "pass": true,
           "pdf_slots": 11219,
-          "pdf_slots_resolved": 10893,
-          "rate": 0.9709,
-          "resolved_via_affiliation_map": 9656,
-          "slots_resolved_or_classified_noncredit": 10893,
+          "pdf_slots_resolved": 10923,
+          "rate": 0.9736,
+          "resolved_via_affiliation_map": 9686,
+          "slots_resolved_or_classified_noncredit": 10923,
           "slots_with_affiliation": 11219,
-          "slots_with_education_institution": 8131,
-          "slots_with_institution": 9656,
+          "slots_with_education_institution": 8162,
+          "slots_with_institution": 9686,
           "threshold": 0.95
         },
         "membership": {
@@ -4884,7 +4884,7 @@
       ],
       "membership_source": "https://proceedings.neurips.cc/paper_files/paper/2021",
       "path": ".tmp/neurips-2021-db/cache/neurips/2021/works.jsonl",
-      "sha256": "b56cd932a909149f000aa4c2530ea334f49d4d508deef51c3992c46cf7ff8181",
+      "sha256": "827219dd6c72372ab5045be16992213ccb20278e31b35537464f3c13a9c0985c",
       "stages": {
         "build": {
           "counts": {
@@ -4995,7 +4995,7 @@
       "venue": "neurips",
       "works": 2508,
       "year": 2021,
-      "note": "The 174 Datasets and Benchmarks papers were harvested on 2027-01-01 from PDF evidence only and appended to the 2,334 Conference papers, whose rows did not change. Gates ran on the whole edition before the 15 reviewed publisher corrections (authorship-corrections-northwestern-2026-11-26.jsonl); the installed cache and sha256 include them."
+      "note": "The 174 Datasets and Benchmarks papers were harvested on 2027-01-01 from PDF evidence only and appended to the 2,334 Conference papers, whose rows this harvest did not change. Gates ran on the whole edition before the reviewed publisher corrections (data/refresh/authorship-corrections-*.jsonl); the installed cache and sha256 include them."
     },
     {
       "gates": {

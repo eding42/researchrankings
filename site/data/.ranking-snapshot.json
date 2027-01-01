@@ -139,13 +139,13 @@
     "rank": 35,
     "name": "Purdue University West Lafayette"
   },
-  "https://openalex.org/I139264467": {
-    "rank": 36,
-    "name": "Seoul National University"
-  },
   "https://openalex.org/I66946132": {
-    "rank": 37,
+    "rank": 36,
     "name": "University of Maryland, College Park"
+  },
+  "https://openalex.org/I139264467": {
+    "rank": 37,
+    "name": "Seoul National University"
   },
   "https://openalex.org/I76569877": {
     "rank": 38,

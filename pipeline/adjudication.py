@@ -542,13 +542,17 @@ def trap_result(trap, row):
 def cmd_check(args):
     _, rows, _ = read_map()
     by_raw = {r["raw_affiliation"]: r for r in rows}
+    by_raw_lf = {r["raw_affiliation"].replace("\r\n", "\n"): r for r in rows}
     index = load_index() if Path(INDEX_JSON).exists() else {}
     failures = 0
 
     traps = load_traps()
     print(f"== traps ({TRAPS_CSV}): {len(traps)}")
     for trap in traps:
-        message = trap_result(trap, by_raw.get(trap["raw_affiliation"]))
+        row = by_raw.get(trap["raw_affiliation"])
+        if row is None:
+            row = by_raw_lf.get(trap["raw_affiliation"].replace("\r\n", "\n"))
+        message = trap_result(trap, row)
         if message:
             failures += 1
             print(f"  FAIL {trap['raw_affiliation'][:55]!r}: {message}  -- {trap['why']}")
