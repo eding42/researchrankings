@@ -119,7 +119,7 @@ def fetch(key, url, refresh=False):
             return meta
     meta = {'key': key, 'url': url, 'fetched_at': dt.datetime.now(dt.timezone.utc).isoformat()}
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'ECERankings faculty research pilot (public academic research)'})
+        req = urllib.request.Request(url, headers={'User-Agent': 'ResearchRankings faculty research pilot (public academic research)'})
         with urllib.request.urlopen(req, timeout=30) as response:
             body = response.read()
             meta.update(final_url=response.url, status=response.status, sha256=sha(body), bytes=len(body))

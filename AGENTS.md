@@ -1,4 +1,4 @@
-# ECERankings.org — Agent Guide
+# ResearchRankings — Agent Guide
 
 Static, OpenAlex/Crossref-based research rankings with a Python data pipeline.
 

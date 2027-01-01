@@ -1,4 +1,4 @@
-# ECERankings localization plan
+# ResearchRankings localization plan
 
 ## Rollout
 

@@ -112,7 +112,7 @@ def fetch(item):
     doi = item['doi'].removeprefix('https://doi.org/').removeprefix('http://doi.org/')
     url = 'https://api.crossref.org/works/' + urllib.parse.quote(doi, safe='/') + '?' + urllib.parse.urlencode({'mailto': MAILTO})
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'ECERankings affiliation audit (https://ecerankings.org)'})
+        req = urllib.request.Request(url, headers={'User-Agent': 'ResearchRankings affiliation audit (https://ecerankings.org)'})
         with urllib.request.urlopen(req, timeout=35) as response:
             reference = json.load(response)['message']
         return dict(item, publisher_source=url, publisher=publisher_evidence(item, reference))

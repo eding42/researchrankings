@@ -42,7 +42,7 @@ class TestFields(unittest.TestCase):
         # By ID
         ece = get_field("ece")
         self.assertEqual(ece.id, "ece")
-        self.assertEqual(ece.short_name, "ECERankings")
+        self.assertEqual(ece.short_name, "ResearchRankings")
 
         bio = get_field("biology")
         self.assertEqual(bio.id, "biology")

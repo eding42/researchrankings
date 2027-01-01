@@ -1,4 +1,4 @@
-"""Multi-layer data quality verifier for ECERankings pipeline.
+"""Multi-layer data quality verifier for ResearchRankings pipeline.
 
 Run after harvest, normalization, or aggregation to catch pipeline bugs,
 data corruption, and affiliation mismatches before they reach the rankings.

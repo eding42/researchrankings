@@ -7,7 +7,7 @@ import { cellState, renderCoverage, shortName } from '../../site/core/coverage.j
 const registry = { areas: { eda: { name: 'EDA', default_on: true, venues: [
   { key: 'conf', kind: 'conference', display: 'Example Conference (EXC)',
     years: { 2006: { source: 'crossref' }, 2007: { source: 'none', note: 'Not held' }, 2008: { source: 'none' } } },
-  { key: 'jrnl', kind: 'journal', display: 'Example Journal' },
+  { key: 'jrnl', kind: 'journal', display: 'Example Journal', status: 'candidate' },
   { key: 'section', kind: 'journal', display: 'Example Section',
     years: { 2005: { source: 'none', note: 'Launched in 2006' }, 2006: { source: 'none', counted_in: 'jrnl' } } },
 ] } } };
@@ -24,7 +24,9 @@ test('coverage comes from published credit, not from the venue list', () => {
   assert.equal(cellState(conf, 2007).label, '2007: Not held');
   const html = renderCoverage(summary);
   assert.match(html, />EXC<\/th>/);
-  assert.match(html, />Journals<\/th>.*>Example Journal<\/th>/);
+  assert.match(html, />Journals<\/th>.*>Example Journal <span class="muted">Provisional<\/span><\/th>/);
+  assert.equal(summary.areas[0].venues[1].status, 'candidate');
+  assert.equal(summary.areas[0].venues[0].status, undefined);
   assert.equal(html.match(/class="cov-key /g).length, 3 * (2010 - 2005 + 1));
 });
 

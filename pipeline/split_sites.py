@@ -20,7 +20,7 @@ ORIGINS = {
     'biology': 'https://biologyrankings.eding.dev/',
     'earth-space': 'https://earthspacerankings.eding.dev/',
 }
-NAMES = {'ece': 'ECERankings', 'biology': 'BiologyRankings', 'earth-space': 'EarthSpaceRankings'}
+NAMES = {'ece': 'ResearchRankings', 'biology': 'BiologyRankings', 'earth-space': 'EarthSpaceRankings'}
 SISTERS = ('biology', 'earth-space')
 LINK = re.compile(r'(?<![\w-])(href|src)="([^"]*)"')
 PAGE_URL = re.compile(r'(<meta property="og:url" content=")([^"]*)(")')

@@ -1,4 +1,4 @@
-// ECERankings — entry point.
+// ResearchRankings — entry point.
 // Boots the shared rankings engine with ECE-specific parameters.
 
 import { initRankingsApp } from './core/engine.js';

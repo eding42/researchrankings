@@ -20,7 +20,9 @@ export function renderCoverage({ first, last, areas }) {
   const row = (venue) => {
     const label = venue.kind === 'conference' ? shortName(venue.name) : venue.name;
     const title = label === venue.name ? '' : ` title="${esc(venue.name)}"`;
-    return `<tr><th scope="row"${title}>${esc(label)}</th>` + years.map((y) => {
+    const provisional = venue.status === 'candidate'
+      ? ` <span class="muted">${th('Provisional')}</span>` : '';
+    return `<tr><th scope="row"${title}>${esc(label)}${provisional}</th>` + years.map((y) => {
       const state = cellState(venue, y);
       return `<td><i class="cov-key ${state.cls}" title="${esc(state.label)}"></i><span class="visually-hidden">${esc(state.label)}</span></td>`;
     }).join('') + '</tr>';
@@ -45,6 +47,8 @@ async function init() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     out.innerHTML = renderCoverage(await res.json());
     document.getElementById('legend-absent').hidden = !out.querySelector('.cov-absent');
+    const provisional = document.getElementById('legend-provisional');
+    if (provisional) provisional.hidden = !out.querySelector('.cov th .muted');
   } catch {
     out.innerHTML = `<p class="error">${th('Could not load the venue list.')}</p>`;
   }

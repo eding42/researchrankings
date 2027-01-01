@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 START = '<!-- BEGIN DATASET STATS -->'
 END = '<!-- END DATASET STATS -->'
 SITES = {
-    'ece': ('[ECERankings](https://ecerankings.eding.dev/)', 'ECE journals & conferences'),
+    'ece': ('[ResearchRankings](https://ecerankings.eding.dev/)', 'ECE journals & conferences'),
     'biology': ('[BiologyRankings](https://biologyrankings.eding.dev/)',
                 'Biosciences & biomedical journals'),
     'earth-space': ('[EarthSpaceRankings](https://earthspacerankings.eding.dev/)',
