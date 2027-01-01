@@ -2,8 +2,8 @@
   "schema_version": 1,
   "field": "earth-space",
   "description": "Institutions ranked by peer-reviewed research papers in Astronomy & Astrophysics, Planetary Science, Geosciences, and Cryosphere & Climate Dynamics.",
-  "generated_at": "2027-01-01T04:07:16.024096+00:00",
-  "source_revision": "eda6f8d6188b68ea795453214b0768dbcc8444e5",
+  "generated_at": "2027-01-01T12:44:47.542111+00:00",
+  "source_revision": "ccd202175d7b195adccfbd2b18049082818ceee8",
   "source_tree_dirty": true,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
@@ -18,159 +18,159 @@
     "pipeline/author_table.py": "06bf169891fd5b729375cb635eaa9d1db7fb804c996cbc6c84bbcb79b03ec9fd",
     "pipeline/split.py": "6ac755d1e23a28ccefff01904b6456914b86ba1d1c96c29c334235654294b8b2",
     "pipeline/build_release.py": "0354b69373120f61d1285e0d1ed83a5f599f5479f37e059e1ff4b811fe93eaa1",
-    "pipeline/verify.py": "b693304edd338151e6c5f8941d9c4e3afa548861a94cd26705d868df684b4888",
+    "pipeline/verify.py": "2b28cd0946757c8bd849cbc2351d5f858fa00cd281f023fb209c78a37da93107",
     "pipeline/promote_release.py": "c720e2bc2d1c4c580aeff1b5791054ae6aff45513905224e0f2b924d501d0f91",
     "pipeline/cache_store.py": "cd09d0a5d02fe39dde9086f78f3491ff7768813c5768df1c5d5449e1324afdd3"
   },
   "aggregation": {
     "executor": "processes",
     "workers": 16,
-    "cache_hits": 27,
-    "cache_misses": 0,
+    "cache_hits": 0,
+    "cache_misses": 27,
     "venues": [
       {
         "venue": "aa",
-        "fingerprint": "cfe612521f3245b21e66a3f59482c1bb5dfa1779b6bf6c90e875317e55dc4fb0",
-        "cache_hit": true
+        "fingerprint": "ad68c114bba642f9d21922fba263629fccbda70b3a52fd16809924b1362d8c9f",
+        "cache_hit": false
       },
       {
         "venue": "aj",
-        "fingerprint": "37fcc478792b3a1bdc3c9103b8f633b998e2ed85c951ab066a53191f5dab73d2",
-        "cache_hit": true
+        "fingerprint": "743eab4aaed4eb258930ed28dc91587ae43eaaf8c6b55fa644209082572a37da",
+        "cache_hit": false
       },
       {
         "venue": "apj",
-        "fingerprint": "66f337ae3c293926b5c30c1bb48df1462655d8825858594e0ecb4cb2a70ae90f",
-        "cache_hit": true
+        "fingerprint": "301489c81e7c693e10a19e0d07563050c85944119afaafebbaa98d6243b13df1",
+        "cache_hit": false
       },
       {
         "venue": "apjl",
-        "fingerprint": "b18f7a6ab90eb276d5b5bb6f0a5aa36a34bac26bbc8b3298249a12a8bb550420",
-        "cache_hit": true
+        "fingerprint": "8f35d22c175806217dcdcde5e221110b1773f90b884c7924405d4b586c0f66c5",
+        "cache_hit": false
       },
       {
         "venue": "apjs",
-        "fingerprint": "a6fb428d0f511f20ec374517d9ab22bccd2aa39cd1ec54d249de9bac6540608e",
-        "cache_hit": true
+        "fingerprint": "4ad7ab8efb562e6e27194d74153a3d29cbadc16f1a07999362d3c2674bfcb164",
+        "cache_hit": false
       },
       {
         "venue": "cryosphere",
-        "fingerprint": "6af39c21caba75a084256d046c6e5c96790427fb5833845e631d56cf7bb39bfc",
-        "cache_hit": true
+        "fingerprint": "6e47c11212c17fdb305f950b36ae5a35f69ffe520f74571e5679f5da553d35ec",
+        "cache_hit": false
       },
       {
         "venue": "epsl",
-        "fingerprint": "06fe8ef081e2ae476aa332687a56d98da94ad61d196621e4d30eae026f93e074",
-        "cache_hit": true
+        "fingerprint": "9526453c819008129496560a023ee33bf0947a29bf2458f498244877a45f102f",
+        "cache_hit": false
       },
       {
         "venue": "ess",
-        "fingerprint": "4ff88a890d577217d1f778ee28f5504cad82cf673a4866418131adbe5ee2d9c9",
-        "cache_hit": true
+        "fingerprint": "6b558288ccaaaaac710350034bf968a2ca2406064bf61e9a56844bf5f6bb43e0",
+        "cache_hit": false
       },
       {
         "venue": "geology",
-        "fingerprint": "52295f7cc822afb8b5b50dcdd9456ddec6f5876319b7fd48005cf645afb5b6dd",
-        "cache_hit": true
+        "fingerprint": "c38d351519f93ba0cca9874c8d7a72eb8a804f5e45436d804e5ef960711c07ac",
+        "cache_hit": false
       },
       {
         "venue": "geoscience-frontiers",
-        "fingerprint": "7f12a9e81b9acbf5124158ae3aabfc64a27cc433e3e9ab7d69f492e5c6e2109e",
-        "cache_hit": true
+        "fingerprint": "932fd8fe1e8b73ddff5ac4a3dfe4b994971caabc4d2a9c2f7981ee8236682591",
+        "cache_hit": false
       },
       {
         "venue": "gsa-bulletin",
-        "fingerprint": "43279894680a299358604e22122297bf31afb7672587ef7e9c8551527b23acd4",
-        "cache_hit": true
+        "fingerprint": "cde61b4307d3c760687cb41c469a0b1174ee4bc0580a0d2a713d9f1a513994fe",
+        "cache_hit": false
       },
       {
         "venue": "icarus",
-        "fingerprint": "6609bf8507185373500166302e971547328ae25121c2cedac23ed44124bccba6",
-        "cache_hit": true
+        "fingerprint": "2fc3965f6088ddc02636a1066778c116c5aff7bdceb443087908270a9080e7c9",
+        "cache_hit": false
       },
       {
         "venue": "jglac",
-        "fingerprint": "13855a50f7ff045586e561282f2168c8b8bfd6011c54e6085df0adeea46be340",
-        "cache_hit": true
+        "fingerprint": "216d04fa581c2a99c7bb9b6cf8b7aa285bbc30f9811f8bb3744c699dd199e80d",
+        "cache_hit": false
       },
       {
         "venue": "jgr-atmospheres",
-        "fingerprint": "dac10b725dc53f4da163c374fe420dc84e140e7988f6d9356b09ccfca6df8732",
-        "cache_hit": true
+        "fingerprint": "bbad056b4517e6c886cc4cf7c08f937107eec9433c8e41bf94aa9069e7c9b001",
+        "cache_hit": false
       },
       {
         "venue": "jgr-oceans",
-        "fingerprint": "0f6b7cd9dc53d4ccac29b9b8e7ce6573d6b5437ff58cfa56af5806bfbf3aa499",
-        "cache_hit": true
+        "fingerprint": "dd409a1936b2c6c133d3290d38eb6ba7cd64963937cf8e7b2120b79b99ebfe9d",
+        "cache_hit": false
       },
       {
         "venue": "jgr-planets",
-        "fingerprint": "0a84e3e0e7c08aa74b5c9e075b23317e6615fe4e9f6e0d3d2bccab45b7d7bc7b",
-        "cache_hit": true
+        "fingerprint": "7897f4bc85e6934b69fab4a82a2a5fb68cfef388e0f8d9d75183bad2885f45ac",
+        "cache_hit": false
       },
       {
         "venue": "jgr-solid-earth",
-        "fingerprint": "3ef9539eaad9a8fbc9c4d0146f4b7b6ae5ca6391b849aae0092dd1ad3658324b",
-        "cache_hit": true
+        "fingerprint": "0842027eb64951b185654e227a5a8ef767f66b61a2206c4c630bbad4381e6f06",
+        "cache_hit": false
       },
       {
         "venue": "maps",
-        "fingerprint": "c37f96855dabe313e4fd9752d1e79e37620bb3cb1eb9053a09972a6d7640c128",
-        "cache_hit": true
+        "fingerprint": "9aa85edae0474c4ea2752f7c484f1753c5750164f5712ff42f78eb3fccf42c8f",
+        "cache_hit": false
       },
       {
         "venue": "mnras",
-        "fingerprint": "a17c316748424e003ab1df86231712e5ca940a0545fec17af01ad74cd7d5c962",
-        "cache_hit": true
+        "fingerprint": "0269a56686f5ec42033fc91fbc9bb9d9e035eb299a2db99b97bfe54daf26f729",
+        "cache_hit": false
       },
       {
         "venue": "nat-astro",
-        "fingerprint": "20aad32829dd01d6e1111dc2f72e6cd85aeb1e8a9e1084867b7c45f47f3917c0",
-        "cache_hit": true
+        "fingerprint": "2bdf459f5d1acf53db6fd6082a08ea175364ffc0090271b23ab47c852658205b",
+        "cache_hit": false
       },
       {
         "venue": "nat-geo",
-        "fingerprint": "0e722c200166e308bf84f7118ea5ad2e1f05742e4e22def69b019a31be8d5d85",
-        "cache_hit": true
+        "fingerprint": "cd1fa22317c77ce34a0d6c1b1da23c623be96e99e7540298a83ac43dc71f1aa7",
+        "cache_hit": false
       },
       {
         "venue": "precambrian-res",
-        "fingerprint": "b26d78cbc0bb20588a783ed1a3195e48aac339a5a16049d24f90808424e08d3e",
-        "cache_hit": true
+        "fingerprint": "f7a96d76ad14faea8dfe9e341a3892ff777896202c30dddc83932553a7322da2",
+        "cache_hit": false
       },
       {
         "venue": "psj",
-        "fingerprint": "091e2ac287cb5dfa2686a607dc8735297a4451617578b0f8e312a268e632aa5f",
-        "cache_hit": true
+        "fingerprint": "ae5b5f94e6fb9da8c5aaf02c329704ae98bd5253b07bb1a29a00f531cde63cef",
+        "cache_hit": false
       },
       {
         "venue": "qsr",
-        "fingerprint": "b58dea11c7d11a7e8f0642b300667cbd58b3527957a363ae3b19c8e01a5c12a4",
-        "cache_hit": true
+        "fingerprint": "e2b0a2632148f4d134298694d3031e72c6cbe9c25f516624407d6287cb8eeb65",
+        "cache_hit": false
       },
       {
         "venue": "science-astro",
-        "fingerprint": "5ae578c8e8cccc610d2ab73db5e13daea665d4dee1a5e2cbf95725407a550794",
-        "cache_hit": true
+        "fingerprint": "6a236c25d9936808d1be8063fface875fdba14fffb8cf752c4aa861194ff8cda",
+        "cache_hit": false
       },
       {
         "venue": "solid-earth",
-        "fingerprint": "47dc305de336c4dea09ca2237df0a744d77fa5df630a472c09d65f8bef989049",
-        "cache_hit": true
+        "fingerprint": "276b5c8c8f4bc4d239a9ff607f4a1d23d7533e4b39aef66d821f61c41a564d5c",
+        "cache_hit": false
       },
       {
         "venue": "ssr",
-        "fingerprint": "48b91bceabf70075db36f2e6bd3909b9210ab980059b574178a55a7374fc3382",
-        "cache_hit": true
+        "fingerprint": "8bab6a3fec6db6c89e49999b446a4097c6ad70691944c9de16ab78a07a08e6dc",
+        "cache_hit": false
       }
     ],
     "runtime": {
-      "version": "3.12.16 (main, Dec 15 2026, 20:41:48) [Clang 23.1.3 ]",
+      "version": "3.14.9 | packaged by Anaconda, Inc. | (main, Oct 23 2026, 01:11:11) [GCC 14.3.0]",
       "gil_disabled": false
     },
-    "fingerprint": "b045dc15e2840e951431577db8db545ca676a680a3df5566eaeb9e274d5bb2cc",
+    "fingerprint": "47fa1416dcbcc8fc4fbdacc6b948eb564a398723c0f2c006318860de7c5fd8b4",
     "table_cache_hit": false,
-    "aggregation_seconds": 16.951173319946975,
+    "aggregation_seconds": 13.078841023962013,
     "metrics": {
       "works": 318762,
       "authorships": 2725397,
@@ -188,7 +188,7 @@
   "methodology": "Equal 1/N author credit, split between the unique credited institutions (education, facility, government, nonprofit) each author lists; geometric mean of 1+area counts minus 1.",
   "input_hashes": {
     "registry": "c8197502ca967e2ed1f17714044cdb2c7352fc44cf77920db99d61f54fd76bc8",
-    "affiliation_map": "013a1e7ce3b32e40c9c8d2578f184cf2fa8c9bf1e53302cf137ab2ddf26b218a",
+    "affiliation_map": "3d7d086ac480b66ee457464dc388033162297cac56fc159a55106d4314dca3b3",
     "institution_aliases": "0af04d0b782c479ddb6f6fe8ede7034ec077945c987ada72062069c1e5072421",
     "excluded_works": "ebf47e7d15b1105bbb0087f1f304fb55ce7b4a6d59ebf2e49304efbdc38f3234",
     "institution_metadata_overrides": "c5c8f89738490e009000621fc0071e0e2f5d95d868ae83435b86862351847aaa",
@@ -4361,14 +4361,14 @@
       {
         "venue": "icml",
         "year": "2017",
-        "bytes": 695679,
-        "sha256": "8adaccd4b0aceb21427006cbbba3651c03403f5dd8d146dd7daa4a112eb0651c"
+        "bytes": 735418,
+        "sha256": "5a133e2b700c9c7df8b879a6d0705aad12ae31362bc02b362dcf0592d2eaeda8"
       },
       {
         "venue": "icml",
         "year": "2018",
-        "bytes": 1034019,
-        "sha256": "1bffe0f24c6223b0427afca556dd117957f598b8f8f4a6c1217833b14aea59a2"
+        "bytes": 1091019,
+        "sha256": "194e88eb0314fa1cd153fdd2f9b421dde82af1ebfbf57855536a6a81eb05a21b"
       },
       {
         "venue": "icml",
@@ -4385,8 +4385,8 @@
       {
         "venue": "icml",
         "year": "2021",
-        "bytes": 2007428,
-        "sha256": "6d40fbf0575bb87022ada75e0b111b479d38d07abd05f1ee3f300a4e3c1a5f96"
+        "bytes": 2117620,
+        "sha256": "5ae5862675605832fb0aa7447f1e14b1299b142a573e6863b817d286eab62537"
       },
       {
         "venue": "icml",
@@ -4397,14 +4397,14 @@
       {
         "venue": "icml",
         "year": "2023",
-        "bytes": 2767585,
-        "sha256": "01db55fa93cfe1d99a54a854ef67219d4f9fff95b67f07321debfc0652b1670b"
+        "bytes": 2916334,
+        "sha256": "364047e6576cd094bf86f2a1e7695ddaa6a583c1a8b036656a597ae97b8f69a5"
       },
       {
         "venue": "icml",
         "year": "2024",
-        "bytes": 4950280,
-        "sha256": "391cf52e1a84de2d2f580f72df83ac64f23201e16b03d38626459bb6c53df41b"
+        "bytes": 5209305,
+        "sha256": "f00951436771fb4be26b24018b359e8f87bb6d9c4a407afb551c239f64660f0d"
       },
       {
         "venue": "icml",
