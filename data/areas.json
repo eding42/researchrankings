@@ -4204,52 +4204,62 @@
             "2016": {
               "source": "crossref",
               "doi_prefix": "10.1145/2973750",
-              "count": 31
+              "count": 31,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2017": {
               "source": "crossref",
               "doi_prefix": "10.1145/3117811",
-              "count": 35
+              "count": 35,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2018": {
               "source": "crossref",
               "doi_prefix": "10.1145/3241539",
-              "count": 42
+              "count": 42,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2019": {
               "source": "crossref",
               "doi_prefix": "10.1145/3300061",
-              "count": 55
+              "count": 55,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2020": {
               "source": "crossref",
               "doi_prefix": "10.1145/3372224",
-              "count": 62
+              "count": 62,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2021": {
               "source": "crossref",
               "doi_prefix": "10.1145/3447993",
-              "count": 60
+              "count": 60,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2022": {
               "source": "crossref",
               "doi_prefix": "10.1145/3495243",
-              "count": 56
+              "count": 56,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2023": {
               "source": "crossref",
               "doi_prefix": "10.1145/3570361",
-              "count": 92
+              "count": 92,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2024": {
               "source": "crossref",
               "doi_prefix": "10.1145/3636534",
-              "count": 103
+              "count": 103,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2025": {
               "source": "crossref",
               "doi_prefix": "10.1145/3680207",
-              "count": 76
+              "count": 76,
+              "paper_list": "data/paper-lists/mobicom.json"
             },
             "2026": {
               "source": "crossref",
@@ -6152,52 +6162,62 @@
             "2016": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-319",
-              "count": 228
+              "count": 228,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2017": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-319",
-              "count": 255
+              "count": 255,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2018": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-030",
-              "count": 372
+              "count": 372,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2019": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-030",
-              "count": 538
+              "count": 538,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2020": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-030",
-              "count": 542
+              "count": 542,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2021": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-030",
-              "count": 531
+              "count": 531,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2022": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-031",
-              "count": 573
+              "count": 573,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2023": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-031",
-              "count": 730
+              "count": 730,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2024": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-031",
-              "count": 856
+              "count": 856,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2025": {
               "source": "crossref",
               "doi_prefix": "10.1007/978-3-032",
-              "count": 1027
+              "count": 1027,
+              "paper_list": "data/paper-lists/miccai.json"
             },
             "2026": {
               "source": "crossref",
@@ -6666,52 +6686,62 @@
             "2016": {
               "source": "crossref",
               "doi_prefix": "10.1109/memsys.2016",
-              "count": 328
+              "count": 328,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2017": {
               "source": "crossref",
               "doi_prefix": "10.1109/memsys.2017",
-              "count": 351
+              "count": 351,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2018": {
               "source": "crossref",
               "doi_prefix": "10.1109/memsys.2018",
-              "count": 339
+              "count": 339,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2019": {
               "source": "crossref",
               "doi_prefix": "10.1109/memsys.2019",
-              "count": 285
+              "count": 285,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2020": {
               "source": "crossref",
               "doi_prefix": "10.1109/mems46641.2020",
-              "count": 340
+              "count": 340,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2021": {
               "source": "crossref",
               "doi_prefix": "10.1109/mems51782.2021",
-              "count": 267
+              "count": 267,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2022": {
               "source": "crossref",
               "doi_prefix": "10.1109/mems51670.2022",
-              "count": 268
+              "count": 268,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2023": {
               "source": "crossref",
               "doi_prefix": "10.1109/mems49605.2023",
-              "count": 312
+              "count": 312,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2024": {
               "source": "crossref",
               "doi_prefix": "10.1109/mems58180.2024",
-              "count": 306
+              "count": 306,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2025": {
               "source": "crossref",
               "doi_prefix": "10.1109/mems61431.2025",
-              "count": 311
+              "count": 311,
+              "paper_list": "data/paper-lists/ieeemems.json"
             },
             "2026": {
               "source": "crossref",
@@ -6773,7 +6803,8 @@
             "2017": {
               "source": "crossref",
               "count": 550,
-              "doi_prefix": "10.1109/transducers.2017"
+              "doi_prefix": "10.1109/transducers.2017",
+              "paper_list": "data/paper-lists/transducers.json"
             },
             "2018": {
               "source": "none",
@@ -6782,7 +6813,8 @@
             "2019": {
               "source": "crossref",
               "count": 643,
-              "doi_prefix": "10.1109/transducers.2019"
+              "doi_prefix": "10.1109/transducers.2019",
+              "paper_list": "data/paper-lists/transducers.json"
             },
             "2020": {
               "source": "none",
@@ -6791,7 +6823,8 @@
             "2021": {
               "source": "crossref",
               "count": 380,
-              "doi_prefix": "10.1109/transducers50396.2021"
+              "doi_prefix": "10.1109/transducers50396.2021",
+              "paper_list": "data/paper-lists/transducers.json"
             },
             "2022": {
               "source": "none",
@@ -6799,7 +6832,8 @@
             },
             "2023": {
               "source": "publisher",
-              "count": 566
+              "count": 566,
+              "paper_list": "data/paper-lists/transducers.json"
             },
             "2024": {
               "source": "none",
@@ -6808,7 +6842,8 @@
             "2025": {
               "source": "crossref",
               "count": 542,
-              "doi_prefix": "10.1109/transducers61432.2025"
+              "doi_prefix": "10.1109/transducers61432.2025",
+              "paper_list": "data/paper-lists/transducers.json"
             },
             "2026": {
               "source": "none",

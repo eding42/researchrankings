@@ -17,8 +17,10 @@ from source_api import MAILTO  # noqa: E402
 
 if __package__:
     from .workkey import norm_doi
+    from . import paper_lists
 else:
     from workkey import norm_doi
+    import paper_lists
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGING_ROOT = ROOT/'.tmp/refresh-2026-10-28/conferences'
@@ -240,8 +242,9 @@ def crossref_to_work(item, year):
     return work
 
 
-def api_works(venue_key, year, entry, venue, key, state, raw_cache_root=None):
+def api_works(venue_key, year, entry, venue, key, state, raw_cache_root=None, membership_cache_root=None):
     raw_cache_root=Path(raw_cache_root) if raw_cache_root else STAGING_ROOT/'raw-crossref'
+    membership_cache_root=Path(membership_cache_root) if membership_cache_root else ROOT/'cache'
     if entry.get('source')=='openalex':
         sid=entry.get('id')
         if not sid: raise RefreshError(f'{venue_key}/{year}: OpenAlex entry missing source id')
@@ -278,20 +281,23 @@ def api_works(venue_key, year, entry, venue, key, state, raw_cache_root=None):
         if venue_key=='vlsi-circuits' and year==2021 and len(works)!=79: raise RefreshError(f'VLSI Tech 2021 expected 79, got {len(works)}')
         return works, {'provider':'openalex','expected_count':count_expected,'api_count':len(works)}
     if entry.get('source')!='crossref': return [], {'provider':entry.get('source'),'expected_count':0,'api_count':0,'status':'no-source'}
-    prefix=entry.get('doi_prefix'); explicit=entry.get('dois')
-    if explicit:
-        dois=[norm_doi(doi) for doi in explicit]
-        if any(not doi for doi in dois) or len(set(dois))!=len(dois):
-            raise RefreshError(f'{venue_key}/{year}: invalid or duplicate DOI in proceedings list')
-        if entry.get('count') is not None and entry['count']!=len(dois):
-            raise RefreshError(f'{venue_key}/{year}: registered count differs from proceedings DOI list')
-        works=[]
-        for doi in dois:
+    prefix=entry.get('doi_prefix')
+    try:
+        explicit=paper_lists.saved_keys(entry, venue_key, year)
+    except paper_lists.PaperListError as exc:
+        raise RefreshError(str(exc)) from exc
+    if explicit is not None:
+        cache_path=membership_cache_root/venue_key/str(year)/'works.jsonl'
+        def fetch_doi(doi):
             item=crossref_page({'filter':'doi:'+doi,'rows':'1'},state)['message']['items']
             matches=[x for x in item if norm_doi(x.get('DOI'))==norm_doi(doi)]
             if len(matches)!=1: raise RefreshError(f'{venue_key}/{year}: DOI singleton lookup mismatch for {doi}')
-            works.append(crossref_to_work(matches[0],year))
-        expected=len(dois)
+            return crossref_to_work(matches[0],year)
+        try:
+            works=paper_lists.works_for_keys(explicit, venue_key, year, cache_path, fetch_doi)
+        except paper_lists.PaperListError as exc:
+            raise RefreshError(str(exc)) from exc
+        expected=len(explicit)
     else:
         if not prefix or not entry.get('container_title'): raise RefreshError(f'{venue_key}/{year}: missing precise DOI/container metadata')
         prefixes=[p.strip().lower() for p in prefix.split(',')]
@@ -342,8 +348,6 @@ def api_works(venue_key, year, entry, venue, key, state, raw_cache_root=None):
             for w in works:
                 d=norm_doi(w.get('doi'))
                 if not d or not any(d.startswith(p) for p in prefixes): raise RefreshError('Crossref fuzzy DOI outside registered prefix')
-            if entry.get('dois') and accepted_dois!={norm_doi(x) for x in entry['dois']}:
-                raise RefreshError('Crossref fuzzy explicit DOI membership mismatch')
             return works, {'provider':'crossref','expected_count':entry.get('count') if entry.get('count') is not None else len(works),
                            'api_count':len(works),'api_raw_count':raw_count,'api_advertised_raw_count':raw_expected,
                            'api_rejected_raw_count':raw_count-len(works),'registered_count':entry.get('count'),
@@ -397,13 +401,23 @@ def api_works(venue_key, year, entry, venue, key, state, raw_cache_root=None):
         if raw_count!=len(works)+duplicate_rows+rejected_rows:
             raise RefreshError('Crossref raw rows do not reconcile to accepted, duplicate, and rejected records')
         expected_prefix=len(works)
-    for w in works:
-        d=norm_doi(w.get('doi'))
-        if not d or (prefix and not any(d.startswith(p.strip().lower()) for p in prefix.split(','))): raise RefreshError('Crossref DOI outside registered prefix')
-    if explicit and len(works)!=expected: raise RefreshError('Crossref explicit DOI count mismatch')
+    if explicit is not None:
+        got=[]
+        for w in works:
+            try:
+                got.append(paper_lists.membership_key(w))
+            except paper_lists.PaperListError as exc:
+                raise RefreshError(str(exc)) from exc
+        if set(got)!=set(explicit) or len(got)!=len(explicit):
+            raise RefreshError('Crossref explicit paper-list membership mismatch')
+        if len(works)!=expected: raise RefreshError('Crossref explicit DOI count mismatch')
+    else:
+        for w in works:
+            d=norm_doi(w.get('doi'))
+            if not d or (prefix and not any(d.startswith(p.strip().lower()) for p in prefix.split(','))): raise RefreshError('Crossref DOI outside registered prefix')
     meta={'provider':'crossref','expected_count':entry.get('count') if entry.get('count') is not None else len(works),
           'api_count':len(works),'registered_count':entry.get('count')}
-    if entry.get('source')=='crossref' and not explicit:
+    if entry.get('source')=='crossref' and explicit is None:
         meta.update({'api_raw_count':expected,'api_advertised_raw_count':expected,'api_rejected_raw_count':rejected_rows,
                      'api_duplicate_raw_count':duplicate_rows,'api_raw_pages':page_number,
                      'api_raw_page_cache':str(raw_cache_dir),'query_mode':'exact-container+cursor'})
@@ -420,28 +434,42 @@ def checksum(path):
 def load_cached_edition(path, venue_key, year, entry):
     """Accept an interrupted-run cache file only when every row validates."""
     try:
+        explicit=paper_lists.saved_keys(entry, venue_key, year)
+    except paper_lists.PaperListError as exc:
+        raise RefreshError(str(exc)) from exc
+    try:
         # JSON Lines records end at LF only. str.splitlines() also splits on
         # U+2028/U+2029, which can legally occur inside publisher text.
         works=[json.loads(line) for line in path.read_text().split('\n') if line.strip()]
         if not works: return None
         seen=set()
+        keys=[]
         for w in works:
             if int(w.get('publication_year') or 0)!=int(year): return None
             d=norm_doi(w.get('doi'))
             if d:
                 if d in seen: return None
                 seen.add(d)
+            if explicit is not None:
+                try:
+                    keys.append(paper_lists.membership_key(w))
+                except paper_lists.PaperListError:
+                    return None
+                continue
             if entry.get('source')=='crossref':
                 prefixes=[p.strip().lower() for p in (entry.get('doi_prefix') or '').split(',') if p.strip()]
-                explicit={norm_doi(x) for x in (entry.get('dois') or [])}
-                if not d or (explicit and d not in explicit) or (prefixes and not any(d.startswith(p) for p in prefixes)):
+                if not d or (prefixes and not any(d.startswith(p) for p in prefixes)):
                     return None
                 if w.get('source')!='crossref': return None
             elif w.get('source')!='openalex':
                 return None
-        if entry.get('source')=='crossref' and entry.get('dois') and seen!={norm_doi(x) for x in entry['dois']}:
+        if explicit is not None and (set(keys)!=set(explicit) or len(keys)!=len(explicit)):
             return None
         return works
+    except RefreshError:
+        raise
+    except paper_lists.PaperListError as exc:
+        raise RefreshError(str(exc)) from exc
     except (OSError,ValueError,TypeError,json.JSONDecodeError):
         return None
 
@@ -525,7 +553,7 @@ def main(argv=None):
     from cache_store import require_current
     require_current(args.baseline_cache)
     if args.oa_call_limit<0 or args.oa_call_limit>OA_LIMIT_DEFAULT: ap.error(f'OpenAlex call cap cannot exceed {OA_LIMIT_DEFAULT}')
-    reg=json.load(open(ROOT/'data/areas.json')); key=oa_key(); state={'oa_calls':0,'oa_limit':args.oa_call_limit,'crossref_calls':0}
+    reg=json.loads((ROOT/'data/areas.json').read_text()); key=oa_key(); state={'oa_calls':0,'oa_limit':args.oa_call_limit,'crossref_calls':0}
     previous={}; prior_oa_calls=prior_crossref_calls=0
     previous_rows=[]
     if args.resume_report:
@@ -563,13 +591,23 @@ def main(argv=None):
         item={'area':area,'venue':vkey,'year':year,'provider':entry.get('source'),'status':'incomplete'}
         out=Path(args.output)/vkey/str(year)/'works.jsonl'
         prior=previous.get((vkey,year))
-        if prior:
-            old_path=Path(prior.get('path',''))
-            if old_path.is_file() and checksum(old_path)==prior.get('checksum_sha256'):
-                rows.append({**prior,'reused_previous_output':True})
-                checkpoint()
-                continue
-        cached=load_cached_edition(out,vkey,year,entry) if out.is_file() else None
+        try:
+            if prior:
+                old_path=Path(prior.get('path',''))
+                if old_path.is_file() and checksum(old_path)==prior.get('checksum_sha256'):
+                    reused=load_cached_edition(old_path,vkey,year,entry)
+                    if reused is not None:
+                        rows.append({**prior,'reused_previous_output':True})
+                        checkpoint()
+                        continue
+            cached=load_cached_edition(out,vkey,year,entry) if out.is_file() else None
+        except Exception as e:
+            item.update({'status':'blocked','error':f'{type(e).__name__}: {e}'})
+            blocked.append(item)
+            rows.append(item)
+            checkpoint()
+            print(f"{vkey}/{year}: {item['status']} ({item.get('works',0)} works)")
+            continue
         if cached is not None:
             if entry.get('source')=='openalex': cached=hydrate_truncated_openalex(cached,state,key)
             item.update({'provider':entry.get('source'),'expected_count':len(cached),'api_count':len(cached),
@@ -587,10 +625,17 @@ def main(argv=None):
             print(f"{vkey}/{year}: complete ({len(cached)} works; reused interrupted cache)")
             continue
         try:
-            works,meta=api_works(vkey,year,entry,venue,key,state,args.raw_cache)
+            works,meta=api_works(vkey,year,entry,venue,key,state,args.raw_cache,args.baseline_cache)
             item.update(meta)
             if entry.get('source')=='openalex':
                 works=hydrate_truncated_openalex(works,state,key)
+            if len(works)==0 and entry.get('source')!='none': raise RefreshError('source returned zero works')
+            seen=set()
+            for w in works:
+                d=norm_doi(w.get('doi'))
+                if d and d in seen: raise RefreshError('final DOI duplicate')
+                if d: seen.add(d)
+                if int(w.get('publication_year') or 0)!=year: raise RefreshError('final work has wrong edition year')
             if entry.get('source')=='crossref':
                 item['baseline_alignment_merge']=preserve_aligned_baseline_enrichment(works,vkey,year,args.baseline_cache)
             if entry.get('source')=='crossref' and not args.no_enrich:
@@ -610,13 +655,6 @@ def main(argv=None):
                 item['registered_count_delta']=len(works)-expected
                 if item['registered_count_delta']:
                     item['registered_count_delta_reason']='Current source query passed edition, DOI, prefix/container, and pagination checks; registered count is treated as dated metadata and the observed delta is reported without forcing a match.'
-            if len(works)==0 and entry.get('source')!='none': raise RefreshError('source returned zero works')
-            seen=set()
-            for w in works:
-                d=norm_doi(w.get('doi'))
-                if d and d in seen: raise RefreshError('final DOI duplicate')
-                if d: seen.add(d)
-                if int(w.get('publication_year') or 0)!=year: raise RefreshError('final work has wrong edition year')
             write_atomic(out,works)
             item.update({'status':'complete','works':len(works),'checksum_sha256':checksum(out),'path':str(out),
                          'affiliation_coverage_pct':round(100*sum(coverage(w)[0] for w in works)/max(1,sum(coverage(w)[1] for w in works)),2)})
