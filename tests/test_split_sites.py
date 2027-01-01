@@ -71,8 +71,8 @@ class SplitSitesTests(unittest.TestCase):
             files = {
                 'index.html': '<a href="biology/">Biology</a>', 'biology/index.html': '<a href="../">ECE</a>',
                 'earth-space/index.html': '', 'es/index.html': '', 'es/biology/index.html': '',
-                'es/earth-space/index.html': '', '404.html': 'Not found · ResearchRankings',
-                'es/404.html': 'No encontrada · ResearchRankings', 'core/engine.js': 'shared', '_headers': '/*\n  X: y\n',
+                'es/earth-space/index.html': '', '404.html': 'Not found · ECERankings',
+                'es/404.html': 'No encontrada · ECERankings', 'core/engine.js': 'shared', '_headers': '/*\n  X: y\n',
                 'sitemap.xml': f'<loc>{origin}</loc><loc>{origin}biology/</loc><loc>{origin}es/earth-space/</loc>',
             }
             for name, text in files.items():

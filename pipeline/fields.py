@@ -59,7 +59,7 @@ DEFAULT_FIELDS_DATA = {
     "ece": {
         "id": "ece",
         "name": "Electrical & Computer Engineering",
-        "short_name": "ResearchRankings",
+        "short_name": "ECERankings",
         "description": "Institutions ranked by peer-reviewed research papers in selective Electrical and Computer Engineering conferences and journals.",
         "site_dir": "site",
         "site_data_dir": "site/data",

@@ -1,6 +1,6 @@
 # Methodology
 
-How ResearchRankings and its sister rankings (Biology, Earth & Space) count research,
+How the ResearchRankings sites (ECERankings, BiologyRankings and EarthSpaceRankings) count research,
 and why. Changing anything here needs the maintainer's explicit approval.
 Venues and area defaults live in the registries (`data/areas.json`,
 `data/areas_biosciences.json`, `data/areas_earth_space.json`); how to run a

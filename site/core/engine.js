@@ -1,4 +1,4 @@
-// ResearchRankings front end. Plain ES modules, no build step. This file starts the
+// ECERankings front end. Plain ES modules, no build step. This file starts the
 // page, handles filter changes and runs the update cycle.
 
 import {
