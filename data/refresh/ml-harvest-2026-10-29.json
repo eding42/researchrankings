@@ -5,7 +5,7 @@
     "institution_resolution_min": 0.95,
     "membership_unexplained_diff_max": 0.01
   },
-  "generated_at": "2026-11-24T05:43:34Z",
+  "generated_at": "2026-12-31T12:15:31Z",
   "membership_semantics": "Rows come only from the publisher's official edition list; track filter applied at build.",
   "provider": "harvest_ml.py",
   "results": [
@@ -1734,6 +1734,180 @@
       "venue": "iclr",
       "works": 3703,
       "year": 2025
+    },
+    {
+      "gates": {
+        "byline_integrity": {
+          "documented_authorless_papers": 0,
+          "empty_bylines": 0,
+          "papers_without_evidence_due_to_byline_mismatch": 67,
+          "pass": true,
+          "pdf_author_slots_not_found": 0,
+          "pdf_byline_discrepancy_papers": 0
+        },
+        "institution_resolution": {
+          "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
+          "pass": true,
+          "pdf_slots": 33466,
+          "pdf_slots_resolved": 32784,
+          "rate": 0.9796,
+          "resolved_via_affiliation_map": 26799,
+          "slots_resolved_or_classified_noncredit": 32787,
+          "slots_with_affiliation": 33469,
+          "slots_with_education_institution": 23949,
+          "slots_with_institution": 26802,
+          "threshold": 0.95
+        },
+        "membership": {
+          "anchored": true,
+          "anchors": [
+            {
+              "count": 5351,
+              "diff": 0,
+              "have": 5351,
+              "rel_diff": 0.0,
+              "scope": "included",
+              "source": "https://proceedings.iclr.cc/paper_files/paper/2026"
+            },
+            {
+              "count": 5357,
+              "diff": -6,
+              "have": 5351,
+              "rel_diff": 0.00112,
+              "scope": "included",
+              "source": "https://media.iclr.cc/Conferences/ICLR2026/ICLR2026_Fact_Sheet.pdf"
+            }
+          ],
+          "note": null,
+          "pass": true,
+          "rows_without_membership_or_allowed_track": 0
+        },
+        "paper_specific_affiliations": {
+          "author_slots": 33691,
+          "papers": 5351,
+          "papers_any_coverage": 5335,
+          "papers_fully_covered": 5255,
+          "pass": true,
+          "rate": 0.9934,
+          "slots_with_affiliation": 33469,
+          "threshold": 0.9
+        },
+        "pdf_evidence": {
+          "confidence": {
+            "high": 4427,
+            "none": 112,
+            "partial": 812
+          },
+          "credited_confidence_levels": [
+            "high"
+          ],
+          "papers_extracted": 5351,
+          "pass": true,
+          "pdf_openalex_conflict_slots": 60,
+          "prefer_pdf": true,
+          "review_queue": 924,
+          "review_queue_path": ".tmp/ml26/iclr/2026/pdf-review.jsonl",
+          "slots_from_image": 7266,
+          "source_discrepancy_papers": 0
+        },
+        "pdf_verification": {
+          "conflict_papers_checked": 28,
+          "extractor_accuracy": 0.9903,
+          "extractor_slots_correct": 305,
+          "extractor_slots_wrong": 3,
+          "judge_model": [
+            "haiku"
+          ],
+          "note": null,
+          "pass": true,
+          "review_papers_read_from_image": 924,
+          "sample_complete": true,
+          "sample_papers_checked": 50,
+          "sample_papers_expected": 50,
+          "threshold": 0.98
+        },
+        "profile_leakage": {
+          "author_slots_with_profile_or_unknown_source": 0,
+          "pass": true
+        },
+        "scope_purity": {
+          "audit_sample": ".tmp/ml26/iclr/2026/audit-sample.jsonl",
+          "duplicate_work_keys": 0,
+          "pass": true
+        }
+      },
+      "gates_passed": true,
+      "http_last_run": {},
+      "include_tracks": [
+        "Conference"
+      ],
+      "membership_source": "https://proceedings.iclr.cc/paper_files/paper/2026",
+      "path": ".tmp/ml26/cache/iclr/2026/works.jsonl",
+      "sha256": "2cdf16f815a518ff698d59a7f9da2b0ccabdb7ca62534f0cd957c46563b4ebb0",
+      "stages": {
+        "build": {
+          "counts": {
+            "duplicate_work_keys": 0,
+            "evidence:none": 4312,
+            "evidence:openalex-arxiv-doi": 1039,
+            "excluded_track_rows": 0,
+            "pdf_openalex_conflict_slots": 60,
+            "rejected_candidates": 68,
+            "slot_source:none": 222,
+            "slot_source:openalex-arxiv-doi": 3,
+            "slot_source:publisher-pdf": 26200,
+            "slot_source:publisher-pdf-image": 7266,
+            "works": 5351
+          },
+          "done": true,
+          "finished_at": "2026-12-31T12:14:06Z",
+          "input_sha256": "7690f713d2e33052f9432a33427ebf632e172dbf6669462499f6af68f5d878c7:ddcafb37c1015b9268f60b5a126e983c817b88d542ad19f5a7954209f4318a10:1a8dee75c6dc95810781516eea0a080a2bd9754e52e612a51b7654f9e84e96de:47bd89234ccbe93beb7da8b6dc2c3873b4fa0f38d403d6837c1414cb92dc0e37:274ad07ca77b338fdf505aeecc8a94052dded0a134fb66bcf5502f6a6ce10b87:034d38731258cefedd411f4647969768ca689342e0970535108057d84b24304c:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
+          "sha256": "2cdf16f815a518ff698d59a7f9da2b0ccabdb7ca62534f0cd957c46563b4ebb0"
+        },
+        "discover": {},
+        "enrich": {},
+        "gates": {
+          "counts": {
+            "passed": 1
+          },
+          "done": true,
+          "finished_at": "2026-12-31T12:15:31Z",
+          "gates_passed": true,
+          "input_sha256": "2cdf16f815a518ff698d59a7f9da2b0ccabdb7ca62534f0cd957c46563b4ebb0"
+        },
+        "membership": {
+          "counts": {
+            "included": 5351,
+            "publisher_doi": 0,
+            "rows": 5351,
+            "track:Conference": 5351
+          },
+          "done": true,
+          "finished_at": "2026-12-31T10:39:16Z",
+          "input_sha256": "540aebc166ff21abad63e7b4b33b3bb7edf6aedef2e0e464fd84ab405231d5d9"
+        },
+        "pdf": {
+          "counts": {
+            "already_fetched": 5351,
+            "confidence:high": 4427,
+            "confidence:none": 112,
+            "confidence:partial": 812,
+            "extracted": 5351,
+            "layout:None": 26,
+            "layout:columns": 1748,
+            "layout:markers": 3577,
+            "papers": 5351,
+            "review_queue": 924
+          },
+          "done": true,
+          "finished_at": "2026-12-31T11:38:09Z",
+          "input_sha256": "7690f713d2e33052f9432a33427ebf632e172dbf6669462499f6af68f5d878c7:extractor-v13"
+        }
+      },
+      "status": "staged",
+      "venue": "iclr",
+      "works": 5351,
+      "year": 2026
     },
     {
       "gates": {
@@ -3582,6 +3756,183 @@
       "venue": "icml",
       "works": 3330,
       "year": 2025
+    },
+    {
+      "gates": {
+        "byline_integrity": {
+          "documented_authorless_papers": 0,
+          "empty_bylines": 0,
+          "papers_without_evidence_due_to_byline_mismatch": 0,
+          "pass": true,
+          "pdf_author_slots_not_found": 0,
+          "pdf_byline_discrepancy_papers": 0
+        },
+        "institution_resolution": {
+          "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
+          "pass": true,
+          "pdf_slots": 37023,
+          "pdf_slots_resolved": 36599,
+          "rate": 0.9885,
+          "resolved_via_affiliation_map": 30980,
+          "slots_resolved_or_classified_noncredit": 36599,
+          "slots_with_affiliation": 37023,
+          "slots_with_education_institution": 28721,
+          "slots_with_institution": 30980,
+          "threshold": 0.95
+        },
+        "membership": {
+          "anchored": true,
+          "anchors": [
+            {
+              "count": 6552,
+              "diff": 0,
+              "have": 6552,
+              "note": "PMLR v306 lists the same 6,552 papers, position papers included, as in 2024 and 2025.",
+              "rel_diff": 0.0,
+              "scope": "included",
+              "source": "https://media.icml.cc/Conferences/ICML2026/ICML2026_Fact_Sheet.pdf"
+            }
+          ],
+          "note": null,
+          "pass": true,
+          "rows_without_membership_or_allowed_track": 0
+        },
+        "paper_specific_affiliations": {
+          "author_slots": 37113,
+          "papers": 6552,
+          "papers_any_coverage": 6549,
+          "papers_fully_covered": 6499,
+          "pass": true,
+          "rate": 0.9976,
+          "slots_with_affiliation": 37023,
+          "threshold": 0.9
+        },
+        "pdf_evidence": {
+          "confidence": {
+            "high": 6299,
+            "none": 19,
+            "partial": 234
+          },
+          "credited_confidence_levels": [
+            "high"
+          ],
+          "papers_extracted": 6552,
+          "pass": true,
+          "pdf_openalex_conflict_slots": 0,
+          "prefer_pdf": true,
+          "review_queue": 253,
+          "review_queue_path": ".tmp/ml26/icml/2026/pdf-review.jsonl",
+          "slots_from_image": 1982,
+          "source_discrepancy_papers": 0
+        },
+        "pdf_verification": {
+          "conflict_papers_checked": 0,
+          "extractor_accuracy": 0.9964,
+          "extractor_slots_correct": 275,
+          "extractor_slots_wrong": 1,
+          "judge_model": [
+            "haiku"
+          ],
+          "note": null,
+          "pass": true,
+          "review_papers_read_from_image": 253,
+          "sample_complete": true,
+          "sample_papers_checked": 50,
+          "sample_papers_expected": 50,
+          "threshold": 0.98
+        },
+        "profile_leakage": {
+          "author_slots_with_profile_or_unknown_source": 0,
+          "pass": true
+        },
+        "scope_purity": {
+          "audit_sample": ".tmp/ml26/icml/2026/audit-sample.jsonl",
+          "duplicate_work_keys": 0,
+          "pass": true
+        }
+      },
+      "gates_passed": true,
+      "http_last_run": {},
+      "include_tracks": [
+        "Conference"
+      ],
+      "membership_source": "https://proceedings.mlr.press/v306/assets/bib/bibliography.bib",
+      "path": ".tmp/ml26/cache/icml/2026/works.jsonl",
+      "sha256": "393e160d2188cde40e8f0b3db4cb298340562b680115049063565d80bdd020c1",
+      "stages": {
+        "build": {
+          "counts": {
+            "duplicate_work_keys": 0,
+            "evidence:none": 6552,
+            "excluded_track_rows": 0,
+            "pdf_openalex_conflict_slots": 0,
+            "rejected_candidates": 0,
+            "slot_source:none": 90,
+            "slot_source:publisher-pdf": 35041,
+            "slot_source:publisher-pdf-image": 1982,
+            "works": 6552
+          },
+          "done": true,
+          "finished_at": "2026-12-31T11:25:35Z",
+          "input_sha256": "c4892035647a3b6353b541eef4e99a9d0896d4303df1431cf707e4252b81c72f:None:None:c54dc9951ec1e35bc13ba006da3f4a5deacb9881bf3e8110375ab04f8bcfa3c1:cf283dd686f9b73a1eda152d77c2045818c192a4373bb4bf4eb212d38bcb566c:7a2d53a23943412b0d330330c4eb93a3a9c39a2812d2b559a06129c95a75c8b0:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
+          "sha256": "393e160d2188cde40e8f0b3db4cb298340562b680115049063565d80bdd020c1"
+        },
+        "discover": {
+          "counts": {
+            "already_resolved": 0,
+            "openalex_title_calls": 0,
+            "openalex_title_deferred_by_cap": 6552,
+            "papers": 6552,
+            "with_identifier": 0
+          },
+          "done": false,
+          "finished_at": "2026-12-31T10:41:14Z",
+          "input_sha256": "c4892035647a3b6353b541eef4e99a9d0896d4303df1431cf707e4252b81c72f"
+        },
+        "enrich": {},
+        "gates": {
+          "counts": {
+            "passed": 1
+          },
+          "done": true,
+          "finished_at": "2026-12-31T12:15:31Z",
+          "gates_passed": true,
+          "input_sha256": "393e160d2188cde40e8f0b3db4cb298340562b680115049063565d80bdd020c1"
+        },
+        "membership": {
+          "counts": {
+            "included": 6552,
+            "publisher_doi": 0,
+            "rows": 6552,
+            "track:Conference": 6552
+          },
+          "done": true,
+          "finished_at": "2026-12-31T10:39:06Z",
+          "input_sha256": "d4b4ab1b84ea4f1e55776731c4cf38b69821506535a5ce2ddb551afbb5d9e0e7"
+        },
+        "pdf": {
+          "counts": {
+            "already_fetched": 6552,
+            "confidence:high": 6299,
+            "confidence:none": 19,
+            "confidence:partial": 234,
+            "extracted": 6552,
+            "layout:None": 5,
+            "layout:columns": 24,
+            "layout:markers": 224,
+            "layout:pmlr-footnote": 6299,
+            "papers": 6552,
+            "review_queue": 253
+          },
+          "done": true,
+          "finished_at": "2026-12-31T11:10:14Z",
+          "input_sha256": "c4892035647a3b6353b541eef4e99a9d0896d4303df1431cf707e4252b81c72f:extractor-v13"
+        }
+      },
+      "status": "staged",
+      "venue": "icml",
+      "works": 6552,
+      "year": 2026
     },
     {
       "gates": {
