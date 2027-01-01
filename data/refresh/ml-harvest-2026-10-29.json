@@ -4748,14 +4748,14 @@
         "institution_resolution": {
           "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
           "pass": true,
-          "pdf_slots": 9907,
-          "pdf_slots_resolved": 9627,
-          "rate": 0.9717,
-          "resolved_via_affiliation_map": 8617,
-          "slots_resolved_or_classified_noncredit": 9627,
-          "slots_with_affiliation": 9907,
-          "slots_with_education_institution": 7285,
-          "slots_with_institution": 8617,
+          "pdf_slots": 11219,
+          "pdf_slots_resolved": 10893,
+          "rate": 0.9709,
+          "resolved_via_affiliation_map": 9656,
+          "slots_resolved_or_classified_noncredit": 10893,
+          "slots_with_affiliation": 11219,
+          "slots_with_education_institution": 8131,
+          "slots_with_institution": 9656,
           "threshold": 0.95
         },
         "membership": {
@@ -4768,6 +4768,14 @@
               "rel_diff": 0.0,
               "scope": "track:Conference",
               "source": "https://neurips.cc/media/Press/NeurIPS_2021-Fact_Sheet.pdf"
+            },
+            {
+              "count": 174,
+              "diff": 0,
+              "have": 174,
+              "rel_diff": 0.0,
+              "scope": "track:Datasets_and_Benchmarks",
+              "source": "https://blog.neurips.cc/2021/11/19/announcing-the-neurips-2021-datasets-and-benchmarks-track-papers/"
             }
           ],
           "note": null,
@@ -4775,55 +4783,94 @@
           "rows_without_membership_or_allowed_track": 0
         },
         "paper_specific_affiliations": {
-          "author_slots": 9932,
-          "papers": 2334,
-          "papers_any_coverage": 2332,
-          "papers_fully_covered": 2318,
+          "author_slots": 11319,
+          "papers": 2508,
+          "papers_any_coverage": 2502,
+          "papers_fully_covered": 2462,
           "pass": true,
-          "rate": 0.9975,
-          "slots_with_affiliation": 9907,
+          "rate": 0.9912,
+          "slots_with_affiliation": 11219,
           "threshold": 0.9
         },
         "pdf_evidence": {
           "confidence": {
-            "high": 2032,
-            "none": 73,
-            "partial": 229
+            "high": 2145,
+            "none": 78,
+            "partial": 285
           },
           "credited_confidence_levels": [
             "high"
           ],
-          "papers_extracted": 2334,
+          "papers_extracted": 2508,
           "pass": true,
           "pdf_openalex_conflict_slots": 0,
           "prefer_pdf": true,
-          "review_queue": 302,
-          "review_queue_path": ".tmp/ml-harvest-600/neurips/2021/pdf-review.jsonl",
-          "slots_from_image": 1687,
+          "review_queue": 363,
+          "review_queue_path": ".tmp/neurips-2021-db/neurips/2021/pdf-review.jsonl",
+          "slots_from_image": 2244,
           "source_discrepancy_papers": 0
         },
         "pdf_verification": {
-          "conflict_papers_checked": 0,
-          "extractor_accuracy": 1.0,
-          "extractor_slots_correct": 211,
-          "extractor_slots_wrong": 0,
+          "sample_papers_checked": 150,
+          "sample_papers_expected": 150,
+          "sample_complete": true,
+          "extractor_slots_correct": 856,
+          "extractor_slots_wrong": 13,
+          "extractor_accuracy": 0.985,
+          "threshold": 0.98,
+          "review_papers_read_from_image": 392,
+          "conflict_papers_checked": 13,
           "judge_model": [
-            "claude-haiku-5-5"
+            "claude-haiku-5-5",
+            "claude-sonnet-5-6",
+            "grok-4.7",
+            "grok-4.7-image-read"
           ],
           "note": null,
           "pass": true,
-          "review_papers_read_from_image": 331,
-          "sample_complete": true,
-          "sample_papers_checked": 50,
-          "sample_papers_expected": 50,
-          "threshold": 0.98
+          "by_harvest": {
+            "conference_2334_extractor_v8": {
+              "conflict_papers_checked": 0,
+              "extractor_accuracy": 1.0,
+              "extractor_slots_correct": 211,
+              "extractor_slots_wrong": 0,
+              "judge_model": [
+                "claude-haiku-5-5"
+              ],
+              "note": null,
+              "pass": true,
+              "review_papers_read_from_image": 331,
+              "sample_complete": true,
+              "sample_papers_checked": 50,
+              "sample_papers_expected": 50,
+              "threshold": 0.98
+            },
+            "datasets_and_benchmarks_174_extractor_v15": {
+              "conflict_papers_checked": 13,
+              "extractor_accuracy": 0.9802,
+              "extractor_slots_correct": 645,
+              "extractor_slots_wrong": 13,
+              "judge_model": [
+                "claude-sonnet-5-6",
+                "grok-4.7",
+                "grok-4.7-image-read"
+              ],
+              "note": null,
+              "pass": true,
+              "review_papers_read_from_image": 61,
+              "sample_complete": true,
+              "sample_papers_checked": 100,
+              "sample_papers_expected": 100,
+              "threshold": 0.98
+            }
+          }
         },
         "profile_leakage": {
           "author_slots_with_profile_or_unknown_source": 0,
           "pass": true
         },
         "scope_purity": {
-          "audit_sample": ".tmp/ml-harvest-600/neurips/2021/audit-sample.jsonl",
+          "audit_sample": ".tmp/neurips-2021-db/neurips/2021/audit-sample.jsonl",
           "duplicate_work_keys": 0,
           "pass": true
         }
@@ -4836,8 +4883,8 @@
         "Datasets_and_Benchmarks_Track"
       ],
       "membership_source": "https://proceedings.neurips.cc/paper_files/paper/2021",
-      "path": ".tmp/ml-harvest-600/cache/neurips/2021/works.jsonl",
-      "sha256": "937984f61022fc9ec75fbcbf67230dc7ef75fe76b54218eade34708adda49572",
+      "path": ".tmp/neurips-2021-db/cache/neurips/2021/works.jsonl",
+      "sha256": "b56cd932a909149f000aa4c2530ea334f49d4d508deef51c3992c46cf7ff8181",
       "stages": {
         "build": {
           "counts": {
@@ -4869,14 +4916,15 @@
         },
         "membership": {
           "counts": {
-            "included": 2334,
+            "included": 2508,
             "publisher_doi": 0,
-            "rows": 2334,
-            "track:Conference": 2334
+            "rows": 2508,
+            "track:Conference": 2334,
+            "track:Datasets_and_Benchmarks": 174
           },
           "done": true,
-          "finished_at": "2026-11-22T20:35:57Z",
-          "input_sha256": "159dd0a612e6bab7f8465825e2c748a09ea1c86a1f1cefa45fdd7c67ace0e1b3"
+          "finished_at": "2027-01-01T09:44:36Z",
+          "input_sha256": "7777b335819f858fa88001607a6a0618291ee4ed262619599f307b717805f8c0"
         },
         "pdf": {
           "counts": {
@@ -4894,12 +4942,60 @@
           "done": true,
           "finished_at": "2026-11-22T20:37:50Z",
           "input_sha256": "7ad14f32867f3ca5ae78fd43d5354f7b2053c42b1aef9490e7837362c0b451ec:extractor-v8"
+        },
+        "datasets_and_benchmarks_174": {
+          "build": {
+            "counts": {
+              "duplicate_work_keys": 0,
+              "evidence:none": 174,
+              "excluded_track_rows": 0,
+              "pdf_openalex_conflict_slots": 0,
+              "rejected_candidates": 0,
+              "slot_source:none": 75,
+              "slot_source:publisher-pdf": 752,
+              "slot_source:publisher-pdf-image": 560,
+              "works": 174
+            },
+            "done": true,
+            "finished_at": "2027-01-01T11:54:19Z",
+            "input_sha256": "843c97e84b618e73e3f7a0a0280825f79c6a928c239128bd8e6b8bdf42e9f4fd:None:None:29721d0a0dc1f6dc7887c27f7c5c6bde07870da46bf3a2bff00bbcd275b18a34:e700787e59921012d0f8d460bfc5117b4eccd85e36257db189ee3e824b4de493:6996354b71c4c8e7f5e52c2813d07acc147690f559d786f312b41d2c52e8d1bd:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
+            "sha256": "286758c95bc402af8c77cf94c212eacf906076107b4c8e777761d5c2fd9a20c4"
+          },
+          "membership": {
+            "counts": {
+              "included": 2508,
+              "publisher_doi": 0,
+              "rows": 2508,
+              "track:Conference": 2334,
+              "track:Datasets_and_Benchmarks": 174
+            },
+            "done": true,
+            "finished_at": "2027-01-01T09:44:36Z",
+            "input_sha256": "7777b335819f858fa88001607a6a0618291ee4ed262619599f307b717805f8c0"
+          },
+          "pdf": {
+            "counts": {
+              "already_fetched": 174,
+              "confidence:high": 113,
+              "confidence:none": 5,
+              "confidence:partial": 56,
+              "extracted": 174,
+              "layout:columns": 111,
+              "layout:markers": 63,
+              "papers": 174,
+              "review_queue": 61
+            },
+            "done": true,
+            "finished_at": "2027-01-01T11:02:35Z",
+            "input_sha256": "843c97e84b618e73e3f7a0a0280825f79c6a928c239128bd8e6b8bdf42e9f4fd:extractor-v15"
+          }
         }
       },
       "status": "staged",
       "venue": "neurips",
-      "works": 2334,
-      "year": 2021
+      "works": 2508,
+      "year": 2021,
+      "note": "The 174 Datasets and Benchmarks papers were harvested on 2027-01-01 from PDF evidence only and appended to the 2,334 Conference papers, whose rows did not change. Gates ran on the whole edition before the 15 reviewed publisher corrections (authorship-corrections-northwestern-2026-11-26.jsonl); the installed cache and sha256 include them."
     },
     {
       "gates": {

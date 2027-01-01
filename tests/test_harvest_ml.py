@@ -91,6 +91,40 @@ class Parsers(unittest.TestCase):
         self.assertEqual(rows[0]["pdf_url"], "https://proceedings.iclr.cc/paper_files/paper/2025/file/aaa111-Paper-Conference.pdf")
         self.assertEqual(rows[0]["paper_key"], "iclr:2025:aaa111")
 
+    def test_listing_maps_2021_datasets_round_labels_and_italic_authors(self):
+        listing = """<ul class="paper-list">
+<li class="round1">
+<a title="paper title" href="/paper_files/paper/2021/hash/abc111-Abstract-round1.html">Generating Datasets of 3D Garments</a>
+<i>Maria Korosteleva, Sung-Hee Lee</i></li>
+<li class="round2">
+<a title="paper title" href="/paper_files/paper/2021/hash/def222-Abstract-round2.html">KeSpeech: An Open Source Speech Dataset</a>
+<i>Zhiyuan Tang, Dong Wang</i></li>
+<li class="conference">
+<a title="paper title" href="/paper_files/paper/2021/hash/fff333-Abstract.html">A Conference Paper</a>
+<span class="paper-authors">Ada Lovelace</span></li>
+</ul>"""
+        rows = ml_membership.parse_listing(
+            listing, "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021", "neurips", 2021)
+        self.assertEqual([r["track"] for r in rows],
+                         ["Datasets_and_Benchmarks", "Datasets_and_Benchmarks", "Conference"])
+        self.assertEqual(rows[0]["authors"], ["Maria Korosteleva", "Sung-Hee Lee"])
+        self.assertEqual(rows[1]["authors"], ["Zhiyuan Tang", "Dong Wang"])
+        self.assertEqual(rows[2]["authors"], ["Ada Lovelace"])
+        self.assertEqual(rows[0]["pdf_url"],
+                         "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/abc111-Paper-round1.pdf")
+        self.assertEqual(rows[0]["membership_id"], "abc111-round1")
+        self.assertEqual(rows[1]["membership_id"], "def222-round2")
+        self.assertEqual(ml_editions.EDITIONS[("neurips", 2021)]["expected"][1]["count"], 174)
+        self.assertIn("https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021",
+                      ml_editions.EDITIONS[("neurips", 2021)]["extra_urls"])
+
+    def test_listing_keeps_italics_inside_a_title(self):
+        listing = """<ul><li><a title="paper title" href="/paper_files/paper/2022/hash/abc111-Abstract-Conference.html">Learning <i>k</i>-means Fast</a>
+<span class="paper-authors">Alice, Bob</span></li></ul>"""
+        rows = ml_membership.parse_listing(listing, "https://proceedings.neurips.cc/paper_files/paper/2022", "neurips", 2022)
+        self.assertEqual(rows[0]["title"], "Learning k-means Fast")
+        self.assertEqual(rows[0]["authors"], ["Alice", "Bob"])
+
     def test_pmlr_bib_handles_nested_braces_and_latex(self):
         rows = ml_membership.parse_pmlr(BIB, "icml", 2025, 267)
         self.assertEqual(len(rows), 1)

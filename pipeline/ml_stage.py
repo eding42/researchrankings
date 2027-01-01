@@ -41,6 +41,7 @@ class Fetcher:
 
     INTERVALS = {
         "proceedings.iclr.cc": 1.0, "proceedings.neurips.cc": 1.0,
+        "datasets-benchmarks-proceedings.neurips.cc": 1.0,
         "proceedings.mlr.press": 1.0, "api.semanticscholar.org": 1.1,
         "api.crossref.org": 0.3, "api2.openreview.net": 1.0, "api.openreview.net": 1.0,
         "api.openalex.org": 0.1,

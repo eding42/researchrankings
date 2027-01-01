@@ -132,10 +132,9 @@ Consequences:
 
 ## Open questions
 
-- **ML venue status**: NeurIPS, ICML and ICLR count by default. ICML and ICLR
-  cover 2016–2025, including ICLR 2016 affiliations. NeurIPS stays `candidate`
-  because the 2021 cache has the 2,334 Conference papers and omits the 174
-  Datasets & Benchmarks papers.
+- **ML venue status**: NeurIPS, ICML and ICLR count by default, and all three
+  cover 2016–2025, including ICLR 2016 affiliations. NeurIPS counts the main
+  track, plus Datasets & Benchmarks from 2021; Position papers are excluded.
 - **Current-faculty attribution mode**: designed above, not built.
 - **Second-tier venues**: no tiering yet.
 - **Biology clinical medicine** (JAMA, Lancet, NEJM families): deferred; see

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "global": {
     "coverage_pct": 95.23,
-    "purity_pct": 58.17,
+    "purity_pct": 58.15,
     "resolution_pct": 65.16
   },
   "venue_years": {
@@ -4087,9 +4087,9 @@
       "resolution_pct": 72.11
     },
     "neurips/2021": {
-      "coverage_pct": 99.75,
+      "coverage_pct": 99.12,
       "purity_pct": null,
-      "resolution_pct": 73.62
+      "resolution_pct": 72.81
     },
     "neurips/2022": {
       "coverage_pct": 99.3,

@@ -155,13 +155,13 @@
     "rank": 39,
     "name": "University of Southern California"
   },
-  "https://openalex.org/I177725633": {
-    "rank": 40,
-    "name": "Chinese University of Hong Kong"
-  },
   "https://openalex.org/I201448701": {
-    "rank": 41,
+    "rank": 40,
     "name": "University of Washington"
+  },
+  "https://openalex.org/I177725633": {
+    "rank": 41,
+    "name": "Chinese University of Hong Kong"
   },
   "https://openalex.org/I62916508": {
     "rank": 42,
