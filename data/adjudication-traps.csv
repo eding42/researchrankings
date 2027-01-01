@@ -2024,3 +2024,15 @@ HKUST-GZ,id:I4405261251;not:I200769079,"HKUST-GZ is the independent Guangzhou un
 "Nova Ukraine,Stanford,CA,94305",not:I97018004,"Nova Ukraine is a charity; Stanford, CA is a postal location.",no
 "Arizona State University,SCAI",id:I55732556,"SCAI here is Arizona State University's computing school, not the cardiology society.",no
 "Beihang University,School of Cyber Science and Technology (CST),China",id:I82880672,"CST here is a Beihang school, not a traffic-management institute.",no
+"CAS-CUHK Shenzhen Institute of Advanced Integration Technologies, Shenzhen, China",id:I177725633;not:I4210116924,"CAS-CUHK Shenzhen Institute of Advanced Integration Technologies is the 2006 joint institute of CAS and the Chinese University of Hong Kong; Shenzhen is the institute location, not CUHK-Shenzhen.",no
+"CAS/CUHK ShenZhen Institute of Advanced Integration Technologies, Chinese Academy of Sciences",id:I177725633;not:I4210116924,"CAS/CUHK names the Chinese University of Hong Kong as partner in the joint Shenzhen institute, not CUHK-Shenzhen.",no
+"Hong Kong University of Science and Technology,Guangzhou HKUST Fok Ying Tung Research Institute and Department of Computer Science and Engineering",id:I200769079;not:I4405261251,FYTRI and the CSE department belong to HKUST Hong Kong; the string does not name HKUST (Guangzhou).,no
+"Paris-Saclay University, CNRS, CentraleSupélec,Laboratory of Signals & Systems",id:I277688954|I4210107720,Paris-Saclay and CentraleSupélec are both named; the degree-granting constituent beside its parent is joint.,no
+"ETIS - CY Cergy Paris University,ENSEA, CNRS,France",id:I4210142324|I86175216,CY Cergy Paris University and ENSEA are both named degree-granting schools.,no
+"University of Caen Normandie,ENSICAEN, CNRS,France",id:I98702875|I194210350,University of Caen Normandie and ENSICAEN are both named degree-granting schools.,no
+"Université Paris-Est, LIGM (UMR 8049), CNRS, ENPC, ESIEE Paris, UPEM, Marne-la-Vallée, France",id:I142631665|I4387154752|I4210154111,"ENPC, ESIEE Paris, and UPEM are named; UPEM is credited as Université Gustave Eiffel, and the Paris-Est federation beside those members is not an extra credit.",no
+"Université Paris-Saclay, Institut d’Optique Graduate School, CNRS, Laboratoire Charles Fabry",id:I277688954|I4210091746,Université Paris-Saclay and Institut d’Optique Graduate School are both named degree-granting schools.,no
+"Centre national de la recherche scientifique (CNRS), Université de Toulouse",id:I17866349;not:I134560555,"Université de Toulouse named alone is the federation and credits the system's own record, not Toulouse III.",no
+"CentraleSupélec (3, rue Joliot Curie,
+Plateau de Moulon,
+91192 GIF-SUR-YVETTE Cedex - France)",id:I4210107720;not:I102475099,"CentraleSupélec is the degree-granting school, not the predecessor Supélec record.",no

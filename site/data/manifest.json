@@ -2,8 +2,8 @@
   "schema_version": 1,
   "field": "ece",
   "description": "Institutions ranked by peer-reviewed research papers in selective Electrical and Computer Engineering conferences and journals.",
-  "generated_at": "2027-01-01T10:08:28.313528+00:00",
-  "source_revision": "6eb97b014601bb6dcd12f2143a66e2529c6fef4b",
+  "generated_at": "2027-01-01T10:38:55.518512+00:00",
+  "source_revision": "f65d585e530a264b8017be44b01ddd2b1528634a",
   "source_tree_dirty": true,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
@@ -30,357 +30,357 @@
     "venues": [
       {
         "venue": "asplos",
-        "fingerprint": "6f0924d5af6bf496b487a5bfc108ebd9ee04ece2c00131fb3e19126f7207887c",
+        "fingerprint": "b45881ac654a1a0eb7fcc90f65b4198d6b78abdaca18729cc80bb8a2923e8443",
         "cache_hit": false
       },
       {
         "venue": "automatica",
-        "fingerprint": "857265516cef335c41f29786686041f5ac504fe07b1e97c052f2ef0f4e07fa0b",
+        "fingerprint": "5f6b98defe5946ecef8ae8fde8525413e2744743cc1772377d1e153652489049",
         "cache_hit": false
       },
       {
         "venue": "cdc",
-        "fingerprint": "d9d783955c4a61e3eab74e28d96832e41f30522bbf48a59cdd877a101ed2e499",
+        "fingerprint": "4b1d871aa6e890b609fd2871cddda60d3a5fe73ddb668c65d5ae1f50e4de2561",
         "cache_hit": false
       },
       {
         "venue": "cleo",
-        "fingerprint": "f6039d4c36bfb582c4d07e3bcb3759000990b7b437a3979d26592ef7cea7b956",
+        "fingerprint": "e0bc616760e6c82191e140d4fbc20a547330ca5f594e8cbfc7d7ba4f8dbb62ec",
         "cache_hit": false
       },
       {
         "venue": "cvpr",
-        "fingerprint": "6e282c092afefecad26023ecdaf932a0e5e4f6ec6b05e4564b20f64ea4aa6b49",
+        "fingerprint": "1e9bc356a34213580fa50be8e9176dcd7d987131dd554b12a44209a987653418",
         "cache_hit": false
       },
       {
         "venue": "dac",
-        "fingerprint": "4676d68556e3da40ac463ce25bb228c7dd04dbeac00b5defbd4701c7e3c16a8e",
+        "fingerprint": "e3be0fc4fbdbc37c5e165dde0f205f93a99b4407fb756d017095152c5b8fafef",
         "cache_hit": false
       },
       {
         "venue": "ecce",
-        "fingerprint": "97e178c0394ff1abd08f032c4588678ef3eff6e9cb1ae90c2a197788deec3cb1",
+        "fingerprint": "b3478a1ed0c133509bc4d04aac83d9ba3374fb0849fb33146993d2ee6a414a4b",
         "cache_hit": false
       },
       {
         "venue": "edl",
-        "fingerprint": "d928bd00990207f60f2fdca7a306237afae21492a5d2347c0f0f808c8f4e5eae",
+        "fingerprint": "9fa3949500465bed293e02bfeaae8cb39aa8021a65e8aa0e5516874244165172",
         "cache_hit": false
       },
       {
         "venue": "emsoft",
-        "fingerprint": "d83ceda8db042f6f00929a34d37467ec18d41902fbfd81ac91824e0a18fda723",
+        "fingerprint": "3738aeb9a6ef085b5193bd693256895bad22803d1ac75de4b8eb1428d2d7ada2",
         "cache_hit": false
       },
       {
         "venue": "hpca",
-        "fingerprint": "05dfd66ddc3433b1028d30f018c1444e35363c24e8881d98720feacb55ccd79e",
+        "fingerprint": "c63d7ed19f2121041b95ff5f6f6014c46bd0784e7aebac5325588ae04b63f0e5",
         "cache_hit": false
       },
       {
         "venue": "icassp",
-        "fingerprint": "8ccf55b79e8937562b16dfbd202e217a34b5a2c1a41f05ef02065370f30c9c81",
+        "fingerprint": "5b1e96b12e9c68674f8417bf84e12a1cee38795ae513c6b281f68f1d4fb4dd0c",
         "cache_hit": false
       },
       {
         "venue": "iccad",
-        "fingerprint": "269504322b983a8f051ea636aa2bd1e89a6fa69ec8196b83afeaf70c29d38308",
+        "fingerprint": "a6601ad44483e3e4b276ec79c78feef5253bcc8641572b5e15e7c2dcf3f5d3cf",
         "cache_hit": false
       },
       {
         "venue": "iccv",
-        "fingerprint": "01e1dc4f40f2cd3961a94478be452d79505342bcb96be0c3c5055cae4b21db67",
+        "fingerprint": "21053aeccf802bc0d517a1d6650e9e1ef5aa2513e69d5a1f7258764903d08ad1",
         "cache_hit": false
       },
       {
         "venue": "iclr",
-        "fingerprint": "e29d9c01fdc4b7cb8ee71667030e01eb2719c81b241d7185938ac5d242fe5746",
+        "fingerprint": "45d5f9ca303083b78b712391806983c7a997d3c9b7c99cd4528f784c4fc3464a",
         "cache_hit": false
       },
       {
         "venue": "icml",
-        "fingerprint": "67e139a823efc8f1975af7acba4c4ca37bd99a8d850530dc1b5798011519a10d",
+        "fingerprint": "8c3db508815ec6b83cea0c8f96a48d2dfc26158f4dfaf76f5e09df279019c047",
         "cache_hit": false
       },
       {
         "venue": "icra",
-        "fingerprint": "f3064a261efda5e0afd55ca2eacb3c5947eab41b3b35454825e2b0e1880ceeff",
+        "fingerprint": "c78ec24cfe01f70f7dbae2c22ff0107b5d4a39d1f1db9667dcddcb18b82b5544",
         "cache_hit": false
       },
       {
         "venue": "iedm",
-        "fingerprint": "7f6706530f383deae9ee4b8b00e7684b4ba529f3fc4cda2820e0f9ed21008e44",
+        "fingerprint": "bad83fb250a1b69cbd0aa87fd049547ea1e0f1ebe50ed0e16d0152ea8bfd5e23",
         "cache_hit": false
       },
       {
         "venue": "ieeemems",
-        "fingerprint": "beed7ecb1d3e60428c5c29e8e75315c0fe5f80826ee7e984c59b6005a0ab74b5",
+        "fingerprint": "48d8287e0998bb9ecf05c18fad244fdbaaad027ffc9a03ef8f794a0304bd79ef",
         "cache_hit": false
       },
       {
         "venue": "ims",
-        "fingerprint": "6ae95cdb7b7b543cebd7750ccec570dbd12bdeea5e2d4872608a1d77e9cf1544",
+        "fingerprint": "5babd8345e11464f62c31982d09f3b71a7a20981af8d3b23a0351627cb7b8d93",
         "cache_hit": false
       },
       {
         "venue": "infocom",
-        "fingerprint": "d5bb4f73415c65bcb3a5c02e63f67efc2f509075313607f5ac6a0725e1947c1d",
+        "fingerprint": "d9ea0065bde9334c41bb54074bdb49a2d4993b466eb4fc3213fca98ee92559fb",
         "cache_hit": false
       },
       {
         "venue": "interspeech",
-        "fingerprint": "be0d2d6593e9eb6ecc891c795e8166f848b740fdd97b1bc5385669b854bb6e16",
+        "fingerprint": "b6f4400b070ad283538d74adef85f230ba1675912c69403a154a2d7496673d0c",
         "cache_hit": false
       },
       {
         "venue": "isca",
-        "fingerprint": "4a47a53a3a82238860fb35b84850e104ec18687e17f9a4fcb4d416f472b0114b",
+        "fingerprint": "41f31ff9735a7f169c4853765f2915da49336cdd54d02f9aea8bd6ef063ae9dd",
         "cache_hit": false
       },
       {
         "venue": "isit",
-        "fingerprint": "cf53718752fa4025683ddbdb0fcacafbee0129a11434e9a41d4c69edfe05c856",
+        "fingerprint": "9fafddd257bdc0be91c3240f2d1d2aea256843b37222c10af6196b1625299597",
         "cache_hit": false
       },
       {
         "venue": "isscc",
-        "fingerprint": "a757ef74f2dc3348f3281820cdecfeb559ca850df66d8104cd7967afe5619858",
+        "fingerprint": "a7083d66602269c0c5fbfa860008f578284357200167ca0787634a49399233b4",
         "cache_hit": false
       },
       {
         "venue": "jlt",
-        "fingerprint": "cb37083c13b1453320552a47ac44b7e565e26d6e93c3ef60115382b21502af40",
+        "fingerprint": "2b00ad3b5ff95de64c4e927238d0489e7b82c5b21b45b2681421366628ec839d",
         "cache_hit": false
       },
       {
         "venue": "jsac",
-        "fingerprint": "d943793e839b9d8decf3fb37f9e183c086847178083513a9ef230e62efd62e84",
+        "fingerprint": "c007b58b178d8b62bcaec268cfe0c7817ef6aa3071caf6381ee4304c4ee02c7a",
         "cache_hit": false
       },
       {
         "venue": "jssc",
-        "fingerprint": "3827a9834ee7b219efda8ae1ae8df43ff5f4e0f65411dc12790dc874c3a12a88",
+        "fingerprint": "61e051a13d08c0f840b7b7ad923485f384d61157aa7fe4e053c50ff79a8201f3",
         "cache_hit": false
       },
       {
         "venue": "jstsp",
-        "fingerprint": "659f5c3a1fe3b6ef66ef621306f69458d26541c93ab084284e0fd20ba34e5eab",
+        "fingerprint": "7a356d80a22eab17da2a51f4bc76649c59ad7cd6cafc8ecc53a62d82e0ee1af1",
         "cache_hit": false
       },
       {
         "venue": "light-sa",
-        "fingerprint": "7dc1bee10f1f53269e995bdea1a96232c8c0e414b8ca95f706d992094dacbd74",
+        "fingerprint": "0b09188e178c7cb91abd338bd76cc1846a6de1c55d4ab79b02cbe62e3fd84a12",
         "cache_hit": false
       },
       {
         "venue": "miccai",
-        "fingerprint": "7ffa8a6c334a8e3dcebb1a353f88bb42ea7d8b39b74b38963cf7644ad35704b8",
+        "fingerprint": "de47b717fbbbc1be002ff3810ccc896cf7074429425df2b9a5f84b6a3a454ff8",
         "cache_hit": false
       },
       {
         "venue": "micro",
-        "fingerprint": "d11c86112a80fb34a9047bd621123e617fc147bfbb82c6bf14270c35479ddc18",
+        "fingerprint": "94703242a1c57e164f290a69daa6d40f0977cba1aef26f32b608b3a8c416fb47",
         "cache_hit": false
       },
       {
         "venue": "mobicom",
-        "fingerprint": "cbf1ddfd7dd3fa0cd7fa7602714d1b7aabab903bd243daacf4bdc433ca2e0478",
+        "fingerprint": "ad73bcc02f34a39c37de62c69d474d047a85eda04d6cdc924e9fb4a0d9f2b992",
         "cache_hit": false
       },
       {
         "venue": "nat-comms",
-        "fingerprint": "bfe893ebccf93563224ee431e0e01fd351244ce8f502eb34c227fda09309f21f",
+        "fingerprint": "97aff72f2edcca86e3d60d43ad1a1921aa49ea06e1a5bb65b9d22e9ff663b8ea",
         "cache_hit": false
       },
       {
         "venue": "nat-electronics",
-        "fingerprint": "7f5a53da02b2376708436ec665e562786cc97c14189e8d9d6b0bda039e82ef43",
+        "fingerprint": "c58a052950505a7fa908b400b4c7c825f14097818d906ed6c3382b214e344f6e",
         "cache_hit": false
       },
       {
         "venue": "nat-photonics",
-        "fingerprint": "1ef3423b730c5756d915ba2519ecd7ea6bcb8316f767c5480ddd6b669cdc6beb",
+        "fingerprint": "a7a757d984e6b323c111683f0ba5816f7eb9dc190d5c2e01a2ba7b1fab61f5f7",
         "cache_hit": false
       },
       {
         "venue": "nat-phys",
-        "fingerprint": "f25c462063c9761f2244104912e3bebb48280c0602d45bfb0a4188be72117642",
+        "fingerprint": "7eac7934daae99f9d2423fc958f3d467459c9b06a1f3077716d6132c4cbfc63b",
         "cache_hit": false
       },
       {
         "venue": "nature",
-        "fingerprint": "6bbfffbe2e9897150b6a8e7a87b7da6c36a67aeff4380eb30839945dc6b3c7da",
+        "fingerprint": "0bb069e6ade3eb81fe173dfa648b8539b95cdda2c63d12958e052d782b7492e5",
         "cache_hit": false
       },
       {
         "venue": "neurips",
-        "fingerprint": "f68f4adfff102554cd43b7736ed63d9031b389060f9a3604ae04c64a61546307",
+        "fingerprint": "d2141d8082a7e892a253a6a27efe60657dc1316d11b6fb6043a65c746cc639d0",
         "cache_hit": false
       },
       {
         "venue": "npjqi",
-        "fingerprint": "b25049ad2a51787fca2f7591ef02d1dc4c6552e27ffe420ec219068a8c42b909",
+        "fingerprint": "e920a3a72aedf53c2b301533ad5c4acfc22088f987b2e4b6d1e58d8540ec1c57",
         "cache_hit": false
       },
       {
         "venue": "optica",
-        "fingerprint": "3921891f4c6f31eedb562560b3391ad81a35c44ea154aa456c84e11e1fb7d61d",
+        "fingerprint": "f08c33be32896a5489da60daef48a35849f66848c576b21649d1b03fb8cd5ded",
         "cache_hit": false
       },
       {
         "venue": "pnas",
-        "fingerprint": "0ece3c932c340dbcea45f9d5733b4485cbfffc852c1f2b2566ef5923c23c408b",
+        "fingerprint": "43aeb9210d9b4130d5420e7b5eaa852c8e0828fd16bfee3572f962ea571029ac",
         "cache_hit": false
       },
       {
         "venue": "prl",
-        "fingerprint": "b605cd79faae681a5c859c1887cfcdd7aad16871e52a459441c7fc6fab354b24",
+        "fingerprint": "2dcebcf9985d88a96c4c61915bcf75b325fba0cca919a579fe88fb83e2481d46",
         "cache_hit": false
       },
       {
         "venue": "prx",
-        "fingerprint": "65d60a7a24b8129634b241f4d8411581156491f526ad0e74d63b8542f83b332c",
+        "fingerprint": "e1a3ada671d04462adcf4013279e135b0ccbf08438efdd2ad8d2a4ff09ff7e3d",
         "cache_hit": false
       },
       {
         "venue": "prxquantum",
-        "fingerprint": "a91b67c086b01b9f83383c3bd2ae5af7709085260bd4f52df6435c2f8eed3ed1",
+        "fingerprint": "bcb3937714da332df0c3afd12d15bde3328fe1f513b8a22e9ae598a8677469f4",
         "cache_hit": false
       },
       {
         "venue": "qst",
-        "fingerprint": "a281c19450391f2141da88835b373d059d080bc3dbd8b010063db559508dc45a",
+        "fingerprint": "6b836538b5634db70daae316a68e648147e8781479ae7a44ebafb67fae3ec9b4",
         "cache_hit": false
       },
       {
         "venue": "ral",
-        "fingerprint": "eeb7da9655f8abf9ea3b2479b239399938867c4f965cc16b61f8aea34ade1308",
+        "fingerprint": "f8de54add532875e7ed04f1888469d3d902b3851415d0070408a8db89ff3baad",
         "cache_hit": false
       },
       {
         "venue": "rtas",
-        "fingerprint": "93f5a8330a540b1181e23986f3eac5b8b1b38b42ad108243bc4f4e9755dc9dde",
+        "fingerprint": "3b2a07e9ea8a20fc0c9696a86f64b53a72fc5a57c3791568a5551e6bc4c587e5",
         "cache_hit": false
       },
       {
         "venue": "rtss",
-        "fingerprint": "dcd88d1da73574cbb43cd60582da7e04e7442d9b6ed506eec71220339350a9ba",
+        "fingerprint": "378657ec319f7f9849697df2c6978f49aad2f95c372ec5e2cc9383955e1b506e",
         "cache_hit": false
       },
       {
         "venue": "sci-adv",
-        "fingerprint": "42797f51993142dca72069b088a17a6c5d8e4623f933ce3a56846a9f7d1e62d5",
+        "fingerprint": "7f03e3aca5cf8099635feb629dd0b3f1fc53476b3781b973e11b4ddea58d12db",
         "cache_hit": false
       },
       {
         "venue": "science",
-        "fingerprint": "858e8e6349007dc96e4de0cf6d01dd0e27493056fc63475877a8cd9883f03602",
+        "fingerprint": "c06f6d7c403a58740572ea7231ff4dd057c7326825b1acef813dcd1b6c550cd7",
         "cache_hit": false
       },
       {
         "venue": "scirobotics",
-        "fingerprint": "c05108aeede685dabf0e6f226d57a034e548fa1651b6abe8de6f953f18961efb",
+        "fingerprint": "a3c42f819bac9c46c8750469f35311055d03910d5c575e007b7c63f74a953653",
         "cache_hit": false
       },
       {
         "venue": "sigcomm",
-        "fingerprint": "b33a108435c895cf394cc1814ddc31c36b496eb66565d78bcff6c0f5142a2607",
+        "fingerprint": "b753e4306f66d259fa2677d37dda1d1981c0f96d11998a04c3464f07378c18a9",
         "cache_hit": false
       },
       {
         "venue": "tac",
-        "fingerprint": "869c94be8d02d09c7dac8b674eec51dcd112c4c31bf795d6b271ef9b6a4049c9",
+        "fingerprint": "98e75e2468bd9229ee93ee9a9ee4a616e8eaacaff6f4e51c96c899dcb72ae98c",
         "cache_hit": false
       },
       {
         "venue": "tap",
-        "fingerprint": "10b1ee6a83ea6adc1b36da5956fcdb7ea9e3d3732243471d854c13e77966378a",
+        "fingerprint": "5998f914acd78a4e9c26e1a1627f1d9fa47b8c9d34efc8d5a6876113ae47aae1",
         "cache_hit": false
       },
       {
         "venue": "tbme",
-        "fingerprint": "0351c7548a274b221b28bf457cef9c1b3f1c0e570ddd4dc1a863be48d0e51311",
+        "fingerprint": "e76deb91fd597053e86428e5dccd9f757f64a63282970d1e55d43fe8188350b9",
         "cache_hit": false
       },
       {
         "venue": "tcad",
-        "fingerprint": "aa9a7336757c72bb9979d3e81039696cb42daa837588e9bfc03a39bbfcd5c1d1",
+        "fingerprint": "c36a827243975e913c6a31f2fe2a98d0ed0a65b41fa86c963192ced1d15892a0",
         "cache_hit": false
       },
       {
         "venue": "tcom",
-        "fingerprint": "f8f2ee5d5c690e93055356d545d7e5b4d9a3713018a3f6ed0f1cdcb09df40bdc",
+        "fingerprint": "3891541d46a903b1962e1920497cb723990874c6f059b1672c0f0ea0b491c3ac",
         "cache_hit": false
       },
       {
         "venue": "tecs",
-        "fingerprint": "38b821e650e7b017e91dd2de9cb8af169034054d95201615f9eeeef63b22e05a",
+        "fingerprint": "9d557a184c30ddc2f9b00684e320cfda0475cf4926bb9f047455142e3fa7d699",
         "cache_hit": false
       },
       {
         "venue": "ted",
-        "fingerprint": "b53f48f1161d98745fe37abf1b6e8726af788c18f2763e381b189d562e574dc4",
+        "fingerprint": "470a784aa3f882143351a735bf10fbb8deb9e44502f7d3e58b63d0576f97741e",
         "cache_hit": false
       },
       {
         "venue": "tip",
-        "fingerprint": "cb0686ab8d06a880aadcd16faa4da7b5e4ff9d85ea5e4da1d70a4795080ec9c8",
+        "fingerprint": "befb8f43d7224637af2b2cdcec54b5e83372c741c95936147516d9f3ecdfab37",
         "cache_hit": false
       },
       {
         "venue": "tit",
-        "fingerprint": "e99dedaa8fb5506eaad533d03f3f3607c8617ae6aa3485003480eae270b01271",
+        "fingerprint": "a4b7170ee64b08f2af960d129c82d98b437f5e9a97e94148ba80bb9e8d606a88",
         "cache_hit": false
       },
       {
         "venue": "tmtt",
-        "fingerprint": "16250313db2695811723745c4b95a77bb77f193f72d2f2157486c3fc6e992288",
+        "fingerprint": "247b88fc38977ff341cdb44e2a53a027bee0c8a6b5afdd02381da8d51df7d1d7",
         "cache_hit": false
       },
       {
         "venue": "ton",
-        "fingerprint": "330c714c5e8c69f0d633d7df6d4140d5963bd0af48a75c7ca07346df16db4f1c",
+        "fingerprint": "cbf2bc3607ac79be57a3d18bf8abff460eb7f82183cf5d30d396d04ed51ddce2",
         "cache_hit": false
       },
       {
         "venue": "tpami",
-        "fingerprint": "6791db4af77f2aca07207002218e57e2ac7bd1edf9cfceeabf51d514d72f4550",
+        "fingerprint": "34c426e8e08ff078bbc65e12e56c03c5b2dd58929267d22693d8789697df31fd",
         "cache_hit": false
       },
       {
         "venue": "tpel",
-        "fingerprint": "680c9296fcf8f1bd3efcf0e9b2fd51ef27d8c8303ad5d3207c27ec547ca9b33e",
+        "fingerprint": "0fde44145f03e937d03cbabac711f9818408bab900fcd0d19e05191ae5363a52",
         "cache_hit": false
       },
       {
         "venue": "tpwrs",
-        "fingerprint": "faf2cef062292088d2132d53b07c83fdf2ccbcbb8ce9319a458e1a30827d342c",
+        "fingerprint": "1f78168cd099e3b12aaab1708b91af22e361d2e6eff32fb1bb83d4c8a01f8a52",
         "cache_hit": false
       },
       {
         "venue": "transducers",
-        "fingerprint": "f3f7230413a138aedaeda82f87b60ec16b52e27dd91b2ef33dda6a6a5303c55b",
+        "fingerprint": "1b03eee2cd98d5ab71bbb0c530230392bf127eed93c456d8f53f4cb6cf4cbf96",
         "cache_hit": false
       },
       {
         "venue": "tro",
-        "fingerprint": "ea53ae8925b343c08d25c20091d9db9fed188c9833352966cd025e4a1d83396d",
+        "fingerprint": "5881571429ef67e12dc69da968e439cfd13f987fc4c8aff4fef72937eeb4b351",
         "cache_hit": false
       },
       {
         "venue": "tsp",
-        "fingerprint": "b5c38a66f00a97dfc0c78547b21d51c4d2c0777d97cfef55324afca6aef35efe",
+        "fingerprint": "cb55d5420811720e99ad49d53fdb890176afb374cbe3f9ebab0b176616c6b73d",
         "cache_hit": false
       },
       {
         "venue": "twc",
-        "fingerprint": "d8d20bcdf8e62055693a8b717f9cef25176b465caa71207a371a43e05f7facf6",
+        "fingerprint": "a564da6fe238365b767f4bcc0ac312c76d70a45ad8093eef3b588ac046b1f7f4",
         "cache_hit": false
       },
       {
         "venue": "vlsi-circuits",
-        "fingerprint": "8c3f4d4411779076970f6747c53a1b1c033b340710a3fb8ac9b87da68939ad69",
+        "fingerprint": "560e8bcdc256c2d8da6f9e8361538db85fa97f09c9f8d6d6bebc15ee0f5c2ecc",
         "cache_hit": false
       }
     ],
@@ -388,15 +388,15 @@
       "version": "3.12.16 (main, Dec 15 2026, 20:41:48) [Clang 23.1.3 ]",
       "gil_disabled": false
     },
-    "fingerprint": "fb4d94b80335c966788ad379d501a0a503e58ee3cc9ed539eb2336f23a70dc77",
+    "fingerprint": "acc3fa5694cfa61aa7f0b1cad199362ea84a1d6b1d563a8e94823a969268eddd",
     "table_cache_hit": false,
-    "aggregation_seconds": 25.30802458198741,
+    "aggregation_seconds": 28.788545847055502,
     "metrics": {
       "works": 941241,
       "authorships": 6020816,
       "dropped_no_education": 1431279,
       "crossref_resolved": 548462,
-      "multi_institution_authors": 375826,
+      "multi_institution_authors": 375841,
       "excluded_works": 7667,
       "nonresearch_works": 157141
     }
@@ -408,7 +408,7 @@
   "methodology": "Equal 1/N author credit, split between the unique credited institutions (education) each author lists; geometric mean of 1+area counts minus 1. Reviewed umbrella decisions apply within their dated intervals.",
   "input_hashes": {
     "registry": "a943d052e587c058d4692250a044c150d4aed50c6c5e135c397a430369042b85",
-    "affiliation_map": "42460e86ae3ae24268826e45a54afb14d7d2d5c6e4351424310e43c858aed26e",
+    "affiliation_map": "155641ec2f1e441a155538c19464e1c3e248c0255b61e4ef67595465a40f0b8c",
     "institution_aliases": "0af04d0b782c479ddb6f6fe8ede7034ec077945c987ada72062069c1e5072421",
     "excluded_works": "ebf47e7d15b1105bbb0087f1f304fb55ce7b4a6d59ebf2e49304efbdc38f3234",
     "institution_metadata_overrides": "c5c8f89738490e009000621fc0071e0e2f5d95d868ae83435b86862351847aaa",
@@ -443,8 +443,8 @@
       "bytes": 300312
     },
     "author-info.csv": {
-      "sha256": "35ddeca1f93657387bb7142c445c2cbb93d30fcc26100e6a1d1302d6c8e28c66",
-      "bytes": 482317862
+      "sha256": "78ea1e2709fba70e3c560add0dfb1fbfba7672ee3df37393847745b2d868a0e6",
+      "bytes": 482319545
     },
     "biomed/miccai.json": {
       "sha256": "7fd62b01dd63d9b839529b5d13a76f80e7541f69458ef79d8703c097e8179e32",
@@ -495,7 +495,7 @@
       "bytes": 782574
     },
     "control/cdc.json": {
-      "sha256": "6d0c26dcc9561386d0968b0c295f0c1a29490f202dbb45c6ca6c577925b0d7ea",
+      "sha256": "99bac2c64fc2ac949ca8ffed116ca8cb5ead3ba812d5a209d7fd94538b3bbda3",
       "bytes": 1035558
     },
     "control/tac.json": {
@@ -503,7 +503,7 @@
       "bytes": 824947
     },
     "control.json": {
-      "sha256": "bb30de52811ea2bee30299a65cca02db7b72f1f3dbbf42d9ab22134ad9dd2c88",
+      "sha256": "e408df84dd31aebb89669469399b0e79fdbb5838e8426c34b425ade3e7818557",
       "bytes": 1581165
     },
     "devices/edl.json": {
@@ -615,12 +615,12 @@
       "bytes": 5515354
     },
     "image/cvpr.json": {
-      "sha256": "f3d1c48e1ee1804ec1d269f6fbc811407be7a5f2e7baa4ccfc3c4b0c2bb044cd",
-      "bytes": 748666
+      "sha256": "929d5aca81536d056f07ee19599e03784d644a2ef6209ef63a87420faf366343",
+      "bytes": 748798
     },
     "image/iccv.json": {
-      "sha256": "3b78b7899543b94cada53099db8d99497aadba2e8fc46d837242e620bedb8e1f",
-      "bytes": 341806
+      "sha256": "e171b31c52181c079b54c63437f15e0cee96395fce35360dba13296bf1397ab9",
+      "bytes": 341957
     },
     "image/tip.json": {
       "sha256": "b32aa50f1b9cc6a9af4710aaeada2bf9740dc0bcbce8d098b7dbae15d4dcd510",
@@ -631,8 +631,8 @@
       "bytes": 592626
     },
     "image.json": {
-      "sha256": "d85691198d8b22ebbfbb2c41948f498e9d19f62032dc752bcd330017fe46649e",
-      "bytes": 1371593
+      "sha256": "b2a17008a1c63e5aa0a28156ed5c3a83f52fab479958e1168194ce788b936c20",
+      "bytes": 1371725
     },
     "inftheory/isit.json": {
       "sha256": "d854ac575c700999cc994830321b3f108d6fcf703cf67f03f6256529f7faaefe",
@@ -647,12 +647,12 @@
       "bytes": 934511
     },
     "inst-area-year.csv": {
-      "sha256": "a6a6310c696b0c7e2006c054793d7a64916f27654a96efa61979451addc77df4",
-      "bytes": 19996313
+      "sha256": "47f7916b11b19e2074a6df45c8653026abb0f0bfa94569fbd059591e9a93b7da",
+      "bytes": 19996311
     },
     "inst-venue-year.csv": {
-      "sha256": "0d96c25f95233ac2f6ca67443f329dcda755db2c0eab565d8cdce0d5a3663b78",
-      "bytes": 38737558
+      "sha256": "a026f52a21b2b654063462698e35e9364c2b875686b7c236bf7b72b3667e1000",
+      "bytes": 38737677
     },
     "institution-umbrellas.json": {
       "sha256": "c5d81e3a17f1bf632b2c87727a3bcb6317ab03b14e1fdbeb8310460442dddc70",
@@ -683,11 +683,11 @@
       "bytes": 533303
     },
     "ml/neurips.json": {
-      "sha256": "bb3d6890292508356658026af566b9898dab39f219c506a36879786ea530b217",
-      "bytes": 503620
+      "sha256": "a293844c53c4ec4cb229e91d7e66e6206f66e0c1c2774c45b6a87d3c2607934a",
+      "bytes": 503630
     },
     "ml.json": {
-      "sha256": "8dfb4b9d2beff7d244dc37698080872a67a5dfe033e974f477a266e5a670a2e8",
+      "sha256": "cb1899b592d1b91c9e9b45c855a6c4d143e605ef8f7abe196571bb5d9d6059b9",
       "bytes": 807593
     },
     "networking/infocom.json": {
@@ -1131,12 +1131,12 @@
       "bytes": 492034
     },
     "papers/control/2022.json": {
-      "sha256": "e9b33d79c6383d1e6b7ec5bd180c1185c666e8b190c4b69e8609fde282d7a084",
-      "bytes": 507993
+      "sha256": "64692b62d1b40b7583761a80f5494d9f771e245bb7bfe68ce25c292bf8f82343",
+      "bytes": 508011
     },
     "papers/control/2023.json": {
-      "sha256": "84e66e28137b36523a2a2986428a519c8265971b6b7337aa36badd1c4426f5ab",
-      "bytes": 549776
+      "sha256": "f12f13b90d0654b0bf99d8d2d134cab2ae9e1693654f6915f37b255cbf735f3a",
+      "bytes": 549799
     },
     "papers/control/2024.json": {
       "sha256": "066d3439a04ef5f68f711e59af425e0af5b41e2bd230585b775f742932797f33",
@@ -1679,8 +1679,8 @@
       "bytes": 744067
     },
     "papers/image/2023.json": {
-      "sha256": "aa3f91737093354a9e083812c472e8dc36a97f1fefdf2528d385545e4c961b61",
-      "bytes": 1253991
+      "sha256": "f5dc98cf9c431c08f18df68c704bddfff8c455d5d55ef683116365eddd601fea",
+      "bytes": 1254065
     },
     "papers/image/2024.json": {
       "sha256": "fbcb5a73af2c865e04a02059642f47276821b529b2bdd5e2539c726e807f56e8",
@@ -2011,11 +2011,11 @@
       "bytes": 1405844
     },
     "papers/ml/2022.json": {
-      "sha256": "0a5ea9933d623cf07d1679c5769cc59245d348f647eb9c9930aab1a293c07f1f",
-      "bytes": 1763025
+      "sha256": "066da70401a65e9c9626aca0f1fb97dd8970b54d5975596749881be70209f7a1",
+      "bytes": 1762981
     },
     "papers/ml/2023.json": {
-      "sha256": "9afd67277e74edefa31974bf88a5f80895178c12b32fa42184cab1e3c13de87b",
+      "sha256": "f5c2c68c3d12f33917e80e1b6b44389119e023e6bb04b1170d01a6f8a7494544",
       "bytes": 2339568
     },
     "papers/ml/2024.json": {
@@ -2199,8 +2199,8 @@
       "bytes": 989033
     },
     "papers/photonics/2025.json": {
-      "sha256": "745d4361b93799a73838a6368fae95e7112ffc20b8bc73217c3df786c3a8fe3d",
-      "bytes": 915286
+      "sha256": "5dc5e1da1e53386b0e927734314eac0359ea808fb0f7da22dc95d8ae0675d2d9",
+      "bytes": 915314
     },
     "papers/photonics/2026.json": {
       "sha256": "0c3012b674f3e519f23c56ce6a849030610b8079e7a2806057f50edf30d5b4f9",
@@ -2443,12 +2443,12 @@
       "bytes": 507986
     },
     "papers/sigproc/2008.json": {
-      "sha256": "e7bf0b30485aa80ab1b092b1bfa433f74ea1ee4186afa8c20875831e3d752e04",
-      "bytes": 546185
+      "sha256": "f53bd6d46c446bccf0ad4903dfbc2a8d64c79794e33df2d68c549167cad249a4",
+      "bytes": 546135
     },
     "papers/sigproc/2009.json": {
-      "sha256": "a005e1be0d6e745853722fd95fec2b5501e21e53fa7fcab86ebb7e695a6f023e",
-      "bytes": 502719
+      "sha256": "0bbf11f8ae83efa0cfbfc4d65eb4e41c54119589f5ff0e99575cd1c3ba8c4195",
+      "bytes": 502682
     },
     "papers/sigproc/2010.json": {
       "sha256": "2e225e72dd92a002a34f9b72ca610f6b0b3cb156949a2b1efbd46341fa6f4b04",
@@ -2511,8 +2511,8 @@
       "bytes": 929901
     },
     "papers/sigproc/2025.json": {
-      "sha256": "38e71cb7eb8eba2a04a00831ae5a68c0e9c5e7338dd4b07d85549abb05e3c618",
-      "bytes": 1124003
+      "sha256": "be54742df9f6bec1481480867bf6d0a511bef1b53c8e8566ec029cbfb52dbc70",
+      "bytes": 1124021
     },
     "papers/sigproc/2026.json": {
       "sha256": "b7b19d101e40fb67ec1792426e2792c1bbad81b1e6239b85f3615d5099e7dbfb",
@@ -2535,11 +2535,11 @@
       "bytes": 350873
     },
     "photonics/optica.json": {
-      "sha256": "4783c46f0d0ce4e14d81fdc33d1dd5b269d009e8f5d650b49af5da407cf788de",
-      "bytes": 260730
+      "sha256": "ead6bb6be16ae7174b86e9e9122d368e8c4530ad9bb866df257e74be35f62a61",
+      "bytes": 260842
     },
     "photonics.json": {
-      "sha256": "a31363b2b728fd2357e133c9796ff96640ceaae1aa9e1650cf0469220fbf623c",
+      "sha256": "07f03d0131b92c2ea39ca0f489d5f100d31e550f9158a7e0e25390c529962fb9",
       "bytes": 1703375
     },
     "power/ecce.json": {
@@ -2595,12 +2595,12 @@
       "bytes": 1225428
     },
     "sigproc/icassp.json": {
-      "sha256": "ba70e735c07ce10265f6087ae7aaef2560ef5bce40fe5c2e40913ec2d2ffe1ea",
-      "bytes": 1327970
+      "sha256": "1699fd22c50ac04c1739390f8298b971d14b3c18b4bbff81d85521868c4e085c",
+      "bytes": 1327973
     },
     "sigproc/interspeech.json": {
-      "sha256": "c0d4033e1f0bbce18da47adf2c22b6f1727fabd5c5ff810aa92372b80c8b734d",
-      "bytes": 764972
+      "sha256": "502e08cd59d7decfa524ced88813369f5354e2d584148e494e3b2ad78cbdec64",
+      "bytes": 764740
     },
     "sigproc/jstsp.json": {
       "sha256": "b33fe0afcb599833e196be07ab472964fc660a27203e392868c549403fcebce9",
@@ -2611,8 +2611,8 @@
       "bytes": 727426
     },
     "sigproc.json": {
-      "sha256": "1b041d16c5489f042a34d94779082af6d38ceb9f4fef3b7ed2f0c95bf2b32bf7",
-      "bytes": 1859320
+      "sha256": "8b33dda6307acf6e8a693586085972319fff1bb445b45c4b4edfb302e3037462",
+      "bytes": 1859202
     }
   },
   "validation": {

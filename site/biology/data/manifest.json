@@ -2,8 +2,8 @@
   "schema_version": 1,
   "field": "biology",
   "description": "Institutions ranked by peer-reviewed research papers in selective life sciences and biomedical journals.",
-  "generated_at": "2027-01-01T10:09:03.276747+00:00",
-  "source_revision": "6eb97b014601bb6dcd12f2143a66e2529c6fef4b",
+  "generated_at": "2027-01-01T10:39:37.212749+00:00",
+  "source_revision": "f65d585e530a264b8017be44b01ddd2b1528634a",
   "source_tree_dirty": true,
   "source_tree_status": "available",
   "source_revision_meaning": "Git baseline at build time; code_hashes identify the actual working-tree files, including uncommitted changes.",
@@ -30,182 +30,182 @@
     "venues": [
       {
         "venue": "bioinformatics",
-        "fingerprint": "8f887db57dff21d330dade51ff9c131c0a9331bbcec4b9a3095a9b852aeb1d48",
+        "fingerprint": "94cde1c7882ac07d473294d37727dfe8d57154a4c38c78687f8732c55088e5a8",
         "cache_hit": false
       },
       {
         "venue": "cancer-cell",
-        "fingerprint": "182127ea5cc62207f5db18e97408171b04de14a35dd9cf59035e19ad75768e6b",
+        "fingerprint": "d84426492a8445714cd27d6836bd0b0aec744581bdcbcff82e9b5ff9bd29b5be",
         "cache_hit": false
       },
       {
         "venue": "cell",
-        "fingerprint": "dd02ea3ad69f244b432e275eb6143f1cd0c1ba186aa15cff2c8945c669bf8e11",
+        "fingerprint": "ff336cd8dfa7e7c3497baf7433d94db48876802830500a54721d9a95fc69e139",
         "cache_hit": false
       },
       {
         "venue": "cell-host-microbe",
-        "fingerprint": "3a99130158f22205e476908c74e04ee7e18e5e6199d70c862ced09276051f056",
+        "fingerprint": "cc5739b81fcbae79d45913f49aeb3442fc9d9c5e14b1597f15c9284630eddd4c",
         "cache_hit": false
       },
       {
         "venue": "cell-metab",
-        "fingerprint": "481cbee0b531a015674255557a63df5028882fd525d9bb8547a09be6308509e3",
+        "fingerprint": "3104188364432f16bbe3783cecf77b4268fa79404c3d1c2ff404a0bdf2aedbe9",
         "cache_hit": false
       },
       {
         "venue": "cell-systems",
-        "fingerprint": "03843d7c31a52e9ab2da8e3c9f96b0ea4a54f887b61365576349846812efc430",
+        "fingerprint": "6a9ec7dbb413878d52871f4de636813b8183e3c2d389e360b3940edf14a6b06f",
         "cache_hit": false
       },
       {
         "venue": "dev-cell",
-        "fingerprint": "663d34cc1c183d5739c3633bef4a3db818bb1adce15118a72a9ec1e87d16d44e",
+        "fingerprint": "a53ece618f2c13b2382cf159768737ddb56ef9ac018a1681d5c67688b1d07b45",
         "cache_hit": false
       },
       {
         "venue": "embo-j",
-        "fingerprint": "63446a1c16ea9385e37879e3f104dd77469b87cbca0b1e0896a78dffe862e686",
+        "fingerprint": "b5e14befe9cc7ecfb3b2928aeacd18b8492337cde7bf8dcf129570e1ae26e355",
         "cache_hit": false
       },
       {
         "venue": "genome-bio",
-        "fingerprint": "7250fc847e79c812a81e712bfd99d22b9ca57e3af99013c9c8520584e353a97a",
+        "fingerprint": "d117d1f2de5bd45c282cadcd5590df7fd2c85b883c6474c5557858b349586f44",
         "cache_hit": false
       },
       {
         "venue": "genome-res",
-        "fingerprint": "42101125c84b5a37182a9c0ed7e9d458f4af247d271ca8cbd735d8406f07b5f8",
+        "fingerprint": "8df547478433f55c51b5dfa45aeaa918ebfb8087ae91dc568f4c8139fde5668b",
         "cache_hit": false
       },
       {
         "venue": "immunity",
-        "fingerprint": "e20bf30dd7b081c8d8a3ed5e57c910987cc20b59286b3b02dde16aaca347bb47",
+        "fingerprint": "87b9c839ea25b66d9af63696f0012bcb1813382542a765e303196bb9f96eaf3c",
         "cache_hit": false
       },
       {
         "venue": "jcb",
-        "fingerprint": "78ac115318f80bcf5ea7801b746071285e9fceda2200f1022434fa18c695378f",
+        "fingerprint": "1f7f127bbdcf9c5ce809caf8075a0e6379d740a25e4f0fd27ab29ffd844f730d",
         "cache_hit": false
       },
       {
         "venue": "jci",
-        "fingerprint": "6e1437b7dba0bda9cc04ef1b801eec17707ae963bccb55c6fdafa60c1ddbf0cd",
+        "fingerprint": "ca96aa361e7f7fc4848c58e01f4f40a69e2122e5d18d63d9d232cc3983a88c55",
         "cache_hit": false
       },
       {
         "venue": "jem",
-        "fingerprint": "86bf8f6201426aeb2ea189f0f04e6f5fb282b7580d6e32abd1027ce2ee802e32",
+        "fingerprint": "fdab7832860b13ceeda42882205454d0b37e0b94e4024696fc417c6a689c80ac",
         "cache_hit": false
       },
       {
         "venue": "mol-cell",
-        "fingerprint": "12e2e795c7080582d03a3510769653486b4e0b86143180bca6b2111af8e7bd3b",
+        "fingerprint": "6a3a966ac10d1645bd86c42909325560be4a20f1a3b92714443f9586e342f937",
         "cache_hit": false
       },
       {
         "venue": "nar",
-        "fingerprint": "a1ca36717bcc87e470ca667191d862b164fd498bdd8ad12a89ae62fe02fb0af6",
+        "fingerprint": "6166e6a57534c6034c67a961475514429d6d215a824db76eecdbc27c86f18d81",
         "cache_hit": false
       },
       {
         "venue": "nat-biomed-eng",
-        "fingerprint": "1fbf1d735babf304bf20b8960b9899a1978d8b37049da277533c0f116b254716",
+        "fingerprint": "51864a37ee7b961e86040b1dbdf40d0ee6a478e8debe31dc7a33c4165a678ee4",
         "cache_hit": false
       },
       {
         "venue": "nat-biotech",
-        "fingerprint": "ef018ec4860583c26d3e5f361518e11533bcfdf9b670dd4aae5bb0628a2a01f1",
+        "fingerprint": "5cedaa0405bebdbc9172c3f7fc250f2efa993c3dee4a7f426845ed7bf2e0f4a2",
         "cache_hit": false
       },
       {
         "venue": "nat-cell-bio",
-        "fingerprint": "16e26a30f5996f88effbbdf01bc82bb6385cef2a788e491e6481b473a4183148",
+        "fingerprint": "1f19d58f4782bd19b03cbcca53b3985ef342649a7183422441e2fa1dc30d3cce",
         "cache_hit": false
       },
       {
         "venue": "nat-ecol-evol",
-        "fingerprint": "b37425b6808ad2b4155bb16f95639b4c00d80dd3fc5293fe379f45bf1ec6c6b2",
+        "fingerprint": "d5a1e2bb0d8befc52e0beb3b182cf68f83f46f7beb99a52df27acfa21a071775",
         "cache_hit": false
       },
       {
         "venue": "nat-genetics",
-        "fingerprint": "3c830251263e129102c3bd755a0e83dff9cade6b870fbe182aea7aa25ca469f8",
+        "fingerprint": "c1538e57c00f144dbf13878a76e8dbbeba92ed809e936e7220b613d8ba616255",
         "cache_hit": false
       },
       {
         "venue": "nat-immunol",
-        "fingerprint": "3c536aeb223dfdfd4782ab70a5b1bbca16eaace3904a0ae7de98c9a4bff2129e",
+        "fingerprint": "217329afbd62549801d42635c8b427595d1edf52b971245a2b35f4c71a7ef50a",
         "cache_hit": false
       },
       {
         "venue": "nat-metab",
-        "fingerprint": "c79d39b17a8f3272bf5232f9c077ca4336921fe892016a6a50099d4654a834f8",
+        "fingerprint": "b15dc76d99cf900ee070254c1edddc77a6548ea9dc33d501fc0357e8b5a37aad",
         "cache_hit": false
       },
       {
         "venue": "nat-microbiol",
-        "fingerprint": "a31d093710063fb7e1ec31f4aba123eaa4d60e6a747acc7476c501fc11a39632",
+        "fingerprint": "3e7c92efc4ecd658431d44ca2835b12ca543982cdbb68ae5f46a23fac923dc7c",
         "cache_hit": false
       },
       {
         "venue": "nat-neurosci",
-        "fingerprint": "c08dfb0b9555d26012b8fe568f664e12ba508f002d85c997f67fb94342638cd7",
+        "fingerprint": "559638e7afa8b59a37bcbc14594d1728778bdd14e0d100d1f1f54833d68a29be",
         "cache_hit": false
       },
       {
         "venue": "nat-plants",
-        "fingerprint": "7027c735f607e840884b8dee0a55d2debba7a5088dec727858678c87a120ef99",
+        "fingerprint": "bcc5a484a39ecb9cf73a2266d90791b7f2d0c34ce7bd049f002986a49ec9c5f1",
         "cache_hit": false
       },
       {
         "venue": "nature",
-        "fingerprint": "419c45be2afa4dd06e673cdc60355fc018efce3b6ff45b321e0a05abbbdc345b",
+        "fingerprint": "538c0dc12c13d0cc3883c3f487f96f434b466f334087fa89964cda34bc09da6c",
         "cache_hit": false
       },
       {
         "venue": "neuron",
-        "fingerprint": "ccb83b330844deccfdc079d03076e8f039a94eded039ee093d8f0ef7fbb1fff3",
+        "fingerprint": "c8455e37c700fbd77dfdae81e1f9e1faa5a0eb0d62ffddfe5ffd76c9f8c47cc7",
         "cache_hit": false
       },
       {
         "venue": "nsmb",
-        "fingerprint": "b74e2d34e7097085714c5cab44d7dea663c45a639ab494780ad6e84b35142193",
+        "fingerprint": "74a5c808f41c643e6b1728cb28fd7528fd44eaabdf2e6dd41850766cc9e391d7",
         "cache_hit": false
       },
       {
         "venue": "plant-cell",
-        "fingerprint": "931ff62b9ea49dcd6df1205239f44e0467375276071b58c9f8ff124fbf9e7d68",
+        "fingerprint": "8ae448bb56b7d825c61cb79d2d544b2430c951557350735f6a0974f62994f7b1",
         "cache_hit": false
       },
       {
         "venue": "plos-comp-bio",
-        "fingerprint": "1f43fb9752e77ccd695fab1ae11379419e8b4eca33e51ea539d03df60b37d8d0",
+        "fingerprint": "977d9ee6e2a3fe8fee4a252160e70134a4ddc3297150b82f2c00d4577493d2a9",
         "cache_hit": false
       },
       {
         "venue": "pnas",
-        "fingerprint": "56d6f540b022d591e92f31a28f8d3bdec7f03e57cd74367faf5302403f18b182",
+        "fingerprint": "00cbe572ee592767a78933a70ebdfa270b86053861bb2c4582b610fd1e4c7d83",
         "cache_hit": false
       },
       {
         "venue": "sci-immunol",
-        "fingerprint": "10019e5553c26c27f1319ceca6943a7ef458bfec4a091f688b181863a078d877",
+        "fingerprint": "e8585ec9326e6bf73811a6421ad04c39663e4bc1b2f3dd0fcdd7762491719a47",
         "cache_hit": false
       },
       {
         "venue": "sci-transl-med",
-        "fingerprint": "8f400373fa4efe1ff82d59317cb3f6d7e308363ee2aac0d57eafcf64ebf554a2",
+        "fingerprint": "fc1e0b8ede99cf08dbda2e3a7b457ff5d0ed0648c4a498c2aba5f7fd2cb56945",
         "cache_hit": false
       },
       {
         "venue": "science",
-        "fingerprint": "261e0408e0369c2493e30f6b767910586082c8471d488e9e539d6a6beb02ed47",
+        "fingerprint": "e3e3a8d3151ee4f7a133f28fcb450bb8a241d60aaf6e4e7d951eddbdc6103a3a",
         "cache_hit": false
       },
       {
         "venue": "structure",
-        "fingerprint": "a673b0971f90bbc84716fc03b4502c287c5cc69596803c06448897d60831f6e9",
+        "fingerprint": "8c07e5261cb0a9115b1363991f6249e05fc658d229c1fb330b9466f70383a7fc",
         "cache_hit": false
       }
     ],
@@ -213,9 +213,9 @@
       "version": "3.12.16 (main, Dec 15 2026, 20:41:48) [Clang 23.1.3 ]",
       "gil_disabled": false
     },
-    "fingerprint": "3b5518b5fcd809bda1753b11b877e1dcaf3c13c8197ba8aa56f0d2ca3382d693",
+    "fingerprint": "692a203ae059a612f4416c0bbb2b1a98a11a930c8f6355e9815d8a008669333d",
     "table_cache_hit": false,
-    "aggregation_seconds": 13.448260299046524,
+    "aggregation_seconds": 14.796941826003604,
     "metrics": {
       "works": 273470,
       "authorships": 2650146,
@@ -233,7 +233,7 @@
   "methodology": "Equal 1/N author credit, split between the unique credited institutions (education) each author lists; geometric mean of 1+area counts minus 1. Reviewed umbrella decisions apply within their dated intervals.",
   "input_hashes": {
     "registry": "4136a1a25953b1f6cd7050a525f6976c50a2f53c161c745d5e52eead62b2dbac",
-    "affiliation_map": "42460e86ae3ae24268826e45a54afb14d7d2d5c6e4351424310e43c858aed26e",
+    "affiliation_map": "155641ec2f1e441a155538c19464e1c3e248c0255b61e4ef67595465a40f0b8c",
     "institution_aliases": "0af04d0b782c479ddb6f6fe8ede7034ec077945c987ada72062069c1e5072421",
     "excluded_works": "ebf47e7d15b1105bbb0087f1f304fb55ce7b4a6d59ebf2e49304efbdc38f3234",
     "institution_metadata_overrides": "c5c8f89738490e009000621fc0071e0e2f5d95d868ae83435b86862351847aaa",
