@@ -6796,7 +6796,6 @@ https://openalex.org/I187531555,Lund University,flagship,2013,66,19.10214
 https://openalex.org/I59270414,Indian Institute of Science Bangalore,sigproc,2014,25,19.1
 https://openalex.org/I27837315,University of Michigan,photonics,2026,29,19.09816
 https://openalex.org/I881427289,University of Gothenburg,flagship,2019,63,19.09525
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,2022,38,19.09167
 https://openalex.org/I130238516,University of Minnesota,sigproc,2016,30,19.09167
 https://openalex.org/I124055696,University of Copenhagen,flagship,2008,54,19.08739
 https://openalex.org/I142974352,National Sun Yat-sen University,devices,2020,31,19.08688
@@ -7118,6 +7117,7 @@ https://openalex.org/I79238269,Universidad de Sevilla,control,2006,27,18.43333
 https://openalex.org/I28166907,Karolinska Institutet,flagship,2012,56,18.43233
 https://openalex.org/I150468666,Emory University,flagship,2011,51,18.4287
 https://openalex.org/I37461747,Wuhan University,robotics,2024,27,18.42798
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,2022,37,18.425
 https://openalex.org/I152031979,Nanjing Normal University,flagship,2026,125,18.42405
 https://openalex.org/I74801974,The University of Tokyo,robotics,2022,25,18.42165
 https://openalex.org/I47720641,Huazhong University of Science and Technology,image,2020,35,18.42024
@@ -107510,6 +107510,7 @@ https://openalex.org/I29607241,École Normale Supérieure - PSL,embedded,2007,1,
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,2013,2,1.0
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,2024,1,1.0
 https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,2007,1,1.0
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,2022,3,1.0
 https://openalex.org/I29617571,University of Indonesia,robotics,2014,1,1.0
 https://openalex.org/I2972652528,FHNW University of Applied Sciences and Arts Northwestern Switzerland,sigproc,2022,1,1.0
 https://openalex.org/I29739308,Guangxi Normal University,robotics,2025,1,1.0
@@ -169342,7 +169343,6 @@ https://openalex.org/I290929228,University of Saint Mary,photonics,2019,1,0.3333
 https://openalex.org/I293362453,Polytechnic Institute of Coimbra,inftheory,2018,1,0.33333
 https://openalex.org/I2941883833,Brazilian Naval School,sigproc,2022,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,control,2010,1,0.33333
-https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,2022,2,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,2018,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,robotics,2012,1,0.33333
 https://openalex.org/I2972652528,FHNW University of Applied Sciences and Arts Northwestern Switzerland,inftheory,2023,1,0.33333

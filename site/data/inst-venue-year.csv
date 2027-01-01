@@ -8672,7 +8672,6 @@ https://openalex.org/I183067930,Shanghai Jiao Tong University,control,cdc,2022,1
 https://openalex.org/I47720641,Huazhong University of Science and Technology,photonics,jlt,2017,16,12.20476
 https://openalex.org/I180670191,"University of California, San Francisco",flagship,science,2009,19,12.20417
 https://openalex.org/I165932596,National University of Singapore,image,cvpr,2019,21,12.20357
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2022,20,12.2
 https://openalex.org/I130701444,Georgia Institute of Technology,sigproc,icassp,2012,17,12.2
 https://openalex.org/I28407311,University of Manchester,flagship,pnas,2018,27,12.19976
 https://openalex.org/I124055696,University of Copenhagen,flagship,pnas,2018,36,12.19592
@@ -9485,6 +9484,7 @@ https://openalex.org/I99065089,Tsinghua University,eda,dac,2023,19,11.53752
 https://openalex.org/I180949307,Illinois Institute of Technology,networking,infocom,2011,20,11.53712
 https://openalex.org/I47508984,Imperial College London,robotics,ral,2026,19,11.53413
 https://openalex.org/I135310074,University of Wisconsin–Madison,flagship,science,2006,16,11.53368
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2022,19,11.53333
 https://openalex.org/I27837315,University of Michigan,flagship,science,2007,18,11.53265
 https://openalex.org/I241749,University of Cambridge,sigproc,interspeech,2015,19,11.53254
 https://openalex.org/I183067930,Shanghai Jiao Tong University,biomed,miccai,2020,27,11.53212
@@ -161314,6 +161314,7 @@ https://openalex.org/I29607241,École Normale Supérieure - PSL,image,cvpr,2011,
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,isit,2013,2,1.0
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,tit,2024,1,1.0
 https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,icml,2007,1,1.0
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2022,3,1.0
 https://openalex.org/I29607241,École Normale Supérieure - PSL,sigproc,icassp,2019,2,1.0
 https://openalex.org/I29617571,University of Indonesia,robotics,icra,2014,1,1.0
 https://openalex.org/I2972652528,FHNW University of Applied Sciences and Arts Northwestern Switzerland,sigproc,interspeech,2022,1,1.0
@@ -283856,7 +283857,6 @@ https://openalex.org/I29607241,École Normale Supérieure - PSL,image,tpami,2010
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,isit,2012,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,tit,2014,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,iclr,2025,1,0.33333
-https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2022,2,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,infocom,2018,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,ton,2019,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,photonics,cleo,2025,1,0.33333
