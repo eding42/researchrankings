@@ -2,8 +2,8 @@
   "generated": "2027-01-01",
   "global": {
     "coverage_pct": 95.23,
-    "purity_pct": 58.17,
-    "resolution_pct": 65.34
+    "purity_pct": 58.18,
+    "resolution_pct": 65.33
   },
   "venue_years": {
     "asplos/2005": {
@@ -1409,7 +1409,7 @@
     "iclr/2020": {
       "coverage_pct": 99.9,
       "purity_pct": null,
-      "resolution_pct": 63.8
+      "resolution_pct": 63.74
     },
     "iclr/2021": {
       "coverage_pct": 99.66,
@@ -1424,7 +1424,7 @@
     "iclr/2023": {
       "coverage_pct": 99.09,
       "purity_pct": null,
-      "resolution_pct": 69.26
+      "resolution_pct": 69.21
     },
     "iclr/2024": {
       "coverage_pct": 99.18,
@@ -1432,9 +1432,9 @@
       "resolution_pct": 72.42
     },
     "iclr/2025": {
-      "coverage_pct": 97.12,
+      "coverage_pct": 97.11,
       "purity_pct": null,
-      "resolution_pct": 72.96
+      "resolution_pct": 72.95
     },
     "iclr/2026": {
       "coverage_pct": 99.34,
@@ -4064,37 +4064,37 @@
     "neurips/2016": {
       "coverage_pct": 96.82,
       "purity_pct": null,
-      "resolution_pct": 76.27
+      "resolution_pct": 76.23
     },
     "neurips/2017": {
       "coverage_pct": 98.6,
       "purity_pct": null,
-      "resolution_pct": 72.84
+      "resolution_pct": 72.78
     },
     "neurips/2018": {
-      "coverage_pct": 99.5,
+      "coverage_pct": 99.45,
       "purity_pct": null,
-      "resolution_pct": 75.52
+      "resolution_pct": 75.46
     },
     "neurips/2019": {
-      "coverage_pct": 93.1,
+      "coverage_pct": 93.07,
       "purity_pct": null,
-      "resolution_pct": 74.62
+      "resolution_pct": 74.54
     },
     "neurips/2020": {
       "coverage_pct": 99.17,
       "purity_pct": null,
-      "resolution_pct": 72.72
+      "resolution_pct": 72.69
     },
     "neurips/2021": {
       "coverage_pct": 99.75,
       "purity_pct": null,
-      "resolution_pct": 74.15
+      "resolution_pct": 74.13
     },
     "neurips/2022": {
       "coverage_pct": 99.3,
       "purity_pct": null,
-      "resolution_pct": 73.91
+      "resolution_pct": 73.9
     },
     "neurips/2023": {
       "coverage_pct": 93.35,
@@ -4104,12 +4104,12 @@
     "neurips/2024": {
       "coverage_pct": 98.97,
       "purity_pct": null,
-      "resolution_pct": 77.3
+      "resolution_pct": 77.29
     },
     "neurips/2025": {
       "coverage_pct": 99.13,
       "purity_pct": null,
-      "resolution_pct": 76.92
+      "resolution_pct": 76.91
     },
     "neurips/2026": {
       "coverage_pct": 82.57,

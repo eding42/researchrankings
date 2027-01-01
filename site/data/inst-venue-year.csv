@@ -138,9 +138,9 @@ https://openalex.org/I47720641,Huazhong University of Science and Technology,fla
 https://openalex.org/I139759216,Beijing University of Posts and Telecommunications,sigproc,icassp,2026,111,75.14942
 https://openalex.org/I76130692,Zhejiang University,flagship,nat-comms,2022,188,75.10516
 https://openalex.org/I97018004,Stanford University,flagship,nat-comms,2024,255,75.01447
-https://openalex.org/I63966007,Massachusetts Institute of Technology,ml,neurips,2021,131,74.99901
 https://openalex.org/I204983213,Harbin Institute of Technology,power,tpel,2025,102,74.78934
 https://openalex.org/I37461747,Wuhan University,flagship,nat-comms,2026,168,74.78824
+https://openalex.org/I63966007,Massachusetts Institute of Technology,ml,neurips,2021,131,74.74901
 https://openalex.org/I136199984,Harvard University,flagship,nat-comms,2018,265,74.68764
 https://openalex.org/I126520041,University of Science and Technology of China,flagship,nat-comms,2023,186,74.66768
 https://openalex.org/I35440088,ETH Zurich,flagship,nat-comms,2026,202,74.5692
@@ -206,8 +206,8 @@ https://openalex.org/I63966007,Massachusetts Institute of Technology,flagship,na
 https://openalex.org/I20231570,Peking University,ml,neurips,2023,123,64.85096
 https://openalex.org/I99065089,Tsinghua University,ml,neurips,2023,140,64.68726
 https://openalex.org/I24943067,Fudan University,flagship,nat-comms,2023,186,64.65313
-https://openalex.org/I63966007,Massachusetts Institute of Technology,ml,neurips,2020,107,64.57435
 https://openalex.org/I78577930,Columbia University,flagship,nat-comms,2025,206,64.40862
+https://openalex.org/I63966007,Massachusetts Institute of Technology,ml,neurips,2020,107,64.40768
 https://openalex.org/I76130692,Zhejiang University,image,cvpr,2025,139,64.3888
 https://openalex.org/I74973139,Carnegie Mellon University,ml,iclr,2025,142,64.01532
 https://openalex.org/I63966007,Massachusetts Institute of Technology,ml,neurips,2022,130,63.99872
@@ -221,13 +221,13 @@ https://openalex.org/I97018004,Stanford University,flagship,pnas,2010,139,63.287
 https://openalex.org/I150229711,University of Electronic Science and Technology of China,devices,ted,2022,80,63.22152
 https://openalex.org/I150229711,University of Electronic Science and Technology of China,em_rf,tmtt,2026,82,63.1899
 https://openalex.org/I3045169105,Southern University of Science and Technology,flagship,nat-comms,2026,186,62.96872
-https://openalex.org/I97018004,Stanford University,ml,neurips,2021,114,62.85198
 https://openalex.org/I24185976,Sichuan University,flagship,nat-comms,2024,133,62.78122
 https://openalex.org/I172675005,Nanyang Technological University,ml,icml,2026,196,62.77079
 https://openalex.org/I157773358,Sun Yat-sen University,flagship,nat-comms,2023,159,62.75055
 https://openalex.org/I95457486,"University of California, Berkeley",ml,neurips,2025,135,62.73669
 https://openalex.org/I47720641,Huazhong University of Science and Technology,power,tpel,2024,81,62.73571
 https://openalex.org/I191208505,Xiamen University,flagship,nat-comms,2026,151,62.69967
+https://openalex.org/I97018004,Stanford University,ml,neurips,2021,114,62.60198
 https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,ml,iclr,2025,90,62.54378
 https://openalex.org/I63966007,Massachusetts Institute of Technology,ml,icml,2025,134,62.42077
 https://openalex.org/I97018004,Stanford University,ml,icml,2025,117,62.29329
@@ -334,12 +334,12 @@ https://openalex.org/I24943067,Fudan University,ml,iclr,2026,157,53.98252
 https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,flagship,nat-comms,2026,118,53.96147
 https://openalex.org/I63966007,Massachusetts Institute of Technology,flagship,prl,2012,107,53.95722
 https://openalex.org/I116953780,Tongji University,flagship,nat-comms,2026,143,53.95475
-https://openalex.org/I97018004,Stanford University,ml,neurips,2019,78,53.9424
 https://openalex.org/I205783295,Cornell University,flagship,nat-comms,2025,188,53.93372
 https://openalex.org/I40347166,University of Chicago,flagship,nat-comms,2025,165,53.89374
 https://openalex.org/I76569877,Southeast University,comms,tcom,2025,104,53.81111
 https://openalex.org/I172675005,Nanyang Technological University,ml,iclr,2026,154,53.7713
 https://openalex.org/I63966007,Massachusetts Institute of Technology,flagship,pnas,2021,120,53.7557
+https://openalex.org/I97018004,Stanford University,ml,neurips,2019,78,53.60907
 https://openalex.org/I97018004,Stanford University,flagship,nat-comms,2017,126,53.58984
 https://openalex.org/I74973139,Carnegie Mellon University,robotics,icra,2023,73,53.57937
 https://openalex.org/I162868743,Tianjin University,flagship,nat-comms,2026,116,53.47997
@@ -375,7 +375,7 @@ https://openalex.org/I97018004,Stanford University,ml,iclr,2025,125,52.05985
 https://openalex.org/I136199984,Harvard University,flagship,nature,2023,161,51.93551
 https://openalex.org/I204983213,Harbin Institute of Technology,ml,icml,2026,109,51.89358
 https://openalex.org/I205783295,Cornell University,flagship,nat-comms,2024,165,51.89045
-https://openalex.org/I4405261251,The Hong Kong University of Science and Technology (Guangzhou),ml,icml,2026,118,51.85392
+https://openalex.org/I4405261251,The Hong Kong University of Science and Technology (Guangzhou),ml,icml,2026,117,51.68725
 https://openalex.org/I40120149,University of Oxford,ml,icml,2026,133,51.61412
 https://openalex.org/I95457486,"University of California, Berkeley",ml,neurips,2021,101,51.59325
 https://openalex.org/I139264467,Seoul National University,flagship,nat-comms,2026,125,51.59275
@@ -447,7 +447,6 @@ https://openalex.org/I63966007,Massachusetts Institute of Technology,flagship,na
 https://openalex.org/I99065089,Tsinghua University,sigproc,icassp,2024,87,48.69863
 https://openalex.org/I139264467,Seoul National University,ml,iclr,2026,82,48.69313
 https://openalex.org/I889458895,University of Hong Kong,flagship,nat-comms,2024,164,48.68323
-https://openalex.org/I99065089,Tsinghua University,ml,iclr,2023,93,48.6114
 https://openalex.org/I20231570,Peking University,flagship,sci-adv,2026,127,48.55907
 https://openalex.org/I87445476,Xi'an Jiaotong University,power,tpel,2024,61,48.52956
 https://openalex.org/I95457486,"University of California, Berkeley",flagship,pnas,2016,105,48.50945
@@ -463,6 +462,7 @@ https://openalex.org/I63966007,Massachusetts Institute of Technology,flagship,pr
 https://openalex.org/I99065089,Tsinghua University,ml,neurips,2021,97,48.2318
 https://openalex.org/I47508984,Imperial College London,flagship,nat-comms,2022,157,48.19596
 https://openalex.org/I149594827,Xidian University,em_rf,tap,2025,78,48.15536
+https://openalex.org/I99065089,Tsinghua University,ml,iclr,2023,92,48.1114
 https://openalex.org/I881766915,Nanjing University,flagship,nat-comms,2023,121,48.10759
 https://openalex.org/I74973139,Carnegie Mellon University,ml,neurips,2019,79,48.06786
 https://openalex.org/I20231570,Peking University,ml,neurips,2022,104,48.05827
@@ -509,12 +509,12 @@ https://openalex.org/I157725225,University of Illinois Urbana-Champaign,ml,iclr,
 https://openalex.org/I45129253,University College London,flagship,nat-comms,2025,220,47.08359
 https://openalex.org/I36258959,University of California San Diego,flagship,nat-comms,2022,127,47.05352
 https://openalex.org/I95457486,"University of California, Berkeley",flagship,pnas,2007,95,47.02778
+https://openalex.org/I200769079,Hong Kong University of Science and Technology,ml,icml,2026,149,47.02007
 https://openalex.org/I150229711,University of Electronic Science and Technology of China,em_rf,tmtt,2025,65,47.01428
 https://openalex.org/I78577930,Columbia University,flagship,nat-comms,2024,159,46.98527
 https://openalex.org/I124055696,University of Copenhagen,flagship,nat-comms,2024,136,46.95467
 https://openalex.org/I136199984,Harvard University,flagship,nature,2025,168,46.91178
 https://openalex.org/I95457486,"University of California, Berkeley",flagship,nat-comms,2026,168,46.9062
-https://openalex.org/I200769079,Hong Kong University of Science and Technology,ml,icml,2026,149,46.8534
 https://openalex.org/I95457486,"University of California, Berkeley",flagship,pnas,2012,102,46.84448
 https://openalex.org/I63966007,Massachusetts Institute of Technology,flagship,prl,2013,100,46.8006
 https://openalex.org/I76130692,Zhejiang University,flagship,sci-adv,2025,107,46.79224
@@ -883,6 +883,7 @@ https://openalex.org/I87445476,Xi'an Jiaotong University,flagship,nat-comms,2024
 https://openalex.org/I136199984,Harvard University,flagship,nature,2013,97,38.58116
 https://openalex.org/I63966007,Massachusetts Institute of Technology,ml,iclr,2022,66,38.53512
 https://openalex.org/I20089843,Princeton University,ml,neurips,2025,86,38.51616
+https://openalex.org/I40120149,University of Oxford,ml,neurips,2022,74,38.50797
 https://openalex.org/I97018004,Stanford University,ml,icml,2023,67,38.49749
 https://openalex.org/I201448701,University of Washington,flagship,nat-comms,2026,166,38.49098
 https://openalex.org/I165932596,National University of Singapore,flagship,nat-comms,2022,129,38.46893
@@ -896,7 +897,6 @@ https://openalex.org/I20231570,Peking University,image,iccv,2023,74,38.36151
 https://openalex.org/I76130692,Zhejiang University,power,tpel,2024,71,38.32375
 https://openalex.org/I74801974,The University of Tokyo,flagship,prl,2014,103,38.31802
 https://openalex.org/I241749,University of Cambridge,ml,icml,2026,98,38.27398
-https://openalex.org/I40120149,University of Oxford,ml,neurips,2022,74,38.25797
 https://openalex.org/I136199984,Harvard University,flagship,prl,2006,88,38.25107
 https://openalex.org/I79576946,University of Pennsylvania,flagship,nat-comms,2022,137,38.25097
 https://openalex.org/I20231570,Peking University,mems,transducers,2025,43,38.22897
@@ -953,6 +953,7 @@ https://openalex.org/I891191580,Aalborg University,power,ecce,2016,52,37.30238
 https://openalex.org/I111979921,Northwestern University,flagship,pnas,2026,73,37.27161
 https://openalex.org/I90610280,South China University of Technology,em_rf,tap,2024,52,37.26488
 https://openalex.org/I24185976,Sichuan University,flagship,nat-comms,2023,77,37.26052
+https://openalex.org/I241749,University of Cambridge,ml,neurips,2024,81,37.25787
 https://openalex.org/I136199984,Harvard University,flagship,nature,2005,74,37.23001
 https://openalex.org/I139759216,Beijing University of Posts and Telecommunications,comms,twc,2025,64,37.19087
 https://openalex.org/I97018004,Stanford University,ml,icml,2020,60,37.18929
@@ -961,7 +962,6 @@ https://openalex.org/I40347166,University of Chicago,flagship,pnas,2025,79,37.15
 https://openalex.org/I170897317,Duke University,flagship,nat-comms,2026,140,37.13602
 https://openalex.org/I27837315,University of Michigan,flagship,nat-comms,2021,108,37.13073
 https://openalex.org/I183067930,Shanghai Jiao Tong University,ml,icml,2024,85,37.10413
-https://openalex.org/I241749,University of Cambridge,ml,neurips,2024,81,37.0912
 https://openalex.org/I20231570,Peking University,flagship,pnas,2026,96,37.08433
 https://openalex.org/I99065089,Tsinghua University,robotics,icra,2025,60,37.08297
 https://openalex.org/I150229711,University of Electronic Science and Technology of China,em_rf,tmtt,2024,53,37.05509
@@ -1543,7 +1543,6 @@ https://openalex.org/I78577930,Columbia University,flagship,pnas,2007,76,30.6509
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,ml,iclr,2025,58,30.65022
 https://openalex.org/I162577319,The University of Texas at Dallas,sigproc,icassp,2010,32,30.65
 https://openalex.org/I135310074,University of Wisconsin–Madison,ml,neurips,2025,51,30.64272
-https://openalex.org/I201448701,University of Washington,ml,neurips,2025,75,30.64216
 https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,image,cvpr,2023,45,30.63762
 https://openalex.org/I47720641,Huazhong University of Science and Technology,sigproc,icassp,2026,46,30.62096
 https://openalex.org/I99065089,Tsinghua University,power,tpwrs,2023,47,30.61964
@@ -1551,6 +1550,7 @@ https://openalex.org/I149594827,Xidian University,comms,tcom,2026,58,30.61667
 https://openalex.org/I4210165038,University of Chinese Academy of Sciences,image,cvpr,2020,65,30.59623
 https://openalex.org/I881766915,Nanjing University,ml,icml,2024,44,30.57213
 https://openalex.org/I201448701,University of Washington,flagship,pnas,2011,68,30.56621
+https://openalex.org/I201448701,University of Washington,ml,neurips,2025,75,30.55883
 https://openalex.org/I20089843,Princeton University,flagship,prl,2025,64,30.55621
 https://openalex.org/I74973139,Carnegie Mellon University,image,cvpr,2023,59,30.55067
 https://openalex.org/I157725225,University of Illinois Urbana-Champaign,ml,icml,2025,68,30.54962
@@ -1797,7 +1797,6 @@ https://openalex.org/I135310074,University of Wisconsin–Madison,ml,icml,2025,5
 https://openalex.org/I99065089,Tsinghua University,sigproc,icassp,2022,43,28.62778
 https://openalex.org/I241749,University of Cambridge,flagship,prl,2011,69,28.62766
 https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,flagship,nat-comms,2021,107,28.61344
-https://openalex.org/I86519309,The University of Texas at Austin,ml,iclr,2025,67,28.60994
 https://openalex.org/I102197404,Université Paris-Sud,flagship,prl,2012,88,28.60709
 https://openalex.org/I35440088,ETH Zurich,ml,iclr,2023,45,28.60563
 https://openalex.org/I40120149,University of Oxford,flagship,pnas,2021,71,28.60189
@@ -1860,6 +1859,7 @@ https://openalex.org/I106165777,University of Central Florida,photonics,cleo,202
 https://openalex.org/I867280407,The University of Texas Southwestern Medical Center,flagship,nat-comms,2026,72,28.29307
 https://openalex.org/I161318765,"University of California, Los Angeles",flagship,nat-comms,2018,94,28.28934
 https://openalex.org/I40347166,University of Chicago,flagship,prl,2025,96,28.27705
+https://openalex.org/I86519309,The University of Texas at Austin,ml,iclr,2025,67,28.2766
 https://openalex.org/I241749,University of Cambridge,ml,icml,2025,66,28.27329
 https://openalex.org/I136199984,Harvard University,flagship,science,2025,79,28.26957
 https://openalex.org/I241749,University of Cambridge,flagship,pnas,2010,65,28.26801
@@ -1878,6 +1878,7 @@ https://openalex.org/I122411786,California Institute of Technology,flagship,prl,
 https://openalex.org/I20089843,Princeton University,flagship,prl,2023,61,28.18976
 https://openalex.org/I139264467,Seoul National University,ml,neurips,2024,47,28.18936
 https://openalex.org/I205783295,Cornell University,photonics,cleo,2013,31,28.1619
+https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,ml,neurips,2021,42,28.14206
 https://openalex.org/I170201317,University of Pittsburgh,flagship,nat-comms,2026,103,28.11546
 https://openalex.org/I136199984,Harvard University,flagship,science,2021,83,28.09716
 https://openalex.org/I35440088,ETH Zurich,ml,icml,2024,60,28.08551
@@ -1912,7 +1913,6 @@ https://openalex.org/I172675005,Nanyang Technological University,comms,twc,2026,
 https://openalex.org/I86519309,The University of Texas at Austin,flagship,nat-comms,2024,76,27.94386
 https://openalex.org/I8204097,Ludwig-Maximilians-Universität München,flagship,nat-comms,2024,109,27.93181
 https://openalex.org/I76130692,Zhejiang University,robotics,icra,2024,37,27.89762
-https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,ml,neurips,2021,42,27.89206
 https://openalex.org/I20231570,Peking University,ml,neurips,2021,64,27.88357
 https://openalex.org/I204465549,Washington University in St. Louis,flagship,nat-comms,2022,86,27.86834
 https://openalex.org/I126520041,University of Science and Technology of China,image,tpami,2025,55,27.83348
@@ -2773,6 +2773,7 @@ https://openalex.org/I4210165038,University of Chinese Academy of Sciences,image
 https://openalex.org/I172675005,Nanyang Technological University,image,cvpr,2022,45,23.45397
 https://openalex.org/I241749,University of Cambridge,ml,neurips,2021,54,23.45119
 https://openalex.org/I27837315,University of Michigan,control,cdc,2017,30,23.45
+https://openalex.org/I241749,University of Cambridge,ml,neurips,2025,63,23.44749
 https://openalex.org/I24943067,Fudan University,photonics,jlt,2024,33,23.44592
 https://openalex.org/I5388228,University of Rochester,photonics,cleo,2026,31,23.4261
 https://openalex.org/I205783295,Cornell University,photonics,cleo,2014,31,23.42575
@@ -2835,6 +2836,7 @@ https://openalex.org/I102197404,Université Paris-Sud,flagship,prl,2014,86,23.18
 https://openalex.org/I183067930,Shanghai Jiao Tong University,photonics,cleo,2024,26,23.18075
 https://openalex.org/I86987016,KTH Royal Institute of Technology,control,cdc,2018,37,23.17857
 https://openalex.org/I241749,University of Cambridge,flagship,pnas,2007,46,23.17287
+https://openalex.org/I165932596,National University of Singapore,ml,neurips,2021,40,23.1625
 https://openalex.org/I35440088,ETH Zurich,flagship,nat-comms,2014,48,23.15804
 https://openalex.org/I24943067,Fudan University,ml,icml,2025,50,23.15587
 https://openalex.org/I867280407,The University of Texas Southwestern Medical Center,flagship,pnas,2020,42,23.1467
@@ -2845,7 +2847,6 @@ https://openalex.org/I30809798,ShanghaiTech University,biomed,miccai,2026,34,23.
 https://openalex.org/I136199984,Harvard University,flagship,prl,2018,55,23.12677
 https://openalex.org/I20231570,Peking University,flagship,sci-adv,2023,61,23.12557
 https://openalex.org/I95457486,"University of California, Berkeley",robotics,icra,2022,34,23.11825
-https://openalex.org/I241749,University of Cambridge,ml,neurips,2025,63,23.11416
 https://openalex.org/I9842412,Nanjing University of Aeronautics and Astronautics,power,tpel,2013,30,23.10833
 https://openalex.org/I52158045,China Agricultural University,flagship,nat-comms,2026,58,23.10295
 https://openalex.org/I135310074,University of Wisconsin–Madison,flagship,pnas,2013,56,23.09979
@@ -2895,7 +2896,6 @@ https://openalex.org/I177725633,Chinese University of Hong Kong,biomed,miccai,20
 https://openalex.org/I158842170,Chongqing University,power,tpel,2021,32,22.92917
 https://openalex.org/I40347166,University of Chicago,flagship,prl,2023,59,22.91458
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,photonics,cleo,2017,30,22.91351
-https://openalex.org/I165932596,National University of Singapore,ml,neurips,2021,40,22.9125
 https://openalex.org/I17145004,Northwestern Polytechnical University,sigproc,icassp,2020,30,22.90952
 https://openalex.org/I150229711,University of Electronic Science and Technology of China,power,tpel,2026,31,22.90238
 https://openalex.org/I74801974,The University of Tokyo,flagship,pnas,2020,57,22.89833
@@ -3395,7 +3395,6 @@ https://openalex.org/I98358874,Delft University of Technology,flagship,prl,2006,
 https://openalex.org/I86987016,KTH Royal Institute of Technology,control,cdc,2024,34,21.09524
 https://openalex.org/I241749,University of Cambridge,flagship,prl,2015,64,21.09454
 https://openalex.org/I122411786,California Institute of Technology,flagship,nat-comms,2024,57,21.09212
-https://openalex.org/I95457486,"University of California, Berkeley",ml,iclr,2023,50,21.08654
 https://openalex.org/I170897317,Duke University,flagship,sci-adv,2025,48,21.08647
 https://openalex.org/I141945490,University of British Columbia,flagship,nat-comms,2025,71,21.08418
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,inftheory,isit,2014,36,21.08333
@@ -3541,6 +3540,7 @@ https://openalex.org/I150229711,University of Electronic Science and Technology 
 https://openalex.org/I27357992,Dalian University of Technology,image,cvpr,2026,34,20.59286
 https://openalex.org/I66946132,"University of Maryland, College Park",ml,neurips,2024,31,20.58885
 https://openalex.org/I74801974,The University of Tokyo,flagship,pnas,2022,58,20.58827
+https://openalex.org/I95457486,"University of California, Berkeley",ml,iclr,2023,49,20.58654
 https://openalex.org/I74973139,Carnegie Mellon University,robotics,ral,2024,29,20.58492
 https://openalex.org/I123431417,Scripps Research Institute,flagship,pnas,2016,36,20.5837
 https://openalex.org/I74973139,Carnegie Mellon University,image,cvpr,2005,26,20.58333
@@ -4058,7 +4058,6 @@ https://openalex.org/I137902535,North Carolina State University,power,ecce,2014,
 https://openalex.org/I889458895,University of Hong Kong,comms,twc,2026,69,18.99643
 https://openalex.org/I8087733,University of Tübingen,ml,icml,2026,43,18.99518
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,photonics,cleo,2010,30,18.98909
-https://openalex.org/I45129253,University College London,ml,neurips,2022,49,18.98463
 https://openalex.org/I86519309,The University of Texas at Austin,photonics,cleo,2014,27,18.98328
 https://openalex.org/I16733864,National Taiwan University,sigproc,icassp,2019,22,18.98095
 https://openalex.org/I123900574,Pohang University of Science and Technology,flagship,nat-comms,2024,62,18.98066
@@ -4160,6 +4159,7 @@ https://openalex.org/I130701444,Georgia Institute of Technology,sigproc,icassp,2
 https://openalex.org/I170897317,Duke University,flagship,pnas,2014,53,18.74156
 https://openalex.org/I25846049,National Tsing Hua University,mems,transducers,2017,23,18.73997
 https://openalex.org/I62916508,Technical University of Munich,robotics,icra,2009,21,18.73571
+https://openalex.org/I45129253,University College London,ml,neurips,2022,49,18.73463
 https://openalex.org/I138689650,University of Padua,control,cdc,2006,25,18.73333
 https://openalex.org/I183067930,Shanghai Jiao Tong University,flagship,nat-comms,2017,57,18.73244
 https://openalex.org/I205783295,Cornell University,photonics,cleo,2005,27,18.72619
@@ -5399,6 +5399,7 @@ https://openalex.org/I174306211,Technion – Israel Institute of Technology,inft
 https://openalex.org/I36258959,University of California San Diego,control,cdc,2007,21,16.08333
 https://openalex.org/I74801974,The University of Tokyo,robotics,icra,2014,22,16.08333
 https://openalex.org/I74801974,The University of Tokyo,robotics,icra,2024,22,16.08305
+https://openalex.org/I70931966,Université de Montréal,ml,neurips,2022,31,16.08135
 https://openalex.org/I74801974,The University of Tokyo,flagship,pnas,2023,51,16.07664
 https://openalex.org/I99065089,Tsinghua University,comms,jsac,2025,29,16.07579
 https://openalex.org/I161318765,"University of California, Los Angeles",flagship,prl,2018,40,16.07416
@@ -5410,7 +5411,6 @@ https://openalex.org/I19894307,Université de Montpellier,flagship,nat-comms,202
 https://openalex.org/I161318765,"University of California, Los Angeles",ml,iclr,2023,31,16.06468
 https://openalex.org/I86519309,The University of Texas at Austin,flagship,pnas,2009,27,16.06131
 https://openalex.org/I125839683,Beijing Institute of Technology,control,tac,2026,29,16.05833
-https://openalex.org/I5023651,McGill University,ml,neurips,2022,31,16.05813
 https://openalex.org/I183067930,Shanghai Jiao Tong University,eda,tcad,2024,24,16.05726
 https://openalex.org/I74973139,Carnegie Mellon University,sigproc,interspeech,2025,39,16.05526
 https://openalex.org/I130769515,Pennsylvania State University,flagship,nat-comms,2021,64,16.05065
@@ -5450,12 +5450,10 @@ https://openalex.org/I83019370,Eindhoven University of Technology,control,cdc,20
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,inftheory,isit,2012,25,16.0
 https://openalex.org/I162868743,Tianjin University,em_rf,tap,2024,19,15.99286
 https://openalex.org/I130769515,Pennsylvania State University,flagship,pnas,2006,39,15.99039
-https://openalex.org/I40120149,University of Oxford,ml,neurips,2018,24,15.9881
 https://openalex.org/I62916508,Technical University of Munich,flagship,nat-comms,2018,54,15.98803
 https://openalex.org/I32597200,Ghent University,flagship,nat-comms,2025,59,15.98528
 https://openalex.org/I200769079,Hong Kong University of Science and Technology,sigproc,tsp,2015,21,15.98333
 https://openalex.org/I177725633,Chinese University of Hong Kong,image,cvpr,2014,22,15.98333
-https://openalex.org/I70931966,Université de Montréal,ml,neurips,2022,31,15.98135
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,photonics,cleo,2025,22,15.97917
 https://openalex.org/I200719446,Vanderbilt University,flagship,nat-comms,2022,52,15.97886
 https://openalex.org/I98704320,Icahn School of Medicine at Mount Sinai,flagship,nat-comms,2018,55,15.97824
@@ -5466,6 +5464,7 @@ https://openalex.org/I141945490,University of British Columbia,flagship,prl,2008
 https://openalex.org/I78577930,Columbia University,photonics,cleo,2026,20,15.96389
 https://openalex.org/I83399316,Rockefeller University,flagship,pnas,2019,39,15.96211
 https://openalex.org/I172675005,Nanyang Technological University,flagship,nat-comms,2015,28,15.95839
+https://openalex.org/I5023651,McGill University,ml,neurips,2022,31,15.95813
 https://openalex.org/I41198531,Nanjing University of Posts and Telecommunications,sigproc,icassp,2026,27,15.95758
 https://openalex.org/I74973139,Carnegie Mellon University,sigproc,interspeech,2024,36,15.95519
 https://openalex.org/I145311948,Johns Hopkins University,flagship,nat-comms,2014,42,15.95295
@@ -5653,6 +5652,7 @@ https://openalex.org/I241749,University of Cambridge,flagship,science,2007,26,15
 https://openalex.org/I157725225,University of Illinois Urbana-Champaign,flagship,nat-comms,2015,37,15.69275
 https://openalex.org/I165779595,The University of Melbourne,ml,icml,2026,31,15.692
 https://openalex.org/I99065089,Tsinghua University,sigproc,icassp,2007,19,15.69167
+https://openalex.org/I40120149,University of Oxford,ml,neurips,2018,24,15.6881
 https://openalex.org/I129604602,The University of Sydney,ml,icml,2026,52,15.68764
 https://openalex.org/I159176309,Universität Hamburg,flagship,prl,2018,41,15.68691
 https://openalex.org/I130238516,University of Minnesota,flagship,pnas,2012,38,15.6868
@@ -6544,6 +6544,7 @@ https://openalex.org/I1174212,University of Southern California,flagship,pnas,20
 https://openalex.org/I136199984,Harvard University,photonics,cleo,2025,29,14.43646
 https://openalex.org/I201448701,University of Washington,flagship,science,2015,35,14.43468
 https://openalex.org/I145311948,Johns Hopkins University,flagship,nat-comms,2015,39,14.43467
+https://openalex.org/I35440088,ETH Zurich,ml,neurips,2019,23,14.43452
 https://openalex.org/I78988378,Renmin University of China,sigproc,icassp,2026,26,14.43452
 https://openalex.org/I9617848,Universitat Politècnica de Catalunya,robotics,icra,2006,16,14.43333
 https://openalex.org/I32971472,Yale University,flagship,prl,2005,25,14.43096
@@ -6802,7 +6803,6 @@ https://openalex.org/I68947357,Université de Strasbourg,flagship,nat-comms,2025
 https://openalex.org/I40120149,University of Oxford,flagship,nature,2018,44,14.10417
 https://openalex.org/I139264467,Seoul National University,flagship,sci-adv,2025,39,14.1035
 https://openalex.org/I154570441,"University of California, Santa Barbara",flagship,nat-comms,2021,32,14.10261
-https://openalex.org/I35440088,ETH Zurich,ml,neurips,2019,23,14.10119
 https://openalex.org/I122411786,California Institute of Technology,control,cdc,2014,19,14.1
 https://openalex.org/I861853513,Sapienza University of Rome,flagship,prl,2007,29,14.09999
 https://openalex.org/I859038795,Virginia Tech,power,tpel,2026,18,14.09725
@@ -6812,7 +6812,6 @@ https://openalex.org/I97018004,Stanford University,photonics,jlt,2006,18,14.0952
 https://openalex.org/I130701444,Georgia Institute of Technology,photonics,cleo,2014,18,14.09365
 https://openalex.org/I27837315,University of Michigan,flagship,prl,2009,83,14.09327
 https://openalex.org/I162577319,The University of Texas at Dallas,sigproc,interspeech,2014,16,14.09167
-https://openalex.org/I157725225,University of Illinois Urbana-Champaign,ml,neurips,2018,24,14.09167
 https://openalex.org/I4405264447,Université Pierre-et-Marie-Curie,flagship,prl,2007,32,14.09052
 https://openalex.org/I74801974,The University of Tokyo,robotics,ral,2021,21,14.08889
 https://openalex.org/I190249584,Universität Innsbruck,flagship,prl,2014,31,14.08673
@@ -6902,6 +6901,7 @@ https://openalex.org/I14243506,Hong Kong Polytechnic University,ml,neurips,2024,
 https://openalex.org/I16733864,National Taiwan University,photonics,cleo,2012,19,13.99643
 https://openalex.org/I82880672,Beihang University,em_rf,tap,2024,18,13.99524
 https://openalex.org/I188538660,University of Colorado Boulder,flagship,nat-comms,2022,42,13.99513
+https://openalex.org/I157725225,University of Illinois Urbana-Champaign,ml,neurips,2018,24,13.99167
 https://openalex.org/I130238516,University of Minnesota,flagship,nat-comms,2026,81,13.99094
 https://openalex.org/I4210113480,Mohamed bin Zayed University of Artificial Intelligence,ml,neurips,2023,46,13.99041
 https://openalex.org/I75027704,University of Tennessee at Knoxville,flagship,prl,2022,44,13.98711
@@ -8277,7 +8277,6 @@ https://openalex.org/I1174212,University of Southern California,flagship,pnas,20
 https://openalex.org/I170215575,National University of Defense Technology,flagship,nat-comms,2026,27,12.53471
 https://openalex.org/I157725225,University of Illinois Urbana-Champaign,inftheory,isit,2013,17,12.53333
 https://openalex.org/I169381384,University of Groningen,control,cdc,2014,18,12.53333
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2022,21,12.53333
 https://openalex.org/I27837315,University of Michigan,sigproc,icassp,2008,16,12.53333
 https://openalex.org/I204250578,"University of California, Irvine",flagship,prl,2012,31,12.53318
 https://openalex.org/I188538660,University of Colorado Boulder,flagship,sci-adv,2023,28,12.53315
@@ -8517,7 +8516,6 @@ https://openalex.org/I139264467,Seoul National University,biomed,miccai,2026,22,
 https://openalex.org/I130701444,Georgia Institute of Technology,flagship,nat-comms,2023,41,12.32346
 https://openalex.org/I149594827,Xidian University,ml,neurips,2024,21,12.32262
 https://openalex.org/I20231570,Peking University,flagship,nature,2025,41,12.32233
-https://openalex.org/I98677209,University of Edinburgh,ml,neurips,2024,35,12.32183
 https://openalex.org/I91807558,National Cheng Kung University,devices,ted,2020,24,12.32169
 https://openalex.org/I172675005,Nanyang Technological University,comms,tcom,2025,51,12.32143
 https://openalex.org/I170201317,University of Pittsburgh,flagship,pnas,2024,33,12.32057
@@ -8540,7 +8538,6 @@ https://openalex.org/I5023651,McGill University,ml,neurips,2023,32,12.31032
 https://openalex.org/I129604602,The University of Sydney,ml,neurips,2022,37,12.30992
 https://openalex.org/I47508984,Imperial College London,flagship,prl,2017,56,12.3081
 https://openalex.org/I47508984,Imperial College London,flagship,prl,2015,43,12.30786
-https://openalex.org/I98677209,University of Edinburgh,ml,neurips,2025,29,12.3077
 https://openalex.org/I145311948,Johns Hopkins University,sigproc,interspeech,2015,18,12.30725
 https://openalex.org/I40120149,University of Oxford,robotics,icra,2018,16,12.30714
 https://openalex.org/I76130692,Zhejiang University,devices,ted,2023,18,12.30186
@@ -8675,6 +8672,7 @@ https://openalex.org/I183067930,Shanghai Jiao Tong University,control,cdc,2022,1
 https://openalex.org/I47720641,Huazhong University of Science and Technology,photonics,jlt,2017,16,12.20476
 https://openalex.org/I180670191,"University of California, San Francisco",flagship,science,2009,19,12.20417
 https://openalex.org/I165932596,National University of Singapore,image,cvpr,2019,21,12.20357
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2022,20,12.2
 https://openalex.org/I130701444,Georgia Institute of Technology,sigproc,icassp,2012,17,12.2
 https://openalex.org/I28407311,University of Manchester,flagship,pnas,2018,27,12.19976
 https://openalex.org/I124055696,University of Copenhagen,flagship,pnas,2018,36,12.19592
@@ -8712,6 +8710,7 @@ https://openalex.org/I99065089,Tsinghua University,circuits,isscc,2025,17,12.163
 https://openalex.org/I20089843,Princeton University,photonics,cleo,2024,17,12.16111
 https://openalex.org/I223822909,Heidelberg University,flagship,prl,2019,55,12.15941
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,ml,iclr,2024,21,12.15758
+https://openalex.org/I98677209,University of Edinburgh,ml,neurips,2024,35,12.15517
 https://openalex.org/I887064364,University of Amsterdam,ml,iclr,2025,26,12.15476
 https://openalex.org/I165932596,National University of Singapore,ml,icml,2020,17,12.15238
 https://openalex.org/I180670191,"University of California, San Francisco",flagship,nat-comms,2015,48,12.15173
@@ -8964,6 +8963,7 @@ https://openalex.org/I139264467,Seoul National University,devices,ted,2025,15,11
 https://openalex.org/I157556583,Institute of Science and Technology Austria,ml,iclr,2026,22,11.97859
 https://openalex.org/I16391192,Tel Aviv University,flagship,prl,2006,20,11.9754
 https://openalex.org/I1850255,University of Basel,flagship,prl,2013,22,11.97516
+https://openalex.org/I98677209,University of Edinburgh,ml,neurips,2025,29,11.97437
 https://openalex.org/I157773358,Sun Yat-sen University,photonics,cleo,2020,17,11.97408
 https://openalex.org/I184942183,University of Oslo,flagship,nat-comms,2020,44,11.97381
 https://openalex.org/I204250578,"University of California, Irvine",flagship,prl,2010,26,11.97342
@@ -9164,6 +9164,7 @@ https://openalex.org/I95457486,"University of California, Berkeley",image,cvpr,2
 https://openalex.org/I4210165038,University of Chinese Academy of Sciences,image,tip,2018,22,11.80952
 https://openalex.org/I141945490,University of British Columbia,comms,twc,2015,22,11.80833
 https://openalex.org/I35440088,ETH Zurich,ml,neurips,2017,17,11.80714
+https://openalex.org/I165932596,National University of Singapore,ml,neurips,2020,23,11.80635
 https://openalex.org/I45129253,University College London,comms,twc,2026,64,11.80597
 https://openalex.org/I87445476,Xi'an Jiaotong University,flagship,sci-adv,2026,37,11.80541
 https://openalex.org/I130701444,Georgia Institute of Technology,em_rf,ims,2006,15,11.80397
@@ -9359,7 +9360,6 @@ https://openalex.org/I47508984,Imperial College London,control,cdc,2015,18,11.64
 https://openalex.org/I180923762,University of Cologne,flagship,prl,2009,32,11.64137
 https://openalex.org/I87216513,Michigan State University,flagship,prl,2008,65,11.64069
 https://openalex.org/I114090438,Goethe University Frankfurt,flagship,nat-comms,2022,45,11.6399
-https://openalex.org/I165932596,National University of Singapore,ml,neurips,2020,23,11.63968
 https://openalex.org/I887064364,University of Amsterdam,ml,neurips,2025,30,11.63936
 https://openalex.org/I165932596,National University of Singapore,inftheory,tit,2017,18,11.63889
 https://openalex.org/I124055696,University of Copenhagen,flagship,prl,2026,38,11.63888
@@ -9543,7 +9543,6 @@ https://openalex.org/I129604602,The University of Sydney,flagship,nat-comms,2021
 https://openalex.org/I165932596,National University of Singapore,em_rf,tap,2005,14,11.49444
 https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,circuits,vlsi-circuits,2023,14,11.4924
 https://openalex.org/I59270414,Indian Institute of Science Bangalore,flagship,nat-comms,2026,25,11.49209
-https://openalex.org/I201448701,University of Washington,ml,neurips,2018,16,11.49167
 https://openalex.org/I35440088,ETH Zurich,control,cdc,2010,14,11.49167
 https://openalex.org/I153718931,University of Ottawa,photonics,jlt,2009,15,11.49167
 https://openalex.org/I899635006,Université Grenoble Alpes,flagship,nat-comms,2019,40,11.49142
@@ -9704,6 +9703,7 @@ https://openalex.org/I59553526,Stony Brook University,flagship,prl,2012,53,11.39
 https://openalex.org/I177725633,Chinese University of Hong Kong,image,cvpr,2017,18,11.39286
 https://openalex.org/I35440088,ETH Zurich,flagship,science,2017,24,11.39277
 https://openalex.org/I241749,University of Cambridge,ml,iclr,2022,24,11.39198
+https://openalex.org/I201448701,University of Washington,ml,neurips,2018,16,11.39167
 https://openalex.org/I36258959,University of California San Diego,image,cvpr,2019,19,11.39127
 https://openalex.org/I154570441,"University of California, Santa Barbara",flagship,pnas,2015,29,11.39008
 https://openalex.org/I130769515,Pennsylvania State University,flagship,pnas,2022,36,11.39006
@@ -9997,7 +9997,6 @@ https://openalex.org/I35440088,ETH Zurich,flagship,nature,2024,54,11.17559
 https://openalex.org/I143868143,Anhui University,sigproc,icassp,2026,22,11.17531
 https://openalex.org/I76569877,Southeast University,power,tpel,2016,14,11.175
 https://openalex.org/I58956616,Case Western Reserve University,flagship,nat-comms,2024,37,11.17345
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2025,23,11.17183
 https://openalex.org/I130701444,Georgia Institute of Technology,em_rf,ims,2019,15,11.17143
 https://openalex.org/I47508984,Imperial College London,flagship,pnas,2006,29,11.17115
 https://openalex.org/I118347636,Australian National University,photonics,cleo,2010,23,11.17083
@@ -10905,6 +10904,7 @@ https://openalex.org/I126520041,University of Science and Technology of China,qu
 https://openalex.org/I205349734,Hokkaido University,flagship,nat-comms,2026,44,10.58901
 https://openalex.org/I177725633,Chinese University of Hong Kong,flagship,sci-adv,2026,38,10.58891
 https://openalex.org/I181369854,Friedrich-Alexander-Universität Erlangen-Nürnberg,flagship,prl,2016,27,10.58856
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2025,22,10.58849
 https://openalex.org/I95457486,"University of California, Berkeley",flagship,prl,2024,44,10.58847
 https://openalex.org/I86519309,The University of Texas at Austin,flagship,nat-comms,2017,32,10.58351
 https://openalex.org/I102475099,Supélec,sigproc,icassp,2006,22,10.58333
@@ -11725,7 +11725,6 @@ https://openalex.org/I183067930,Shanghai Jiao Tong University,power,tpel,2019,17
 https://openalex.org/I74775410,Rice University,photonics,cleo,2007,14,10.11111
 https://openalex.org/I867280407,The University of Texas Southwestern Medical Center,flagship,nat-comms,2016,31,10.10964
 https://openalex.org/I130701444,Georgia Institute of Technology,control,cdc,2022,18,10.10952
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2021,22,10.10952
 https://openalex.org/I145311948,Johns Hopkins University,biomed,miccai,2007,13,10.10952
 https://openalex.org/I32597200,Ghent University,photonics,cleo,2018,14,10.10934
 https://openalex.org/I172675005,Nanyang Technological University,power,ecce,2022,15,10.10714
@@ -11790,6 +11789,7 @@ https://openalex.org/I62916508,Technical University of Munich,control,cdc,2021,1
 https://openalex.org/I145311948,Johns Hopkins University,biomed,miccai,2025,18,10.07385
 https://openalex.org/I59553526,Stony Brook University,ml,iclr,2025,21,10.07374
 https://openalex.org/I59553526,Stony Brook University,biomed,miccai,2024,13,10.07222
+https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,ml,iclr,2020,13,10.07143
 https://openalex.org/I91045830,Texas A&M University,power,ecce,2016,14,10.07143
 https://openalex.org/I74973139,Carnegie Mellon University,sigproc,interspeech,2013,14,10.07143
 https://openalex.org/I40120149,University of Oxford,flagship,science,2016,27,10.07059
@@ -11885,6 +11885,7 @@ https://openalex.org/I4210131919,Xi'an University of Technology,power,tpel,2026,
 https://openalex.org/I190249584,Universität Innsbruck,flagship,prl,2012,21,10.01902
 https://openalex.org/I122411786,California Institute of Technology,ml,neurips,2023,30,10.01829
 https://openalex.org/I58956616,Case Western Reserve University,flagship,nat-comms,2022,34,10.01732
+https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,ml,neurips,2018,13,10.01667
 https://openalex.org/I16391192,Tel Aviv University,ml,icml,2024,16,10.01667
 https://openalex.org/I68891433,Indian Institute of Technology Delhi,power,ecce,2020,11,10.01667
 https://openalex.org/I24943067,Fudan University,circuits,isscc,2026,11,10.01634
@@ -12087,7 +12088,6 @@ https://openalex.org/I24603500,University of Massachusetts Amherst,flagship,pnas
 https://openalex.org/I160993911,Queensland University of Technology,robotics,icra,2014,13,9.91905
 https://openalex.org/I169108374,University of the Basque Country,flagship,prl,2010,27,9.9188
 https://openalex.org/I145894827,Indian Institute of Technology Kharagpur,power,tpel,2019,12,9.91667
-https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,ml,neurips,2018,13,9.91667
 https://openalex.org/I9224756,Northeastern University,control,automatica,2025,16,9.91667
 https://openalex.org/I162827531,Indian Institute of Technology Bombay,power,ecce,2021,11,9.91667
 https://openalex.org/I185261750,University of Toronto,control,cdc,2014,13,9.91667
@@ -12349,7 +12349,6 @@ https://openalex.org/I139759216,Beijing University of Posts and Telecommunicatio
 https://openalex.org/I62916508,Technical University of Munich,flagship,prl,2020,45,9.77169
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,flagship,nat-comms,2016,18,9.77161
 https://openalex.org/I35440088,ETH Zurich,flagship,sci-adv,2019,27,9.77154
-https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,ml,iclr,2020,13,9.77143
 https://openalex.org/I66946132,"University of Maryland, College Park",image,iccv,2021,19,9.76905
 https://openalex.org/I165779595,The University of Melbourne,flagship,sci-adv,2025,34,9.7689
 https://openalex.org/I16391192,Tel Aviv University,ml,neurips,2023,20,9.76835
@@ -12739,6 +12738,7 @@ https://openalex.org/I79576946,University of Pennsylvania,flagship,nature,2019,2
 https://openalex.org/I33213144,University of Florida,flagship,pnas,2018,35,9.57952
 https://openalex.org/I204465549,Washington University in St. Louis,flagship,nature,2016,22,9.57743
 https://openalex.org/I145311948,Johns Hopkins University,biomed,miccai,2024,19,9.57698
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2021,21,9.57619
 https://openalex.org/I95457486,"University of California, Berkeley",ml,icml,2016,15,9.57619
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,image,iccv,2019,14,9.575
 https://openalex.org/I32971472,Yale University,photonics,cleo,2012,14,9.575
@@ -16483,7 +16483,6 @@ https://openalex.org/I183067930,Shanghai Jiao Tong University,power,tpwrs,2019,1
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,robotics,icra,2020,10,8.03333
 https://openalex.org/I74801974,The University of Tokyo,sigproc,icassp,2012,11,8.03333
 https://openalex.org/I170897317,Duke University,inftheory,isit,2020,13,8.03333
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2019,12,8.03333
 https://openalex.org/I79576946,University of Pennsylvania,robotics,icra,2008,11,8.03333
 https://openalex.org/I86987016,KTH Royal Institute of Technology,control,automatica,2020,13,8.03333
 https://openalex.org/I139264467,Seoul National University,sigproc,interspeech,2024,11,8.03333
@@ -18330,7 +18329,6 @@ https://openalex.org/I136765683,Tianjin University of Technology,flagship,nat-co
 https://openalex.org/I185261750,University of Toronto,robotics,icra,2011,9,7.475
 https://openalex.org/I125839683,Beijing Institute of Technology,biomed,miccai,2025,14,7.475
 https://openalex.org/I45683168,Polytechnique Montréal,em_rf,tap,2020,11,7.475
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2020,16,7.475
 https://openalex.org/I91045830,Texas A&M University,flagship,pnas,2022,29,7.47479
 https://openalex.org/I187531555,Lund University,flagship,prl,2013,27,7.47381
 https://openalex.org/I20089843,Princeton University,flagship,nature,2005,18,7.47371
@@ -20467,7 +20465,6 @@ https://openalex.org/I98677209,University of Edinburgh,robotics,icra,2026,12,6.9
 https://openalex.org/I27804330,Brown University,flagship,pnas,2019,15,6.90585
 https://openalex.org/I32062511,Heriot-Watt University,photonics,cleo,2007,9,6.90516
 https://openalex.org/I135140700,University of Bonn,robotics,ral,2025,12,6.90476
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2018,14,6.90357
 https://openalex.org/I130828816,University of Leeds,flagship,nat-comms,2019,34,6.90223
 https://openalex.org/I45129253,University College London,photonics,jlt,2016,14,6.9022
 https://openalex.org/I887064364,University of Amsterdam,flagship,prl,2013,25,6.90206
@@ -21314,6 +21311,7 @@ https://openalex.org/I130701444,Georgia Institute of Technology,em_rf,tmtt,2017,
 https://openalex.org/I172675005,Nanyang Technological University,sigproc,tsp,2007,9,6.7
 https://openalex.org/I22299242,Kyoto University,control,cdc,2022,8,6.7
 https://openalex.org/I2279609970,Université de Lille,control,cdc,2019,14,6.7
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2019,11,6.7
 https://openalex.org/I27837315,University of Michigan,networking,infocom,2010,8,6.7
 https://openalex.org/I166337079,Queen Mary University of London,sigproc,icassp,2015,9,6.7
 https://openalex.org/I59270414,Indian Institute of Science Bangalore,inftheory,isit,2025,11,6.7
@@ -22648,6 +22646,7 @@ https://openalex.org/I132053463,Université Libre de Bruxelles,flagship,prl,2010
 https://openalex.org/I4210165038,University of Chinese Academy of Sciences,biomed,miccai,2024,14,6.40437
 https://openalex.org/I78577930,Columbia University,flagship,science,2026,24,6.40384
 https://openalex.org/I114531698,Tokyo Institute of Technology,flagship,prl,2015,15,6.40375
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2018,13,6.40357
 https://openalex.org/I205783295,Cornell University,flagship,nature,2011,22,6.40354
 https://openalex.org/I135140700,University of Bonn,flagship,nat-comms,2022,35,6.4024
 https://openalex.org/I66862912,Chalmers University of Technology,photonics,jlt,2021,11,6.40238
@@ -23445,7 +23444,6 @@ https://openalex.org/I174458059,National Technical University of Athens,control,
 https://openalex.org/I193775966,Yonsei University,comms,twc,2011,11,6.25
 https://openalex.org/I27837315,University of Michigan,inftheory,isit,2022,8,6.25
 https://openalex.org/I31512782,Technische Universität Darmstadt,sigproc,tsp,2011,8,6.25
-https://openalex.org/I33213144,University of Florida,ml,neurips,2025,12,6.25
 https://openalex.org/I35440088,ETH Zurich,control,cdc,2020,8,6.25
 https://openalex.org/I60158472,Concordia University,sigproc,icassp,2007,7,6.25
 https://openalex.org/I66862912,Chalmers University of Technology,comms,tcom,2016,10,6.25
@@ -23838,6 +23836,7 @@ https://openalex.org/I182627622,Université Sorbonne Nouvelle,sigproc,interspeec
 https://openalex.org/I185261750,University of Toronto,control,cdc,2011,8,6.16667
 https://openalex.org/I200769079,Hong Kong University of Science and Technology,inftheory,tit,2025,10,6.16667
 https://openalex.org/I200769079,Hong Kong University of Science and Technology,sigproc,icassp,2008,8,6.16667
+https://openalex.org/I33213144,University of Florida,ml,neurips,2025,12,6.16667
 https://openalex.org/I36258959,University of California San Diego,control,automatica,2007,8,6.16667
 https://openalex.org/I36258959,University of California San Diego,em_rf,ims,2016,7,6.16667
 https://openalex.org/I36258959,University of California San Diego,em_rf,tmtt,2017,8,6.16667
@@ -24477,6 +24476,7 @@ https://openalex.org/I59270414,Indian Institute of Science Bangalore,sigproc,tsp
 https://openalex.org/I60158472,Concordia University,control,cdc,2012,10,6.04167
 https://openalex.org/I95457486,"University of California, Berkeley",robotics,icra,2005,9,6.04167
 https://openalex.org/I14243506,Hong Kong Polytechnic University,sigproc,icassp,2012,7,6.04167
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2020,13,6.04167
 https://openalex.org/I181326427,Donghua University,flagship,nat-comms,2023,14,6.04052
 https://openalex.org/I139264467,Seoul National University,devices,ted,2019,9,6.04048
 https://openalex.org/I859038795,Virginia Tech,flagship,pnas,2023,18,6.04034
@@ -26722,6 +26722,7 @@ https://openalex.org/I165690674,Oregon Health & Science University,flagship,pnas
 https://openalex.org/I6902469,Brandeis University,flagship,pnas,2017,9,5.65644
 https://openalex.org/I47720641,Huazhong University of Science and Technology,image,cvpr,2019,14,5.65635
 https://openalex.org/I40120149,University of Oxford,photonics,cleo,2006,11,5.65635
+https://openalex.org/I162577319,The University of Texas at Dallas,ml,neurips,2025,14,5.65595
 https://openalex.org/I121820613,Louisiana State University,flagship,prl,2020,18,5.65593
 https://openalex.org/I63135867,University of Cincinnati,flagship,nat-comms,2022,24,5.65536
 https://openalex.org/I193775966,Yonsei University,flagship,sci-adv,2025,16,5.65529
@@ -27739,7 +27740,6 @@ https://openalex.org/I82880672,Beihang University,photonics,jlt,2026,8,5.49054
 https://openalex.org/I170897317,Duke University,ml,neurips,2016,8,5.49048
 https://openalex.org/I183067930,Shanghai Jiao Tong University,photonics,jlt,2008,7,5.49048
 https://openalex.org/I78988378,Renmin University of China,image,tpami,2026,12,5.49008
-https://openalex.org/I162577319,The University of Texas at Dallas,ml,neurips,2025,14,5.48929
 https://openalex.org/I20231570,Peking University,eda,tcad,2021,10,5.48929
 https://openalex.org/I25846049,National Tsing Hua University,devices,edl,2024,7,5.48929
 https://openalex.org/I95457486,"University of California, Berkeley",flagship,prx,2020,14,5.48922
@@ -28917,7 +28917,6 @@ https://openalex.org/I78577930,Columbia University,sigproc,icassp,2026,14,5.3023
 https://openalex.org/I92446798,Colorado State University,flagship,nat-comms,2022,23,5.30229
 https://openalex.org/I161046081,University of Freiburg,flagship,pnas,2008,14,5.30192
 https://openalex.org/I36234482,University of Bristol,flagship,pnas,2021,19,5.30172
-https://openalex.org/I182627622,Université Sorbonne Nouvelle,sigproc,interspeech,2025,10,5.30156
 https://openalex.org/I47508984,Imperial College London,biomed,tbme,2018,11,5.30119
 https://openalex.org/I219193219,Purdue University West Lafayette,control,tac,2025,8,5.30119
 https://openalex.org/I29770179,Budapest University of Technology and Economics,flagship,prl,2009,11,5.30079
@@ -29111,7 +29110,6 @@ https://openalex.org/I91807558,National Cheng Kung University,devices,ted,2023,8
 https://openalex.org/I170897317,Duke University,flagship,science,2006,9,5.27
 https://openalex.org/I102197404,Université Paris-Sud,flagship,pnas,2012,19,5.26967
 https://openalex.org/I202697423,University of Zurich,flagship,prl,2026,65,5.26932
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,iclr,2024,11,5.26905
 https://openalex.org/I165690674,Oregon Health & Science University,flagship,pnas,2017,14,5.26861
 https://openalex.org/I200719446,Vanderbilt University,photonics,cleo,2023,7,5.26795
 https://openalex.org/I145311948,Johns Hopkins University,image,cvpr,2018,11,5.26786
@@ -29165,6 +29163,7 @@ https://openalex.org/I74801974,The University of Tokyo,flagship,nature,2018,20,5
 https://openalex.org/I124055696,University of Copenhagen,flagship,nature,2013,22,5.26015
 https://openalex.org/I177639307,University of Dundee,flagship,nat-comms,2014,10,5.26001
 https://openalex.org/I157485424,Korea Advanced Institute of Science and Technology,devices,edl,2016,9,5.25992
+https://openalex.org/I182627622,Université Sorbonne Nouvelle,sigproc,interspeech,2025,10,5.25989
 https://openalex.org/I78988378,Renmin University of China,flagship,nat-comms,2026,22,5.25981
 https://openalex.org/I36258959,University of California San Diego,image,cvpr,2018,11,5.25952
 https://openalex.org/I922474255,Tokushima University,photonics,cleo,2022,7,5.25952
@@ -33862,7 +33861,6 @@ https://openalex.org/I90267481,Umeå University,flagship,pnas,2025,11,4.67253
 https://openalex.org/I140172145,University of Connecticut,flagship,sci-adv,2026,9,4.67231
 https://openalex.org/I157773358,Sun Yat-sen University,power,tpel,2026,7,4.67222
 https://openalex.org/I205274468,Trinity College Dublin,photonics,cleo,2021,8,4.67222
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,icml,2024,11,4.67202
 https://openalex.org/I84218800,"University of California, Davis",flagship,nature,2005,10,4.67189
 https://openalex.org/I114027177,University of North Carolina at Chapel Hill,flagship,nature,2010,18,4.67183
 https://openalex.org/I7882870,University of Glasgow,devices,ted,2015,12,4.6718
@@ -36847,6 +36845,7 @@ https://openalex.org/I277688954,Université Paris-Saclay,sigproc,tsp,2026,8,4.35
 https://openalex.org/I103163165,Florida State University,flagship,pnas,2008,10,4.35278
 https://openalex.org/I848706,Sungkyunkwan University,flagship,sci-adv,2020,13,4.35276
 https://openalex.org/I848706,Sungkyunkwan University,biomed,miccai,2025,6,4.35238
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,iclr,2024,9,4.35238
 https://openalex.org/I62916508,Technical University of Munich,photonics,cleo,2023,10,4.35198
 https://openalex.org/I170215575,National University of Defense Technology,image,iccv,2021,9,4.35083
 https://openalex.org/I592451,Indiana University,flagship,pnas,2015,19,4.35062
@@ -37638,6 +37637,7 @@ https://openalex.org/I183519381,Capital Medical University,flagship,nat-comms,20
 https://openalex.org/I4210107720,CentraleSupélec,sigproc,icassp,2019,14,4.27222
 https://openalex.org/I154570441,"University of California, Santa Barbara",flagship,nature,2010,7,4.27219
 https://openalex.org/I173089394,ITMO University,photonics,cleo,2018,23,4.27203
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,icml,2024,10,4.27202
 https://openalex.org/I169108374,University of the Basque Country,flagship,nat-comms,2021,24,4.27192
 https://openalex.org/I255234318,Universidad de Zaragoza,flagship,prl,2012,10,4.27187
 https://openalex.org/I74775410,Rice University,flagship,prl,2019,22,4.27181
@@ -50142,7 +50142,6 @@ https://openalex.org/I24943067,Fudan University,inftheory,tit,2025,6,3.33333
 https://openalex.org/I25846049,National Tsing Hua University,sigproc,tsp,2008,5,3.33333
 https://openalex.org/I26437253,Örebro University,robotics,icra,2007,4,3.33333
 https://openalex.org/I27357992,Dalian University of Technology,em_rf,tap,2023,7,3.33333
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2017,5,3.33333
 https://openalex.org/I27837315,University of Michigan,circuits,jssc,2007,5,3.33333
 https://openalex.org/I27837315,University of Michigan,control,tac,2010,8,3.33333
 https://openalex.org/I27837315,University of Michigan,eda,dac,2002,4,3.33333
@@ -53226,6 +53225,7 @@ https://openalex.org/I168635309,University of Calgary,flagship,sci-adv,2020,11,3
 https://openalex.org/I123900574,Pohang University of Science and Technology,flagship,pnas,2021,8,3.1549
 https://openalex.org/I40120149,University of Oxford,photonics,light-sa,2024,6,3.1548
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,photonics,light-sa,2017,4,3.15476
+https://openalex.org/I90610280,South China University of Technology,ml,neurips,2019,4,3.15476
 https://openalex.org/I35440088,ETH Zurich,photonics,optica,2026,6,3.15476
 https://openalex.org/I57201433,Università della Svizzera italiana,ml,iclr,2026,7,3.15476
 https://openalex.org/I185103710,"University of California, Santa Cruz",flagship,science,2021,11,3.15461
@@ -58301,7 +58301,6 @@ https://openalex.org/I71999127,Universitat de Barcelona,flagship,sci-adv,2020,6,
 https://openalex.org/I47720641,Huazhong University of Science and Technology,eda,dac,2020,4,2.94345
 https://openalex.org/I173911158,Iowa State University,flagship,prl,2023,8,2.94333
 https://openalex.org/I135310074,University of Wisconsin–Madison,flagship,science,2022,12,2.9429
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2024,10,2.94286
 https://openalex.org/I3045169105,Southern University of Science and Technology,circuits,vlsi-circuits,2024,4,2.94286
 https://openalex.org/I37461747,Wuhan University,comms,twc,2024,6,2.94286
 https://openalex.org/I123900574,Pohang University of Science and Technology,sigproc,interspeech,2024,4,2.94286
@@ -60236,6 +60235,7 @@ https://openalex.org/I24943067,Fudan University,sigproc,tsp,2019,4,2.83333
 https://openalex.org/I26415053,University of L'Aquila,control,tac,2020,5,2.83333
 https://openalex.org/I26415053,University of L'Aquila,control,tac,2022,4,2.83333
 https://openalex.org/I2722730,Inner Mongolia University,sigproc,interspeech,2018,4,2.83333
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2017,4,2.83333
 https://openalex.org/I27837315,University of Michigan,comms,twc,2005,5,2.83333
 https://openalex.org/I27837315,University of Michigan,inftheory,tit,2015,5,2.83333
 https://openalex.org/I29739308,Guangxi Normal University,inftheory,isit,2022,6,2.83333
@@ -62401,7 +62401,6 @@ https://openalex.org/I889458895,University of Hong Kong,sigproc,icassp,2007,4,2.
 https://openalex.org/I8961855,Universidad Nacional Autónoma de México,control,automatica,2023,4,2.75
 https://openalex.org/I90183372,Université de Lorraine,sigproc,icassp,2016,3,2.75
 https://openalex.org/I90610280,South China University of Technology,em_rf,ims,2012,3,2.75
-https://openalex.org/I90610280,South China University of Technology,ml,neurips,2019,4,2.75
 https://openalex.org/I91045830,Texas A&M University,eda,dac,2016,4,2.75
 https://openalex.org/I91045830,Texas A&M University,sigproc,icassp,2012,7,2.75
 https://openalex.org/I91045830,Texas A&M University,sigproc,tsp,2006,4,2.75
@@ -62521,6 +62520,7 @@ https://openalex.org/I121934306,Tufts University,flagship,nat-comms,2014,5,2.743
 https://openalex.org/I33213144,University of Florida,flagship,sci-adv,2017,5,2.74359
 https://openalex.org/I41198531,Nanjing University of Posts and Telecommunications,photonics,jlt,2023,5,2.74359
 https://openalex.org/I177477856,Politecnico di Torino,image,iccv,2025,4,2.74286
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,neurips,2024,10,2.74286
 https://openalex.org/I5023651,McGill University,sigproc,icassp,2021,4,2.74286
 https://openalex.org/I161318765,"University of California, Los Angeles",networking,infocom,2007,4,2.74286
 https://openalex.org/I171481255,Shibaura Institute of Technology,power,ecce,2014,4,2.74286
@@ -67831,7 +67831,6 @@ https://openalex.org/I130769515,Pennsylvania State University,comms,jsac,2016,4,
 https://openalex.org/I130769515,Pennsylvania State University,comms,twc,2012,3,2.5
 https://openalex.org/I130769515,Pennsylvania State University,devices,ted,2009,3,2.5
 https://openalex.org/I130769515,Pennsylvania State University,inftheory,isit,2015,3,2.5
-https://openalex.org/I130769515,Pennsylvania State University,ml,neurips,2016,6,2.5
 https://openalex.org/I131249849,Oregon State University,eda,tcad,2006,4,2.5
 https://openalex.org/I131249849,Oregon State University,image,cvpr,2022,3,2.5
 https://openalex.org/I131249849,Oregon State University,inftheory,isit,2005,4,2.5
@@ -68733,6 +68732,7 @@ https://openalex.org/I12315562,Texas Tech University,em_rf,ims,2013,3,2.5
 https://openalex.org/I12356871,Télécom Paris,inftheory,isit,2023,6,2.5
 https://openalex.org/I125749732,Western University,image,cvpr,2013,4,2.5
 https://openalex.org/I126231945,Queen's University Belfast,comms,twc,2009,4,2.5
+https://openalex.org/I130769515,Pennsylvania State University,ml,neurips,2016,6,2.5
 https://openalex.org/I133529467,Sharif University of Technology,photonics,jlt,2013,3,2.5
 https://openalex.org/I137902535,North Carolina State University,architecture,isca,2026,3,2.5
 https://openalex.org/I139024713,Guangdong University of Technology,sigproc,icassp,2021,3,2.5
@@ -70732,6 +70732,7 @@ https://openalex.org/I165932596,National University of Singapore,circuits,jssc,2
 https://openalex.org/I200769079,Hong Kong University of Science and Technology,devices,iedm,2025,8,2.40589
 https://openalex.org/I165690674,Oregon Health & Science University,flagship,pnas,2023,9,2.40583
 https://openalex.org/I102197404,Université Paris-Sud,photonics,cleo,2009,5,2.40566
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2020,8,2.40556
 https://openalex.org/I5023651,McGill University,biomed,miccai,2017,4,2.40556
 https://openalex.org/I138549579,Scuola Internazionale Superiore di Studi Avanzati,flagship,nat-comms,2024,6,2.40556
 https://openalex.org/I56067802,Université de Rennes,flagship,prl,2018,6,2.40548
@@ -77211,7 +77212,6 @@ https://openalex.org/I174306211,Technion – Israel Institute of Technology,sigp
 https://openalex.org/I181369854,Friedrich-Alexander-Universität Erlangen-Nürnberg,biomed,miccai,2006,3,2.19048
 https://openalex.org/I204983213,Harbin Institute of Technology,networking,infocom,2026,4,2.19048
 https://openalex.org/I20529979,University of Electro-Communications,robotics,icra,2011,3,2.19048
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,image,cvpr,2024,4,2.19048
 https://openalex.org/I48566637,Ulsan National Institute of Science and Technology,circuits,vlsi-circuits,2019,3,2.19048
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,eda,dac,2013,3,2.19048
 https://openalex.org/I51556381,University of Virginia,flagship,nat-comms,2013,5,2.19048
@@ -81038,6 +81038,7 @@ https://openalex.org/I200763008,Justus-Liebig-Universität Gießen,flagship,prl,
 https://openalex.org/I181326427,Donghua University,flagship,pnas,2024,3,2.06548
 https://openalex.org/I75951250,Freie Universität Berlin,flagship,pnas,2007,4,2.06548
 https://openalex.org/I168719708,City University of Hong Kong,eda,tcad,2026,6,2.06548
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,image,cvpr,2024,4,2.06548
 https://openalex.org/I8087733,University of Tübingen,image,tpami,2023,5,2.06548
 https://openalex.org/I76134821,Medical University of Vienna,biomed,tbme,2025,5,2.06536
 https://openalex.org/I4210100980,Vienna Center for Quantum Science and Technology,flagship,nat-comms,2026,8,2.0653
@@ -88981,6 +88982,7 @@ https://openalex.org/I93860229,Politecnico di Milano,devices,edl,2013,4,1.98413
 https://openalex.org/I58956616,Case Western Reserve University,biomed,tbme,2020,3,1.98413
 https://openalex.org/I5124864,École Polytechnique Fédérale de Lausanne,flagship,nature,2009,4,1.98413
 https://openalex.org/I79576946,University of Pennsylvania,sigproc,interspeech,2019,4,1.98413
+https://openalex.org/I29607241,École Normale Supérieure - PSL,sigproc,interspeech,2025,5,1.98393
 https://openalex.org/I277688954,Université Paris-Saclay,photonics,optica,2024,6,1.98393
 https://openalex.org/I67415387,Lancaster University,flagship,nat-comms,2019,14,1.98389
 https://openalex.org/I28166907,Karolinska Institutet,flagship,nature,2019,9,1.98384
@@ -89131,7 +89133,6 @@ https://openalex.org/I32062511,Heriot-Watt University,em_rf,tap,2014,6,1.97778
 https://openalex.org/I118347636,Australian National University,flagship,prx,2014,4,1.97778
 https://openalex.org/I130701444,Georgia Institute of Technology,flagship,sci-adv,2018,5,1.97763
 https://openalex.org/I3133055985,Westlake University,flagship,science,2022,6,1.97751
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,iclr,2025,7,1.97738
 https://openalex.org/I43439940,University of Southampton,flagship,sci-adv,2020,6,1.97727
 https://openalex.org/I172675005,Nanyang Technological University,power,ecce,2015,5,1.97727
 https://openalex.org/I193775966,Yonsei University,circuits,vlsi-circuits,2021,3,1.97727
@@ -90890,7 +90891,6 @@ https://openalex.org/I25846049,National Tsing Hua University,em_rf,tmtt,2006,3,1
 https://openalex.org/I25974101,University of Würzburg,control,automatica,2018,3,1.91667
 https://openalex.org/I26092322,Stellenbosch University,power,ecce,2016,3,1.91667
 https://openalex.org/I2613432,University of South Florida,em_rf,tap,2018,3,1.91667
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,image,cvpr,2023,5,1.91667
 https://openalex.org/I27483092,University of Perugia,sigproc,icassp,2006,3,1.91667
 https://openalex.org/I27837315,University of Michigan,comms,twc,2007,4,1.91667
 https://openalex.org/I27837315,University of Michigan,flagship,nat-phys,2006,3,1.91667
@@ -92939,7 +92939,6 @@ https://openalex.org/I177639307,University of Dundee,flagship,sci-adv,2023,5,1.8
 https://openalex.org/I43406934,Université Laval,flagship,nat-comms,2014,4,1.85101
 https://openalex.org/I20089843,Princeton University,networking,sigcomm,2016,4,1.85079
 https://openalex.org/I881427289,University of Gothenburg,flagship,science,2013,5,1.85073
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,sigproc,interspeech,2025,5,1.8506
 https://openalex.org/I204730241,Université Paris Cité,flagship,sci-adv,2018,10,1.85044
 https://openalex.org/I36522303,Universität Greifswald,flagship,prl,2018,9,1.85028
 https://openalex.org/I114017466,University of Technology Sydney,flagship,prl,2018,6,1.85022
@@ -95778,6 +95777,7 @@ https://openalex.org/I205274468,Trinity College Dublin,photonics,jlt,2026,4,1.79
 https://openalex.org/I23923803,University of Exeter,flagship,prl,2019,6,1.79167
 https://openalex.org/I25974101,University of Würzburg,ml,neurips,2024,3,1.79167
 https://openalex.org/I2613432,University of South Florida,robotics,icra,2010,5,1.79167
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,image,cvpr,2023,5,1.79167
 https://openalex.org/I2803209242,University of California System,control,cdc,2014,4,1.79167
 https://openalex.org/I35440088,ETH Zurich,devices,edl,2018,4,1.79167
 https://openalex.org/I36258959,University of California San Diego,biomed,miccai,2026,6,1.79167
@@ -96183,7 +96183,6 @@ https://openalex.org/I63190737,"University at Buffalo, State University of New Y
 https://openalex.org/I97188460,Nantes Université,control,automatica,2018,6,1.77611
 https://openalex.org/I123534392,University of North Texas,flagship,nat-comms,2026,8,1.77575
 https://openalex.org/I154425047,University of Alberta,flagship,sci-adv,2018,7,1.7757
-https://openalex.org/I29607241,École Normale Supérieure - PSL,sigproc,interspeech,2025,4,1.7756
 https://openalex.org/I86987016,KTH Royal Institute of Technology,flagship,sci-adv,2023,6,1.77556
 https://openalex.org/I123387679,Uppsala University,flagship,nature,2008,5,1.77556
 https://openalex.org/I138689650,University of Padua,flagship,sci-adv,2023,5,1.77538
@@ -100173,6 +100172,7 @@ https://openalex.org/I926574661,Leipzig University,flagship,prx,2023,2,1.68421
 https://openalex.org/I53964585,Weizmann Institute of Science,image,iccv,2021,5,1.68405
 https://openalex.org/I1327163397,State University of New York,flagship,pnas,2013,10,1.68403
 https://openalex.org/I205640436,Curtin University,flagship,nature,2022,6,1.68393
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,sigproc,interspeech,2025,5,1.68393
 https://openalex.org/I8078737,Clemson University,flagship,pnas,2026,6,1.68392
 https://openalex.org/I87445476,Xi'an Jiaotong University,flagship,science,2019,6,1.68391
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,photonics,nat-photonics,2026,3,1.68385
@@ -101965,7 +101965,6 @@ https://openalex.org/I26538001,San Diego State University,em_rf,tap,2016,2,1.666
 https://openalex.org/I2699952,Pontifícia Universidade Católica do Rio de Janeiro,photonics,jlt,2016,2,1.66667
 https://openalex.org/I27357992,Dalian University of Technology,control,cdc,2019,3,1.66667
 https://openalex.org/I27357992,Dalian University of Technology,power,tpel,2010,2,1.66667
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,control,cdc,2025,2,1.66667
 https://openalex.org/I27483092,University of Perugia,image,tip,2009,2,1.66667
 https://openalex.org/I27674431,Indian Institute of Technology Gandhinagar,devices,ted,2015,2,1.66667
 https://openalex.org/I277688954,Université Paris-Saclay,networking,ton,2026,3,1.66667
@@ -103007,7 +103006,6 @@ https://openalex.org/I201448701,University of Washington,flagship,nat-phys,2017,
 https://openalex.org/I206945453,Paderborn University,sigproc,interspeech,2018,3,1.65476
 https://openalex.org/I110200422,Universidade Federal de Minas Gerais,control,cdc,2006,4,1.65476
 https://openalex.org/I205783295,Cornell University,architecture,isca,2016,3,1.65476
-https://openalex.org/I5681781,The University of Adelaide,ml,neurips,2019,4,1.65476
 https://openalex.org/I899635006,Université Grenoble Alpes,devices,edl,2020,5,1.65476
 https://openalex.org/I92403157,University of Science and Technology Beijing,eda,dac,2025,3,1.65476
 https://openalex.org/I103531236,Boston College,flagship,prl,2015,7,1.65463
@@ -103309,6 +103307,7 @@ https://openalex.org/I161318765,"University of California, Los Angeles",robotics
 https://openalex.org/I174216632,City University of New York,flagship,prl,2024,6,1.64421
 https://openalex.org/I9360294,University of Bologna,flagship,pnas,2018,3,1.64418
 https://openalex.org/I78037679,UiT The Arctic University of Norway,flagship,nat-comms,2017,8,1.64407
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,ml,iclr,2025,6,1.64405
 https://openalex.org/I131249849,Oregon State University,flagship,science,2007,3,1.64394
 https://openalex.org/I2610724,Chemnitz University of Technology,flagship,nat-comms,2020,6,1.64394
 https://openalex.org/I129877168,Carl von Ossietzky Universität Oldenburg,flagship,nat-comms,2022,13,1.64394
@@ -103641,6 +103640,7 @@ https://openalex.org/I848706,Sungkyunkwan University,power,tpel,2012,2,1.63333
 https://openalex.org/I96679780,Chuo University,robotics,icra,2011,2,1.63333
 https://openalex.org/I103635307,"University of California, Riverside",eda,iccad,2006,3,1.63333
 https://openalex.org/I1174212,University of Southern California,control,tac,2012,4,1.63333
+https://openalex.org/I118347636,Australian National University,ml,neurips,2017,3,1.63333
 https://openalex.org/I123044942,Universitat Autònoma de Barcelona,inftheory,tit,2019,4,1.63333
 https://openalex.org/I130238516,University of Minnesota,power,tpwrs,2017,4,1.63333
 https://openalex.org/I133529467,Sharif University of Technology,sigproc,tsp,2016,3,1.63333
@@ -110432,6 +110432,7 @@ https://openalex.org/I28407311,University of Manchester,control,cdc,2016,3,1.5
 https://openalex.org/I28407311,University of Manchester,control,tac,2013,2,1.5
 https://openalex.org/I28777354,Sejong University,photonics,jlt,2009,2,1.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,tit,2006,2,1.5
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2019,3,1.5
 https://openalex.org/I29770179,Budapest University of Technology and Economics,em_rf,tmtt,2010,2,1.5
 https://openalex.org/I29770179,Budapest University of Technology and Economics,inftheory,isit,2006,2,1.5
 https://openalex.org/I29770179,Budapest University of Technology and Economics,inftheory,isit,2011,2,1.5
@@ -122118,6 +122119,7 @@ https://openalex.org/I33213144,University of Florida,circuits,jssc,2011,3,1.3214
 https://openalex.org/I40347166,University of Chicago,architecture,asplos,2024,2,1.32143
 https://openalex.org/I4405259976,Université Jean Monnet,ml,neurips,2021,2,1.32143
 https://openalex.org/I47720641,Huazhong University of Science and Technology,photonics,light-sa,2019,3,1.32143
+https://openalex.org/I5681781,The University of Adelaide,ml,neurips,2019,4,1.32143
 https://openalex.org/I56858762,Universidad Nacional del Sur,flagship,prl,2018,2,1.32143
 https://openalex.org/I57206974,New York University,image,cvpr,2021,3,1.32143
 https://openalex.org/I59433898,Brunel University of London,em_rf,tap,2011,2,1.32143
@@ -127775,7 +127777,6 @@ https://openalex.org/I106165777,University of Central Florida,devices,ted,2014,4
 https://openalex.org/I107077323,Worcester Polytechnic Institute,image,cvpr,2026,2,1.23333
 https://openalex.org/I114457229,University of Geneva,flagship,prx,2015,4,1.23333
 https://openalex.org/I114531698,Tokyo Institute of Technology,sigproc,interspeech,2021,2,1.23333
-https://openalex.org/I118347636,Australian National University,ml,neurips,2017,3,1.23333
 https://openalex.org/I118501908,National Research University Higher School of Economics,ml,neurips,2018,3,1.23333
 https://openalex.org/I119449181,Technische Universität Ilmenau,sigproc,tsp,2026,3,1.23333
 https://openalex.org/I12097938,West Virginia University,image,tip,2018,4,1.23333
@@ -127805,6 +127806,7 @@ https://openalex.org/I188538660,University of Colorado Boulder,flagship,prx,2023
 https://openalex.org/I191879574,Inha University,comms,twc,2011,2,1.23333
 https://openalex.org/I20089843,Princeton University,ml,iclr,2016,3,1.23333
 https://openalex.org/I20382870,Missouri University of Science and Technology,photonics,jlt,2025,3,1.23333
+https://openalex.org/I204465549,Washington University in St. Louis,ml,neurips,2020,3,1.23333
 https://openalex.org/I204465549,Washington University in St. Louis,sigproc,tsp,2020,3,1.23333
 https://openalex.org/I204983213,Harbin Institute of Technology,power,ecce,2022,2,1.23333
 https://openalex.org/I24603500,University of Massachusetts Amherst,networking,sigcomm,2019,2,1.23333
@@ -132496,6 +132498,7 @@ https://openalex.org/I27357992,Dalian University of Technology,biomed,miccai,202
 https://openalex.org/I27357992,Dalian University of Technology,comms,jsac,2018,3,1.16667
 https://openalex.org/I27357992,Dalian University of Technology,comms,twc,2020,3,1.16667
 https://openalex.org/I27357992,Dalian University of Technology,control,cdc,2022,2,1.16667
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,control,cdc,2025,2,1.16667
 https://openalex.org/I27483092,University of Perugia,inftheory,tit,2019,2,1.16667
 https://openalex.org/I277688954,Université Paris-Saclay,image,tpami,2020,2,1.16667
 https://openalex.org/I277688954,Université Paris-Saclay,inftheory,isit,2018,4,1.16667
@@ -139212,7 +139215,6 @@ https://openalex.org/I20089843,Princeton University,comms,tcom,2016,4,1.06667
 https://openalex.org/I201324441,University of Ferrara,em_rf,tmtt,2009,2,1.06667
 https://openalex.org/I202697423,University of Zurich,ml,neurips,2022,4,1.06667
 https://openalex.org/I204250578,"University of California, Irvine",em_rf,tmtt,2007,2,1.06667
-https://openalex.org/I204465549,Washington University in St. Louis,ml,neurips,2020,3,1.06667
 https://openalex.org/I204465549,Washington University in St. Louis,networking,infocom,2017,2,1.06667
 https://openalex.org/I204778367,Norwegian University of Science and Technology,embedded,tecs,2025,2,1.06667
 https://openalex.org/I204778367,Norwegian University of Science and Technology,power,tpwrs,2016,2,1.06667
@@ -177331,7 +177333,6 @@ https://openalex.org/I165143802,The University of Queensland,biomed,tbme,2009,3,
 https://openalex.org/I165735259,Gunma University,flagship,pnas,2017,3,0.97619
 https://openalex.org/I174306211,Technion – Israel Institute of Technology,photonics,light-sa,2025,2,0.97619
 https://openalex.org/I183067930,Shanghai Jiao Tong University,eda,iccad,2015,2,0.97619
-https://openalex.org/I185103710,"University of California, Santa Cruz",ml,neurips,2020,3,0.97619
 https://openalex.org/I185261750,University of Toronto,robotics,tro,2021,2,0.97619
 https://openalex.org/I186903577,University of Luxembourg,image,cvpr,2026,2,0.97619
 https://openalex.org/I192619145,University of the Witwatersrand,flagship,pnas,2007,3,0.97619
@@ -177530,7 +177531,6 @@ https://openalex.org/I197347611,Korea University,flagship,pnas,2006,2,0.97222
 https://openalex.org/I204730241,Université Paris Cité,ml,icml,2023,5,0.97222
 https://openalex.org/I27357992,Dalian University of Technology,photonics,jlt,2020,3,0.97222
 https://openalex.org/I28777354,Sejong University,comms,jsac,2020,4,0.97222
-https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2020,4,0.97222
 https://openalex.org/I32062511,Heriot-Watt University,flagship,sci-adv,2023,3,0.97222
 https://openalex.org/I392282,"University at Albany, State University of New York",devices,iedm,2011,2,0.97222
 https://openalex.org/I57201433,Università della Svizzera italiana,ml,icml,2024,3,0.97222
@@ -177931,7 +177931,6 @@ https://openalex.org/I121797337,Leiden University,flagship,science,2023,8,0.9636
 https://openalex.org/I162577319,The University of Texas at Dallas,circuits,vlsi-circuits,2010,2,0.96364
 https://openalex.org/I9360294,University of Bologna,devices,ted,2024,2,0.96364
 https://openalex.org/I140172145,University of Connecticut,flagship,prl,2023,10,0.96363
-https://openalex.org/I2746051580,Université Paris Sciences et Lettres,image,cvpr,2025,4,0.96356
 https://openalex.org/I204308271,Medical College of Wisconsin,flagship,nat-comms,2021,8,0.96349
 https://openalex.org/I129634264,Toho University,flagship,prl,2009,5,0.96333
 https://openalex.org/I20382870,Missouri University of Science and Technology,flagship,prl,2021,3,0.96333
@@ -180584,6 +180583,7 @@ https://openalex.org/I28407311,University of Manchester,biomed,tbme,2017,2,0.916
 https://openalex.org/I28407311,University of Manchester,control,tac,2008,2,0.91667
 https://openalex.org/I2898894,Liaoning University of Technology,control,tac,2024,2,0.91667
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,isit,2015,3,0.91667
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,iclr,2024,2,0.91667
 https://openalex.org/I29607241,École Normale Supérieure - PSL,robotics,tro,2024,2,0.91667
 https://openalex.org/I3045169105,Southern University of Science and Technology,comms,tcom,2019,2,0.91667
 https://openalex.org/I3121987637,Universidad Nacional del Litoral,flagship,prl,2008,1,0.91667
@@ -181066,6 +181066,7 @@ https://openalex.org/I27357992,Dalian University of Technology,control,cdc,2016,
 https://openalex.org/I27804330,Brown University,robotics,ral,2023,3,0.91667
 https://openalex.org/I28290843,University of Surrey,comms,tcom,2010,2,0.91667
 https://openalex.org/I28290843,University of Surrey,ml,neurips,2020,2,0.91667
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2025,3,0.91667
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,infocom,2007,3,0.91667
 https://openalex.org/I29739308,Guangxi Normal University,eda,tcad,2023,2,0.91667
 https://openalex.org/I3045169105,Southern University of Science and Technology,em_rf,ims,2025,2,0.91667
@@ -184600,7 +184601,6 @@ https://openalex.org/I12449238,Université d'Orléans,sigproc,icassp,2019,3,0.86
 https://openalex.org/I125749732,Western University,comms,tcom,2019,4,0.86667
 https://openalex.org/I12912129,Northeastern University,flagship,prx,2021,2,0.86667
 https://openalex.org/I129604602,The University of Sydney,flagship,science,2005,3,0.86667
-https://openalex.org/I129604602,The University of Sydney,ml,neurips,2017,3,0.86667
 https://openalex.org/I129774422,University of Vienna,ml,neurips,2020,2,0.86667
 https://openalex.org/I1298590031,Shizuoka University,power,ecce,2018,2,0.86667
 https://openalex.org/I130238516,University of Minnesota,image,tpami,2020,2,0.86667
@@ -191030,6 +191030,7 @@ https://openalex.org/I17301866,University of Alabama,flagship,pnas,2020,2,0.8095
 https://openalex.org/I177725633,Chinese University of Hong Kong,flagship,nat-phys,2013,2,0.80952
 https://openalex.org/I18014758,Simon Fraser University,networking,infocom,2008,2,0.80952
 https://openalex.org/I180203408,Yokohama National University,flagship,prl,2016,2,0.80952
+https://openalex.org/I185103710,"University of California, Santa Cruz",ml,neurips,2020,3,0.80952
 https://openalex.org/I185261750,University of Toronto,networking,ton,2019,3,0.80952
 https://openalex.org/I186143895,Lehigh University,photonics,cleo,2016,2,0.80952
 https://openalex.org/I192455969,York University,flagship,pnas,2014,2,0.80952
@@ -194461,6 +194462,7 @@ https://openalex.org/I23632641,Shanghai University of Electric Power,image,cvpr,
 https://openalex.org/I4210142743,Munich Center for Quantum Science and Technology,flagship,science,2022,3,0.7818
 https://openalex.org/I255234318,Universidad de Zaragoza,flagship,sci-adv,2016,3,0.78175
 https://openalex.org/I116953780,Tongji University,flagship,pnas,2013,3,0.78175
+https://openalex.org/I2746051580,Université Paris Sciences et Lettres,image,cvpr,2025,3,0.78175
 https://openalex.org/I187986737,Collège de France,flagship,science,2021,6,0.78173
 https://openalex.org/I107639228,University of Notre Dame,flagship,science,2017,4,0.78167
 https://openalex.org/I150744194,Waseda University,flagship,prl,2012,25,0.78167
@@ -198613,7 +198615,6 @@ https://openalex.org/I193775966,Yonsei University,em_rf,tmtt,2013,2,0.75
 https://openalex.org/I193775966,Yonsei University,embedded,tecs,2026,1,0.75
 https://openalex.org/I193775966,Yonsei University,image,tip,2019,1,0.75
 https://openalex.org/I193775966,Yonsei University,image,tip,2023,1,0.75
-https://openalex.org/I193775966,Yonsei University,ml,iclr,2020,3,0.75
 https://openalex.org/I193775966,Yonsei University,networking,infocom,2024,1,0.75
 https://openalex.org/I193775966,Yonsei University,quantum,qst,2025,2,0.75
 https://openalex.org/I193775966,Yonsei University,sigproc,interspeech,2018,1,0.75
@@ -230117,6 +230118,7 @@ https://openalex.org/I28290843,University of Surrey,ml,icml,2020,2,0.53333
 https://openalex.org/I28290843,University of Surrey,robotics,icra,2011,2,0.53333
 https://openalex.org/I28777354,Sejong University,circuits,jssc,2023,2,0.53333
 https://openalex.org/I28777354,Sejong University,comms,twc,2022,2,0.53333
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2021,3,0.53333
 https://openalex.org/I3019271933,Nicolaus Copernicus University,flagship,prl,2019,2,0.53333
 https://openalex.org/I3045169105,Southern University of Science and Technology,ml,icml,2021,2,0.53333
 https://openalex.org/I3121676899,Université Ibn-Tofail,control,cdc,2019,2,0.53333
@@ -243682,6 +243684,7 @@ https://openalex.org/I293362453,Polytechnic Institute of Coimbra,robotics,icra,2
 https://openalex.org/I295934401,Parmenides Foundation,flagship,pnas,2015,1,0.5
 https://openalex.org/I295934401,Parmenides Foundation,flagship,pnas,2018,2,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,comms,tcom,2013,1,0.5
+https://openalex.org/I29607241,École Normale Supérieure - PSL,control,cdc,2025,1,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,embedded,emsoft,2012,1,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,embedded,tecs,2013,1,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,embedded,tecs,2016,1,0.5
@@ -243693,6 +243696,8 @@ https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,tit,20
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,tit,2012,2,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,tit,2018,1,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,icml,2023,1,0.5
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2017,1,0.5
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2018,1,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,infocom,2019,1,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,infocom,2020,1,0.5
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,ton,2014,1,0.5
@@ -252839,7 +252844,6 @@ https://openalex.org/I184942183,University of Oslo,flagship,science,2006,1,0.5
 https://openalex.org/I185261750,University of Toronto,robotics,scirobotics,2024,1,0.5
 https://openalex.org/I185839726,Institut Universitaire de France,flagship,science,2005,1,0.5
 https://openalex.org/I188700360,University of Occupational and Environmental Health Japan,flagship,pnas,2005,1,0.5
-https://openalex.org/I189196454,The University of Texas at Arlington,ml,neurips,2019,1,0.5
 https://openalex.org/I189442560,Gyeongsang National University,flagship,science,2006,1,0.5
 https://openalex.org/I195731000,Université de Versailles Saint-Quentin-en-Yvelines,flagship,science,2005,1,0.5
 https://openalex.org/I196829312,La Trobe University,flagship,pnas,2005,1,0.5
@@ -254669,6 +254673,7 @@ https://openalex.org/I119203015,Shandong University of Technology,devices,ted,20
 https://openalex.org/I121797337,Leiden University,eda,tcad,2024,2,0.46667
 https://openalex.org/I121797337,Leiden University,quantum,prxquantum,2023,3,0.46667
 https://openalex.org/I121847817,"The Graduate Center, CUNY",flagship,prx,2024,1,0.46667
+https://openalex.org/I129604602,The University of Sydney,ml,neurips,2017,3,0.46667
 https://openalex.org/I130217899,Åbo Akademi University,flagship,sci-adv,2026,1,0.46667
 https://openalex.org/I130701444,Georgia Institute of Technology,image,tpami,2015,3,0.46667
 https://openalex.org/I130769515,Pennsylvania State University,devices,iedm,2025,3,0.46667
@@ -256331,6 +256336,7 @@ https://openalex.org/I192455969,York University,image,tip,2018,2,0.45
 https://openalex.org/I192455969,York University,sigproc,tsp,2022,2,0.45
 https://openalex.org/I193223587,University of Trento,circuits,jssc,2013,2,0.45
 https://openalex.org/I193223587,University of Trento,image,tpami,2017,2,0.45
+https://openalex.org/I193775966,Yonsei University,ml,iclr,2020,3,0.45
 https://openalex.org/I196272386,Providence College,flagship,nat-comms,2015,2,0.45
 https://openalex.org/I196345858,Chungnam National University,power,ecce,2018,2,0.45
 https://openalex.org/I196345858,Chungnam National University,robotics,ral,2022,2,0.45
@@ -264448,6 +264454,7 @@ https://openalex.org/I28813325,Civil Aviation University of China,power,tpel,202
 https://openalex.org/I28813325,Civil Aviation University of China,power,tpel,2025,1,0.4
 https://openalex.org/I293362453,Polytechnic Institute of Coimbra,power,ecce,2023,1,0.4
 https://openalex.org/I29607241,École Normale Supérieure - PSL,biomed,tbme,2014,1,0.4
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,icml,2024,1,0.4
 https://openalex.org/I29607241,École Normale Supérieure - PSL,photonics,optica,2018,1,0.4
 https://openalex.org/I2972652528,FHNW University of Applied Sciences and Arts Northwestern Switzerland,flagship,nat-comms,2013,1,0.4
 https://openalex.org/I29739308,Guangxi Normal University,control,tac,2026,1,0.4
@@ -283848,7 +283855,8 @@ https://openalex.org/I29607241,École Normale Supérieure - PSL,image,tip,2015,2
 https://openalex.org/I29607241,École Normale Supérieure - PSL,image,tpami,2010,2,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,isit,2012,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,tit,2014,1,0.33333
-https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2025,1,0.33333
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,iclr,2025,1,0.33333
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2022,2,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,infocom,2018,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,ton,2019,1,0.33333
 https://openalex.org/I29607241,École Normale Supérieure - PSL,photonics,cleo,2025,1,0.33333
@@ -322543,6 +322551,7 @@ https://openalex.org/I223822909,Heidelberg University,flagship,nat-phys,2024,1,0
 https://openalex.org/I24943067,Fudan University,devices,nat-electronics,2020,1,0.22727
 https://openalex.org/I2801313472,North Central State College,devices,iedm,2021,1,0.22727
 https://openalex.org/I2802166871,Universidad Católica del Norte,flagship,sci-adv,2022,1,0.22727
+https://openalex.org/I29607241,École Normale Supérieure - PSL,image,cvpr,2025,1,0.22727
 https://openalex.org/I29607241,École Normale Supérieure - PSL,photonics,nat-photonics,2009,1,0.22727
 https://openalex.org/I3017480383,Southwest Medical University,flagship,sci-adv,2019,1,0.22727
 https://openalex.org/I35870678,University of Northampton,circuits,isscc,2016,1,0.22727
@@ -333144,6 +333153,7 @@ https://openalex.org/I29607241,École Normale Supérieure - PSL,control,tac,2015
 https://openalex.org/I29607241,École Normale Supérieure - PSL,embedded,tecs,2022,1,0.2
 https://openalex.org/I29607241,École Normale Supérieure - PSL,image,tip,2018,1,0.2
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,isit,2010,1,0.2
+https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2024,1,0.2
 https://openalex.org/I29607241,École Normale Supérieure - PSL,photonics,cleo,2014,1,0.2
 https://openalex.org/I29607241,École Normale Supérieure - PSL,power,tpwrs,2020,1,0.2
 https://openalex.org/I29607241,École Normale Supérieure - PSL,robotics,icra,2009,1,0.2
@@ -349472,7 +349482,6 @@ https://openalex.org/I29607241,École Normale Supérieure - PSL,eda,tcad,2018,1,
 https://openalex.org/I29607241,École Normale Supérieure - PSL,embedded,emsoft,2010,1,0.16667
 https://openalex.org/I29607241,École Normale Supérieure - PSL,image,tip,2005,1,0.16667
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,tit,2023,1,0.16667
-https://openalex.org/I29607241,École Normale Supérieure - PSL,ml,neurips,2019,1,0.16667
 https://openalex.org/I29607241,École Normale Supérieure - PSL,networking,ton,2011,1,0.16667
 https://openalex.org/I29607241,École Normale Supérieure - PSL,robotics,ral,2024,1,0.16667
 https://openalex.org/I29607241,École Normale Supérieure - PSL,sigproc,jstsp,2022,1,0.16667
@@ -360194,6 +360203,7 @@ https://openalex.org/I189158943,University of Milan,quantum,qst,2017,1,0.14286
 https://openalex.org/I189158971,United States Naval Academy,architecture,isca,2006,1,0.14286
 https://openalex.org/I189196454,The University of Texas at Arlington,image,tpami,2022,1,0.14286
 https://openalex.org/I189196454,The University of Texas at Arlington,mems,ieeemems,2005,1,0.14286
+https://openalex.org/I189196454,The University of Texas at Arlington,ml,neurips,2019,1,0.14286
 https://openalex.org/I189196454,The University of Texas at Arlington,networking,ton,2024,1,0.14286
 https://openalex.org/I189210763,Yunnan University,comms,twc,2022,1,0.14286
 https://openalex.org/I189210763,Yunnan University,ml,icml,2024,1,0.14286
@@ -369970,6 +369980,8 @@ https://openalex.org/I293362453,Polytechnic Institute of Coimbra,power,tpel,2025
 https://openalex.org/I29607241,École Normale Supérieure - PSL,biomed,miccai,2019,1,0.125
 https://openalex.org/I29607241,École Normale Supérieure - PSL,comms,twc,2022,1,0.125
 https://openalex.org/I29607241,École Normale Supérieure - PSL,control,cdc,2020,1,0.125
+https://openalex.org/I29607241,École Normale Supérieure - PSL,image,cvpr,2023,1,0.125
+https://openalex.org/I29607241,École Normale Supérieure - PSL,image,cvpr,2024,1,0.125
 https://openalex.org/I29607241,École Normale Supérieure - PSL,image,tpami,2007,1,0.125
 https://openalex.org/I29607241,École Normale Supérieure - PSL,inftheory,isit,2008,1,0.125
 https://openalex.org/I29607241,École Normale Supérieure - PSL,photonics,light-sa,2023,1,0.125
@@ -410478,7 +410490,6 @@ https://openalex.org/I28285804,The University of Dodoma,flagship,nat-comms,2018,
 https://openalex.org/I28290843,University of Surrey,flagship,nat-phys,2016,1,0.04545
 https://openalex.org/I283262890,Valencia Catholic University Saint Vincent Martyr,flagship,pnas,2020,1,0.04545
 https://openalex.org/I28777354,Sejong University,devices,iedm,2024,1,0.04545
-https://openalex.org/I29607241,École Normale Supérieure - PSL,image,cvpr,2025,1,0.04545
 https://openalex.org/I29920723,Moldova State University,flagship,prl,2024,1,0.04545
 https://openalex.org/I29920723,Moldova State University,flagship,prl,2025,1,0.04545
 https://openalex.org/I3018001382,AIMST University,flagship,sci-adv,2018,1,0.04545

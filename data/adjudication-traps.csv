@@ -2036,3 +2036,12 @@ HKUST-GZ,id:I4405261251;not:I200769079,"HKUST-GZ is the independent Guangzhou un
 "CentraleSupélec (3, rue Joliot Curie,
 Plateau de Moulon,
 91192 GIF-SUR-YVETTE Cedex - France)",id:I4210107720;not:I102475099,"CentraleSupélec is the degree-granting school, not the predecessor Supélec record.",no
+"Guangzhou HKUST Fok Ying Tung Research Institute, Guangzhou, China",id:I200769079;not:I4405261251,"FYTRI is a wholly owned HKUST Hong Kong subsidiary (institution-umbrellas.json I4210159029 -> I200769079), not HKUST (Guangzhou).",no
+"École Normale Supérieure, Université PSL, France Département d’études cognitives",id:I29607241|I2746051580,Names both École Normale Supérieure (I29607241) and Université PSL (I2746051580); constituent beside parent is joint.,no
+"École Normale Supérieure - PSL, Via Enrico Melen 83, Genova 16152 & 29 Rue d’Ulm Paris 75005",id:I29607241;not:I2746051580,Uses 'École Normale Supérieure - PSL' as the school's own name (I29607241); matches trap L1571.,no
+"φ ψ θ, Carnegie Mellon University UC Berkeley Google Brain",noneducation,Flattened multi-author affiliation line (NeurIPS 2020 a97da629); must stay unmapped globally and be credited per author.,no
+"Princeton University, University of Rochester, Pennsylvania State University",noneducation,Flattened multi-author affiliation line (NeurIPS 2016 92262bf9); must stay unmapped globally and be credited per author.,no
+University of Oxford University College London University of Oxford University of Oxford,noneducation,Flattened multi-author affiliation line (NeurIPS 2022 8ea50bf4); must stay unmapped globally and be credited per author.,no
+"1: School of Computer Science and Technology, University of Science and Technology of China, 2:State Key Laboratory of Cognitive Intelligence, Hefei, Anhui, China, 3:Princeton University",noneducation,Flattened numbered multi-author affiliation line (NeurIPS 2024 FlexSBDD 60fb8cf8); must stay unmapped globally and be credited per author.,no
+":, The University of Texas at Austin, ˛ Meta, ; Helixon, ‹ Sony AI",noneducation,Flattened multi-author affiliation line (ICLR 2025 Longhorn ee0e45ff); must stay unmapped globally and be credited per author.,no
+"ESIEE, Université Paris-Est, LIGM (UMR 8049), CNRS, ENPC, ESIEE Paris, UPEM, F-77454, Marne- la-Vallée, France",id:I4387154752|I142631665|I4210154111,Spacing variant of the LIGM ENPC/ESIEE Paris/UPEM string must match its sibling row.,no
