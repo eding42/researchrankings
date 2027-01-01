@@ -70,13 +70,16 @@ _NEURIPS_COUNTS = {
         {"count": 1898, "scope": "track:Conference",
          "source": "https://neurips.cc/media/Press/NeurIPS_2020-Fact_Sheet.pdf"},
     ],
-    # The 2021 fact sheet counts 2,334 main-track papers and 174 Datasets & Benchmarks
-    # papers (https://blog.neurips.cc/2021/11/19/announcing-the-neurips-2021-datasets-and-benchmarks-track-papers/).
-    # The proceedings listing parsed here has the 2,334 main-track papers only; the
-    # D&B papers carry a "round1"/"round2" track label the listing parser does not read.
+    # The 2021 fact sheet counts 2,334 main-track papers. The Datasets &
+    # Benchmarks papers are listed separately at
+    # https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021
+    # with round1/round2 labels; the official accepted count is 174
+    # (https://blog.neurips.cc/2021/11/19/announcing-the-neurips-2021-datasets-and-benchmarks-track-papers/).
     2021: [
         {"count": 2334, "scope": "track:Conference",
          "source": "https://neurips.cc/media/Press/NeurIPS_2021-Fact_Sheet.pdf"},
+        {"count": 174, "scope": "track:Datasets_and_Benchmarks",
+         "source": "https://blog.neurips.cc/2021/11/19/announcing-the-neurips-2021-datasets-and-benchmarks-track-papers/"},
     ],
     2022: [
         {"count": 2672, "scope": "track:Conference",
@@ -111,6 +114,9 @@ for _year in range(2016, 2025):
         "s2_venue": "NeurIPS",
         "expected": _NEURIPS_COUNTS.get(_year, []),
     }
+EDITIONS[("neurips", 2021)]["extra_urls"] = [
+    "https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021",
+]
 _ICML_COUNTS = {
     2021: [{"count": 1184, "scope": "included",
             "source": "https://icml.cc/Conferences/2021/AcceptedPapersInitial",

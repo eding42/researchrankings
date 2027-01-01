@@ -22,6 +22,8 @@ class ListingParser(HTMLParser):
     proceedings.iclr.cc / proceedings.neurips.cc listings:
         <li data-track=...><a title="paper title" href=".../hash/<h>-Abstract-<Track>.html">
         Title</a><span class="paper-authors">A, B, C</span></li>
+    The 2021 Datasets and Benchmarks listing uses the same title link, with
+    authors in <i>A, B, C</i> and track labels round1/round2.
     The ICLR 2016 archive (archive=True): <li><a href="arXiv page">Title</a><br>A, B, C</li>
     """
 
@@ -41,7 +43,9 @@ class ListingParser(HTMLParser):
         elif tag == "a" and self._cur["href"] is None and (self.archive or attrs.get("title") == "paper title"):
             self._cur["href"] = attrs.get("href")
             self._field = "title"
-        elif tag == "br" if self.archive else tag == "span" and "paper-authors" in (attrs.get("class") or ""):
+        elif tag == "br" if self.archive else (
+                tag == "span" and "paper-authors" in (attrs.get("class") or "")
+                or tag == "i" and self._field is None and not self._cur["authors"]):
             self._field = "authors"
 
     def handle_endtag(self, tag):
@@ -49,7 +53,7 @@ class ListingParser(HTMLParser):
             if self._cur["href"] or self.archive:
                 self.entries.append(self._cur)
             self._cur = self._field = None
-        elif tag == "a" and self._field == "title" or tag == "span" and not self.archive:
+        elif tag == "a" and self._field == "title" or tag in {"span", "i"} and self._field == "authors" and not self.archive:
             self._field = None
 
     def handle_data(self, data):
@@ -72,22 +76,32 @@ def split_listing_authors(text):
     return authors
 
 
+# NeurIPS 2021 Datasets and Benchmarks papers are listed on a separate
+# proceedings host with submission-round labels instead of a track name.
+LISTING_TRACK_ALIASES = {
+    "round1": "Datasets_and_Benchmarks",
+    "round2": "Datasets_and_Benchmarks",
+}
+
+
 def parse_listing(body, base_url, venue, year):
     parser = ListingParser()
     parser.feed(body)
     rows = []
     for entry in parser.entries:
         href = entry["href"]
-        match = re.search(r"/hash/([0-9a-f]+)-Abstract(?:-([A-Za-z_]+))?\.html$", href)
+        match = re.search(r"/hash/([0-9a-f]+)-Abstract(?:-([A-Za-z0-9_]+))?\.html$", href)
         if not match:
             continue
-        digest, track = match.groups()
-        track = track or "Conference"
+        digest, listing_track = match.groups()
+        track = LISTING_TRACK_ALIASES.get(listing_track, listing_track) if listing_track else "Conference"
+        # Round labels are reused as hashes across the two 2021 submission rounds.
+        membership_id = f"{digest}-{listing_track}" if listing_track in LISTING_TRACK_ALIASES else digest
         url = urllib.parse.urljoin(base_url, href)
         pdf_url = url.replace("/hash/", "/file/").replace("-Abstract.html", "-Paper.pdf").replace("-Abstract-", "-Paper-").replace(".html", ".pdf")
         rows.append({
-            "paper_key": f"{venue}:{year}:{digest}",
-            "membership_id": digest,
+            "paper_key": f"{venue}:{year}:{membership_id}",
+            "membership_id": membership_id,
             "membership_url": url,
             "pdf_url": pdf_url,
             "track": track,
@@ -347,6 +361,15 @@ def stage_membership(ed):
         body = ed.fetcher.get(cfg["url"])[1].decode("utf8")
         if cfg["adapter"] == "proceedings_listing":
             rows = parse_listing(body, cfg["url"], ed.venue, ed.year)
+            for extra in cfg.get("extra_urls") or []:
+                extra_body = ed.fetcher.get(extra)[1].decode("utf8")
+                extra_rows = parse_listing(extra_body, extra, ed.venue, ed.year)
+                # The 2021 Datasets listing reuses hashes that already identify
+                # different Conference papers, so extra-list IDs stay distinct.
+                for row in extra_rows:
+                    row["membership_id"] = f"db-{row['membership_id']}"
+                    row["paper_key"] = f"{ed.venue}:{ed.year}:{row['membership_id']}"
+                rows.extend(extra_rows)
         elif cfg["adapter"] == "pmlr_bib":
             rows = parse_pmlr(body, ed.venue, ed.year, cfg["volume"])
         elif cfg["adapter"] == "iclr_2016_archive":

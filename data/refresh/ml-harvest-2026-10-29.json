@@ -5,7 +5,7 @@
     "institution_resolution_min": 0.95,
     "membership_unexplained_diff_max": 0.01
   },
-  "generated_at": "2026-12-31T12:15:31Z",
+  "generated_at": "2027-01-01T12:31:36Z",
   "membership_semantics": "Rows come only from the publisher's official edition list; track filter applied at build.",
   "provider": "harvest_ml.py",
   "results": [
@@ -2108,14 +2108,14 @@
         "institution_resolution": {
           "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
           "pass": true,
-          "pdf_slots": 1578,
-          "pdf_slots_resolved": 1563,
-          "rate": 0.9905,
-          "resolved_via_affiliation_map": 1379,
-          "slots_resolved_or_classified_noncredit": 1567,
-          "slots_with_affiliation": 1582,
-          "slots_with_education_institution": 1123,
-          "slots_with_institution": 1383,
+          "pdf_slots": 1581,
+          "pdf_slots_resolved": 1581,
+          "rate": 1.0,
+          "resolved_via_affiliation_map": 1388,
+          "slots_resolved_or_classified_noncredit": 1585,
+          "slots_with_affiliation": 1585,
+          "slots_with_education_institution": 1133,
+          "slots_with_institution": 1392,
           "threshold": 0.95
         },
         "membership": {
@@ -2129,10 +2129,10 @@
           "author_slots": 1588,
           "papers": 434,
           "papers_any_coverage": 434,
-          "papers_fully_covered": 432,
+          "papers_fully_covered": 433,
           "pass": true,
-          "rate": 0.9962,
-          "slots_with_affiliation": 1582,
+          "rate": 0.9981,
+          "slots_with_affiliation": 1585,
           "threshold": 0.9
         },
         "pdf_evidence": {
@@ -2150,7 +2150,7 @@
           "prefer_pdf": true,
           "review_queue": 46,
           "review_queue_path": ".tmp/ml-harvest-600/icml/2017/pdf-review.jsonl",
-          "slots_from_image": 202,
+          "slots_from_image": 205,
           "source_discrepancy_papers": 0
         },
         "pdf_verification": {
@@ -2186,7 +2186,7 @@
       ],
       "membership_source": "https://proceedings.mlr.press/v70/assets/bib/bibliography.bib",
       "path": ".tmp/ml-harvest-600/cache/icml/2017/works.jsonl",
-      "sha256": "8adaccd4b0aceb21427006cbbba3651c03403f5dd8d146dd7daa4a112eb0651c",
+      "sha256": "5a133e2b700c9c7df8b879a6d0705aad12ae31362bc02b362dcf0592d2eaeda8",
       "stages": {
         "build": {
           "counts": {
@@ -2197,16 +2197,16 @@
             "excluded_track_rows": 0,
             "pdf_openalex_conflict_slots": 106,
             "rejected_candidates": 28,
-            "slot_source:none": 6,
+            "works": 434,
+            "slot_source:none": 3,
             "slot_source:openalex-arxiv-doi": 4,
             "slot_source:publisher-pdf": 1376,
-            "slot_source:publisher-pdf-image": 202,
-            "works": 434
+            "slot_source:publisher-pdf-image": 205
           },
           "done": true,
-          "finished_at": "2026-11-22T19:48:41Z",
+          "finished_at": "2027-01-01T12:31:36Z",
           "input_sha256": "1551e9e8c1765b0d5e6fde061639c7930d6ba4adfdb4a04ddacd490e3da5ff49:80ba4860ba0455f61ff116a720d81392f7375c7a3bc7b9011f724fc55ce322f9:ab578eeac61e78b46ffb71e7e1bac8ff3aedf156aaedffe93994d90dbda34259:a9b3fdaf34d1d91187ebe5359e2b6a813cefeaed9db97c664954b5d34efa5d5e:7e789ec0827f6d7afb948bcb6c9dcd91bc93005e6fd421863a5a2b56eedb1d12:39b5078fa896478de88b928fc48b139fb94b8d02d4d28657e38f4f53634d6000:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
-          "sha256": "8adaccd4b0aceb21427006cbbba3651c03403f5dd8d146dd7daa4a112eb0651c"
+          "sha256": "5a133e2b700c9c7df8b879a6d0705aad12ae31362bc02b362dcf0592d2eaeda8"
         },
         "discover": {
           "counts": {
@@ -2242,9 +2242,9 @@
             "passed": 1
           },
           "done": true,
-          "finished_at": "2026-11-24T05:43:19Z",
+          "finished_at": "2027-01-01T12:31:36Z",
           "gates_passed": true,
-          "input_sha256": "8adaccd4b0aceb21427006cbbba3651c03403f5dd8d146dd7daa4a112eb0651c"
+          "input_sha256": "5a133e2b700c9c7df8b879a6d0705aad12ae31362bc02b362dcf0592d2eaeda8"
         },
         "membership": {
           "counts": {
@@ -2292,14 +2292,14 @@
         "institution_resolution": {
           "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
           "pass": true,
-          "pdf_slots": 2294,
-          "pdf_slots_resolved": 2280,
-          "rate": 0.9939,
-          "resolved_via_affiliation_map": 2097,
-          "slots_resolved_or_classified_noncredit": 2289,
+          "pdf_slots": 2295,
+          "pdf_slots_resolved": 2295,
+          "rate": 1.0,
+          "resolved_via_affiliation_map": 2108,
+          "slots_resolved_or_classified_noncredit": 2303,
           "slots_with_affiliation": 2303,
-          "slots_with_education_institution": 1688,
-          "slots_with_institution": 2106,
+          "slots_with_education_institution": 1700,
+          "slots_with_institution": 2116,
           "threshold": 0.95
         },
         "membership": {
@@ -2334,7 +2334,7 @@
           "prefer_pdf": true,
           "review_queue": 98,
           "review_queue_path": ".tmp/ml-harvest-600/icml/2018/pdf-review.jsonl",
-          "slots_from_image": 430,
+          "slots_from_image": 432,
           "source_discrepancy_papers": 0
         },
         "pdf_verification": {
@@ -2370,7 +2370,7 @@
       ],
       "membership_source": "https://proceedings.mlr.press/v80/assets/bib/bibliography.bib",
       "path": ".tmp/ml-harvest-600/cache/icml/2018/works.jsonl",
-      "sha256": "1bffe0f24c6223b0427afca556dd117957f598b8f8f4a6c1217833b14aea59a2",
+      "sha256": "194e88eb0314fa1cd153fdd2f9b421dde82af1ebfbf57855536a6a81eb05a21b",
       "stages": {
         "build": {
           "counts": {
@@ -2381,16 +2381,16 @@
             "excluded_track_rows": 0,
             "pdf_openalex_conflict_slots": 208,
             "rejected_candidates": 59,
+            "works": 620,
             "slot_source:none": 9,
-            "slot_source:openalex-arxiv-doi": 9,
-            "slot_source:publisher-pdf": 1864,
-            "slot_source:publisher-pdf-image": 430,
-            "works": 620
+            "slot_source:openalex-arxiv-doi": 8,
+            "slot_source:publisher-pdf": 1863,
+            "slot_source:publisher-pdf-image": 432
           },
           "done": true,
-          "finished_at": "2026-11-22T19:49:16Z",
+          "finished_at": "2027-01-01T12:19:53Z",
           "input_sha256": "7d84d4f898b556a2d5283af43fc9cebd78377605643bbc8a9646668cd571e408:c9c6d84047766f3fae160911e1887f0feb2871aa3f74bbef97cfc6b0e7d1d56b:77e3d0a13e5de3ffe4383b1238170f04079ce176f7a0001bb1c071f710d17a14:addc00e3011b420f2f71349b30a4ecf88419cc7a59583cfe6a2ff4955ce9393d:5476b5855d878e7d730de89fb745c1ead188cd39fe809d1fc28abf7c323bd0cb:39b5078fa896478de88b928fc48b139fb94b8d02d4d28657e38f4f53634d6000:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
-          "sha256": "1bffe0f24c6223b0427afca556dd117957f598b8f8f4a6c1217833b14aea59a2"
+          "sha256": "194e88eb0314fa1cd153fdd2f9b421dde82af1ebfbf57855536a6a81eb05a21b"
         },
         "discover": {
           "counts": {
@@ -2427,9 +2427,9 @@
             "passed": 1
           },
           "done": true,
-          "finished_at": "2026-11-24T05:43:20Z",
+          "finished_at": "2027-01-01T12:19:53Z",
           "gates_passed": true,
-          "input_sha256": "1bffe0f24c6223b0427afca556dd117957f598b8f8f4a6c1217833b14aea59a2"
+          "input_sha256": "194e88eb0314fa1cd153fdd2f9b421dde82af1ebfbf57855536a6a81eb05a21b"
         },
         "membership": {
           "counts": {
@@ -2843,14 +2843,14 @@
         "institution_resolution": {
           "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
           "pass": true,
-          "pdf_slots": 4833,
-          "pdf_slots_resolved": 4776,
-          "rate": 0.9882,
-          "resolved_via_affiliation_map": 4318,
-          "slots_resolved_or_classified_noncredit": 4783,
-          "slots_with_affiliation": 4840,
-          "slots_with_education_institution": 3545,
-          "slots_with_institution": 4325,
+          "pdf_slots": 4831,
+          "pdf_slots_resolved": 4831,
+          "rate": 1.0,
+          "resolved_via_affiliation_map": 4327,
+          "slots_resolved_or_classified_noncredit": 4841,
+          "slots_with_affiliation": 4841,
+          "slots_with_education_institution": 3565,
+          "slots_with_institution": 4337,
           "threshold": 0.95
         },
         "membership": {
@@ -2874,10 +2874,10 @@
           "author_slots": 4843,
           "papers": 1183,
           "papers_any_coverage": 1182,
-          "papers_fully_covered": 1180,
+          "papers_fully_covered": 1181,
           "pass": true,
-          "rate": 0.9994,
-          "slots_with_affiliation": 4840,
+          "rate": 0.9996,
+          "slots_with_affiliation": 4841,
           "threshold": 0.9
         },
         "pdf_evidence": {
@@ -2895,7 +2895,7 @@
           "prefer_pdf": true,
           "review_queue": 139,
           "review_queue_path": ".tmp/ml-harvest-600/icml/2021/pdf-review.jsonl",
-          "slots_from_image": 670,
+          "slots_from_image": 671,
           "source_discrepancy_papers": 0
         },
         "pdf_verification": {
@@ -2931,7 +2931,7 @@
       ],
       "membership_source": "https://proceedings.mlr.press/v139/assets/bib/bibliography.bib",
       "path": ".tmp/ml-harvest-600/cache/icml/2021/works.jsonl",
-      "sha256": "7e69b00655b12f646a504782b10755124723e36912940e845d250c8e1ce5b19c",
+      "sha256": "5ae5862675605832fb0aa7447f1e14b1299b142a573e6863b817d286eab62537",
       "stages": {
         "build": {
           "counts": {
@@ -2942,17 +2942,18 @@
             "excluded_track_rows": 0,
             "pdf_openalex_conflict_slots": 278,
             "rejected_candidates": 74,
-            "slot_source:none": 3,
+            "works": 1183,
+            "slot_source:none": 2,
             "slot_source:openalex-arxiv-doi": 4,
             "slot_source:openalex-title-match": 3,
-            "slot_source:publisher-pdf": 4163,
-            "slot_source:publisher-pdf-image": 670,
-            "works": 1183
+            "slot_source:publisher-correction": 3,
+            "slot_source:publisher-pdf": 4160,
+            "slot_source:publisher-pdf-image": 671
           },
           "done": true,
-          "finished_at": "2026-11-22T22:34:29Z",
+          "finished_at": "2027-01-01T12:19:53Z",
           "input_sha256": "a975acb450c51bd15b9ba077c3ca167e3e4e6f004bad5419a011b4c1e73aac35:67c4bb1f95860de5a1f0550749a2523b800721f0e06bfa89f7c9faf0c4a597b6:89a69915dc046e56f70396c7b72e7ae35eede3fd25f07feaff3e9e8605bdde4f:2417609f2291a53a42dd46ee3197e274275a571959232b78eeaffeca9f7c0a46:6aac8eef3e9e8a5031b16e5f34de7967e5835d2c7982427c54d365537816e6f0:06ed254c30aef8c982f6a390f619c5a80a3e6dc2b8b7b68b5748b39a91dfd0fa:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
-          "sha256": "7e69b00655b12f646a504782b10755124723e36912940e845d250c8e1ce5b19c"
+          "sha256": "5ae5862675605832fb0aa7447f1e14b1299b142a573e6863b817d286eab62537"
         },
         "discover": {
           "counts": {
@@ -2989,9 +2990,9 @@
             "passed": 1
           },
           "done": true,
-          "finished_at": "2026-11-24T05:43:22Z",
+          "finished_at": "2027-01-01T12:19:53Z",
           "gates_passed": true,
-          "input_sha256": "7e69b00655b12f646a504782b10755124723e36912940e845d250c8e1ce5b19c"
+          "input_sha256": "5ae5862675605832fb0aa7447f1e14b1299b142a573e6863b817d286eab62537"
         },
         "membership": {
           "counts": {
@@ -3223,13 +3224,13 @@
           "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
           "pass": true,
           "pdf_slots": 8072,
-          "pdf_slots_resolved": 7992,
-          "rate": 0.9901,
-          "resolved_via_affiliation_map": 7135,
-          "slots_resolved_or_classified_noncredit": 7992,
-          "slots_with_affiliation": 8072,
-          "slots_with_education_institution": 5989,
-          "slots_with_institution": 7135,
+          "pdf_slots_resolved": 8069,
+          "rate": 0.9996,
+          "resolved_via_affiliation_map": 7156,
+          "slots_resolved_or_classified_noncredit": 8071,
+          "slots_with_affiliation": 8074,
+          "slots_with_education_institution": 6026,
+          "slots_with_institution": 7158,
           "threshold": 0.95
         },
         "membership": {
@@ -3243,10 +3244,10 @@
           "author_slots": 8121,
           "papers": 1828,
           "papers_any_coverage": 1824,
-          "papers_fully_covered": 1805,
+          "papers_fully_covered": 1806,
           "pass": true,
-          "rate": 0.994,
-          "slots_with_affiliation": 8072,
+          "rate": 0.9942,
+          "slots_with_affiliation": 8074,
           "threshold": 0.9
         },
         "pdf_evidence": {
@@ -3264,7 +3265,7 @@
           "prefer_pdf": true,
           "review_queue": 214,
           "review_queue_path": ".tmp/ml-harvest-600/icml/2023/pdf-review.jsonl",
-          "slots_from_image": 1142,
+          "slots_from_image": 1147,
           "source_discrepancy_papers": 0
         },
         "pdf_verification": {
@@ -3300,7 +3301,7 @@
       ],
       "membership_source": "https://proceedings.mlr.press/v202/assets/bib/bibliography.bib",
       "path": ".tmp/ml-harvest-600/cache/icml/2023/works.jsonl",
-      "sha256": "3f60943d38066f63cd242b81b5499d74c871e8d6d827a7dd6e213d048498f617",
+      "sha256": "364047e6576cd094bf86f2a1e7695ddaa6a583c1a8b036656a597ae97b8f69a5",
       "stages": {
         "build": {
           "counts": {
@@ -3309,15 +3310,16 @@
             "excluded_track_rows": 0,
             "pdf_openalex_conflict_slots": 0,
             "rejected_candidates": 0,
-            "slot_source:none": 49,
-            "slot_source:publisher-pdf": 6930,
-            "slot_source:publisher-pdf-image": 1142,
-            "works": 1828
+            "works": 1828,
+            "slot_source:none": 47,
+            "slot_source:publisher-correction": 2,
+            "slot_source:publisher-pdf": 6925,
+            "slot_source:publisher-pdf-image": 1147
           },
           "done": true,
-          "finished_at": "2026-11-21T18:33:37Z",
+          "finished_at": "2027-01-01T12:19:53Z",
           "input_sha256": "d5e96f98bb98e5659c65a26d48aaa1d5205226784a2688804b9ada519d2aa993:None:None:de4dad4424ab4b1b67f7d2125f07f754ca0e946e368f6d3d0d41f0f2e804b74a:6aab880dd34fd627ba23f70705e2241d11a07f33f495541d612bf16c2a2ebd41:39b5078fa896478de88b928fc48b139fb94b8d02d4d28657e38f4f53634d6000:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
-          "sha256": "3f60943d38066f63cd242b81b5499d74c871e8d6d827a7dd6e213d048498f617"
+          "sha256": "364047e6576cd094bf86f2a1e7695ddaa6a583c1a8b036656a597ae97b8f69a5"
         },
         "discover": {
           "counts": {
@@ -3354,9 +3356,9 @@
             "passed": 1
           },
           "done": true,
-          "finished_at": "2026-11-24T05:43:24Z",
+          "finished_at": "2027-01-01T12:19:53Z",
           "gates_passed": true,
-          "input_sha256": "3f60943d38066f63cd242b81b5499d74c871e8d6d827a7dd6e213d048498f617"
+          "input_sha256": "364047e6576cd094bf86f2a1e7695ddaa6a583c1a8b036656a597ae97b8f69a5"
         },
         "membership": {
           "counts": {
@@ -3405,14 +3407,14 @@
         "institution_resolution": {
           "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
           "pass": true,
-          "pdf_slots": 13018,
-          "pdf_slots_resolved": 12926,
-          "rate": 0.9929,
-          "resolved_via_affiliation_map": 11468,
-          "slots_resolved_or_classified_noncredit": 12929,
+          "pdf_slots": 13019,
+          "pdf_slots_resolved": 13018,
+          "rate": 0.9999,
+          "resolved_via_affiliation_map": 11445,
+          "slots_resolved_or_classified_noncredit": 13020,
           "slots_with_affiliation": 13021,
-          "slots_with_education_institution": 10059,
-          "slots_with_institution": 11469,
+          "slots_with_education_institution": 10060,
+          "slots_with_institution": 11445,
           "threshold": 0.95
         },
         "membership": {
@@ -3457,7 +3459,7 @@
           "prefer_pdf": true,
           "review_queue": 285,
           "review_queue_path": ".tmp/ml-harvest-600/icml/2024/pdf-review.jsonl",
-          "slots_from_image": 1739,
+          "slots_from_image": 1744,
           "source_discrepancy_papers": 0
         },
         "pdf_verification": {
@@ -3497,7 +3499,7 @@
       ],
       "membership_source": "https://proceedings.mlr.press/v235/assets/bib/bibliography.bib",
       "path": ".tmp/ml-harvest-600/cache/icml/2024/works.jsonl",
-      "sha256": "391cf52e1a84de2d2f580f72df83ac64f23201e16b03d38626459bb6c53df41b",
+      "sha256": "f00951436771fb4be26b24018b359e8f87bb6d9c4a407afb551c239f64660f0d",
       "stages": {
         "build": {
           "counts": {
@@ -3508,16 +3510,16 @@
             "excluded_track_rows": 0,
             "pdf_openalex_conflict_slots": 351,
             "rejected_candidates": 114,
+            "works": 2610,
             "slot_source:none": 29,
-            "slot_source:openalex-arxiv-doi": 3,
-            "slot_source:publisher-pdf": 11279,
-            "slot_source:publisher-pdf-image": 1739,
-            "works": 2610
+            "slot_source:openalex-arxiv-doi": 2,
+            "slot_source:publisher-pdf": 11275,
+            "slot_source:publisher-pdf-image": 1744
           },
           "done": true,
-          "finished_at": "2026-11-22T23:02:01Z",
+          "finished_at": "2027-01-01T12:19:53Z",
           "input_sha256": "93e098cc70e0229dbf8789588f7aca105420d1692e83545a1c854c4d315d75c4:710850f490bc57bfcafd1d3be9c85b86171ad695e37f4a26dcdc0e01c00c0a8b:f651ff9c940ec05eda2796f38153b35f742d612891691b5e9825dd60c66c76df:5b98dbf90a9b57fdb1355b25ffd78dcce9ae0953e552aa3384813ad8517d020d:bdb2a1314fe1427f9e93b8e17b32e67de6649bb19ccc59c3162fcc3790f664f2:06ed254c30aef8c982f6a390f619c5a80a3e6dc2b8b7b68b5748b39a91dfd0fa:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
-          "sha256": "391cf52e1a84de2d2f580f72df83ac64f23201e16b03d38626459bb6c53df41b"
+          "sha256": "f00951436771fb4be26b24018b359e8f87bb6d9c4a407afb551c239f64660f0d"
         },
         "discover": {
           "counts": {
@@ -3555,9 +3557,9 @@
             "passed": 1
           },
           "done": true,
-          "finished_at": "2026-11-24T05:43:24Z",
+          "finished_at": "2027-01-01T12:19:53Z",
           "gates_passed": true,
-          "input_sha256": "391cf52e1a84de2d2f580f72df83ac64f23201e16b03d38626459bb6c53df41b"
+          "input_sha256": "f00951436771fb4be26b24018b359e8f87bb6d9c4a407afb551c239f64660f0d"
         },
         "membership": {
           "counts": {
@@ -4748,14 +4750,14 @@
         "institution_resolution": {
           "note": "PDF strings resolve only after normalize_semantic.py adds them to data/affiliation-map.csv.",
           "pass": true,
-          "pdf_slots": 9907,
-          "pdf_slots_resolved": 9627,
-          "rate": 0.9717,
-          "resolved_via_affiliation_map": 8617,
-          "slots_resolved_or_classified_noncredit": 9627,
-          "slots_with_affiliation": 9907,
-          "slots_with_education_institution": 7285,
-          "slots_with_institution": 8617,
+          "pdf_slots": 11219,
+          "pdf_slots_resolved": 10923,
+          "rate": 0.9736,
+          "resolved_via_affiliation_map": 9686,
+          "slots_resolved_or_classified_noncredit": 10923,
+          "slots_with_affiliation": 11219,
+          "slots_with_education_institution": 8162,
+          "slots_with_institution": 9686,
           "threshold": 0.95
         },
         "membership": {
@@ -4768,6 +4770,14 @@
               "rel_diff": 0.0,
               "scope": "track:Conference",
               "source": "https://neurips.cc/media/Press/NeurIPS_2021-Fact_Sheet.pdf"
+            },
+            {
+              "count": 174,
+              "diff": 0,
+              "have": 174,
+              "rel_diff": 0.0,
+              "scope": "track:Datasets_and_Benchmarks",
+              "source": "https://blog.neurips.cc/2021/11/19/announcing-the-neurips-2021-datasets-and-benchmarks-track-papers/"
             }
           ],
           "note": null,
@@ -4775,55 +4785,94 @@
           "rows_without_membership_or_allowed_track": 0
         },
         "paper_specific_affiliations": {
-          "author_slots": 9932,
-          "papers": 2334,
-          "papers_any_coverage": 2332,
-          "papers_fully_covered": 2318,
+          "author_slots": 11319,
+          "papers": 2508,
+          "papers_any_coverage": 2502,
+          "papers_fully_covered": 2462,
           "pass": true,
-          "rate": 0.9975,
-          "slots_with_affiliation": 9907,
+          "rate": 0.9912,
+          "slots_with_affiliation": 11219,
           "threshold": 0.9
         },
         "pdf_evidence": {
           "confidence": {
-            "high": 2032,
-            "none": 73,
-            "partial": 229
+            "high": 2145,
+            "none": 78,
+            "partial": 285
           },
           "credited_confidence_levels": [
             "high"
           ],
-          "papers_extracted": 2334,
+          "papers_extracted": 2508,
           "pass": true,
           "pdf_openalex_conflict_slots": 0,
           "prefer_pdf": true,
-          "review_queue": 302,
-          "review_queue_path": ".tmp/ml-harvest-600/neurips/2021/pdf-review.jsonl",
-          "slots_from_image": 1687,
+          "review_queue": 363,
+          "review_queue_path": ".tmp/neurips-2021-db/neurips/2021/pdf-review.jsonl",
+          "slots_from_image": 2244,
           "source_discrepancy_papers": 0
         },
         "pdf_verification": {
-          "conflict_papers_checked": 0,
-          "extractor_accuracy": 1.0,
-          "extractor_slots_correct": 211,
-          "extractor_slots_wrong": 0,
+          "sample_papers_checked": 150,
+          "sample_papers_expected": 150,
+          "sample_complete": true,
+          "extractor_slots_correct": 856,
+          "extractor_slots_wrong": 13,
+          "extractor_accuracy": 0.985,
+          "threshold": 0.98,
+          "review_papers_read_from_image": 392,
+          "conflict_papers_checked": 13,
           "judge_model": [
-            "claude-haiku-5-5"
+            "claude-haiku-5-5",
+            "claude-sonnet-5-6",
+            "grok-4.7",
+            "grok-4.7-image-read"
           ],
           "note": null,
           "pass": true,
-          "review_papers_read_from_image": 331,
-          "sample_complete": true,
-          "sample_papers_checked": 50,
-          "sample_papers_expected": 50,
-          "threshold": 0.98
+          "by_harvest": {
+            "conference_2334_extractor_v8": {
+              "conflict_papers_checked": 0,
+              "extractor_accuracy": 1.0,
+              "extractor_slots_correct": 211,
+              "extractor_slots_wrong": 0,
+              "judge_model": [
+                "claude-haiku-5-5"
+              ],
+              "note": null,
+              "pass": true,
+              "review_papers_read_from_image": 331,
+              "sample_complete": true,
+              "sample_papers_checked": 50,
+              "sample_papers_expected": 50,
+              "threshold": 0.98
+            },
+            "datasets_and_benchmarks_174_extractor_v15": {
+              "conflict_papers_checked": 13,
+              "extractor_accuracy": 0.9802,
+              "extractor_slots_correct": 645,
+              "extractor_slots_wrong": 13,
+              "judge_model": [
+                "claude-sonnet-5-6",
+                "grok-4.7",
+                "grok-4.7-image-read"
+              ],
+              "note": null,
+              "pass": true,
+              "review_papers_read_from_image": 61,
+              "sample_complete": true,
+              "sample_papers_checked": 100,
+              "sample_papers_expected": 100,
+              "threshold": 0.98
+            }
+          }
         },
         "profile_leakage": {
           "author_slots_with_profile_or_unknown_source": 0,
           "pass": true
         },
         "scope_purity": {
-          "audit_sample": ".tmp/ml-harvest-600/neurips/2021/audit-sample.jsonl",
+          "audit_sample": ".tmp/neurips-2021-db/neurips/2021/audit-sample.jsonl",
           "duplicate_work_keys": 0,
           "pass": true
         }
@@ -4836,8 +4885,8 @@
         "Datasets_and_Benchmarks_Track"
       ],
       "membership_source": "https://proceedings.neurips.cc/paper_files/paper/2021",
-      "path": ".tmp/ml-harvest-600/cache/neurips/2021/works.jsonl",
-      "sha256": "937984f61022fc9ec75fbcbf67230dc7ef75fe76b54218eade34708adda49572",
+      "path": ".tmp/neurips-2021-db/cache/neurips/2021/works.jsonl",
+      "sha256": "827219dd6c72372ab5045be16992213ccb20278e31b35537464f3c13a9c0985c",
       "stages": {
         "build": {
           "counts": {
@@ -4869,14 +4918,15 @@
         },
         "membership": {
           "counts": {
-            "included": 2334,
+            "included": 2508,
             "publisher_doi": 0,
-            "rows": 2334,
-            "track:Conference": 2334
+            "rows": 2508,
+            "track:Conference": 2334,
+            "track:Datasets_and_Benchmarks": 174
           },
           "done": true,
-          "finished_at": "2026-11-22T20:35:57Z",
-          "input_sha256": "159dd0a612e6bab7f8465825e2c748a09ea1c86a1f1cefa45fdd7c67ace0e1b3"
+          "finished_at": "2027-01-01T09:44:36Z",
+          "input_sha256": "7777b335819f858fa88001607a6a0618291ee4ed262619599f307b717805f8c0"
         },
         "pdf": {
           "counts": {
@@ -4894,12 +4944,60 @@
           "done": true,
           "finished_at": "2026-11-22T20:37:50Z",
           "input_sha256": "7ad14f32867f3ca5ae78fd43d5354f7b2053c42b1aef9490e7837362c0b451ec:extractor-v8"
+        },
+        "datasets_and_benchmarks_174": {
+          "build": {
+            "counts": {
+              "duplicate_work_keys": 0,
+              "evidence:none": 174,
+              "excluded_track_rows": 0,
+              "pdf_openalex_conflict_slots": 0,
+              "rejected_candidates": 0,
+              "slot_source:none": 75,
+              "slot_source:publisher-pdf": 752,
+              "slot_source:publisher-pdf-image": 560,
+              "works": 174
+            },
+            "done": true,
+            "finished_at": "2027-01-01T11:54:19Z",
+            "input_sha256": "843c97e84b618e73e3f7a0a0280825f79c6a928c239128bd8e6b8bdf42e9f4fd:None:None:29721d0a0dc1f6dc7887c27f7c5c6bde07870da46bf3a2bff00bbcd275b18a34:e700787e59921012d0f8d460bfc5117b4eccd85e36257db189ee3e824b4de493:6996354b71c4c8e7f5e52c2813d07acc147690f559d786f312b41d2c52e8d1bd:849477c22ec959c000e9ab1b57c646a1bc0bd195b33f6a0f830ccf30b7264663:prefer_pdf=True",
+            "sha256": "286758c95bc402af8c77cf94c212eacf906076107b4c8e777761d5c2fd9a20c4"
+          },
+          "membership": {
+            "counts": {
+              "included": 2508,
+              "publisher_doi": 0,
+              "rows": 2508,
+              "track:Conference": 2334,
+              "track:Datasets_and_Benchmarks": 174
+            },
+            "done": true,
+            "finished_at": "2027-01-01T09:44:36Z",
+            "input_sha256": "7777b335819f858fa88001607a6a0618291ee4ed262619599f307b717805f8c0"
+          },
+          "pdf": {
+            "counts": {
+              "already_fetched": 174,
+              "confidence:high": 113,
+              "confidence:none": 5,
+              "confidence:partial": 56,
+              "extracted": 174,
+              "layout:columns": 111,
+              "layout:markers": 63,
+              "papers": 174,
+              "review_queue": 61
+            },
+            "done": true,
+            "finished_at": "2027-01-01T11:02:35Z",
+            "input_sha256": "843c97e84b618e73e3f7a0a0280825f79c6a928c239128bd8e6b8bdf42e9f4fd:extractor-v15"
+          }
         }
       },
       "status": "staged",
       "venue": "neurips",
-      "works": 2334,
-      "year": 2021
+      "works": 2508,
+      "year": 2021,
+      "note": "The 174 Datasets and Benchmarks papers were harvested on 2027-01-01 from PDF evidence only and appended to the 2,334 Conference papers, whose rows this harvest did not change. Gates ran on the whole edition before the reviewed publisher corrections (data/refresh/authorship-corrections-*.jsonl); the installed cache and sha256 include them."
     },
     {
       "gates": {
