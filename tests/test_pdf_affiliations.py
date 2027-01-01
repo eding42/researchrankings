@@ -500,6 +500,42 @@ class KeyedLegendLayoutsTest(unittest.TestCase):
     def test_work_was_done_footnote_is_noise(self):
         self.assertTrue(pa._NOISE.search("Part of his work was done before joining Tencent"))
 
+    def test_neurips_raised_footnote_keys_keep_the_long_affiliation(self):
+        text = (
+            "SegmentMeIfYouCan\n\n"
+            "Robin Chan∗1  Krzysztof Lis∗2  Matthias Rottmann1\n\n"
+            "Abstract\n\n"
+            "1        Introduction\n\n"
+            "The advent of high-quality publicly-available datasets, such as Cityscapes [1], BDD100k [2], A2D2\n"
+            "     ∗\n"
+            "       equal contribution\n"
+            "     1\n"
+            "       Stochastics Group, IZMD, University of Wuppertal, Wuppertal, Germany\n"
+            "     2\n"
+            "       Computer Vision Laboratory, EPFL, Lausanne, Switzerland\n\n"
+            "35th Conference on Neural Information Processing Systems (NeurIPS 2021) Track on Datasets and Benchmarks.\n"
+        )
+        got = pa.extract(text, ["Robin Chan", "Krzysztof Lis", "Matthias Rottmann"])["affiliations"]
+        self.assertEqual(got[0], ["Stochastics Group, IZMD, University of Wuppertal, Wuppertal, Germany"])
+        self.assertEqual(got[1], ["Computer Vision Laboratory, EPFL, Lausanne, Switzerland"])
+        self.assertEqual(got[2], ["Stochastics Group, IZMD, University of Wuppertal, Wuppertal, Germany"])
+
+    def test_equal_contributors_legend_is_noise(self):
+        self.assertTrue(pa._NOISE.search("Equal contribution"))
+        self.assertTrue(pa._NOISE.search("Equal contributors"))
+        text = (
+            "Task Agnostic Learning\n\n"
+            "Solène Evain1,* , Ha Nguyen1,2,*\n"
+            "1 Univ. Grenoble Alpes, CNRS, Inria, Grenoble INP, LIG, 38000 Grenoble, France\n"
+            "2 LIA, Avignon Université, France\n"
+            "* Equal contributors\n\n"
+            "Abstract\n"
+        )
+        got = pa.extract(text, ["Solène Evain", "Ha Nguyen"])["affiliations"]
+        self.assertEqual(got[0], ["Univ. Grenoble Alpes, CNRS, Inria, Grenoble INP, LIG, 38000 Grenoble, France"])
+        self.assertEqual(got[1], ["Univ. Grenoble Alpes, CNRS, Inria, Grenoble INP, LIG, 38000 Grenoble, France",
+                                  "LIA, Avignon Université, France"])
+
     def test_pmlr_key_printed_under_its_text_and_raised_first_line(self):
         # ICML 2022 kirchmeyer22a: "1" is raised over the first line, which
         # starts a little in; "2" sits on its own line under "Criteo".

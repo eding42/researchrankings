@@ -36,13 +36,13 @@ import unicodedata
 
 PDFTOTEXT = "pdftotext"
 # Bump when extraction logic changes; harvest_ml re-extracts stored text.
-EXTRACTOR_VERSION = 13
+EXTRACTOR_VERSION = 15
 
 
 _ABSTRACT = re.compile(r"^\s*A\s*B\s*S\s*T\s*R\s*A\s*C\s*T\b", re.I)
 # Any "@" marks an address line, except an all-caps name such as "CNRS@CREATE".
 _EMAIL = re.compile(r"@(?![A-Z]{2,}(?![\w.]))|^\s*[eE]-?mail")
-_NOISE = re.compile(r"(equal contribution|corresponding author|project page|code is available|https?://|github\.com|work (?:\w+ ){0,2}(?:done|carried out|performed|conducted)|denotes|∗ ?equal|contributed equally|equally contribut|project lead|\bintern(?:ship)?\b|correspondence|advisory capacity)", re.I)
+_NOISE = re.compile(r"(equal contributions?|equal contributors?|corresponding author|project page|code is available|https?://|github\.com|work (?:\w+ ){0,2}(?:done|carried out|performed|conducted)|denotes|∗ ?equal|contributed equally|equally contribut|project lead|\bintern(?:ship)?\b|correspondence|advisory capacity)", re.I)
 # "∗ Alphabetical order" under the byline is a footnote about the names, not an
 # affiliation; as the whole text of a legend entry it labels nothing.
 _CITATION = re.compile(r"\bet al\.|\([A-Z][^()]{0,80}?,? (?:19|20)\d\d[a-z]?[;),]")
@@ -184,6 +184,8 @@ def _clean_affiliation(text):
     text = re.sub(r"(?<=[a-zà-ÿ])- (?=[a-zà-ÿ])(?!(?:and|or|und|et)\b)", "", text)
     # PMLR's first-page footer runs on after the last footnote entry.
     text = re.sub(r"[\s,.]*\bProceedings of the(?: \d+\s*(?:st|nd|rd|th)\b.*)?$", "", text, flags=re.I)
+    # NeurIPS Datasets and Benchmarks footers can trail the last affiliation.
+    text = re.sub(r"[\s,.]*\b\d+(?:st|nd|rd|th)\s+Conference on Neural Information Processing Systems\b.*$", "", text, flags=re.I)
     # ...and a "Correspondence to" broken at the line end ("USA. Cor-").
     text = re.sub(r"[\s,.]+cor\w*-$", "", text, flags=re.I)
     text = re.sub(r"\s+", " ", text).strip(" ,;.")
@@ -448,6 +450,11 @@ def _footnote_legend(all_lines, used):
             else:
                 if segs[0][1] < 68 or "Correspondence to" in segs[0][2] or any(m in segs[0][2] for m in used):
                     c1 = segs[0][2]
+        # A long affiliation under a raised key can run past column 68.
+        if not c1 and segs and segs[0][0] < 20 and j > 0:
+            prev = all_lines[j - 1].strip()
+            if prev in used and _MARK_GROUP.match(prev):
+                c1 = segs[0][2] if len(segs) == 1 else line[:segs[1][0]].rstrip()
         # A lone mark over the middle of the left column keys the text below.
         if pmlr and not c1 and segs and segs[0][0] < 60 and _MARK_GROUP.match(segs[0][2]):
             c1 = line[:segs[0][1]]
@@ -469,8 +476,8 @@ def _footnote_legend(all_lines, used):
         if re.match(r"^\d+\.?\s*(?:Introduction|Background|Preliminaries)\b", stripped, re.I):
             break
         # The heading's number and word can fall in different column segments.
-        if pmlr and re.match(r"^\s*\d+\.?\s+(?:Introduction|Background|Preliminaries|Related Work|Motivation)\b",
-                             all_lines[col1[idx][0]], re.I):
+        if re.match(r"^\s*\d+\.?\s+(?:Introduction|Background|Preliminaries|Related Work|Motivation)\b",
+                    all_lines[col1[idx][0]], re.I):
             break
         is_mark_start = any(re.match(r"^" + re.escape(m) + r"(\b|[.)\s])", stripped) for m in used | {"*", "†"})
         is_note_start = bool(re.match(r"^(?:Equal contribution|Work done|Preprint)", stripped, re.I))

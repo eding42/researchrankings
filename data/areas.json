@@ -5896,12 +5896,12 @@
           "openalex_ids": [
             "S4306420609"
           ],
-          "status": "candidate",
+          "status": "verified",
           "expected_per_year": [
             2000,
             4800
           ],
-          "notes": "Publisher-first cache for 2016-2025 uses https://proceedings.neurips.cc/. 2025 cache has 5,783 papers: 5,286 Conference and 497 Datasets & Benchmarks; 40 Position papers are excluded. The 2025 fact sheet reports 5,290 Conference acceptances. 2021 cache has 2,334 Conference papers and omits the 174 Datasets & Benchmarks papers, so NeurIPS stays candidate.",
+          "notes": "Verified 2027-01-01 for 2016-2025. Publisher-first membership from https://proceedings.neurips.cc/ (2021 Datasets & Benchmarks from https://datasets-benchmarks-proceedings.neurips.cc/). Main track, plus Datasets & Benchmarks from 2021; Position papers are excluded. 2020-2025 track counts are within 0.25% of official counts: 2021 has 2,334 Conference and 174 Datasets & Benchmarks papers, and 2025 has 5,286 Conference (fact sheet 5,290) and 497 Datasets & Benchmarks. No official count is recorded for 2016-2019, which come from the same proceedings source. Author-slot affiliation coverage 2016-2025 ranges from 93.1% to 99.5% by year. See data/refresh/ml-harvest-2026-10-29.json for per-edition checks.",
           "years": {
             "2022": {
               "source": "publisher",
@@ -5937,7 +5937,7 @@
             },
             "2021": {
               "source": "publisher",
-              "count": 2334
+              "count": 2508
             },
             "2025": {
               "source": "publisher",
